@@ -1,6 +1,43 @@
 # Agent handoff — continuous engineering and documentation standard
 
-## Latest independent research-stack checkpoint — PR #113 — 2026-11-28
+## Current handoff — reconciled queue — 2026-11-28
+
+Main is `843fc5f4ea8310947f2626f486561de56401f3e2`. The active M1C-04
+stack is #110 `ce9eb9f` → #111 `0837d80` → #112 `d51378d` → #113 `f93f41e`.
+Ancestry is preserved after the #110 table correction; no conflicts, duplicate
+feature commits, or lost changes were found. Exact local gates passed 1,480,
+1,486, 1,497, and 1,508 tests, zero skips, and six checks. Synthetic reports
+for #111–#113 independently returned `REPLAY MATCH`; #110 observatory/timeline
+replayed and its lab default was deterministic. Detailed receipts, hashes and
+commands are in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md).
+
+The four PRs remain open, draft and review-pending. No exact-head independent
+reviews or threads were found. Their absent hosted workflows follow the
+`main` base filter; do not claim CI or infer billing. Do not merge or mark
+ready before independent reviews and the separate topological decision.
+
+PR #99 remains a separate M2-05 candidate at published head
+`a6249f453b191dc4e4a8bb7e5b8de159ce76b3ec`. Its local gate passed 1,032
+tests, zero skips, six checks; hosted checks were 12 successes and two
+conditional skips. No review/thread was found. This docs refresh requires a
+new exact-head gate before fast-forward push.
+
+B-01/B-02 still gate real data acquisition and evaluation. Preserve synthetic
+tests. The owner reports Actions allowance exhaustion and zero paid budget.
+Do not buy capacity, increase limits, register a shared self-hosted runner,
+change filters, weaken checks or protections. See [B-08](BLOCKERS.md).
+
+## Next actions
+
+1. Keep #110–#113 open and draft pending review and topological integration.
+2. Continue only independent backlog work that respects B-01/B-02; acquire no
+   real data and add no unrelated feature.
+3. Gate each later code or docs commit on its exact clean SHA; reproduce
+   applicable CLI output and update the live PR with scoped evidence.
+4. Keep local results, official CI, data rights, model quality and action
+   authority distinct.
+
+## Historical pre-reconciliation checkpoint — PR #113 — 2026-11-28
 
 PR #113 head `e9780bcec355c5bae08952c06bd13361eed6f20b` was independently
 validated in a detached worktree. The complete local gate passed 1,508 tests,

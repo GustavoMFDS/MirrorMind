@@ -1,6 +1,36 @@
 # Task backlog — prioritized execution register
 
-## Latest verified PR checkpoint — 2026-11-28
+## Current queue checkpoint — 2026-11-28
+
+Main is `843fc5f4ea8310947f2626f486561de56401f3e2`. The synthetic M1C-04
+stack is #110 `ce9eb9f` → #111 `0837d80` → #112 `d51378d` → #113 `f93f41e`.
+All heads were reconciled after the #110 documentation correction without
+conflicts or feature duplication. Their exact local gates passed 1,480,
+1,486, 1,497, and 1,508 tests respectively, with zero skips and all six
+checks; each applicable synthetic CLI replay matched. They remain open and
+draft with no independent reviews or inline threads. Current main-target
+workflow filters exclude these parent-target branches, so no CI result is
+claimed. Keep the chain review-pending; do not merge before the separate
+topological integration decision.
+
+Receipts, hashes and exact commands are in
+[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md) and the live PR descriptions.
+No external research data was acquired; these experiments remain synthetic
+and unpromoted.
+
+PR #99 is separate and open/non-draft at published head
+`a6249f453b191dc4e4a8bb7e5b8de159ce76b3ec`. Its exact local gate passed
+1,032 tests with zero skips. Its exact-head hosted check-runs were 12
+successes and two conditional skips; no review was found. Gate the next
+documentation commit on its exact clean SHA before pushing.
+
+Priorities: preserve the M1 synthetic end-to-end path, keep real UCI/Census/
+ALFRED acquisition and evaluation behind B-01/B-02 permissions, then advance
+M2 after the current review queue is consolidated. B-08 constrains hosted
+evidence only; do not infer billing, spend, increase limits, register a
+runner, weaken checks, or change protections.
+
+## Historical queue checkpoint before ancestry reconciliation — 2026-11-28
 
 Immediately before this documentation refresh, PR #99 was open, non-draft and
 mergeable at exact published head `520db4e57e6a1de4334a8aff5e6a1c299e1ddca5`

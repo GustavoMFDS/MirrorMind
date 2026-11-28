@@ -1,6 +1,40 @@
 # Project status — current baseline, 2026-11-28
 
-## Latest independent research-stack checkpoint — PR #113 head `e9780bce`
+## Current reconciled state — 2026-11-28
+
+The M1C-04 research queue is a conflict-free ancestry chain: #110
+`ce9eb9f` → #111 `0837d80` → #112 `d51378d` → #113 `f93f41e`.
+The #110 Markdown table correction was propagated to descendants without
+duplicating or losing feature commits. All remain open, draft, and mergeable;
+none was merged. Main remains `843fc5f4ea8310947f2626f486561de56401f3e2`.
+
+| PR | Exact head (base) | Exact local gate | Replay |
+| --- | --- | --- | --- |
+| #110 | `ce9eb9fcb47cf9e00b0cc33c82535c0bacf3d7f1` (#109 `3f3b83aad936a07044c6cc3671b9fe420ba9b772`) | 1,480 passed, zero skips, six checks | Observatory and timeline replay; lab default deterministic |
+| #111 | `0837d80d783d6cd84d4b39fb5e08e223ffca7941` (#110 `ce9eb9f`) | 1,486 passed, zero skips, six checks | Hypotheses and WO-08: REPLAY MATCH |
+| #112 | `d51378dcc4353d91f52cc693f435290873d5f3d7` (#111 `0837d80`) | 1,497 passed, zero skips, six checks | Shared innovations: REPLAY MATCH |
+| #113 | `f93f41ec2926c864ab9d75a0cb841ca38c5518b8` (#112 `d51378d`) | 1,508 passed, zero skips, six checks | Partitions: REPLAY MATCH |
+
+Each gate used reviewed WorldKernel `0.0.1` and emitted one existing
+Starlette/httpx deprecation warning. See [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md)
+and each live PR for receipts, hashes, and reproduction commands. Exact-head
+reviews and inline threads are absent. No hosted runs/statuses exist because
+the `pull_request` workflows target `main` while these PRs target parent
+branches. Missing runs are expected from the filter, not successful CI or
+billing evidence. Independent review and the topological integration decision
+remain pending.
+
+PR #99, a separate M2-05 candidate, was open, non-draft and mergeable at
+`a6249f453b191dc4e4a8bb7e5b8de159ce76b3ec` against main
+`843fc5f4ea8310947f2626f486561de56401f3e2`. Its exact local gate passed
+1,032 tests, zero skips and all six checks; receipt SHA-256
+`9E05E17A69824E14464DDF23CF78D93AF3A3BFAC38CAC60E7BDECF8348A62D09`.
+Its exact GitHub check query returned 14 jobs (12 success, two conditional
+skips, no failure/pending); no independent review or thread was found. Those
+results apply only to `a6249f4`. This documentation refresh needs a new exact
+gate; the live PR body will carry the final SHA and receipt.
+
+## Historical pre-reconciliation research-stack checkpoint — PR #113 head `e9780bce`
 
 The cumulative M1C-04 synthetic stack head
 `e9780bcec355c5bae08952c06bd13361eed6f20b` (PR #113, based on PR #112) was
@@ -51,7 +85,7 @@ open and draft; its validation does not transfer to other stack heads. See
 [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md) and the live PR body for the
 receipt, artifact hashes and reproduction commands.
 
-## PR #99 latest published documentation head before this refresh — `520db4e`
+## Historical PR #99 documentation checkpoint — `520db4e`
 
 PR #99 was open, non-draft and mergeable at exact head
 `520db4e57e6a1de4334a8aff5e6a1c299e1ddca5`, against main

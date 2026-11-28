@@ -1,5 +1,55 @@
 # Local quality gate and historical Actions fallback
 
+## PR #110–#113 reconciled heads — 2026-11-28
+
+The corrected #110 change-request table was propagated through descendants
+with ancestry preserved and no conflict or duplicate feature commit. Each
+exact head passed the complete temporary six-check local gate in a clean
+worktree, with reviewed WorldKernel `0.0.1`. Each showed one existing
+Starlette/httpx warning. These are local results, not official CI.
+
+| PR / exact head (base) | Local gate | Receipt SHA-256 |
+| --- | --- | --- |
+| #110 `ce9eb9fcb47cf9e00b0cc33c82535c0bacf3d7f1` (#109) | 1,480 passed; zero skips; six checks. | `07E7584EF2B95CF9E140AE804314FDE9E4D0CEF6986630DA7ED034604DAF31F0` |
+| #111 `0837d80d783d6cd84d4b39fb5e08e223ffca7941` (#110 `ce9eb9f`) | 1,486 passed; zero skips; six checks. | `13356957BD19B38EE97BC3DD7C2A757953771F5A774250B27D9D1928006AA70C` |
+| #112 `d51378dcc4353d91f52cc693f435290873d5f3d7` (#111 `0837d80`) | 1,497 passed; zero skips; six checks. | `D7EA5813CD8AA3DD283EF9CC1C8FBA5DDCBD4385F92176BCAFA728B94ACEC143` |
+| #113 `f93f41ec2926c864ab9d75a0cb841ca38c5518b8` (#112 `d51378d`) | 1,508 passed; zero skips; six checks. | `E0FECDAC744CF40107BE726FA8DEE3D644C6F6455038538617EA77CD2C800685` |
+
+The per-PR receipt JSON files are under `results/`. The #111 matched-hypotheses
+and WO-08 reports, #112 shared-innovation report, and #113 partition report
+all independently verified with `REPLAY MATCH`. Their exact protocol digests and JSON artifact SHA-256 values are:
+
+- #111 hypotheses: `81007efa825ec95cb1125ee7c19704ce74f7f42264a46013fec69db6ffbaed33` / `83F0FE5F9B5DEB1FD686E73CE0756AB26C8CD98767124D09B578FC4CAEBCF82F`.
+- #111 WO-08: `36c3b3aa21b0d67ac545aaadcc435b2bed2ffe8a3e767ee408382aa747f2dc6f` / `37721D0E4A137FCD165C14013696DD84CEF99E76FCBBDCA0394522FC9488F99E`.
+- #112 shared innovations: `d1ee5add618a8ce97248f0a69c5cff7960a0060626f9bef23e5e38ec6084a1a6` / `B95BEF25C88F85CD05F491621FC7F2E51A314B04736E1A44DB954DC01F390A5D`.
+- #113 partitions: `b6459e975d29fecd723ced4d45d1baa8d73df835be41308e58112c46291e6dcb` / `9ADB95820FEDB340DCF07B135C87D747B3CAE5EB63606A2DB2FB4577CB1F127F`.
+
+The protocol digest and JSON artifact hash represent different serialized
+content. Inputs were
+synthetic only; no external data bytes were read.
+
+For a src-layout worktree, invoke the local gate using the reviewed virtual
+environment and bind imports to the exact checkout:
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path .\src).Path
+& <reviewed-python-environment>\Scripts\python.exe scripts/local_quality_gate.py --expected-head <full-sha> --receipt <external-or-ignored-json-path>
+```
+
+The gate uses its own `sys.executable` for all checks. A venv with an editable
+install from another checkout can otherwise resolve the wrong source. One
+#112 attempt used global Python 3.12 without pytest; another omitted the
+worktree-specific `PYTHONPATH` and failed collection. Both incomplete receipts
+were preserved with `global-python-incomplete` and `venv-import-incomplete`
+in their names. Neither is a test result. The exact gate passed once the
+reviewed environment and checkout import path were both explicit.
+
+GitHub queries found no reviews, inline threads, workflow runs, check-runs or
+combined statuses on exact heads #110–#113. The repository's pull-request
+workflow filter targets `main`; these descendants target parent branches.
+Absence is expected from filtering, not a pass and not evidence of billing.
+Keep the PRs draft pending independent review and the topological decision.
+
 ## PR #111 independent ancestor-stack gate — exact head `d0aa96d1` — 2026-11-28
 
 PR #111 head `d0aa96d12b4fea619592abc71f3eda0ffaaa8987` was checked in a
