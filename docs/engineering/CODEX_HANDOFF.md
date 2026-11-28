@@ -1,6 +1,24 @@
 # Agent handoff — continuous engineering and documentation standard
 
-## Current continuation after PR #92 - 2026-11-28
+## Current continuation — PR #99 exact head `c194821` - 2026-11-28
+
+Latest verified state: `main` remains `843fc5f4ea8310947f2626f486561de56401f3e2`;
+PR #99 is open, non-draft and mergeable at documentation-only head
+`c194821ccff27d10d569e24b33bb1d9d6a52600e`. Its exact-head local gate passed
+1,032 tests with zero skips and all six checks, with WorldKernel `0.0.1` from
+reviewed commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Five hosted PR
+workflows completed their executed jobs successfully on merge ref
+`dafde3a4584b81268d38ce12e4d892bc690c774c`; `deploy` and `release-rehearsal`
+were conditional skips. Hosted pytest reports 1,029 passed and three optional
+WorldKernel tests skipped because the package was absent from that runner.
+The local receipt and exact workflow links are in
+[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md); this is not a claim that the
+local gate is official CI. The live review and thread queries found no
+independent review on #99; current queries also found no review submission or
+thread on #93. Keep both open and do not merge or extend the research stack
+until independent review and the separate topological integration decision.
+Earlier SHA-specific entries below are history; never transfer their evidence
+to `c194821` or a later head.
 
 - Current remote `main` is `843fc5f4ea8310947f2626f486561de56401f3e2` (PR #92
   merge). PRs #87–#92 are integrated. M2-03 is available at merge

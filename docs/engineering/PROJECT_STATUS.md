@@ -15,6 +15,23 @@ reviewed source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt:
 One existing Starlette/httpx deprecation warning appeared. This is local
 validation, not official Actions.
 
+## Latest candidate — PR #99 exact head `c194821`
+
+PR #99 is open, non-draft and mergeable against the current `main` at
+documentation-only head `c194821ccff27d10d569e24b33bb1d9d6a52600e`. Its exact
+head passed the complete local gate: 1,032 tests, zero skips and all six
+checks, with WorldKernel `0.0.1` from reviewed commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. The receipt is recorded in
+[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). Five hosted PR workflows had all
+executed jobs succeed on merge ref `dafde3a4584b81268d38ce12e4d892bc690c774c`;
+`deploy` and `release-rehearsal` were conditional skips. Hosted pytest reports
+1,029 passed, three optional WorldKernel skips because the package was not
+installed on that runner, and one existing Starlette deprecation warning.
+The live PR is mergeable, but current review and thread queries found no
+independent review; no merge is claimed or performed. PR #93 also remains open
+without a review submission or inline thread in the current query. Preserve
+the separate topological integration decision for the research stack.
+
 The current local candidate is
 `codex/m2-05-usable-decision-workflow-20261128`, based on `843fc5f` through
 ancestry-preserving merges. Its M2-05 change request is

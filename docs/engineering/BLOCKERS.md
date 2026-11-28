@@ -2,6 +2,19 @@
 
 ## Current B-07/B-08 reconciliation; PR #99 candidate - 2026-11-28
 
+Current PR #99 is open, non-draft and mergeable at exact head
+`c194821ccff27d10d569e24b33bb1d9d6a52600e`, based on main
+`843fc5f4ea8310947f2626f486561de56401f3e2`. Its exact local gate passed
+1,032 tests, zero skips and all six checks with WorldKernel `0.0.1` from the
+reviewed pin. Five hosted workflows completed all executed jobs successfully
+on merge ref `dafde3a4584b81268d38ce12e4d892bc690c774c`; `deploy` and
+`release-rehearsal` were conditional skips. Hosted pytest reports 1,029
+passed and three optional WorldKernel skips. The live review and thread queries
+found no independent review on #99 or #93. Full local receipt and workflow
+links are in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). These results do not
+explain historical pre-start failures or establish account allowance. Keep
+zero paid spend, local validation and repository protections unchanged.
+
 Current `main` is `843fc5f4ea8310947f2626f486561de56401f3e2`; PRs #87–#92 are
 merged. The complete local gate on this exact integrated SHA passed 1,027
 tests, zero skips and all six checks with the reviewed WorldKernel pin; the
