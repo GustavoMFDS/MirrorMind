@@ -1377,3 +1377,5 @@ forecast claims or cross-repository changes.
 | [src/mirrormind/domains/retail/census_innovation_partitions.py](../../src/mirrormind/domains/retail/census_innovation_partitions.py) | Exact bounded predictive partition posterior |
 | [tests/unit/test_census_innovation_partitions.py](../../tests/unit/test_census_innovation_partitions.py) | Enumeration, invariance and posterior oracle |
 | [examples/m1_census_innovation_partitions.py](../../examples/m1_census_innovation_partitions.py) | Fixed exploratory comparison and replay |
+
+- [docs/engineering/changes/M1C_04_CENSUS_INNOVATION_INTENSITY.md](changes/M1C_04_CENSUS_INNOVATION_INTENSITY.md) - exploratory intensity protocol.
