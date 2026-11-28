@@ -1350,3 +1350,6 @@ forecast claims or cross-repository changes.
 | [examples/m1_census_world_hypotheses.py](../../examples/m1_census_world_hypotheses.py) | Matched one-step comparison and report |
 | [tests/unit/test_census_world_hypotheses.py](../../tests/unit/test_census_world_hypotheses.py) | Scoring oracle, scope and replay |
 | [docs/engineering/changes/M1C_04_CENSUS_WORLD_HYPOTHESES.md](changes/M1C_04_CENSUS_WORLD_HYPOTHESES.md) | Scoped acceptance and impact map |
+
+### WO-08 protocol
+- [docs/engineering/changes/M1C_04_CENSUS_WORLD_VALIDATION.md](changes/M1C_04_CENSUS_WORLD_VALIDATION.md) - locked synthetic stress protocol.
