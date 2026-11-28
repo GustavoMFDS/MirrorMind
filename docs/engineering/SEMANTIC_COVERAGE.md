@@ -449,3 +449,8 @@ The [shared-innovation engine](../../src/mirrormind/domains/retail/census_shared
 has exact marginal invariance and grid-update checks in
 [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not latent
 causal identification, dynamic propagation or empirical calibration.
+
+The [partition engine](../../src/mirrormind/domains/retail/census_innovation_partitions.py)
+has bounded enumeration, exact marginal and posterior checks in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not general
+overlapping latent structure, empirical or causal identification.

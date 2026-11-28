@@ -1370,3 +1370,10 @@ forecast claims or cross-repository changes.
 | [examples/m1_census_shared_innovations.py](../../examples/m1_census_shared_innovations.py) | Fixed exploratory evaluation and replay |
 
 - [docs/engineering/changes/M1C_04_CENSUS_INNOVATION_PARTITIONS.md](changes/M1C_04_CENSUS_INNOVATION_PARTITIONS.md) - exploratory partition protocol.
+
+### Disjoint innovation partitions
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_innovation_partitions.py](../../src/mirrormind/domains/retail/census_innovation_partitions.py) | Exact bounded predictive partition posterior |
+| [tests/unit/test_census_innovation_partitions.py](../../tests/unit/test_census_innovation_partitions.py) | Enumeration, invariance and posterior oracle |
+| [examples/m1_census_innovation_partitions.py](../../examples/m1_census_innovation_partitions.py) | Fixed exploratory comparison and replay |

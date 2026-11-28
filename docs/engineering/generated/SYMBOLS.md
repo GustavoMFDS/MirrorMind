@@ -238,6 +238,23 @@ Static imports (including inside functions): `__future__`, `collections.abc`, `c
 | `CensusExperimentJournal.read` | method | `def read(self, experiment_id: str) -> dict[str, object]` | Read unverified metadata; use verify_stored for explicit local replay. | [L210](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L210) |
 | `read_census_journal_snapshot` | function | `def read_census_journal_snapshot(path: Path) -> tuple[dict[str, object], ...]` | Read existing caller-owned metadata in one bounded read-only transaction. | [L237](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L237) |
 
+## `mirrormind.domains.retail.census_innovation_partitions`
+
+Source: [`src/mirrormind/domains/retail/census_innovation_partitions.py`](../../../src/mirrormind/domains/retail/census_innovation_partitions.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_port_learning`, `mirrormind.domains.retail.census_shared_innovations`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `partitions` | function | `def partitions(d: int) -> tuple[Partition, ...]` | — | [L22](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L22) |
+| `partition_prior` | function | `def partition_prior(d: int) -> tuple[tuple[Partition, F], ...]` | — | [L33](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L33) |
+| `_block_laws` | function | `def _block_laws(p: Positive) -> dict[State, dict[State, F]]` | — | [L51](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L51) |
+| `_block_probability` | function | `def _block_probability(blocks: dict[State, dict[State, F]], part: Partition, s: State) -> F` | — | [L63](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L63) |
+| `_block_support` | function | `def _block_support(blocks: dict[State, dict[State, F]], part: Partition) -> PMF` | — | [L67](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L67) |
+| `partition_law` | function | `def partition_law(p: Positive, part: Partition) -> PMF` | — | [L78](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L78) |
+| `PartitionPosterior` | class | `class PartitionPosterior` | — | [L88](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L88) |
+| `learn_innovation_partitions` | function | `def learn_innovation_partitions(history: History, modules: Modules, ports: Ports) -> PartitionPosterior` | — | [L101](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L101) |
+
 ## `mirrormind.domains.retail.census_joint_markov`
 
 Source: [`src/mirrormind/domains/retail/census_joint_markov.py`](../../../src/mirrormind/domains/retail/census_joint_markov.py)

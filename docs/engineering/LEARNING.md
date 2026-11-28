@@ -1199,3 +1199,9 @@ Use the [shared-innovation engine](../../src/mirrormind/domains/retail/census_sh
 to compare joint distributions with identical marginal probabilities.
 Explain why a nested common-error law cannot generally represent
 two independently shocked groups.
+
+### Exercise: multiple predictive shock groups
+Compare the [partition engine](../../src/mirrormind/domains/retail/census_innovation_partitions.py)
+with the single-factor mixture. Explain why posterior pair
+co-membership need not identify a physical cause and why the
+number of partitions grows rapidly.

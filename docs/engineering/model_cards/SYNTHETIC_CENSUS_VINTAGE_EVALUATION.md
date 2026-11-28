@@ -282,3 +282,9 @@ The shared-innovation mixture preserves one-step marginals while
 varying predictive joint dependence. Exploratory improvements are
 not empirical skill or identification of a latent physical cause.
 No multi-step or intervention semantics, default replacement or authority.
+
+The disjoint innovation partition mixture is an experimental
+conditional one-step law. Fixed contamination and bounded
+partition family do not identify physical latent causes or
+support overlapping or time-varying factors. No empirical
+calibration, multi-step intervention semantics or promotion.

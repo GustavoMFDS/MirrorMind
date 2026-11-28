@@ -670,3 +670,9 @@ after inspection and call the same evaluation a holdout.
 Use 48 observed states, at most six axes, valid modular scope and
 strict rational marginals. Check exact mass and marginal invariance.
 The grid is a predictive mixture weight, not a latent causal probability.
+
+### Innovation partitions
+Use two to six binary axes and 48 observations. Check partition
+coverage, prior normalization, full support and marginal
+invariance. The posterior is conditional on fixed contamination
+and a restricted hypothesis family.

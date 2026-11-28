@@ -714,6 +714,20 @@
     "limitation": "Exact finite conditional mixture grid update on specified predictive inputs; not a calibrated physical shock probability or empirical promotion. Independent review pending."
   },
   {
+    "id": "MM-CEN-063",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_innovation_partitions.py",
+    "function": "test_partition_enumeration",
+    "limitation": "Complete canonical enumeration and prior for two to six axes only; no latent identification, overlapping factors or empirical claim. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-064",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_innovation_partitions.py",
+    "function": "test_partition_posterior_sequential_oracle",
+    "limitation": "Exact bounded predictive partition posterior against direct finite likelihood calculation, not physical shock identification, dynamics, calibrated probabilities or authority. Independent review pending."
+  },
+  {
     "id": "MM-CON-001",
     "guide": "docs/engineering/CONTRACT_WALKTHROUGH.md",
     "test": "tests/unit/test_contracts.py",

@@ -504,3 +504,9 @@ cross, double-shift and common-shock fixtures. No core API or storage.
 The [shared-innovation engine](../../src/mirrormind/domains/retail/census_shared_innovations.py)
 mixes one-step joint error laws with exactly preserved marginals.
 Separate exploratory entry point; no dynamic SCM or action authority.
+
+### Disjoint innovation partition research
+The [partition engine](../../src/mirrormind/domains/retail/census_innovation_partitions.py)
+adds a separate one-step joint predictive law with exact
+marginal invariance, canonical partitions and pair evidence.
+No dynamic SCM, causal or operational authority.

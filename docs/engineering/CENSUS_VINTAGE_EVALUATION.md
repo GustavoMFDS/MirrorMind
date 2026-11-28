@@ -1541,3 +1541,36 @@ enumerates a rational common uniform. Proposed MM-CEN-062:
 weights. Additional tests check marginal preservation and scope.
 Run `python -m pytest -q tests/unit/test_census_shared_innovations.py`.
 Independent review pending. No empirical or causal authority.
+
+## Exploratory disjoint innovation partitions
+The [partition engine](../../src/mirrormind/domains/retail/census_innovation_partitions.py)
+enumerates every canonical set partition of two to six axes.
+Its conditional law is a 3/4 mixture of independent block-specific
+common-uniform modal-error laws plus 1/4 fully independent law.
+This fixed contamination preserves support and exact marginals.
+The singleton partition reduces to the independent law.
+Prior mass is 1/2 singleton, 1/4 global, 1/4 spread over all
+intermediate partitions (at two axes, 1/2 each on singleton
+and global). Twenty-four historical predictive updates use
+the preceding 24 states; the issuance uses the last 24 states.
+Report exact posterior weights, MAP partition and pair co-membership.
+The fixed block model does not represent overlapping factors,
+variable shock intensity per block, or dynamic group changes.
+Co-membership is conditional predictive evidence, not latent
+physical identification or a multi-step structural causal law.
+
+The [comparison example](../../examples/m1_census_innovation_partitions.py)
+follows [the locked exploratory protocol](changes/M1C_04_CENSUS_INNOVATION_PARTITIONS.md).
+It compares independent, single-factor and partition predictions
+with identical marginal predictors and a privileged generator
+reference. The exact-score digests encode rational numerator and
+denominator as hexadecimal integers; displayed metrics use
+rational rounding at 1e-8. No empirical holdout or model promotion.
+Run `python -m examples.m1_census_innovation_partitions --output <new-file>`
+and replay with `--verify <file>`.
+Proposed MM-CEN-063: `test_partition_enumeration` verifies the
+complete bounded enumeration and prior. Proposed MM-CEN-064:
+`test_partition_posterior_sequential_oracle` compares the full
+posterior and joint law to a direct likelihood calculation.
+Run `python -m pytest -q tests/unit/test_census_innovation_partitions.py`.
+Independent review pending.
