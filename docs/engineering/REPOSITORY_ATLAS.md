@@ -1386,3 +1386,5 @@ forecast claims or cross-repository changes.
 | [src/mirrormind/domains/retail/census_innovation_intensity.py](../../src/mirrormind/domains/retail/census_innovation_intensity.py) | Exact bounded joint partition-intensity posterior |
 | [tests/unit/test_census_innovation_intensity.py](../../tests/unit/test_census_innovation_intensity.py) | Finite likelihood and fixed-reference parity |
 | [examples/m1_census_innovation_intensity.py](../../examples/m1_census_innovation_intensity.py) | Matched learned and privileged marginal diagnostic |
+
+- [docs/engineering/changes/M1C_04_CENSUS_STRUCTURED_MARGINALS.md](changes/M1C_04_CENSUS_STRUCTURED_MARGINALS.md) - structured marginal exploratory protocol.
