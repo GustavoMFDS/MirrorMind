@@ -1,5 +1,30 @@
 # Local quality gate and historical Actions fallback
 
+## PR #99 pre-refresh published checkpoint — exact head `eb6b7aa` — 2026-11-28
+
+PR #99 is open, non-draft and mergeable against main
+`843fc5f4ea8310947f2626f486561de56401f3e2`, at exact head
+`eb6b7aa490a0a1ed63d5bf481659a1402a0d6238`. The complete temporary local
+six-check gate passed 1,032 tests, zero skips, and pytest, Ruff, symbol
+catalog, repository atlas, evidence and capability checks. WorldKernel
+`0.0.1` was installed from reviewed source commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt:
+`results/local-quality-gate-eb6b7aa490a0a1ed63d5bf481659a1402a0d6238-workspace.json`
+(SHA-256 `810C0B8D45B3FF82DAF737CBF1C71CD1E386F021690AFD1FC8BF7D50A9AF4E87`).
+Pytest completed in 39.69 seconds with one existing Starlette/httpx
+deprecation warning. This is local validation, not CI.
+
+Five official pull-request workflows succeeded for this exact head and merge
+ref `35801cc36b6b65a3981c7385b5a0edf6992c2bc0`: [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46200691584),
+[repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46200691619),
+[engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46200691575),
+[public portfolio](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46200691657),
+and [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46200691624).
+All executed jobs succeeded; `deploy` and `release-rehearsal` were
+conditionally skipped. Combined status returned no legacy records. Exact-head
+review and inline-thread queries were empty. These checks are distinct from
+the local receipt and do not constitute independent review or merge approval.
+
 ## PR #110–#113 reconciled heads — 2026-11-28
 
 The corrected #110 change-request table was propagated through descendants

@@ -16,15 +16,17 @@ reviews or threads were found. Their absent hosted workflows follow the
 `main` base filter; do not claim CI or infer billing. Do not merge or mark
 ready before independent reviews and the separate topological decision.
 
-PR #99 is a separate M2-05 candidate, open and non-draft at published head
-`53bcedf7c5f65d09a7b439016328ccde64a1f6e0` against main. Its exact local
-gate passed 1,032 tests, zero skips and all six checks; receipt SHA-256 is
-`BDB7292E6A48EEA6909069D79CD1FE02BD656F87AC042D84A375DB0DF2EC8D3B`.
+At the pre-refresh checkpoint, PR #99 was open, non-draft and mergeable at
+exact published head `eb6b7aa490a0a1ed63d5bf481659a1402a0d6238` against main
+`843fc5f4ea8310947f2626f486561de56401f3e2`. Its exact local gate passed
+1,032 tests, zero skips and all six checks; receipt SHA-256 is
+`810C0B8D45B3FF82DAF737CBF1C71CD1E386F021690AFD1FC8BF7D50A9AF4E87`.
 Five official workflows completed on merge ref
-`2c2c8a044b177cac293895b0605db454b3851de7`; executed jobs succeeded, and
+`35801cc36b6b65a3981c7385b5a0edf6992c2bc0`; executed jobs succeeded, and
 deploy/release rehearsal were conditionally skipped. No independent review
-or thread was found. The exact PR body records that SHA; any next commit
-requires its own gate and exact-head status query.
+or thread was found. These facts apply only to `eb6b7aa`; the live PR body is
+authoritative after this checkpoint. Any next commit requires its own gate and
+exact-head status query.
 
 ## Next actions
 

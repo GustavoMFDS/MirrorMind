@@ -24,18 +24,19 @@ branches. Missing runs are expected from the filter, not successful CI or
 billing evidence. Independent review and the topological integration decision
 remain pending.
 
-PR #99 is a separate M2-05 candidate, open and non-draft at head
-`53bcedf7c5f65d09a7b439016328ccde64a1f6e0` against main
+At the pre-refresh checkpoint, PR #99 was open, non-draft and mergeable at
+exact head `eb6b7aa490a0a1ed63d5bf481659a1402a0d6238` against main
 `843fc5f4ea8310947f2626f486561de56401f3e2`. Its exact local six-check gate
 passed 1,032 tests, zero skips, with receipt SHA-256
-`BDB7292E6A48EEA6909069D79CD1FE02BD656F87AC042D84A375DB0DF2EC8D3B`.
+`810C0B8D45B3FF82DAF737CBF1C71CD1E386F021690AFD1FC8BF7D50A9AF4E87`.
 Five official PR workflows completed on merge ref
-`2c2c8a044b177cac293895b0605db454b3851de7`: Python API CI, repository
+`35801cc36b6b65a3981c7385b5a0edf6992c2bc0`: Python API CI, repository
 quality, engineering documentation catalog, public portfolio and research
 maintenance. All executed jobs succeeded; `deploy` and `release-rehearsal`
 were conditionally skipped. The combined-status endpoint returned no legacy
-records. No independent review or inline thread was found. This documents
-`53bcedf` only; the live PR body carries the current published head.
+records. No independent review or inline thread was found. These results apply
+only to `eb6b7aa` and do not imply review approval or integration. The live PR
+body is authoritative for any later documentation-only head.
 
 ## Historical pre-reconciliation research-stack checkpoint — PR #113 head `e9780bce`
 

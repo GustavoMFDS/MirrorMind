@@ -18,14 +18,16 @@ Receipts, hashes and exact commands are in
 No external research data was acquired; these experiments remain synthetic
 and unpromoted.
 
-PR #99 is a separate M2-05 candidate, open/non-draft at published head
-`53bcedf7c5f65d09a7b439016328ccde64a1f6e0`. Its exact local gate passed
-1,032 tests, zero skips and all six checks; receipt SHA-256
-`BDB7292E6A48EEA6909069D79CD1FE02BD656F87AC042D84A375DB0DF2EC8D3B`.
+Before this documentation-only refresh, PR #99 was open/non-draft and
+mergeable at published head `eb6b7aa490a0a1ed63d5bf481659a1402a0d6238`.
+Its exact local
+gate passed 1,032 tests, zero skips and all six checks; receipt SHA-256
+`810C0B8D45B3FF82DAF737CBF1C71CD1E386F021690AFD1FC8BF7D50A9AF4E87`.
 Five exact-head hosted workflows completed successfully on merge ref
-`2c2c8a044b177cac293895b0605db454b3851de7`, with deploy and release
-rehearsal conditionally skipped. No review or inline thread was found.
-This is the exact state of `53bcedf`; gate the next commit on its own SHA.
+`35801cc36b6b65a3981c7385b5a0edf6992c2bc0`, with deploy and release
+rehearsal conditionally skipped. No independent review or inline thread was
+found. These results apply only to `eb6b7aa`; the live PR body is authoritative
+after this checkpoint, and every later head requires its own gate.
 
 Priorities: preserve the M1 synthetic end-to-end path, keep real UCI/Census/
 ALFRED acquisition and evaluation behind B-01/B-02 permissions, then advance
@@ -189,8 +191,8 @@ claimed for this SHA; the observed workflows above remain specific to
 | UCI #352 pilot | MM-024 invoice classification is present; 11 dedicated synthetic regressions pass. A focused rerun collected 18 cases across four regression functions and passed. The earlier approved source attempt already excluded unverified prefixes before aggregation but stopped above 250,000 product-day groups, with no projection or metrics. | No retry, chunking, sampling or cap increase; preserve aggregate-only exclusions and delete private snapshot by `2026-12-26`. |
 | B-01/B-02 Census lane | Protocol and metadata only; no Census/FRED/ALFRED bytes acquired. The current inspection-only proposal is the October 2026 Advance MARTS report (CB26-181), dated November 17; the public historical index excludes the current release and lists through September. FRED/ALFRED remains NO-GO under posted development and retention terms. | Obtain owner approval for this exact single report PDF for quarantine/notice/provenance/schema inspection only. That approval must not be treated as permission to parse values or acquire other vintages; then obtain separate artifact rights and processing approval. Continue the fixed synthetic-only evaluation protocol. |
 | M2-03 | Integrated by PR #87 as local experimental scripted orchestration. | Preserve fixed tools, budgets, untrusted draft and no-action boundary; live provider remains gated by B-05. |
-| M2-05 | [PR #99](https://github.com/GustavoMFDS/MirrorMind/pull/99) remains open, non-draft and mergeable; its live body is the source for the exact current head, local receipt, workflow results and review state. Before this documentation refresh, head `520db4e57e6a1de4334a8aff5e6a1c299e1ddca5` passed 1,032 tests, zero skips and all six local checks; six hosted workflows returned 12 successes and two conditional skips on merge ref `afdf9cc1796fc21b5ef001a696d7dc9fccb71bd1`. No independent review was found. CLI smoke remains scoped to prior code head `b8695a37ccb8ec68aebc75003f5d3c0ed3879e5b`. | Await independent review; preserve experimental/offline limits. Gate each later head. Do not merge without the separate integration decision. |
-| B-08 Actions | The owner reports included allowance exhaustion and zero paid spend. PR #99 head `520db4e` had six hosted workflows complete with 12 successes and two conditional skips; this confirms execution only for that exact candidate and does not identify account allowance or historical pre-start causes. #94–#98/#100–#113 target parent branches excluded by `pull_request.branches: [main]`. | Keep zero spend and protections. Continue the documented local gate for stacked branches. Do not register a self-hosted runner or change filters, checks, or verifiers. |
+| M2-05 | [PR #99](https://github.com/GustavoMFDS/MirrorMind/pull/99) was open, non-draft and mergeable at the exact pre-refresh head `eb6b7aa490a0a1ed63d5bf481659a1402a0d6238`; local six-check gate passed 1,032 tests, zero skips (receipt SHA-256 `810C0B8D45B3FF82DAF737CBF1C71CD1E386F021690AFD1FC8BF7D50A9AF4E87`). Five official workflows succeeded on merge ref `35801cc36b6b65a3981c7385b5a0edf6992c2bc0`, with deploy and release rehearsal conditionally skipped. No independent review was found at that checkpoint. CLI smoke remains scoped to prior code head `b8695a37ccb8ec68aebc75003f5d3c0ed3879e5b`. | Await independent review; preserve experimental/offline limits. Gate each later head. Do not merge without the separate integration decision. |
+| B-08 Actions | The owner reports included allowance exhaustion and zero paid spend. PR #99 head `eb6b7aa` had five hosted workflows succeed with two conditional skips; this confirms execution only for that exact candidate and does not identify account allowance or historical pre-start causes. #110–#113 target parent branches excluded by `pull_request.branches: [main]`. | Keep zero spend and protections. Continue the documented local gate for stacked branches. Do not register a self-hosted runner or change filters, checks, or verifiers. |
 
 ### Newly observed research stack heads — 2026-11-28
 
