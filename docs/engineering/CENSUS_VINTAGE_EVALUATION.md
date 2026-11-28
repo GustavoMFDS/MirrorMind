@@ -1675,3 +1675,34 @@ finite enumeration. Proposed MM-CEN-070:
 partition law and identical-family parity.
 Run `python -m pytest -q tests/unit/test_census_joint_family.py`.
 Independent review pending.
+
+## Frozen predictive temporal dynamics
+The [frozen dynamics engine](../../src/mirrormind/domains/retail/census_frozen_dynamics.py)
+uses the previous joint family-partition posterior and frozen
+last-24-state training evidence within a 48-observation history.
+The structured predictor evaluates fixed training evidence at
+alternative binary inputs without replacing a training observation.
+Two to three binary axes; one or two ordered query axes; horizon
+one to three. Construct a transition kernel per family/partition
+using the existing contaminated joint law. Persistent semantics
+keep one issuance hypothesis throughout the trajectory. Redrawn
+semantics use the fixed issuance-weighted mixture kernel every
+transition. Neither updates parameters with simulated outcomes.
+Exact rational dynamic programming returns terminal and projected
+cumulative distributions. Both reproduce the existing one-step
+joint law; multi-step laws can differ. No dynamic structural causal
+model, interventions, identification, external data or promotion.
+
+The [pilot](../../examples/m1_census_frozen_dynamics.py) follows
+the [locked protocol](changes/M1C_04_CENSUS_FROZEN_DYNAMICS.md):
+16 paths, 32 queries, 96 score pairs, four synthetic scenarios.
+The privileged generator reference uses explicit path enumeration.
+Both semantics win four of eight cumulative group means and their
+mean cumulative TV remains below 0.003 in every group. No general
+equivalence, superiority, calibration or empirical claim.
+Run `python -m examples.m1_census_frozen_dynamics --output <new-file>`
+and replay with `--verify <file>`. Canonical replay matched.
+Proposed MM-CEN-071: `test_frozen_one_step_parity`.
+Proposed MM-CEN-072: `test_frozen_path_oracle`.
+Run `python -m pytest -q tests/unit/test_census_frozen_dynamics.py`.
+Independent review pending.

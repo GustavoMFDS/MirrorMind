@@ -43,3 +43,25 @@ projected cumulative Brier, total variation between fitted semantics.
 32 matched queries, 96 model score pairs. Exact score digests use
 hex rational integers; report means rounded at 1e-8. Paired
 persistent-minus-redrawn differences descriptive only. No tuning.
+
+## Execution record
+Pilot schedule locked in 67539c1b07b64e74a1457da1715530355fcf8aee.
+16 paths, 32 queries, 96 score pairs; exact canonical replay matched.
+Report digest: 5e0b36a0e41eb058df8218e2fb0db56c74308fc7df8672736f142578e2d9fdc5.
+
+| Scenario | H | Persistent terminal / cumulative | Redrawn terminal / cumulative | Oracle terminal / cumulative | Cumulative TV |
+|---|---:|---:|---:|---:|---:|
+| independent | 2 | 0.813107 / 0.917069 | 0.813241 / 0.917363 | 0.875000 / 0.953125 | 0.00097304 |
+| independent | 3 | 0.883352 / 0.944796 | 0.883449 / 0.944938 | 0.875000 / 0.925781 | 0.00162845 |
+| ring | 2 | 0.863337 / 0.924908 | 0.862313 / 0.924137 | 0.915558 / 0.931992 | 0.00259396 |
+| ring | 3 | 0.877549 / 0.908203 | 0.877155 / 0.907821 | 0.869477 / 0.915534 | 0.00273757 |
+| shared_ring | 2 | 0.624278 / 0.711796 | 0.625016 / 0.711971 | 0.531250 / 0.652344 | 0.00146388 |
+| shared_ring | 3 | 0.721704 / 0.824104 | 0.721710 / 0.824067 | 0.507812 / 0.711914 | 0.00199358 |
+| shared_parity | 2 | 0.629996 / 0.663405 | 0.630403 / 0.663437 | 0.625000 / 0.800781 | 0.00005607 |
+| shared_parity | 3 | 0.768548 / 0.909814 | 0.769969 / 0.909665 | 0.625000 / 0.974121 | 0.00047340 |
+
+Four of eight group means favor each fitted semantics on cumulative
+Brier. Mean cumulative TV is below 0.003 in every group; no model
+promotion. These are small exploratory synthetic samples, not an
+independent holdout or a guarantee of close laws in other settings.
+Ten new tests passed, and 24 focused tests passed in total.

@@ -469,3 +469,8 @@ The [joint family engine](../../src/mirrormind/domains/retail/census_joint_famil
 has finite conditional likelihood enumeration and fixed partition
 parity in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not
 physical latent inference, dynamics, interventions or empirical claims.
+
+The [frozen dynamics engine](../../src/mirrormind/domains/retail/census_frozen_dynamics.py)
+has exact bounded one-step parity and path enumeration checks
+in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not empirical
+multi-step calibration, intervention semantics or causal authority.

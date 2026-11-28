@@ -1406,3 +1406,10 @@ forecast claims or cross-repository changes.
 | [examples/m1_census_joint_family.py](../../examples/m1_census_joint_family.py) | Locked matched family weighting diagnostic and replay |
 
 - [docs/engineering/changes/M1C_04_CENSUS_FROZEN_DYNAMICS.md](changes/M1C_04_CENSUS_FROZEN_DYNAMICS.md) - frozen predictive dynamics protocol.
+
+### Frozen predictive temporal dynamics
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_frozen_dynamics.py](../../src/mirrormind/domains/retail/census_frozen_dynamics.py) | Exact fixed-evidence finite-state predictive propagation |
+| [tests/unit/test_census_frozen_dynamics.py](../../tests/unit/test_census_frozen_dynamics.py) | One-step parity and explicit path enumeration |
+| [examples/m1_census_frozen_dynamics.py](../../examples/m1_census_frozen_dynamics.py) | Locked pilot and replay |

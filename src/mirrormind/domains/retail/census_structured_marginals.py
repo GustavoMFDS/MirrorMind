@@ -33,6 +33,11 @@ def learn_structured_marginals(
 ) -> StructuredMarginals:
     """Mix context-table and signed-product likelihoods with equal family prior."""
     scope, _ = _validate(history, modules, ports, (0,), 1, False)
+    return _structured_at(history, scope, history[-1])
+
+
+def _structured_at(history: History, scope: tuple[State, ...], state: State) -> StructuredMarginals:
+    """Evaluate fixed training evidence at a supplied binary input state."""
     positive = []
     flexible = []
     compact = []
@@ -51,7 +56,7 @@ def learn_structured_marginals(
                     (_beta_evidence(counts[ctx, -1], counts[ctx, 1]) for ctx in contexts),
                     start=F(1),
                 )
-                current = tuple(history[-1][p] for p in parents)
+                current = tuple(state[p] for p in parents)
                 q = F(counts[current, 1] + 1, counts[current, 1] + counts[current, -1] + 2)
                 n = len(history) - 1
                 pooled = _beta_evidence(n - agreements, agreements)

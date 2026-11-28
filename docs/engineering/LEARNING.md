@@ -1224,3 +1224,9 @@ under equal, marginal-evidence and joint-evidence weights.
 Explain why exact conditional Bayes updating does not establish
 empirical calibration, physical mechanism identification or
 guaranteed improvement in finite realized samples.
+
+### Exercise: temporal hypothesis semantics
+Use the [frozen dynamics pilot](../../examples/m1_census_frozen_dynamics.py)
+to compare persistent and redrawn predictive mixtures. Explain
+why equality of one-step laws does not imply equal trajectory
+laws and why a frozen predictive kernel is not a causal SCM.

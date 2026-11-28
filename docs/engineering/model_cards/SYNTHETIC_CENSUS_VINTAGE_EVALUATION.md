@@ -305,3 +305,9 @@ one-step predictive comparison. Exact posterior evidence within
 its fixed candidate family does not identify a latent physical
 mechanism. No default replacement, empirical skill, dynamic SCM,
 intervention semantics or causal authority.
+
+Frozen predictive dynamics extends the experimental family-partition
+law over one to three steps at two or three axes. Fixed evidence
+and alternative hypothesis persistence semantics do not establish
+a structural causal mechanism or empirical multi-step forecasts.
+No promotion or operational authority.

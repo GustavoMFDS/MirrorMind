@@ -528,3 +528,10 @@ The [joint family engine](../../src/mirrormind/domains/retail/census_joint_famil
 combines two existing marginal predictors with fixed partition
 laws using exact conditional prequential evidence. Separate
 one-step exploratory API, no dynamic SCM or authority changes.
+
+### Frozen predictive dynamics
+The [frozen engine](../../src/mirrormind/domains/retail/census_frozen_dynamics.py)
+extends bounded joint family-partition inference with fixed-evidence
+finite-state propagation. Separate research API, no production
+or causal authority. The structured marginal helper evaluates
+a supplied current state without modifying the training window.

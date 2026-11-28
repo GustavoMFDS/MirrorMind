@@ -695,3 +695,9 @@ predictive updates, normalization of both family weight rules
 and full-support joint laws. Distinguish independent marginal
 evidence from full partition likelihood. Supplied predictions
 require caller-owned temporal provenance.
+
+### Frozen predictive dynamics
+Check one-step parity, fixed evidence, exact probability mass,
+and path enumeration. Persistent and redrawn semantics differ
+after one step; neither learns from simulated outcomes. Pilot
+scores are descriptive synthetic results, not independent evidence.

@@ -770,6 +770,20 @@
     "limitation": "Bounded fixed within-family partition law and identical-family parity only; no general temporal provenance, intervention semantics or empirical superiority. Independent review pending."
   },
   {
+    "id": "MM-CEN-071",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_frozen_dynamics.py",
+    "function": "test_frozen_one_step_parity",
+    "limitation": "Bounded synthetic one-step parity for frozen predictive dynamics; not causal, empirical or multi-step calibration evidence. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-072",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_frozen_dynamics.py",
+    "function": "test_frozen_path_oracle",
+    "limitation": "Explicit finite path enumeration under supplied frozen fitted kernels; not structural causal identification, empirical skill or intervention semantics. Independent review pending."
+  },
+  {
     "id": "MM-CON-001",
     "guide": "docs/engineering/CONTRACT_WALKTHROUGH.md",
     "test": "tests/unit/test_contracts.py",

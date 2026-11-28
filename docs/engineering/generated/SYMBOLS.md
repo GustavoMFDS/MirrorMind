@@ -238,6 +238,20 @@ Static imports (including inside functions): `__future__`, `collections.abc`, `c
 | `CensusExperimentJournal.read` | method | `def read(self, experiment_id: str) -> dict[str, object]` | Read unverified metadata; use verify_stored for explicit local replay. | [L210](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L210) |
 | `read_census_journal_snapshot` | function | `def read_census_journal_snapshot(path: Path) -> tuple[dict[str, object], ...]` | Read existing caller-owned metadata in one bounded read-only transaction. | [L237](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L237) |
 
+## `mirrormind.domains.retail.census_frozen_dynamics`
+
+Source: [`src/mirrormind/domains/retail/census_frozen_dynamics.py`](../../../src/mirrormind/domains/retail/census_frozen_dynamics.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `dataclasses`, `fractions`, `itertools`, `mirrormind.domains.retail.census_innovation_partitions`, `mirrormind.domains.retail.census_joint_family`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_structured_marginals`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `FrozenDynamics` | class | `class FrozenDynamics` | — | [L20](../../../src/mirrormind/domains/retail/census_frozen_dynamics.py#L20) |
+| `_kernels` | function | `def _kernels(history: History, modules: Modules, ports: Ports) -> WeightedKernels` | — | [L33](../../../src/mirrormind/domains/retail/census_frozen_dynamics.py#L33) |
+| `_mix_kernels` | function | `def _mix_kernels(rows: WeightedKernels) -> Kernel` | — | [L52](../../../src/mirrormind/domains/retail/census_frozen_dynamics.py#L52) |
+| `_propagate` | function | `def _propagate(start: State, kernel: Kernel, axes: State, horizon: int) -> tuple[PMF, PMF]` | — | [L63](../../../src/mirrormind/domains/retail/census_frozen_dynamics.py#L63) |
+| `predict_frozen_dynamics` | function | `def predict_frozen_dynamics(history: History, modules: Modules, ports: Ports, axes: State, horizon: int, *, persistent: bool=True) -> FrozenDynamics` | Exact conditional future law under frozen evidence and explicit hypothesis semantics. | [L80](../../../src/mirrormind/domains/retail/census_frozen_dynamics.py#L80) |
+
 ## `mirrormind.domains.retail.census_innovation_intensity`
 
 Source: [`src/mirrormind/domains/retail/census_innovation_intensity.py`](../../../src/mirrormind/domains/retail/census_innovation_intensity.py)
@@ -492,6 +506,7 @@ Static imports (including inside functions): `__future__`, `collections`, `datac
 | `_beta_evidence` | function | `def _beta_evidence(negative: int, positive: int) -> F` | — | [L16](../../../src/mirrormind/domains/retail/census_structured_marginals.py#L16) |
 | `StructuredMarginals` | class | `class StructuredMarginals` | — | [L21](../../../src/mirrormind/domains/retail/census_structured_marginals.py#L21) |
 | `learn_structured_marginals` | function | `def learn_structured_marginals(history: History, modules: Modules, ports: Ports) -> StructuredMarginals` | Mix context-table and signed-product likelihoods with equal family prior. | [L31](../../../src/mirrormind/domains/retail/census_structured_marginals.py#L31) |
+| `_structured_at` | function | `def _structured_at(history: History, scope: tuple[State, ...], state: State) -> StructuredMarginals` | Evaluate fixed training evidence at a supplied binary input state. | [L39](../../../src/mirrormind/domains/retail/census_structured_marginals.py#L39) |
 
 ## `mirrormind.domains.retail.census_temporal_models`
 
