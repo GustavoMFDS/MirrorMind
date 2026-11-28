@@ -1408,3 +1408,30 @@ Local ephemeral HTTP smoke checks covered valid GET/POST, invalid
 exact horizon, wrong and non-ASCII tokens, foreign Origin/Host and
 oversized body. See [change request](changes/M1C_04_CENSUS_WORLD_LAB.md).
 Independent review pending. No empirical or causal validation.
+
+## Synthetic temporal observatory
+The [temporal example](../../examples/m1_census_world_timeline.py)
+evaluates two fixed synthetic six-axis paths at origins 47, 49,
+51, 53, 55, 57 and 59, each using exactly 48 observed states.
+Only the observed window enters issuance. Two subsequent states
+are used in a separate retrospective scoring function. The
+generator switch at transition 53 is an evaluation annotation,
+not an issuance input. The report shows exact two-step cumulative
+event and joint distributions, conditional intervention contrasts,
+fixed/adaptive candidate inclusion, experimental reset mass and
+retrospective event, joint and one-step Brier scores. One-step
+fixed/adaptive scores are separate from two-step joint scores.
+No scored causal effects or empirical forecast claim. Histories
+overlap and the two fixed paths do not constitute a holdout.
+
+Run `python examples/m1_census_world_timeline.py --output-dir <new-directory>`
+and open world_timeline.html beside world_timeline.json.
+Verify with `python examples/m1_census_world_timeline.py --verify <json-path>`.
+The bounded canonical report is replayable, not externally
+authenticated. Proposed MM-CEN-056: `test_timeline_no_future_leakage`
+changes future targets while preserving the first issuance.
+Additional tests check report mass, score formulas, exact replay
+and static charts. Run
+`python -m pytest -q tests/unit/test_census_world_timeline.py`.
+See [change request](changes/M1C_04_CENSUS_WORLD_TIMELINE.md).
+Independent review pending.

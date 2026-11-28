@@ -647,3 +647,9 @@ Launch with --serve explicitly and use the printed 127.0.0.1 URL.
 Check directed candidate ports, matching thresholds, bounded schedule
 triples and explicit exact/sampled method. Unsupported closure fails
 closed. Stop the local example with Ctrl+C; do not expose it publicly.
+
+### Temporal report
+Check observed end equals issuance origin and target start follows it.
+The target must never enter the issuance function. Reset mass is not
+calibrated change detection; overlapping windows do not establish
+independent evaluation. Use bounded exact report replay.

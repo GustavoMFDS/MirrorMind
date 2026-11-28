@@ -429,3 +429,8 @@ The [World Laboratory](../../examples/m1_census_world_lab.py)
 has bounded configuration, exact replay and sampled scope checks
 in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not production
 hosting, authentication, empirical calibration or causal authority.
+
+The [temporal example](../../examples/m1_census_world_timeline.py)
+has fixed synthetic issuance isolation and retrospective scoring
+checks in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not
+independent holdout, empirical calibration or causal authority.

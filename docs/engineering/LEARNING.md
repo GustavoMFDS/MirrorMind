@@ -1175,3 +1175,9 @@ Use the [World Laboratory](../../examples/m1_census_world_lab.py)
 to vary candidate scopes while preserving generator and seed.
 Distinguish predictive assumptions from generator truth, sampling
 error from model uncertainty, and contrasts from causal claims.
+
+### Exercise: temporal exploration
+Run the [temporal example](../../examples/m1_census_world_timeline.py)
+and compare the fixed and adaptive candidate probabilities around
+the annotated generator shift. Explain why a retrospective score
+cannot be used to select the model before its target is observed.

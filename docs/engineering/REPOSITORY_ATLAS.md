@@ -1336,3 +1336,10 @@ forecast claims or cross-repository changes.
 | [examples/m1_census_world_lab.py](../../examples/m1_census_world_lab.py) | Bounded synthetic config and optional loopback form |
 | [tests/unit/test_census_world_lab.py](../../tests/unit/test_census_world_lab.py) | Report and invalid input checks |
 | [docs/engineering/changes/M1C_04_CENSUS_WORLD_LAB.md](changes/M1C_04_CENSUS_WORLD_LAB.md) | Scoped acceptance and impact map |
+
+### Synthetic temporal observatory
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_world_timeline.py](../../examples/m1_census_world_timeline.py) | Fixed temporal issuance and scoring report |
+| [tests/unit/test_census_world_timeline.py](../../tests/unit/test_census_world_timeline.py) | Temporal isolation and replay |
+| [docs/engineering/changes/M1C_04_CENSUS_WORLD_TIMELINE.md](changes/M1C_04_CENSUS_WORLD_TIMELINE.md) | Scoped acceptance and impact map |

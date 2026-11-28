@@ -482,3 +482,9 @@ The [World Laboratory](../../examples/m1_census_world_lab.py)
 is a separate bounded example with a local JSON mode and optional
 loopback-only browser form. It reuses existing exact and sampled
 engines, with no core service API or storage schema changes.
+
+### Synthetic temporal observatory
+The [temporal example](../../examples/m1_census_world_timeline.py)
+combines existing engines across seven fixed origins per path.
+Separate prospective issuance and retrospective target scoring.
+No core service, persistence or authority changes.

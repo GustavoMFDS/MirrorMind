@@ -262,3 +262,8 @@ The configurable world laboratory is a local synthetic research
 example with bounded prospective queries and explicit method
 selection. Its loopback form is not a production security boundary;
 no real data, causal discovery, forecast eligibility or action authority.
+
+The temporal observatory separates 48-state issuance windows from
+subsequent two-state scoring targets. Two fixed synthetic paths
+with overlapping histories are not independent holdout evidence.
+No causal identification, empirical forecast eligibility or authority.

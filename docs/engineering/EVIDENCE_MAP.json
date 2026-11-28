@@ -665,6 +665,13 @@
     "limitation": "Bounded synthetic configurable report replay, not production authentication, external provenance, empirical calibration, causal identification or authority. Independent review pending."
   },
   {
+    "id": "MM-CEN-056",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_timeline.py",
+    "function": "test_timeline_no_future_leakage",
+    "limitation": "Fixed synthetic first-origin future mutation check; not general temporal provenance, empirical holdout, calibrated change detection or causal authority. Independent review pending."
+  },
+  {
     "id": "MM-CON-001",
     "guide": "docs/engineering/CONTRACT_WALKTHROUGH.md",
     "test": "tests/unit/test_contracts.py",
