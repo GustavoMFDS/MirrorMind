@@ -1368,3 +1368,5 @@ forecast claims or cross-repository changes.
 | [src/mirrormind/domains/retail/census_shared_innovations.py](../../src/mirrormind/domains/retail/census_shared_innovations.py) | Exact predictive dependence mixture |
 | [tests/unit/test_census_shared_innovations.py](../../tests/unit/test_census_shared_innovations.py) | Marginal invariance and grid oracle |
 | [examples/m1_census_shared_innovations.py](../../examples/m1_census_shared_innovations.py) | Fixed exploratory evaluation and replay |
+
+- [docs/engineering/changes/M1C_04_CENSUS_INNOVATION_PARTITIONS.md](changes/M1C_04_CENSUS_INNOVATION_PARTITIONS.md) - exploratory partition protocol.
