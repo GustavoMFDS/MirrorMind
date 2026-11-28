@@ -516,3 +516,9 @@ The [intensity engine](../../src/mirrormind/domains/retail/census_innovation_int
 extends the disjoint partition posterior with one common mixing
 intensity. Separate bounded one-step predictive law; no core API,
 dynamic SCM or operational authority.
+
+### Structured marginal research
+The [structured marginal engine](../../src/mirrormind/domains/retail/census_structured_marginals.py)
+is an exploratory exact one-step mixture of context-table and
+compact response families. No default model, API, dynamic SCM
+or authority changes.

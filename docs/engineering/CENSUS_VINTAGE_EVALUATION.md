@@ -1607,3 +1607,36 @@ MM-CEN-066: `test_intensity_fixed_reference` checks exact parity
 with the previous partition engine and history-based issuance.
 Run `python -m pytest -q tests/unit/test_census_innovation_intensity.py`.
 Independent review pending.
+
+## Exploratory structured marginal mixture
+The [structured marginal engine](../../src/mirrormind/domains/retail/census_structured_marginals.py)
+mixes independent Beta(1,1) context-table likelihoods with
+a compact signed-product response and shared Beta(1,1) agreement
+parameter. Equal family prior within each available parent subset;
+uniform subset prior. The empty-parent families are equivalent
+and retain their original combined subset mass. Negative agreement
+is allowed. Exact rational evidence and one-step marginal prediction;
+existing bounded modular scope and 24/48-state windows. The
+flexible-only reference agrees with the previous open marginal
+engine. No dynamic or intervention semantics or default replacement.
+
+The [diagnostic example](../../examples/m1_census_structured_marginals.py)
+implements the [locked protocol](changes/M1C_04_CENSUS_STRUCTURED_MARGINALS.md).
+Seven fresh synthetic scenarios include AND and asymmetric context
+laws; 56 matched origins and 168 main scores plus eight integrated
+two-group scores. The privileged reference supplies true marginal
+probabilities, not the true correlated joint distribution. The
+structured mixture improves local Brier in two of seven scenarios.
+The integrated diagnostic improves true-partition mass but worsens
+both joint and marginal loss. No model promotion. Per-origin score
+hashes use hexadecimal exact rationals; report means are rounded
+at 1e-8. Canonical replay matched.
+
+Run `python -m examples.m1_census_structured_marginals --output <new-file>`
+and replay with `--verify <file>`.
+Proposed MM-CEN-067: `test_structured_sequential_oracle` checks
+exact evidence and predictions independently. Proposed MM-CEN-068:
+`test_structured_flexible_parity` compares the unchanged flexible
+reference. Run
+`python -m pytest -q tests/unit/test_census_structured_marginals.py`.
+Independent review pending; no empirical calibration or causal authority.

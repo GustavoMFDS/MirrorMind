@@ -742,6 +742,20 @@
     "limitation": "Fixed-mode parity and bounded history construction only; no general provenance of externally supplied predictions, causal or multi-step semantics. Independent review pending."
   },
   {
+    "id": "MM-CEN-067",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_structured_marginals.py",
+    "function": "test_structured_sequential_oracle",
+    "limitation": "Exact bounded conditional response-family evidence and marginal predictions only; no empirical calibration, mathematical mechanism identification or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-068",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_structured_marginals.py",
+    "function": "test_structured_flexible_parity",
+    "limitation": "Fixed bounded flexible-family prediction parity only; no general model superiority, dynamic SCM or causal claim. Independent review pending."
+  },
+  {
     "id": "MM-CON-001",
     "guide": "docs/engineering/CONTRACT_WALKTHROUGH.md",
     "test": "tests/unit/test_contracts.py",

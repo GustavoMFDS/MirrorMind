@@ -459,3 +459,8 @@ The [intensity engine](../../src/mirrormind/domains/retail/census_innovation_int
 has finite posterior, marginal invariance and fixed reference
 checks in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not
 empirical calibration, overlapping factors, dynamics or causal authority.
+
+The [structured marginal engine](../../src/mirrormind/domains/retail/census_structured_marginals.py)
+has exact sequential family evidence and flexible reference checks
+in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not empirical
+model selection, general mathematical discovery or causal authority.

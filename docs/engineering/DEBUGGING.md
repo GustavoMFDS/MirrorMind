@@ -682,3 +682,9 @@ Check the 24 historical predictive updates, exact prior normalization,
 singleton uniqueness, marginal invariance and fixed-mode parity.
 Supplied diagnostic predictions require caller-owned provenance.
 Known generator marginals are privileged, not learned forecasts.
+
+### Structured marginal diagnostic
+Check exact flexible-reference parity and independent sequential
+family evidence. Keep privileged marginal reference separate
+from a correlated joint oracle. Improved partition posterior
+mass need not imply lower predictive Brier loss.

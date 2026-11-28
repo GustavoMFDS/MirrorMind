@@ -293,3 +293,9 @@ Joint partition-intensity learning is an experimental one-step
 conditional law. Known-marginal diagnostics use privileged
 generator information. No empirical validation, overlapping
 factor inference, dynamic SCM, promotion or causal authority.
+
+The structured marginal mixture is an experimental conditional
+one-step response-family comparison. It was not consistently
+superior to the flexible reference. Better synthetic partition
+mass did not imply improved joint score. No general mechanism
+identification, empirical calibration, default replacement or authority.

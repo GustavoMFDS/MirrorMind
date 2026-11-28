@@ -466,6 +466,18 @@ Static imports (including inside functions): `__future__`, `dataclasses`, `datet
 | `census_schedule_sha256` | function | `def census_schedule_sha256(plan: CensusOriginSchedule) -> str` | Fingerprint validated schedule and fixed partition policy. | [L75](../../../src/mirrormind/domains/retail/census_split.py#L75) |
 | `evaluate_frozen_census_split` | function | `def evaluate_frozen_census_split(records: tuple[CensusVintageRecord, ...], *, plan: CensusOriginSchedule, expected_schedule_sha256: str, split: Literal['validation', 'holdout']) -> dict[str, object]` | Compare a caller-retained schedule digest before fictional scoring. | [L93](../../../src/mirrormind/domains/retail/census_split.py#L93) |
 
+## `mirrormind.domains.retail.census_structured_marginals`
+
+Source: [`src/mirrormind/domains/retail/census_structured_marginals.py`](../../../src/mirrormind/domains/retail/census_structured_marginals.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_modular`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_beta_evidence` | function | `def _beta_evidence(negative: int, positive: int) -> F` | — | [L16](../../../src/mirrormind/domains/retail/census_structured_marginals.py#L16) |
+| `StructuredMarginals` | class | `class StructuredMarginals` | — | [L21](../../../src/mirrormind/domains/retail/census_structured_marginals.py#L21) |
+| `learn_structured_marginals` | function | `def learn_structured_marginals(history: History, modules: Modules, ports: Ports) -> StructuredMarginals` | Mix context-table and signed-product likelihoods with equal family prior. | [L31](../../../src/mirrormind/domains/retail/census_structured_marginals.py#L31) |
+
 ## `mirrormind.domains.retail.census_temporal_models`
 
 Source: [`src/mirrormind/domains/retail/census_temporal_models.py`](../../../src/mirrormind/domains/retail/census_temporal_models.py)

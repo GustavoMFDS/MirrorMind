@@ -1388,3 +1388,10 @@ forecast claims or cross-repository changes.
 | [examples/m1_census_innovation_intensity.py](../../examples/m1_census_innovation_intensity.py) | Matched learned and privileged marginal diagnostic |
 
 - [docs/engineering/changes/M1C_04_CENSUS_STRUCTURED_MARGINALS.md](changes/M1C_04_CENSUS_STRUCTURED_MARGINALS.md) - structured marginal exploratory protocol.
+
+### Structured marginal response family research
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_structured_marginals.py](../../src/mirrormind/domains/retail/census_structured_marginals.py) | Exact bounded response-family marginal mixture |
+| [tests/unit/test_census_structured_marginals.py](../../tests/unit/test_census_structured_marginals.py) | Sequential likelihood and flexible parity |
+| [examples/m1_census_structured_marginals.py](../../examples/m1_census_structured_marginals.py) | Locked exploratory and integrated diagnostic |

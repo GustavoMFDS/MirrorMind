@@ -1211,3 +1211,9 @@ Compare the [intensity diagnostic](../../examples/m1_census_innovation_intensity
 under learned and known marginals. Explain why a better joint
 score with privileged marginals does not by itself establish
 a better deployable model or physical latent identification.
+
+### Exercise: compact response hypotheses
+Compare the [structured marginal diagnostic](../../examples/m1_census_structured_marginals.py)
+across signed-product and asymmetric context generators. Explain
+why compact inductive bias and family posterior probability
+do not establish general predictive or causal superiority.
