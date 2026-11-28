@@ -67,7 +67,7 @@ The current `pull_request` triggers in the [CI](../../.github/workflows/ci.yml),
 [research maintenance](../../.github/workflows/research-maintenance.yml)
 workflows all use `branches: [main]`. [GitHub's event documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
 defines this filter as matching the PR's target branch. PRs #94–#98 and
-#100–#109 target parent feature branches, so they produce no workflow runs
+#100–#113 target parent feature branches, so they produce no workflow runs
 under the current configuration.
 That explains these absent checks; it does not explain earlier pre-start
 failures or establish the owner-reported allowance. No workflow filter,
@@ -125,10 +125,11 @@ hosts exposed to untrusted pull requests ([secure use](https://docs.github.com/e
 No self-hosted runner, workflow change or protection change is recommended or
 configured. Preserve the owner-approved local gate for stacked PRs.
 
-The latest combined discussion timelines for PRs #93–#109 returned no
-comments or review submissions. Exact head queries for #100–#109 returned no
-check-runs; these branches target feature branches and are excluded by the
-repository's current main-target filter. PR bodies for #101–#109 report local
+The previous timeline query for PRs #93–#109 and current queries for #110–#113
+found no comments or review submissions. Exact #100–#109 head queries returned
+no workflow runs; current #110–#113 queries returned no runs or combined
+statuses. These branches target feature branches and are excluded by the
+repository's current main-target filter. PR bodies for #101–#113 report local
 gates, but these exact gates were not independently reproduced in this status
 update. Missing runs and body claims are not passes or reviews.
 

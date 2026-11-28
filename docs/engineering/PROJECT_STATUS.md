@@ -64,18 +64,19 @@ a safe replacement for public pull-request code: GitHub warns that untrusted
 workflow code can persistently compromise a host. No runner, workflow, check,
 protection or spending setting changed; see [B-08](BLOCKERS.md).
 
-The open synthetic research stack now contains #93–#98 and #100–#109:
-sixteen open, mergeable PRs in ancestry order, with #93 ready and all fifteen
-descendants drafts. #99 remains a separate M2-05 PR.
-The latest discussion timeline query returned no comments or review submissions
-for #93–#109. Earlier exact tree gates independently passed on #98 and #100;
-PR bodies for #101–#109 report local gates not independently reproduced in
-this checkpoint. Only #93 has official check-runs (12 successes, two
-conditional skips). The live PR body records #99's current exact head and
-official result. Descendants target parent feature branches, while repository
-`pull_request` workflows filter target branch `main`; no official-check result
-is claimed for #104–#109. This routing explains absent runs, not historical
-pre-start failures or account allowance.
+The open synthetic research stack now contains #93–#98 and #100–#113:
+twenty open PRs in ancestry order. #93 is ready for review; its descendants
+await review. #99 remains a separate M2-05 PR.
+The previous timeline query for #93–#109 and current queries for #110–#113
+found no comments or submissions. Earlier exact
+tree gates independently passed on #98 and #100; PR bodies for #101–#113 report
+local gates not independently reproduced in this checkpoint. #93 has 12
+official successes and two conditional skips; the live PR body records #99's
+current exact head and official result. Descendants target parent feature
+branches, while repository `pull_request` workflows filter target branch
+`main`; exact #104–#109 queries returned no workflow runs and current #110–#113
+queries returned no runs or combined statuses. This routing explains absent
+runs, not historical pre-start failures or account allowance.
 
 The chain extends fictional probability, temporal, modular and counterfactual
 experiments. It adds no source acquisition, real-data evaluation or M1

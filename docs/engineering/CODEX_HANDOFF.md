@@ -41,17 +41,18 @@
 - PRs #60 and #61 have since merged into main at
   `8c871adeef3b7f74e0c30cd20be49c86105dca78` and
   `eea114554615509d8a0286621b81c323c2779c7a`; do not replay them. The
-  synthetic research stack now has sixteen open, mergeable PRs (#93–#98 and
-  #100–#109) in one ancestry chain. #93 is ready for independent review; all
-  fifteen descendants are drafts. PR #99 remains a separate M2-05 candidate,
-  ready for independent review; the live PR body carries its current exact
-  head, gate receipt and official check results.
-  The latest timeline query returned no comments or review submissions across
-  #93–#109. Earlier exact tree gates passed on #98 and #100 (1,116 and 1,162
-  tests, zero skips); PR bodies for #101–#109 report local gates not
-  independently reproduced here. #93 and #99 each have 14 official check-runs:
-  12 successes and two conditional skips. Descendants target parent feature
-  branches; exact check-run queries for #104–#109 returned zero.
+  synthetic research stack now has twenty open PRs (#93–#98 and #100–#113) in
+  one ancestry chain. #93 is ready for independent review; its descendants
+  await review. PR #99 remains a separate M2-05 candidate, ready for review;
+  its live body carries the exact head, gate receipt and official check results.
+  The previous timeline query for #93–#109 and current queries for #110–#113
+  found no comments or submissions. Earlier
+  exact tree gates passed on #98 and #100 (1,116 and 1,162 tests, zero skips);
+  PR bodies for #101–#113 report local gates not independently reproduced here.
+  #93 and #99 target `main`; #93 has 12 official successes and two conditional
+  skips. Descendants target parent feature branches. Exact #104–#109 queries
+  returned no workflow runs; current #110–#113 queries returned no runs or
+  combined statuses.
   All current `pull_request` workflows filter target branch `main`, while
   those descendants target parent feature branches; the filter explains their
   missing runs. This does not explain historical pre-start failures or reveal
