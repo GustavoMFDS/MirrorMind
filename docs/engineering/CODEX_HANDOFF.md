@@ -16,7 +16,12 @@ The experiment remains conditional, synthetic and unpromoted. The exact GitHub
 query found no review, thread, workflow run or combined status. Keep #113 open
 and draft; do not merge before independent review and the separate topological
 owner decision. PR #113's live body holds reproduction commands and candidate
-scope. Other descendants still require their own exact-head evidence.
+scope. Its parent #112 also passed an independent six-check gate with 1,497
+tests and zero skips; its fixed-seed report passed `--verify` with
+`REPLAY MATCH`. Exact receipt, report digest and reproduction steps are in
+[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md) and #112's live PR body. Both PRs
+remain draft and await independent review; other descendants still require
+their own exact-head evidence.
 
 PR #99's previous published head was
 `1a27786ae9a23228b25060713c3eca04dc13a1dd` against main
@@ -157,7 +162,9 @@ newer validation.
   The previous timeline query for #93–#109 and current queries for #110–#113
   found no comments or submissions. Earlier
   exact tree gates passed on #98 and #100 (1,116 and 1,162 tests, zero skips);
-  PR bodies for #101–#113 report local gates not independently reproduced here.
+  PR bodies for #101–#111 report local gates not independently reproduced
+  here; #112 and #113 have since had exact local gates and synthetic replays
+  independently reproduced as recorded above.
   #93 and #99 target `main`; #93 has 12 official successes and two conditional
   skips. Descendants target parent feature branches. Exact #104–#109 queries
   returned no workflow runs; current #110–#113 queries returned no runs or

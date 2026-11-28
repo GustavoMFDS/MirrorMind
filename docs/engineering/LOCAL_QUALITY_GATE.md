@@ -1,5 +1,44 @@
 # Local quality gate and historical Actions fallback
 
+## PR #112 independent cumulative-stack gate — exact head `6814ce95` — 2026-11-28
+
+PR #112 head `6814ce95ad23bdaaf6f3924cb22be5670bb9fe60` was checked in a
+detached worktree at `results/pr112-gate-20261128`. The complete temporary
+six-check gate passed 1,497 tests, zero skips, and successful pytest, Ruff,
+symbol catalog, atlas, evidence and capability checks. The receipt is
+`results/local-quality-gate-pr112-6814ce95ad23bdaaf6f3924cb22be5670bb9fe60-workspace.json`,
+SHA-256 `B55A705B9CA38C87CC3A30B281D7BAC8EEF37F58CEF430E806889255C9EF0F7D`.
+WorldKernel `0.0.1` was installed from reviewed source commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. The worktree remained clean at
+the exact head. One existing Starlette/httpx deprecation warning appeared.
+This is local validation, not official CI.
+
+The fixed-seed research example is not part of pytest. It separately generated
+60 synthetic origins and 180 score records across five scenarios. Its embedded
+protocol digest is
+`d1ee5add618a8ce97248f0a69c5cff7960a0060626f9bef23e5e38ec6084a1a6`; the saved
+artifact SHA-256 is
+`B95BEF25C88F85CD05F491621FC7F2E51A314B04736E1A44DB954DC01F390A5D`. The
+independent `--verify` replay returned `REPLAY MATCH`. No external bytes were
+read. To reproduce from the PR checkout in PowerShell, after installing the
+development dependencies and reviewed local WorldKernel source:
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path .\src).Path
+$report = Join-Path $env:TEMP "m1-census-shared-innovations.json"
+python -m examples.m1_census_shared_innovations --output $report
+python -m examples.m1_census_shared_innovations --verify $report
+```
+
+The result is a one-step conditional dependence mixture. It preserves
+per-axis marginal probabilities but does not consistently outperform the
+independent baseline; the privileged oracle is diagnostic only. No causal
+identification, forecast eligibility, holdout, model promotion or action
+authority is claimed. Exact GitHub queries found no review, inline thread,
+workflow run, check-run or combined status. PR #112 remains open, draft and
+stacked on #111. Current workflows exclude the parent feature target with a
+`main` branch filter; absent checks are not passes or evidence of billing.
+
 ## PR #113 independent cumulative-stack gate — exact head `e9780bce` — 2026-11-28
 
 The cumulative synthetic research stack at PR #113 head
@@ -366,8 +405,9 @@ no workflow runs; current #110–#113 queries returned no runs or combined
 statuses. These branches target feature branches and are excluded by the
 repository's current main-target filter. PR bodies for #101–#113 report local
 gates, but these exact gates were not independently reproduced in this status
-update, except for the exact #113 gate and deterministic synthetic report
-replay recorded above. Missing runs and body claims are not passes or reviews.
+update, except for exact PR #112 and #113 gates and deterministic synthetic
+report replays recorded above. Missing runs and body claims are not passes or
+reviews.
 
 ### PR #99 local gate — initial exact head `62912e11`
 

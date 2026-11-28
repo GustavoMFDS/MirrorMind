@@ -28,6 +28,16 @@ success and does not establish a billing cause. See the exact commands and
 receipt in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). Review and the separate
 topological integration decision remain necessary.
 
+The parent #112 head `6814ce95ad23bdaaf6f3924cb22be5670bb9fe60` was also
+independently gated in its own detached worktree: 1,497 tests, zero skips and
+all six checks with WorldKernel at the reviewed pin. Its fixed-seed synthetic
+report matched digest
+`d1ee5add618a8ce97248f0a69c5cff7960a0060626f9bef23e5e38ec6084a1a6`; independent
+`--verify` returned `REPLAY MATCH`. No external data was read. The exact GitHub
+query found no reviews, threads, workflows, check-runs or combined statuses;
+#112 remains draft and unmerged. See its live PR body and the local receipt in
+[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md).
+
 ## PR #99 prior hosted checkpoint — exact head `1a27786`
 
 PR #99 is open, non-draft and mergeable at exact head
@@ -194,10 +204,10 @@ twenty open PRs in ancestry order. #93 is ready for review; its descendants
 await review. #99 remains a separate M2-05 PR.
 The previous timeline query for #93–#109 and current queries for #110–#113
 found no comments or submissions. Earlier exact
-tree gates independently passed on #98 and #100; #113 has now independently
-passed its exact six-check local gate and synthetic replay as recorded above.
-PR bodies for #101–#112 report local gates not independently reproduced in
-this checkpoint. #93 has 12
+tree gates independently passed on #98 and #100; #112 and #113 have now
+independently passed their exact six-check local gates and synthetic replays as
+recorded above. PR bodies for #101–#111 report local gates not independently
+reproduced in this checkpoint. #93 has 12
 official successes and two conditional skips; the live PR body records #99's
 current exact head and hosted-check state. Descendants target parent feature
 branches, while repository `pull_request` workflows filter target branch
