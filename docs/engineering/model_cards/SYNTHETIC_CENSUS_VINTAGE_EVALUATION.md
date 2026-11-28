@@ -267,3 +267,8 @@ The temporal observatory separates 48-state issuance windows from
 subsequent two-state scoring targets. Two fixed synthetic paths
 with overlapping histories are not independent holdout evidence.
 No causal identification, empirical forecast eligibility or authority.
+
+Matched hypothesis comparison is exploratory and uses a privileged
+generator oracle separately from five fitted one-step candidates.
+No independent empirical holdout, automatic winner, promotion or
+causal authority.

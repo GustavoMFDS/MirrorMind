@@ -488,3 +488,9 @@ The [temporal example](../../examples/m1_census_world_timeline.py)
 combines existing engines across seven fixed origins per path.
 Separate prospective issuance and retrospective target scoring.
 No core service, persistence or authority changes.
+
+### Matched synthetic hypotheses
+The [hypothesis example](../../examples/m1_census_world_hypotheses.py)
+combines fixed, sparse, balanced and experimental adaptive hypotheses
+in matched one-step synthetic evaluation. Separate privileged oracle,
+no production model selection, API or storage change.

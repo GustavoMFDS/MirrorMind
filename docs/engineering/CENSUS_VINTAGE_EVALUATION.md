@@ -1435,3 +1435,35 @@ and static charts. Run
 `python -m pytest -q tests/unit/test_census_world_timeline.py`.
 See [change request](changes/M1C_04_CENSUS_WORLD_TIMELINE.md).
 Independent review pending.
+
+## Matched synthetic hypothesis comparison
+The [hypothesis example](../../examples/m1_census_world_hypotheses.py)
+compares local-only, open, sparse external-parent prior (1/4),
+balanced size prior and experimental reset mixture on identical
+48-state observed windows. A privileged oracle knows the next
+generator mechanism and is not a fitted candidate. Four generator
+scenarios, two seeds each, two paths per seed and four origins
+(47, 51, 55, 59) yield 64 origins and 384 model scores.
+One-step joint Brier is computed by product factorization and
+checked against enumeration of all 64 possible binary states.
+Local Brier, common-universe port inclusion Brier and MAP edge
+precision/recall are distinct metrics. Omitted local-only edges
+receive zero mass on the shared 24-port evaluation universe.
+Structural labels use the last observed generator mechanism;
+oracle prediction uses the next mechanism. Undefined precision
+or recall and oracle structural metrics remain null.
+Aggregate Brier means are rounded to 1e-8 using rational arithmetic;
+per-origin scores remain exact. Histories overlap. No independent
+holdout, significance claim, automatic winner or promotion.
+
+Run `python examples/m1_census_world_hypotheses.py --output-dir <new-directory>`
+and open world_hypotheses.html beside world_hypotheses.json.
+Replay with `python examples/m1_census_world_hypotheses.py --verify <json-path>`.
+Proposed MM-CEN-057: `test_hypothesis_joint_score_oracle`
+independently enumerates the joint Brier score. Proposed MM-CEN-058:
+`test_hypothesis_matched_issuance_and_scope` checks fitted scope,
+target-independent issuance and structural metric separation.
+Additional tests check report counts, exact replay and HTML.
+Run `python -m pytest -q tests/unit/test_census_world_hypotheses.py`.
+See [change request](changes/M1C_04_CENSUS_WORLD_HYPOTHESES.md).
+Independent review pending.

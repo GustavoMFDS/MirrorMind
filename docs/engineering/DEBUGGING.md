@@ -653,3 +653,9 @@ Check observed end equals issuance origin and target start follows it.
 The target must never enter the issuance function. Reset mass is not
 calibrated change detection; overlapping windows do not establish
 independent evaluation. Use bounded exact report replay.
+
+### Hypothesis comparison
+Use a new output directory. Compare identical observed windows and
+targets. Do not rank undefined structural metrics as zero, compare
+the privileged oracle as deployable, or treat overlapping origins
+as independent observations. Replay canonical output locally.

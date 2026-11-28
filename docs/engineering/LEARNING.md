@@ -1181,3 +1181,9 @@ Run the [temporal example](../../examples/m1_census_world_timeline.py)
 and compare the fixed and adaptive candidate probabilities around
 the annotated generator shift. Explain why a retrospective score
 cannot be used to select the model before its target is observed.
+
+### Exercise: matched model hypotheses
+Use the [hypothesis example](../../examples/m1_census_world_hypotheses.py)
+to distinguish predictive Brier scores from structural recovery.
+Explain why a privileged generator reference is not a fitted candidate
+and why one exploratory comparison does not justify model promotion.

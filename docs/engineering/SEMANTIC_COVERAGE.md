@@ -434,3 +434,8 @@ The [temporal example](../../examples/m1_census_world_timeline.py)
 has fixed synthetic issuance isolation and retrospective scoring
 checks in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not
 independent holdout, empirical calibration or causal authority.
+
+The [hypothesis example](../../examples/m1_census_world_hypotheses.py)
+has matched synthetic scoring and joint Brier enumeration in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not empirical
+holdout, calibrated structure, causal identification or authority.

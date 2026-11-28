@@ -672,6 +672,20 @@
     "limitation": "Fixed synthetic first-origin future mutation check; not general temporal provenance, empirical holdout, calibrated change detection or causal authority. Independent review pending."
   },
   {
+    "id": "MM-CEN-057",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_hypotheses.py",
+    "function": "test_hypothesis_joint_score_oracle",
+    "limitation": "Fixed synthetic six-axis factorized joint Brier enumeration only; not general empirical skill, calibration or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-058",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_hypotheses.py",
+    "function": "test_hypothesis_matched_issuance_and_scope",
+    "limitation": "Fixed synthetic matched candidate scopes and target-independent issuance check; not external temporal provenance, independent holdout, causal identification or promotion. Independent review pending."
+  },
+  {
     "id": "MM-CON-001",
     "guide": "docs/engineering/CONTRACT_WALKTHROUGH.md",
     "test": "tests/unit/test_contracts.py",
