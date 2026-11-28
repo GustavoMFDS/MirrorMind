@@ -34,14 +34,18 @@
   and two conditional skips. Later status-only commits `53f12b0` and `1d653ac`
   each passed the complete local gate (1,032 tests, zero skips, six checks).
   The exact `1d653ac` query returned no workflow runs or combined statuses at
-  that time. Current head `7ceda9c5811b8f220f955501478d0539a9be1e56` has five
+  that time. Published feature head at query time
+  `7ceda9c5811b8f220f955501478d0539a9be1e56` has five
   observed hosted pull-request workflows on merge ref
   `271bcd4d832f48cd5a371a3ef4a0c9bf26a4c2f5`; all executed jobs succeeded,
   with two conditional skips. Its hosted pytest log reports 1,029 passed and
   three optional WorldKernel tests skipped because the package was not
   installed there. The exact-head local gate passed with the reviewed
-  WorldKernel pin. Run links and limits are in [B-08](BLOCKERS.md) and
-  [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). Do not infer a billing cause.
+  WorldKernel pin. The subsequent status-only documentation commit
+  `47ac2d6759208998315e1a7554895741e0a898fe` also passed 1,032 tests, zero
+  skips and all six local checks; its receipt is in
+  [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). Run links and limits are in
+  [B-08](BLOCKERS.md). Do not infer a billing cause.
   A manual CLI smoke on code head `b8695a3` parsed both the completed experimental
   report and history-unavailable abstention, with no action authority. Results
   apply only to named SHAs. The live PR body is authoritative for current head

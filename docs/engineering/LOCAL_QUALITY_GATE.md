@@ -123,7 +123,7 @@ GitHub returned zero workflow runs and zero combined statuses for exact head
 documentation-only commits, and the local gate is not official CI. The live
 PR body records later head-specific evidence.
 
-### PR #99 current hosted workflow observation — head `7ceda9c` — 2026-11-28
+### PR #99 hosted workflow observation — head `7ceda9c` — 2026-11-28
 
 The exact PR head `7ceda9c5811b8f220f955501478d0539a9be1e56` has five
 observed pull-request workflow runs: [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46179601424),
@@ -146,6 +146,20 @@ The legacy combined-status endpoint returned no records; the Actions workflow
 records are separate evidence. These results apply only to this PR candidate
 and its then-current merge ref. They do not explain the earlier pre-start
 failures or reveal account allowance. No runner or workflow change was made.
+
+### PR #99 status-only local gate — head `47ac2d6` — 2026-11-28
+
+The documentation-only commit
+`47ac2d6759208998315e1a7554895741e0a898fe` passed the complete local gate:
+**1,032 tests, zero skips, and all six checks** (`pytest`, Ruff, catalog,
+atlas, evidence, capabilities). Runtime was 32.74 seconds; one existing
+Starlette/httpx TestClient deprecation warning remained. The installed
+WorldKernel distribution reported version `0.0.1` and its `direct_url.json`
+bound the environment to reviewed commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt:
+`results/local-quality-gate-47ac2d6759208998315e1a7554895741e0a898fe-workspace.json`.
+Its status is `local_gate_passed_not_official_ci`; it does not report Actions
+status. This documentation-only descendant changes no source behavior or API.
 
 ### PR #99 earlier exact head `82962e0` and runner assessment — 2026-11-28
 

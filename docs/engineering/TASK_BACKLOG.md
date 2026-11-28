@@ -27,7 +27,7 @@ later exact PR #99 head `94f0850d17a01e76fb1b97ec96cfcdf35c2c05fc` passed
 two conditional skips among 14 check-runs. Later status-only commits `53f12b0`
 and `1d653ac` also passed the exact local gate with 1,032 tests, zero skips
 and all six checks. The `1d653ac` exact-head query returned zero workflow runs
-or combined statuses at that time. Current PR #99 head
+or combined statuses at that time. PR #99 was at head
 `7ceda9c5811b8f220f955501478d0539a9be1e56` has five observed pull-request
 workflow runs on hosted runners, testing merge ref
 `271bcd4d832f48cd5a371a3ef4a0c9bf26a4c2f5`: all executed jobs succeeded,
@@ -36,7 +36,10 @@ log reports 1,029 passed and three optional WorldKernel tests skipped because
 that dependency was absent in the hosted job. The exact-head local receipt
 records all six checks passed with the reviewed WorldKernel installed. The
 legacy combined-status query returned no records. These results remain
-SHA-specific; gate each later commit.
+SHA-specific; gate each later commit. The subsequent documentation-only local
+commit `47ac2d6759208998315e1a7554895741e0a898fe` also passed 1,032 tests,
+zero skips and all six checks with the reviewed WorldKernel pin. Receipt:
+`results/local-quality-gate-47ac2d6759208998315e1a7554895741e0a898fe-workspace.json`.
 
 | Work | Current state | Next acceptance gate |
 | --- | --- | --- |
@@ -47,8 +50,8 @@ SHA-specific; gate each later commit.
 | UCI #352 pilot | MM-024 invoice classification is present; 11 dedicated synthetic regressions pass. A focused rerun collected 18 cases across four regression functions and passed. The earlier approved source attempt already excluded unverified prefixes before aggregation but stopped above 250,000 product-day groups, with no projection or metrics. | No retry, chunking, sampling or cap increase; preserve aggregate-only exclusions and delete private snapshot by `2026-12-26`. |
 | B-01/B-02 Census lane | Protocol and metadata only; no Census/FRED/ALFRED bytes acquired. The current inspection-only proposal is the October 2026 Advance MARTS report (CB26-181), dated November 17; the public historical index excludes the current release and lists through September. FRED/ALFRED remains NO-GO under posted development and retention terms. | Obtain owner approval for this exact single report PDF for quarantine/notice/provenance/schema inspection only. That approval must not be treated as permission to parse values or acquire other vintages; then obtain separate artifact rights and processing approval. Continue the fixed synthetic-only evaluation protocol. |
 | M2-03 | Integrated by PR #87 as local experimental scripted orchestration. | Preserve fixed tools, budgets, untrusted draft and no-action boundary; live provider remains gated by B-05. |
-| M2-05 | [PR #99](https://github.com/GustavoMFDS/MirrorMind/pull/99) is open, mergeable and ready for independent review against `main`. Current head `7ceda9c5811b8f220f955501478d0539a9be1e56` passed the local gate: 1,032 tests, zero skips, and all six checks with the reviewed WorldKernel pin. Receipt: `results/local-quality-gate-7ceda9c5811b8f220f955501478d0539a9be1e56-workspace.json`. Five observed pull-request workflows tested merge ref `271bcd4d832f48cd5a371a3ef4a0c9bf26a4c2f5`; all executed jobs succeeded, two conditional jobs skipped, and the Python API job reports 1,029 passed/3 optional WorldKernel skips. CLI smoke remains scoped to prior code head `b8695a37ccb8ec68aebc75003f5d3c0ed3879e5b`. | Await independent review; preserve the experimental/offline capability limits. Gate any later head. Do not merge without the separate integration decision. |
-| B-08 Actions | Owner reports included allowance exhaustion and no paid spend is authorized. Current #99 head `7ceda9c` has five observed hosted pull-request workflow runs on merge ref `271bcd4`: executed jobs succeeded, with two conditional skips; Python tests had three optional WorldKernel skips. The local exact-head gate separately passed with the pinned dependency. Previous #99 head `1d653ac` had no runs at query time. These observations do not explain historical pre-start failures or account allowance. #94–#98/#100–#113 target parent branches excluded by `pull_request.branches: [main]`. | Keep zero spend and protections. Continue the documented local gate for stacked branches. Do not register a self-hosted runner or change filters, checks, or verifiers. |
+| M2-05 | [PR #99](https://github.com/GustavoMFDS/MirrorMind/pull/99) is open, mergeable and ready for independent review against `main`. The queried feature head `7ceda9c5811b8f220f955501478d0539a9be1e56` passed the local gate: 1,032 tests, zero skips, and all six checks with the reviewed WorldKernel pin. Its five observed pull-request workflows tested merge ref `271bcd4d832f48cd5a371a3ef4a0c9bf26a4c2f5`; all executed jobs succeeded, two conditional jobs skipped, and the Python API job reports 1,029 passed/3 optional WorldKernel skips. The subsequent status-only documentation commit `47ac2d6759208998315e1a7554895741e0a898fe` also passed the full local gate (1,032 tests, zero skips, six checks); receipt is listed above. CLI smoke remains scoped to prior code head `b8695a37ccb8ec68aebc75003f5d3c0ed3879e5b`. | Await independent review; preserve the experimental/offline capability limits. Gate any later head. Do not merge without the separate integration decision. |
+| B-08 Actions | Owner reports included allowance exhaustion and no paid spend is authorized. The queried #99 head `7ceda9c` has five observed hosted pull-request workflow runs on merge ref `271bcd4`: executed jobs succeeded, with two conditional skips; Python tests had three optional WorldKernel skips. The subsequent status-only local commit `47ac2d6` passed all six checks with the pinned dependency. Previous #99 head `1d653ac` had no runs at query time. These observations do not explain historical pre-start failures or account allowance. #94–#98/#100–#113 target parent branches excluded by `pull_request.branches: [main]`. | Keep zero spend and protections. Continue the documented local gate for stacked branches. Do not register a self-hosted runner or change filters, checks, or verifiers. |
 
 ### Newly observed research stack heads — 2026-11-28
 

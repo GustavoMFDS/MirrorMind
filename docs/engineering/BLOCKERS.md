@@ -36,7 +36,8 @@ or establish current account allowance. Preserve the local gate for the
 stacked PRs; do not alter workflow filters, spend, runners, checks or
 protections without a separate decision.
 
-The current PR #99 head `7ceda9c5811b8f220f955501478d0539a9be1e56` now has
+The PR #99 head observed by this query was
+`7ceda9c5811b8f220f955501478d0539a9be1e56`; it has
 five observed pull-request workflow runs: [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46179601424),
 [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46179601282),
 [engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46179601245),
@@ -54,7 +55,12 @@ records, which does not negate the Actions workflow records. These newer
 runs establish execution for this PR candidate only. They do not explain
 historical pre-start failures or identify account allowance. No paid capacity,
 runner, workflow, verifier or protection change is authorized or needed for
-this observation.
+this observation. The later documentation-only continuation
+`47ac2d6759208998315e1a7554895741e0a898fe` also passed the full local gate:
+1,032 tests, zero skips and all six checks, with WorldKernel `0.0.1` installed
+from reviewed source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`.
+Its receipt is
+`results/local-quality-gate-47ac2d6759208998315e1a7554895741e0a898fe-workspace.json`.
 
 Use the temporary complete local gate in
 [LOCAL_QUALITY_GATE.md](LOCAL_QUALITY_GATE.md). No check, verifier, branch
@@ -216,7 +222,7 @@ that has not actually been granted.
 | B-05 | Live LLM/provider use and spend | Explicit credentials, permitted provider/data transfer, price/budget approval, evaluation and safe tool access; keep secrets out of Git | Project owner | Local M2-03 scripted provider, fixed synthetic retrieval/decision tools, strict contracts, refusal and prompt-injection regressions; no live provider or provider-data transfer |
 | B-06 | Production environment and release | Approved hosting, identities/tenancy, security and privacy review, budget, operational targets, measured load/failure/backup/restore evidence and license/release decision | Project owner / deployment operator | Local integration, reproducibility, auth/isolation, job/monitoring/recovery tests |
 | B-07 | The historical timeout on `8f906b8` remains unexplained. On integrated candidate `e3e55d4635a2ee0dd355de995ff704cca4afe0e3`, the sandboxed gate timed out in `pytest` at its 900-second limit (receipt `results/local-quality-gate-e3e55d4635a2ee0dd355de995ff704cca4afe0e3.json`). A diagnostic faulthandler trace on `tests/integration/test_api.py::test_health` stopped in Starlette TestClient -> AnyIO -> Windows asyncio Proactor self-pipe initialization at `socket.accept`; an isolated `socketpair()` probe also failed to return within five seconds in the sandbox. Without source or test changes, that exact test passed outside the sandbox (one existing Starlette deprecation warning), and the complete exact-head gate passed 989 tests, zero skips and all six checks (receipt `results/local-quality-gate-e3e55d4635a2ee0dd355de995ff704cca4afe0e3-workspace.json`). This reproduces a sandbox loopback-socket restriction for this run; it does not explain the earlier `8f906b8` incident or establish an application defect. | If the symptom recurs, capture the exact SHA, interpreter/dependency paths and a bounded faulthandler/thread dump. Run the unchanged gate with local loopback access only after confirming tests do not use external services; do not raise its 900-second check timeout or skip the health test. | Codex execution sandbox / project maintainer | Preserve both receipts, use the documented six-check gate, and distinguish this environment-specific timeout from a code failure; do not weaken checks or infer the old timeout's cause. |
-| B-08 | The owner reports included allowance exhaustion; no paid spend or limit increase is authorized. Current PR #99 head `7ceda9c` has five observed pull-request workflow runs on hosted runners, checking merge ref `271bcd4`; all executed jobs succeeded, with two conditional skips (`deploy`, `release-rehearsal`). Its Python suite reports 1,029 passed and three optional WorldKernel tests skipped because the package was not installed on that runner. The exact-head local gate separately passed all six checks with the reviewed WorldKernel installed. The legacy combined-status endpoint returned no records. Prior #99 head `1d653ac` had no workflow runs at query time; absence does not establish cause. PRs #94–#98/#100–#113 target parent branches excluded by `pull_request.branches: [main]`; this explains those absences, not historical pre-start failures or account allowance. | Preserve SHA-scoped Actions and local-gate evidence; if a failure recurs, collect run annotations and steps before assigning a cause. | GitHub account owner / repository administrator | Keep zero spend and protections. Use the authorized local gate for stacked PRs. Do not register a self-hosted runner, change workflows or weaken/skip verifiers. |
+| B-08 | The owner reports included allowance exhaustion; no paid spend or limit increase is authorized. The queried PR #99 head `7ceda9c` has five observed pull-request workflow runs on hosted runners, checking merge ref `271bcd4`; all executed jobs succeeded, with two conditional skips (`deploy`, `release-rehearsal`). Its Python suite reports 1,029 passed and three optional WorldKernel tests skipped because the package was not installed on that runner. The subsequent status-only local commit `47ac2d6` passed all six checks with the reviewed WorldKernel installed. The legacy combined-status endpoint returned no records. Prior #99 head `1d653ac` had no workflow runs at query time; absence does not establish cause. PRs #94–#98/#100–#113 target parent branches excluded by `pull_request.branches: [main]`; this explains those absences, not historical pre-start failures or account allowance. | Preserve SHA-scoped Actions and local-gate evidence; if a failure recurs, collect run annotations and steps before assigning a cause. | GitHub account owner / repository administrator | Keep zero spend and protections. Use the authorized local gate for stacked PRs. Do not register a self-hosted runner, change workflows or weaken/skip verifiers. |
 
 ## PR #65 parser-review reconciliation - 2026-11-27
 

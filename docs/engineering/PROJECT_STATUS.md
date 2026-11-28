@@ -57,7 +57,8 @@ only to their named SHAs. Later status-only commits `53f12b0` and `1d653ac`
 also passed the exact local gate: 1,032 tests, zero skips, and all six checks.
 The exact GitHub query for `1d653ac` returned zero workflow runs and combined
 statuses at that time; no official CI pass is claimed for that head. The
-current PR #99 head is `7ceda9c5811b8f220f955501478d0539a9be1e56`, based on
+PR #99 was at head `7ceda9c5811b8f220f955501478d0539a9be1e56` when that
+workflow query ran, based on
 `main` at `843fc5f4ea8310947f2626f486561de56401f3e2`. A later query returned
 five pull-request workflows on hosted runners, testing merge ref
 `271bcd4d832f48cd5a371a3ef4a0c9bf26a4c2f5`: Python API CI, repository
@@ -70,13 +71,17 @@ exact-head local gate receipt separately records six passing checks with the
 reviewed WorldKernel installed. The combined-status endpoint returned no
 legacy status records; it does not negate the workflow records. No inference
 about billing or historical pre-start failures follows. See [B-08](BLOCKERS.md)
-and [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md) for exact evidence.
+and [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md) for exact evidence. The
+subsequent documentation-only local commit `47ac2d6759208998315e1a7554895741e0a898fe`
+also passed the full gate: 1,032 tests, zero skips and all six checks with
+the reviewed WorldKernel pin. Receipt:
+`results/local-quality-gate-47ac2d6759208998315e1a7554895741e0a898fe-workspace.json`.
 
 B-08 assessment: this repository is public. Historical checks for prior exact
 PR #99 head `4e07b33` executed on GitHub-hosted runners; GitHub documents
 standard hosted runners as free for public repositories. The later exact head
 `1d653ac` had no workflow runs or combined statuses at query time, while
-current head `7ceda9c` has the five hosted workflows recorded above. Neither
+the queried `7ceda9c` head has the five hosted workflows recorded above. Neither
 observation explains historical pre-start failures or discloses account
 allowance. Self-hosted runners are not
 a safe replacement for public pull-request code: GitHub warns that untrusted
