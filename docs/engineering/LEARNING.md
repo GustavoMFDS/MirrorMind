@@ -1169,3 +1169,9 @@ conditional sampling precision does not establish model adequacy.
 Compare the observatory's joint heatmaps with their tables. Explain
 why equal intensity scales matter, and why no sampled occurrence
 does not establish a structurally impossible outcome.
+
+### Exercise: configurable world laboratory
+Use the [World Laboratory](../../examples/m1_census_world_lab.py)
+to vary candidate scopes while preserving generator and seed.
+Distinguish predictive assumptions from generator truth, sampling
+error from model uncertainty, and contrasts from causal claims.

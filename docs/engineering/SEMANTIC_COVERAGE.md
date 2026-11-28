@@ -424,3 +424,8 @@ The [World Observatory](../../examples/m1_census_world_observatory.py)
 has bounded integrated fixed-fixture execution, canonical replay
 and tamper checks in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md),
 not a live simulation service, empirical validation or causal authority.
+
+The [World Laboratory](../../examples/m1_census_world_lab.py)
+has bounded configuration, exact replay and sampled scope checks
+in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not production
+hosting, authentication, empirical calibration or causal authority.

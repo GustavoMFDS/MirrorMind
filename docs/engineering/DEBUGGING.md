@@ -641,3 +641,9 @@ Use a new output directory. Keep JSON beside HTML. Exact replay
 compares canonical bytes from fixed fixtures; it is not external
 authentication. Distinguish prospective and retrospective sections,
 and sampling error from structural/model uncertainty.
+
+### World laboratory configuration
+Launch with --serve explicitly and use the printed 127.0.0.1 URL.
+Check directed candidate ports, matching thresholds, bounded schedule
+triples and explicit exact/sampled method. Unsupported closure fails
+closed. Stop the local example with Ctrl+C; do not expose it publicly.

@@ -257,3 +257,8 @@ The offline World Observatory joins fixed synthetic prospective
 queries and a separate supplied retrospective SCM in a static report.
 It is a research inspection tool, not an interactive live world
 model, empirical forecast service or decision authority.
+
+The configurable world laboratory is a local synthetic research
+example with bounded prospective queries and explicit method
+selection. Its loopback form is not a production security boundary;
+no real data, causal discovery, forecast eligibility or action authority.

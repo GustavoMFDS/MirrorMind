@@ -658,6 +658,13 @@
     "limitation": "Fixed synthetic visual report structure and payload immutability; not a comprehensive accessibility, browser compatibility, empirical or causal validation. Independent review pending."
   },
   {
+    "id": "MM-CEN-055",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_lab.py",
+    "function": "test_world_lab_exact_replay",
+    "limitation": "Bounded synthetic configurable report replay, not production authentication, external provenance, empirical calibration, causal identification or authority. Independent review pending."
+  },
+  {
     "id": "MM-CON-001",
     "guide": "docs/engineering/CONTRACT_WALKTHROUGH.md",
     "test": "tests/unit/test_contracts.py",

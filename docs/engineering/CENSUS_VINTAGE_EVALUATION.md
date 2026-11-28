@@ -1372,3 +1372,39 @@ immutability and the expected visual elements. Local headless
 Chrome checks at 1280, 390 and 320 CSS pixels found no document
 horizontal overflow, including expanded details. This is not
 a comprehensive accessibility or browser compatibility audit.
+
+## Configurable synthetic world laboratory
+The [World Laboratory example](../../examples/m1_census_world_lab.py)
+runs a user-selected stable or shifted synthetic generator, with 48
+observed states, 2..12 binary axes and contiguous modules of size
+1..6. Declare at most 24 cross-module candidate ports, one or two
+ordered queried axes, matching cumulative event thresholds, two
+intervention schedules and a seed. Explicit exact mode permits 1..2
+steps subject to the existing closure limit. Explicit sampled mode
+permits 1..12 steps and 512, 1024 or 2048 pairs. No automatic fallback.
+The generator is independent of the candidate scope; changing ports
+changes the model hypotheses, not the synthetic generator. Reports
+contain canonical rational output, observed history, candidate
+inclusion, conditional event contrast and a digest. Sampled mode
+includes a conditional Monte Carlo interval, not model error.
+No arbitrary history upload, learned causal structure or authority.
+
+Run `python examples/m1_census_world_lab.py --serve` and open
+the printed loopback URL. Stop with Ctrl+C. This example binds
+only 127.0.0.1 on an ephemeral port, accepts a bounded form body,
+checks Host, Origin and a random form token, uses a per-connection
+timeout, and has no external dependencies or persistent state.
+Use `--config <path>` instead for a local JSON object containing
+all form fields as strings; canonical output goes to stdout.
+The local server is explicitly opt-in, not production hosting,
+authentication, isolation, quota or security certification.
+
+Proposed MM-CEN-055: `test_world_lab_exact_replay` checks exact
+deterministic report, probability mass, contrast and digest.
+Additional tests cover a 12-axis long sampled query, invalid
+configuration and HTML escaping.
+Run `python -m pytest -q tests/unit/test_census_world_lab.py`.
+Local ephemeral HTTP smoke checks covered valid GET/POST, invalid
+exact horizon, wrong and non-ASCII tokens, foreign Origin/Host and
+oversized body. See [change request](changes/M1C_04_CENSUS_WORLD_LAB.md).
+Independent review pending. No empirical or causal validation.

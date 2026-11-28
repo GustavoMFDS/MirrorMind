@@ -476,3 +476,9 @@ The [World Observatory](../../examples/m1_census_world_observatory.py)
 is a fixed local example combining the modular engines and a separate
 supplied structural SCM into canonical JSON and static HTML. No
 new API, storage schema, external data or action authority.
+
+### Configurable synthetic world laboratory
+The [World Laboratory](../../examples/m1_census_world_lab.py)
+is a separate bounded example with a local JSON mode and optional
+loopback-only browser form. It reuses existing exact and sampled
+engines, with no core service API or storage schema changes.
