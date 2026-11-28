@@ -243,3 +243,7 @@ trajectory and known three-axis mechanisms. Sensitivity bounds apply
 only to independent occurrence-specific binary response types with
 specified marginals. No causal discovery, empirical identification,
 prospective forecast claim or operational authority.
+
+Candidate port learning reports conditional posterior inclusion
+under supplied scopes and local priors, not discovered causal
+structure or authenticated graph admission. No empirical validation.

@@ -1146,3 +1146,9 @@ to compare the flip and threshold laws on the same factual trajectory.
 Explain why equal transition likelihoods do not identify the
 response-type coupling, and why extrema over independent occurrence
 parameters occur at vertices of the bounded box.
+
+### Exercise: modular candidate port evidence
+Use [port learning](../../src/mirrormind/domains/retail/census_port_learning.py)
+to compare inclusion probabilities with and without an external-parent
+penalty. Explain why a restricted candidate scope cannot disprove
+an unlisted edge and why a high posterior is not causal evidence.

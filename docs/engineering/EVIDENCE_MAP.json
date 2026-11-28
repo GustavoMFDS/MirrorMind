@@ -623,6 +623,13 @@
     "limitation": "Constructive synthetic equal-likelihood nonidentification and sharp contrast bounds for specified response-type class only; no universal SCM bounds, empirical causal claim or authority. Independent review pending."
   },
   {
+    "id": "MM-CEN-050",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_port_learning.py",
+    "function": "test_port_learning_sequential_oracle",
+    "limitation": "Bounded synthetic supplied candidate scopes and independent local priors; exact posterior inclusion only, no empirical graph calibration, causal identification or admission authority. Independent review pending."
+  },
+  {
     "id": "MM-CON-001",
     "guide": "docs/engineering/CONTRACT_WALKTHROUGH.md",
     "test": "tests/unit/test_contracts.py",

@@ -409,3 +409,8 @@ The [counterfactual engine](../../src/mirrormind/domains/retail/census_counterfa
 has bounded supplied-mechanism abduction and response-type
 sensitivity checks in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md),
 not learned SCMs or real-world causal identification.
+
+The [port learning engine](../../src/mirrormind/domains/retail/census_port_learning.py)
+has bounded sequential likelihood and conditional candidate inclusion
+tests in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not
+empirical graph calibration, causal discovery or admission.

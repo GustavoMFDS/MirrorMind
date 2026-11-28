@@ -1265,3 +1265,30 @@ factual consistency, invalid graphs and inputs.
 Run `python -m pytest -q tests/unit/test_census_counterfactual.py`.
 See [change request](changes/M1C_04_CENSUS_COUNTERFACTUAL.md).
 Independent review pending. No empirical identification or authority.
+
+## Modular candidate port learning
+The [port learning engine](../../src/mirrormind/domains/retail/census_port_learning.py)
+shares the bounded modular partition, candidate ports and local
+graph/parameter priors. It returns exact rational parent-subset
+posterior distributions, canonical MAP parent sets, one-step
+positive probabilities and inclusion probabilities for declared
+external candidate ports only. Uniform or balanced parent-set
+size priors are supported. A rational external-parent penalty in
+[1/16,1] tilts each subset prior by penalty raised to its number
+of external parents; posterior normalization incorporates the tilt.
+No candidate is admitted or rejected automatically. Ties use
+size-then-lexicographic candidate enumeration. Unlisted ports are
+outside the candidate scope, not disproven dependencies.
+
+Proposed MM-CEN-050: `test_port_learning_sequential_oracle`
+independently checks sequential Beta-Bernoulli marginal likelihood,
+parent posterior, MAP and port inclusion mass across two histories,
+both priors and two penalties. Additional checks cover predictive
+parity with the unpenalized exact engine, scope, rational penalties,
+immutable result and twelve axes.
+Run `python -m pytest -q tests/unit/test_census_port_learning.py`.
+See [change request](changes/M1C_04_CENSUS_PORT_LEARNING.md).
+Earlier synthetic experiments found recovery degraded after regime
+shifts and no universally best prior. No automatic model promotion,
+calibrated graph discovery, causal identification or action authority.
+Independent review pending.

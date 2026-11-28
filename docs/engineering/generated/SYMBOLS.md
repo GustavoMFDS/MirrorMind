@@ -363,6 +363,17 @@ Static imports (including inside functions): `__future__`, `collections`, `fract
 | `fit_parent_matrix` | function | `def fit_parent_matrix(history: tuple[State3, ...], graph: Graph) -> Matrix3` | Smoothed conditional laws for an explicitly supplied local graph. | [L90](../../../src/mirrormind/domains/retail/census_network_structure.py#L90) |
 | `predict_parent_average` | function | `def predict_parent_average(history: tuple[State3, ...], *, uniform: bool=False) -> PMF3` | Integrate local parent choices for exactly one future state. | [L111](../../../src/mirrormind/domains/retail/census_network_structure.py#L111) |
 
+## `mirrormind.domains.retail.census_port_learning`
+
+Source: [`src/mirrormind/domains/retail/census_port_learning.py`](../../../src/mirrormind/domains/retail/census_port_learning.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `fractions`, `mirrormind.domains.retail.census_modular`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `PortPosterior` | class | `class PortPosterior` | — | [L22](../../../src/mirrormind/domains/retail/census_port_learning.py#L22) |
+| `learn_modular_ports` | function | `def learn_modular_ports(history: History, modules: Modules, ports: Ports, *, external_penalty: F=F(1), balanced: bool=False) -> PortPosterior` | Infer parent subset and candidate port probabilities. | [L36](../../../src/mirrormind/domains/retail/census_port_learning.py#L36) |
+
 ## `mirrormind.domains.retail.census_probability`
 
 Source: [`src/mirrormind/domains/retail/census_probability.py`](../../../src/mirrormind/domains/retail/census_probability.py)

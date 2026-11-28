@@ -624,3 +624,8 @@ Supply a canonical three-child graph and complete natural factual
 trajectory. Distinguish retrospective factual conditioning from
 prospective prediction. An ambiguous interval does not authorize
 a directional claim. Exact bounds apply only to the stated class.
+
+### Candidate port posterior
+Check declared directed ports, complete partition, observed history
+and exact rational external penalty. Unlisted ports are not evaluated.
+MAP subsets and posterior inclusion mass do not establish causality.

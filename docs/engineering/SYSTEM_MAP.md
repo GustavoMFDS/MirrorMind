@@ -459,3 +459,8 @@ The [counterfactual engine](../../src/mirrormind/domains/retail/census_counterfa
 computes exact retrospective conditional alternatives and bounded
 response-type sensitivity for supplied synthetic graphs. No API,
 storage, learned causal mechanism or operational authority.
+
+### Modular candidate port evidence
+The [port learning engine](../../src/mirrormind/domains/retail/census_port_learning.py)
+shares the exact modular scope and local priors to estimate
+candidate dependency inclusion probabilities. No admission or API.

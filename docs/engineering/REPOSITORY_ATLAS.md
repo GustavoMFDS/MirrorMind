@@ -1308,3 +1308,10 @@ forecast claims or cross-repository changes.
 | [src/mirrormind/domains/retail/census_counterfactual.py](../../src/mirrormind/domains/retail/census_counterfactual.py) | Conditional alternatives and scoped exact sensitivity bounds |
 | [tests/unit/test_census_counterfactual.py](../../tests/unit/test_census_counterfactual.py) | Exogenous oracle and nonidentification checks |
 | [docs/engineering/changes/M1C_04_CENSUS_COUNTERFACTUAL.md](changes/M1C_04_CENSUS_COUNTERFACTUAL.md) | Scoped acceptance and impact map |
+
+### Candidate port learning research
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_port_learning.py](../../src/mirrormind/domains/retail/census_port_learning.py) | Exact conditional candidate port inclusion |
+| [tests/unit/test_census_port_learning.py](../../tests/unit/test_census_port_learning.py) | Sequential likelihood and scope tests |
+| [docs/engineering/changes/M1C_04_CENSUS_PORT_LEARNING.md](changes/M1C_04_CENSUS_PORT_LEARNING.md) | Scoped acceptance and impact map |
