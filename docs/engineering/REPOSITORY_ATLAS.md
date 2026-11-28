@@ -1353,3 +1353,9 @@ forecast claims or cross-repository changes.
 
 ### WO-08 protocol
 - [docs/engineering/changes/M1C_04_CENSUS_WORLD_VALIDATION.md](changes/M1C_04_CENSUS_WORLD_VALIDATION.md) - locked synthetic stress protocol.
+
+### WO-08 stress evaluation implementation
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_world_validation.py](../../examples/m1_census_world_validation.py) | Locked stress evaluation and report |
+| [tests/unit/test_census_world_validation.py](../../tests/unit/test_census_world_validation.py) | Joint oracle, issuance isolation and path replay |

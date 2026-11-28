@@ -47,3 +47,11 @@ matches bytes; changed payload fails replay. Fixed report and HTML
 record all scenarios, no omitted negative outcome. No empirical,
 calibration, causal or operational authority claim. Independent
 review and official CI remain pending.
+
+## Execution record (after protocol commitment)
+The locked protocol is fb746b78b917423be944178c6062507d750abc46.
+All 128 origins and 1,024 scores completed. Report digest:
+36c3b3aa21b0d67ac545aaadcc435b2bed2ffe8a3e767ee408382aa747f2dc6f.
+Canonical replay matched; self-consistently rehashed promotion
+tampering was rejected. Aggregate rounded score consistency checked.
+No model or generator tuning after inspecting outcomes.

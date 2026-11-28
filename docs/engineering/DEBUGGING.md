@@ -659,3 +659,9 @@ Use a new output directory. Compare identical observed windows and
 targets. Do not rank undefined structural metrics as zero, compare
 the privileged oracle as deployable, or treat overlapping origins
 as independent observations. Replay canonical output locally.
+
+### WO-08 stress replay
+Use a new output directory and run the module from the repository
+root. Preserve the locked protocol and report digest. Common shock
+is deliberate misspecification, not a fixture bug. Do not tune
+after inspection and call the same evaluation a holdout.

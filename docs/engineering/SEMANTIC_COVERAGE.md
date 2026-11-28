@@ -439,3 +439,8 @@ The [hypothesis example](../../examples/m1_census_world_hypotheses.py)
 has matched synthetic scoring and joint Brier enumeration in
 [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not empirical
 holdout, calibrated structure, causal identification or authority.
+
+The [stress example](../../examples/m1_census_world_validation.py)
+has protocol-locked fresh synthetic evaluation, common-shock
+joint reference and replay in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md),
+not external holdout, empirical calibration or causal authority.

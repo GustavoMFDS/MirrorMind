@@ -1467,3 +1467,45 @@ Additional tests check report counts, exact replay and HTML.
 Run `python -m pytest -q tests/unit/test_census_world_hypotheses.py`.
 See [change request](changes/M1C_04_CENSUS_WORLD_HYPOTHESES.md).
 Independent review pending.
+
+## WO-08 protocol-locked synthetic stress evaluation
+The [stress example](../../examples/m1_census_world_validation.py)
+implements the [locked protocol](changes/M1C_04_CENSUS_WORLD_VALIDATION.md),
+committed as fb746b78b917423be944178c6062507d750abc46 before stress
+execution. Four fresh synthetic scenarios, eight paths per
+scenario, four origins per path, 128 origins and 1,024 model scores.
+Compare five unchanged fitted hypotheses, fair and smoothed-frequency
+baselines, and a privileged generator oracle. Common shock deliberately
+violates fitted local conditional independence; the corresponding
+oracle is a two-state joint law. Each report retains rounded
+per-origin scores, exact score digests, observed-window and issuance
+digests, targets and path-mean paired comparisons. No independent
+origin significance claim. Exact score arithmetic precedes rounding.
+
+Observed joint Brier losses (lower is better, rounded here):
+| Scenario | Open | Adaptive | Frequency | Oracle |
+|---|---:|---:|---:|---:|
+| Independent | 0.990406 | 0.990794 | 0.984334 | 0.984375 |
+| Cross | 0.943488 | 0.953786 | 0.984748 | 0.932987 |
+| Double shift | 0.991578 | 0.981994 | 0.991052 | 0.961277 |
+| Common shock | 0.846309 | 0.904229 | 0.986200 | 0.468750 |
+
+Adaptive minus open path-mean wins/ties/losses: 4/0/4, 3/0/5,
+7/0/1, 4/0/4 respectively. The reset mixture helps in the double
+shift but is not uniformly superior. The independent baseline
+can outperform complex fitted models. Common-shock misspecification
+is a material research gap; the oracle is not a deployable reference.
+No model promotion or tuning followed these results.
+
+Run from repository root:
+`python -m examples.m1_census_world_validation --output-dir <new-directory>`.
+Replay with `python -m examples.m1_census_world_validation --verify <json-path>`.
+Report digest 36c3b3aa21b0d67ac545aaadcc435b2bed2ffe8a3e767ee408382aa747f2dc6f;
+canonical replay matched and rehashed tampering was rejected.
+Proposed MM-CEN-059: `test_world_validation_oracle_enumeration`
+checks joint score and common-shock support independently.
+Proposed MM-CEN-060: `test_world_validation_future_isolation`
+checks the bounded issuance interface on a future-mutation fixture.
+Run `python -m pytest -q tests/unit/test_census_world_validation.py`.
+No external holdout, empirical calibration, causal claim or authority.
+Independent review and official CI pending.

@@ -1187,3 +1187,9 @@ Use the [hypothesis example](../../examples/m1_census_world_hypotheses.py)
 to distinguish predictive Brier scores from structural recovery.
 Explain why a privileged generator reference is not a fitted candidate
 and why one exploratory comparison does not justify model promotion.
+
+### Exercise: stress evaluation
+Compare the [stress example](../../examples/m1_census_world_validation.py)
+across independent and common-shock worlds. Explain why accurate
+marginal probabilities need not imply accurate joint probabilities,
+and why paired path means do not establish independent-origin tests.

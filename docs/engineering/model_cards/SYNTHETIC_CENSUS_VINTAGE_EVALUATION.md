@@ -272,3 +272,8 @@ Matched hypothesis comparison is exploratory and uses a privileged
 generator oracle separately from five fitted one-step candidates.
 No independent empirical holdout, automatic winner, promotion or
 causal authority.
+
+WO-08 fresh synthetic stress evaluation exposes failure under
+shared innovations and the absence of uniform adaptive superiority.
+No externally controlled holdout, model promotion, empirical or
+causal validation or operational authority.
