@@ -1359,3 +1359,5 @@ forecast claims or cross-repository changes.
 |---|---|
 | [examples/m1_census_world_validation.py](../../examples/m1_census_world_validation.py) | Locked stress evaluation and report |
 | [tests/unit/test_census_world_validation.py](../../tests/unit/test_census_world_validation.py) | Joint oracle, issuance isolation and path replay |
+
+- [docs/engineering/changes/M1C_04_CENSUS_SHARED_SHOCK.md](changes/M1C_04_CENSUS_SHARED_SHOCK.md) - shared-innovation exploratory protocol.
