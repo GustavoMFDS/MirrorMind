@@ -27,32 +27,38 @@
   `4fa243b654c96e928ea480bd9ee25b4d5157eddc`,
   `34141eba0d4ea6b76b06fdce57a89afddd6743de` and then-published head
   `82962e06e7d76f901092721a32742f59b261cef7` each passed 1,032 tests, zero
-  skips and all six local checks. The latest receipt is recorded in
-  [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md); its exact official query returned
-  12 successes and two conditional skips (`deploy`, `release-rehearsal`). A
-  manual CLI smoke on code head `b8695a3` parsed both the completed experimental
+  skips and all six local checks; its receipt and official check-runs are
+  historical evidence in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). The later
+  exact head `94f0850d17a01e76fb1b97ec96cfcdf35c2c05fc` also passed 1,032 tests,
+  zero skips and all six checks; 14 official check-runs returned 12 successes
+  and two conditional skips. The live PR body carries the currently published
+  head and its evidence.
+  A manual CLI smoke on code head `b8695a3` parsed both the completed experimental
   report and history-unavailable abstention, with no action authority. Results
   apply only to named SHAs. The live PR body is authoritative for current head
   and evidence; re-run the full local gate after any commit.
   See [change request](changes/M2_05_LOCAL_DECISION_REPORT.md).
 - PRs #60 and #61 have since merged into main at
   `8c871adeef3b7f74e0c30cd20be49c86105dca78` and
-  `eea114554615509d8a0286621b81c323c2779c7a`; do not replay them. Ten open,
-  mergeable PRs (#93–#98 and #100–#103) form a linear synthetic M1C-04 stack.
-  #93 is ready for independent review; all descendants remain drafts. The
-  review timeline returned no review submissions, inline threads or comments
-  across #93–#103. Local six-check gates passed earlier on exact #98 and #100
-  trees (1,116 and 1,162 tests, zero skips); #101–#103 descriptions report
-  local gates not independently rerun in this checkpoint. Only #93 has
-  official workflow results among the research stack: 12 successes and two
-  conditional skips; exact #100–#103 queries returned no checks.
+  `eea114554615509d8a0286621b81c323c2779c7a`; do not replay them. The
+  synthetic research stack now has sixteen open, mergeable PRs (#93–#98 and
+  #100–#109) in one ancestry chain. #93 is ready for independent review; all
+  fifteen descendants are drafts. PR #99 remains a separate M2-05 candidate,
+  ready for independent review; the live PR body carries its current exact
+  head, gate receipt and official check results.
+  The latest timeline query returned no comments or review submissions across
+  #93–#109. Earlier exact tree gates passed on #98 and #100 (1,116 and 1,162
+  tests, zero skips); PR bodies for #101–#109 report local gates not
+  independently reproduced here. #93 and #99 each have 14 official check-runs:
+  12 successes and two conditional skips. Descendants target parent feature
+  branches; exact check-run queries for #104–#109 returned zero.
   All current `pull_request` workflows filter target branch `main`, while
   those descendants target parent feature branches; the filter explains their
   missing runs. This does not explain historical pre-start failures or reveal
   account allowance. Keep local gates for the stack; don't treat absent checks
   as passing CI or change workflow filters without an explicit decision.
-  Keep the stack synthetic and wait for independent review and the separate
-  integration decision. Do not extend synthetic scope while review queue grows.
+  Keep the stack synthetic, stop adding to it, and wait for independent review
+  plus the separate topological integration decision.
   B-01/B-02 still block real-source bytes and empirical
   claims pending source-specific rights and temporal-evidence decisions.
 - No public API, capability status, live provider, persistence, data source or
@@ -79,7 +85,7 @@
   software-development and archive route; see the updated
   [Census vintage protocol](CENSUS_ALFRED_VINTAGE_PROTOCOL.md).
 - Owner reports GitHub Actions included allowance exhausted; zero paid spend
-  remains. The latest exact PR #99 head (`82962e0`) nevertheless ran 14
+  remains. The previous exact PR #99 head (`94f0850`) ran 14
   check-runs on the public repository: 12 succeeded and two were conditionally
   skipped. GitHub documents standard hosted runners as free for public repos;
   this observed run does not explain historical pre-start failures or disclose

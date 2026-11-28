@@ -37,45 +37,51 @@ evidence, not official Actions. Any later documentation commit needs its own
 exact-head gate before publication; the final PR body carries the published
 SHA and receipt.
 PR #99 is open against `main`, mergeable and ready for independent review.
+Previous exact head `94f0850d17a01e76fb1b97ec96cfcdf35c2c05fc` passed the
+complete local gate: 1,032 tests, zero skips and all six checks. Its official
+exact-head query returned 12 successes and two conditional skips. The live
+PR body is authoritative for the current head, receipt and checks.
 Immediately before the status refresh commit, its code head was
 `b8695a37ccb8ec68aebc75003f5d3c0ed3879e5b`; that exact SHA passed 1,032 tests,
 zero skips, all six local checks and the documented CLI smoke. The status
 commits `4fa243b654c96e928ea480bd9ee25b4d5157eddc` and
 `34141eba0d4ea6b76b06fdce57a89afddd6743de` and recorded PR #99 head
 `82962e06e7d76f901092721a32742f59b261cef7` also passed 1,032 tests, zero skips
-and all six local checks. The current receipt is
+and all six local checks. The #829 receipt is historical:
 `results/local-quality-gate-82962e06e7d76f901092721a32742f59b261cef7-workspace.json`.
-Its exact official query returned 14 check-runs: 12 successes and two
-workflow-conditional skips (`deploy` and `release-rehearsal`), with no failures
-or pending checks. These results apply only to their named SHAs. The live PR
-body is authoritative for any later head and its validation state.
+The later exact #99 head `94f0850d17a01e76fb1b97ec96cfcdf35c2c05fc` passed
+1,032 tests, zero skips and all six checks. Its query returned 14 check-runs:
+12 successes and two workflow-conditional skips (`deploy` and
+`release-rehearsal`), with no failures or pending checks. These results apply
+only to their named SHAs. The live PR body is authoritative for any later head
+and its validation state.
 
-B-08 assessment: this repository is public. The latest PR #99 checks executed
-on GitHub-hosted runners, and GitHub documents standard hosted runners as free
+B-08 assessment: this repository is public. Checks for the previous exact PR #99
+head `94f0850` executed on GitHub-hosted runners, and GitHub documents standard hosted runners as free
 for public repositories. This observation does not explain historical
 pre-start failures or disclose account allowance. Self-hosted runners are not
 a safe replacement for public pull-request code: GitHub warns that untrusted
 workflow code can persistently compromise a host. No runner, workflow, check,
 protection or spending setting changed; see [B-08](BLOCKERS.md).
 
-The open M1C-04 Census stack now contains #93–#98 and #100–#103: ten open,
-mergeable PRs with ancestry in order (#94 through #98, then #100, #101, #102
-and #103). #93 is ready for independent review; all descendants remain drafts.
-The review timeline returned no review submissions, inline threads or comments
-for #93–#103. Earlier exact tree gates independently passed on #98 and #100;
-the #101–#103 PR descriptions report local gates, not independently rerun in
+The open synthetic research stack now contains #93–#98 and #100–#109:
+sixteen open, mergeable PRs in ancestry order, with #93 ready and all fifteen
+descendants drafts. #99 remains a separate M2-05 PR.
+The latest discussion timeline query returned no comments or review submissions
+for #93–#109. Earlier exact tree gates independently passed on #98 and #100;
+PR bodies for #101–#109 report local gates not independently reproduced in
 this checkpoint. Only #93 has official check-runs (12 successes, two
-conditional skips); exact queries for #100–#103 returned no checks. All repository
-`pull_request` workflows currently filter target branch `main`; those
-descendant PRs target parent feature branches, so their missing runs follow the
-configured filter rather than establishing a billing cause. Do not treat
-missing checks as validation.
+conditional skips). The live PR body records #99's current exact head and
+official result. Descendants target parent feature branches, while repository
+`pull_request` workflows filter target branch `main`; no official-check result
+is claimed for #104–#109. This routing explains absent runs, not historical
+pre-start failures or account allowance.
 
-These PRs extend the same synthetic Census research lane with exact bivariate,
-temporal and three-axis probability methods. They add no source acquisition,
-real-data evaluation or M1 production capability. Stop extending this stack;
-keep it synthetic and defer integration until independent review and a
-topological owner decision.
+The chain extends fictional probability, temporal, modular and counterfactual
+experiments. It adds no source acquisition, real-data evaluation or M1
+production capability. Stop extending it; preserve drafts and ancestry until
+independent review and a separate topological owner decision. Do not treat
+local PR-body claims or absent checks as review or validation.
 
 The full local gate passed on the exact remote #98 tree
 `dda5ebd9ca82cd0b2bbc2b6eec4e330afa3710e1` (1,116 tests, zero skips, six

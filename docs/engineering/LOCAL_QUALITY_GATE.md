@@ -26,7 +26,7 @@ commit `4fa243b654c96e928ea480bd9ee25b4d5157eddc` also passed 1,032 tests,
 zero skips and all six checks; receipt:
 `results/local-quality-gate-4fa243b654c96e928ea480bd9ee25b4d5157eddc-workspace.json`.
 Its exact GitHub query returned 12 successes and two conditional skips.
-Published documentation head `82962e06e7d76f901092721a32742f59b261cef7` also
+Earlier published documentation head `82962e06e7d76f901092721a32742f59b261cef7` also
 passed 1,032 tests, zero skips and all six checks; receipt:
 `results/local-quality-gate-82962e06e7d76f901092721a32742f59b261cef7-workspace.json`.
 Its exact GitHub query returned 14 check-runs: 12 successes and two conditional
@@ -34,8 +34,8 @@ skips (`deploy`, `release-rehearsal`). These results apply only to their named
 SHAs. Every later commit requires a fresh gate; the live PR body carries the
 current SHA and receipt. Do not transfer local results between `main` and PR
 heads or present them as CI. The owner-reported allowance exhaustion and zero
-paid spend remain constraints, but the latest PR #99 checks did execute on
-GitHub-hosted runners. GitHub documents standard hosted runners as free for
+paid spend remain constraints, but the previous exact PR #99 head
+`94f0850` did execute on GitHub-hosted runners. GitHub documents standard hosted runners as free for
 public repositories ([billing](https://docs.github.com/en/actions/concepts/billing-and-usage),
 [runner selection](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job?apiVersion=2022-11-28)).
 This does not explain historical pre-start failures or disclose account state.
@@ -67,7 +67,7 @@ The current `pull_request` triggers in the [CI](../../.github/workflows/ci.yml),
 [research maintenance](../../.github/workflows/research-maintenance.yml)
 workflows all use `branches: [main]`. [GitHub's event documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
 defines this filter as matching the PR's target branch. PRs #94–#98 and
-#100–#103 target parent feature branches, so they produce no workflow runs
+#100–#109 target parent feature branches, so they produce no workflow runs
 under the current configuration.
 That explains these absent checks; it does not explain earlier pre-start
 failures or establish the owner-reported allowance. No workflow filter,
@@ -77,7 +77,31 @@ for these stacked PRs, and never represent a missing workflow as a pass. See
 [PR #99](https://github.com/GustavoMFDS/MirrorMind/pull/99) for the exact run
 links on the two main-targeting heads.
 
-### PR #99 current exact head and runner assessment — 2026-11-28
+### PR #99 prior exact head `94f0850` — 2026-11-28
+
+This validation predates the queue-status documentation commit. The live PR
+body is authoritative for the later exact head and its receipt.
+
+Exact head `94f0850d17a01e76fb1b97ec96cfcdf35c2c05fc` passed the full local
+gate: 1,032 tests, zero skips, and successful pytest, Ruff, symbol catalog,
+atlas, evidence and capability checks. WorldKernel `0.0.1` was installed from
+reviewed commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt:
+`results/local-quality-gate-94f0850d17a01e76fb1b97ec96cfcdf35c2c05fc-workspace.json`.
+The receipt marks official Actions as not checked by the local script.
+
+GitHub returned 14 exact-head check-runs: 12 `success` and two conditional
+`skipped` (`deploy`, `release-rehearsal`), with no failures or pending runs.
+Evidence: [test and compatibility](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46171884571),
+[quality, package and container smoke](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46171884492),
+[symbol catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46171884555),
+[site build and conditional deploy](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46171884582),
+[benchmark and conditional rehearsal](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46171884504),
+[CodeQL](https://github.com/GustavoMFDS/MirrorMind/runs/141062023964), and
+[Actions/Python analysis](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46171880987).
+This exact-head observation establishes execution, not account allowance or
+the cause of historical pre-start failures.
+
+### PR #99 earlier exact head `82962e0` and runner assessment — 2026-11-28
 
 On exact head `82962e06e7d76f901092721a32742f59b261cef7`, GitHub returned 14
 check-runs: 12 `success`, two `skipped` by workflow conditions (`deploy` and
@@ -101,13 +125,12 @@ hosts exposed to untrusted pull requests ([secure use](https://docs.github.com/e
 No self-hosted runner, workflow change or protection change is recommended or
 configured. Preserve the owner-approved local gate for stacked PRs.
 
-The combined discussion timelines for open PRs #93–#103 returned no comments
-or review submissions. Separate review-thread lists for #101–#103 were empty.
-Exact check queries for #100–#103 returned no check-runs; those branches
-target feature branches and are excluded by the repository's current
-main-target filter.
-The PR bodies report local evidence for #101–#103; those exact gates were not
-reproduced in this status update.
+The latest combined discussion timelines for PRs #93–#109 returned no
+comments or review submissions. Exact head queries for #100–#109 returned no
+check-runs; these branches target feature branches and are excluded by the
+repository's current main-target filter. PR bodies for #101–#109 report local
+gates, but these exact gates were not independently reproduced in this status
+update. Missing runs and body claims are not passes or reviews.
 
 ### PR #99 local gate — initial exact head `62912e11`
 
