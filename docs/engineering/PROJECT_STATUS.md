@@ -32,6 +32,14 @@ independent review; no merge is claimed or performed. PR #93 also remains open
 without a review submission or inline thread in the current query. Preserve
 the separate topological integration decision for the research stack.
 
+After that remote query, the local PR #99 branch added documentation-only
+checkpoint `c48ea7deeda9f29c282b582227a0bd9fea1b3d85`. Its complete local gate
+passed 1,032 tests, zero skips and all six checks, with WorldKernel at the
+reviewed source commit; receipt and sandbox attempt boundaries are recorded
+in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). This checkpoint did not change
+code or tests. The official workflow result above applies to `c194821` only;
+the live PR body is authoritative for any later published head and checks.
+
 The current local candidate is
 `codex/m2-05-usable-decision-workflow-20261128`, based on `843fc5f` through
 ancestry-preserving merges. Its M2-05 change request is

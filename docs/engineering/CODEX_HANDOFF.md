@@ -20,6 +20,20 @@ until independent review and the separate topological integration decision.
 Earlier SHA-specific entries below are history; never transfer their evidence
 to `c194821` or a later head.
 
+The local branch then advanced with documentation-only checkpoint
+`c48ea7deeda9f29c282b582227a0bd9fea1b3d85` to record the live review state.
+The complete local gate passed on that exact SHA: 1,032 tests, zero skips and
+all six checks with the same reviewed WorldKernel pin. The ignored receipt is
+`results/local-quality-gate-c48ea7deeda9f29c282b582227a0bd9fea1b3d85-workspace.json`
+(SHA-256 `FC148E6FE9C51A4F04708C56432D5391C606430D9329D327A7C7545E6A31EA47`).
+An initial restricted-sandbox run was stopped after remaining silent for over
+100 seconds; it produced no receipt and is not a failed test result. The
+unchanged full command then passed in the authorized local environment in
+43.40 seconds. No code, tests, timeouts or verifiers changed. No official
+workflow query is claimed for `c48ea7d`; the prior `c194821` workflow results
+do not transfer. Use the live PR body for the exact published head and its
+newer validation.
+
 - Current remote `main` is `843fc5f4ea8310947f2626f486561de56401f3e2` (PR #92
   merge). PRs #87–#92 are integrated. M2-03 is available at merge
   commit `45a84d2a4528755a88fccf8d766b5ef18518b9d8`; never replay its commits.

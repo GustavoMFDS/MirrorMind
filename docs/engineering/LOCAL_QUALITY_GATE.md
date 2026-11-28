@@ -1,5 +1,27 @@
 # Local quality gate and historical Actions fallback
 
+## PR #99 local documentation checkpoint — `c48ea7d` — 2026-11-28
+
+The documentation-only checkpoint
+`c48ea7deeda9f29c282b582227a0bd9fea1b3d85` passed the complete temporary
+local gate: 1,032 pytest tests, zero skips, and successful pytest, Ruff,
+symbol catalog, atlas, evidence and capability checks. WorldKernel `0.0.1`
+was installed from reviewed source commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt:
+`results/local-quality-gate-c48ea7deeda9f29c282b582227a0bd9fea1b3d85-workspace.json`.
+Receipt SHA-256:
+`FC148E6FE9C51A4F04708C56432D5391C606430D9329D327A7C7545E6A31EA47`.
+It records official Actions as `not_checked_by_this_script`; no hosted result
+is claimed for this SHA.
+
+The first restricted-sandbox invocation remained silent for over 100 seconds
+and was stopped before the gate produced a receipt. It is an interrupted
+environment attempt, not a test result. The unchanged command was run in the
+authorized local environment with loopback available and passed in 43.40
+seconds. No test was skipped and no timeout, verifier or protection changed.
+The earlier PR workflow results for `c194821` do not transfer to this SHA;
+see the live PR for later exact-head Actions evidence.
+
 ## PR #99 latest documentation head — `c194821` — 2026-11-28
 
 Exact head `c194821ccff27d10d569e24b33bb1d9d6a52600e` passed the temporary

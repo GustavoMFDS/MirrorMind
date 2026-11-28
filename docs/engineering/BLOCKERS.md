@@ -15,6 +15,15 @@ links are in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). These results do not
 explain historical pre-start failures or establish account allowance. Keep
 zero paid spend, local validation and repository protections unchanged.
 
+The local documentation follow-up `c48ea7deeda9f29c282b582227a0bd9fea1b3d85`
+also passed the complete six-check gate: 1,032 tests, zero skips and all
+checks with the exact reviewed WorldKernel pin. The initial sandbox attempt
+was stopped without a receipt after remaining silent; the unchanged retry
+passed in the authorized local environment. No official Actions status is
+claimed for `c48ea7d`, and the `c194821` runs do not transfer. Keep B-08's
+historical pre-start cause unresolved; do not attribute it to billing or
+change runners, checks or protections.
+
 Current `main` is `843fc5f4ea8310947f2626f486561de56401f3e2`; PRs #87–#92 are
 merged. The complete local gate on this exact integrated SHA passed 1,027
 tests, zero skips and all six checks with the reviewed WorldKernel pin; the
