@@ -1,6 +1,38 @@
 # Agent handoff — continuous engineering and documentation standard
 
-## Current continuation after PR #92 - 2026-11-28
+## Current continuation — PR #99 exact head `c194821` - 2026-11-28
+
+Latest verified state: `main` remains `843fc5f4ea8310947f2626f486561de56401f3e2`;
+PR #99 is open, non-draft and mergeable at documentation-only head
+`c194821ccff27d10d569e24b33bb1d9d6a52600e`. Its exact-head local gate passed
+1,032 tests with zero skips and all six checks, with WorldKernel `0.0.1` from
+reviewed commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Five hosted PR
+workflows completed their executed jobs successfully on merge ref
+`dafde3a4584b81268d38ce12e4d892bc690c774c`; `deploy` and `release-rehearsal`
+were conditional skips. Hosted pytest reports 1,029 passed and three optional
+WorldKernel tests skipped because the package was absent from that runner.
+The local receipt and exact workflow links are in
+[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md); this is not a claim that the
+local gate is official CI. The live review and thread queries found no
+independent review on #99; current queries also found no review submission or
+thread on #93. Keep both open and do not merge or extend the research stack
+until independent review and the separate topological integration decision.
+Earlier SHA-specific entries below are history; never transfer their evidence
+to `c194821` or a later head.
+
+The local branch then advanced with documentation-only checkpoint
+`c48ea7deeda9f29c282b582227a0bd9fea1b3d85` to record the live review state.
+The complete local gate passed on that exact SHA: 1,032 tests, zero skips and
+all six checks with the same reviewed WorldKernel pin. The ignored receipt is
+`results/local-quality-gate-c48ea7deeda9f29c282b582227a0bd9fea1b3d85-workspace.json`
+(SHA-256 `FC148E6FE9C51A4F04708C56432D5391C606430D9329D327A7C7545E6A31EA47`).
+An initial restricted-sandbox run was stopped after remaining silent for over
+100 seconds; it produced no receipt and is not a failed test result. The
+unchanged full command then passed in the authorized local environment in
+43.40 seconds. No code, tests, timeouts or verifiers changed. No official
+workflow query is claimed for `c48ea7d`; the prior `c194821` workflow results
+do not transfer. Use the live PR body for the exact published head and its
+newer validation.
 
 - Current remote `main` is `843fc5f4ea8310947f2626f486561de56401f3e2` (PR #92
   merge). PRs #87–#92 are integrated. M2-03 is available at merge
