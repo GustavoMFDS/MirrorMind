@@ -14,3 +14,8 @@ scenario ingestion, model promotion or decision authority.
 | Core/API/storage | None | Existing contracts unchanged |
 
 Independent review pending.
+
+Visual enhancement: observed-history rasters, candidate probability
+bars, common-scale exact/sampled heatmaps and signed contrast intervals.
+Retain tables and canonical JSON; no inference change. Validate report
+parity and responsive layout at fixed desktop and mobile widths.

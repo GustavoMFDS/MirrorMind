@@ -217,6 +217,106 @@ def _pmf(title: str, pmf: list[Any]) -> str:
     )
 
 
+def _port_bars(world: dict[str, Any]) -> str:
+    rows = []
+    for (src, dst, fixed), (_, _, adaptive) in zip(
+        world["fixed_structure"]["port_mass"],
+        world["adaptive_structure"]["port_mass"],
+        strict=True,
+    ):
+        bars = "".join(
+            f"<div class='bar-row'><span>{label}</span><span class='bar-track'>"
+            f"<span class='bar-fill {kind}' style='width:{float(F(value)) * 100:.6f}%'></span>"
+            f"</span><span>{_number(value)}</span></div>"
+            for label, kind, value in (
+                ("Fixed", "fixed", fixed),
+                ("Adaptive", "adaptive", adaptive),
+            )
+        )
+        rows.append(f"<div class='port-row'><strong>Axis {src} to {dst}</strong>{bars}</div>")
+    return (
+        "<figure aria-label='Candidate port posterior comparisons'><figcaption>"
+        "Candidate port inclusion | probability 0 to 1</figcaption>" + "".join(rows) + "</figure>"
+    )
+
+
+def _heatmap(pmf: list[Any], horizon: int, sampled: bool) -> str:
+    values = range(-horizon, horizon + 1, 2)
+    mass = {tuple(key): F(value) for key, value in pmf}
+    cells = []
+    for y in reversed(values):
+        cells.append(f"<span class='axis-label'>{y}</span>")
+        for x in values:
+            v = mass.get((x, y), F(0))
+            # Common absolute 0..1 scale; do not normalize each panel separately.
+            opacity = float(v)
+            label = f"Axis 2={x}, axis 4={y}: {_number(v)}"
+            cells.append(
+                f"<span class='heat-cell' title='{_text(label)}' "
+                f"style='background:rgba(128,228,207,{opacity:.6f})'>"
+                f"{_number(v) if horizon == 2 else ''}</span>"
+            )
+    cells.append("<span></span>")
+    cells.extend(f"<span class='axis-label'>{x}</span>" for x in values)
+    kind = "Sampled frequencies" if sampled else "Exact probability"
+    missing = "An empty sampled cell means no observed draw, not impossibility." if sampled else ""
+    return (
+        f"<figure aria-label='{kind} joint distribution at horizon {horizon}'>"
+        f"<figcaption>{kind} | {horizon} steps</figcaption><p class='muted'>"
+        f"Vertical: axis 4. Horizontal: axis 2. Shared absolute intensity scale 0 to 1. {missing}</p>"
+        f"<div class='heat-grid' style='--cols:{horizon + 2}' aria-hidden='true'>"
+        + "".join(cells)
+        + "</div><div class='heat-legend'><span>0</span><span></span><span>1</span></div>"
+        + "</figure>"
+    )
+
+
+def _interval_plot(label: str, low: Any, high: Any, estimate: Any | None = None) -> str:
+    lo, hi = F(low), F(high)
+    if not -1 <= lo <= hi <= 1:
+        raise ValueError("contrast interval outside [-1,1]")
+
+    def position(value: F) -> float:
+        return float((value + 1) / 2) * 100
+
+    dot = (
+        ""
+        if estimate is None
+        else (f"<span class='interval-dot' style='left:{position(F(estimate)):.6f}%'></span>")
+    )
+    return (
+        f"<figure aria-label='{_text(label)}'><figcaption>{_text(label)}</figcaption>"
+        f"<p>{_number(lo)} to {_number(hi)}</p><div class='interval-track' aria-hidden='true'>"
+        f"<span class='zero-line'></span><span class='interval-range' style='left:{position(lo):.6f}%;"
+        f"width:{position(hi) - position(lo):.6f}%'></span>{dot}</div>"
+        "<div class='interval-labels'><span>-1</span><span>0</span><span>+1</span></div></figure>"
+    )
+
+
+def _history_plot(history: list[list[int]]) -> str:
+    rows = []
+    for a in range(6):
+        cells = "".join(
+            f"<span class='history-cell {'plus' if state[a] == 1 else 'minus'}' "
+            f"title='t={t}, axis={a}, value={state[a]}'></span>"
+            for t, state in enumerate(history)
+        )
+        rows.append(f"<span class='axis-label'>{a}</span>{cells}")
+    return (
+        "<figure><figcaption>Observed binary history | 48 states, no future observations</figcaption>"
+        "<p class='muted'>Rows: axes 0 to 5. Columns: observed times 0 to 47. "
+        "Teal = +1, slate = -1. Exact values in the JSON and table below.</p>"
+        "<div class='history-grid' aria-hidden='true'>" + "".join(rows) + "</div></figure>"
+        "<details><summary>Observed history values</summary>"
+        + _table(
+            "Observed states only",
+            ("Time", "Axis 0", "Axis 1", "Axis 2", "Axis 3", "Axis 4", "Axis 5"),
+            [(t, *state) for t, state in enumerate(history)],
+        )
+        + "</details>"
+    )
+
+
 def render_html(report: dict[str, Any]) -> str:
     """Static accessible view of the fixed report. Exact fractions remain in JSON."""
     out = [
@@ -230,6 +330,8 @@ h1{font-size:clamp(27px,5vw,44px);line-height:1.12;margin:0 0 12px}h2{font-size:
 nav{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}section{margin:26px 0;padding:clamp(12px,3vw,24px);background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}.metric{border:1px solid var(--line);padding:14px;border-radius:8px;min-width:0}.metric strong{display:block;font-size:22px;color:var(--accent)}
 small,.muted{color:var(--muted)}.warning{border-left:4px solid #f1c76b;padding-left:14px}.table-wrap{max-width:100%;overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}caption{text-align:left;font-weight:600;padding:10px 0;color:var(--ink)}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{color:var(--muted)}details{margin:14px 0;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:600}code{overflow-wrap:anywhere}svg{max-width:100%;height:auto}
+
+figure{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:9px;min-width:0}figcaption{font-weight:650;margin-bottom:8px}.port-row{margin:12px 0}.bar-row{display:grid;grid-template-columns:74px minmax(0,1fr) 68px;gap:8px;align-items:center;font-size:13px}.bar-track{height:11px;background:#354556;border-radius:4px;overflow:hidden}.bar-fill{display:block;height:100%;background:#80e4cf}.bar-fill.adaptive{background:#a8b9fc}.heat-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;align-items:center}.heat-cell{aspect-ratio:1;border:1px solid #64778b;border-radius:3px;display:grid;place-items:center;font-size:clamp(9px,1.4vw,13px);color:#fff;text-shadow:0 1px 3px #111820}.axis-label{text-align:center;font-size:12px;color:var(--muted)}.heat-legend{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px;font-size:12px}.heat-legend span:nth-child(2){width:100px;height:9px;background:linear-gradient(90deg,#1c2733,#80e4cf);border:1px solid var(--line)}.interval-track{height:22px;border:1px solid var(--line);border-radius:4px;background:#111820;position:relative;margin:10px 0}.zero-line{position:absolute;left:50%;height:100%;border-left:1px dashed #eef4fb}.interval-range{position:absolute;top:7px;height:6px;background:#80e4cf;min-width:1px}.interval-dot{position:absolute;top:3px;width:12px;height:12px;background:#f1c76b;border-radius:50%;transform:translateX(-50%)}.interval-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.history-grid{display:grid;grid-template-columns:18px repeat(48,minmax(0,1fr));gap:2px}.history-cell{height:13px;background:#65778a}.history-cell.plus{background:#80e4cf}@media(max-width:480px){figure{padding:9px}.history-grid{gap:1px}.bar-row{grid-template-columns:65px minmax(0,1fr) 58px;gap:5px}.heat-grid{gap:2px}.heat-cell{font-size:9px}}
 </style></head><body><main><header><p class="muted">MIRRORMIND / RESEARCH / SYNTHETIC ONLY</p>
 <h1>World Observatory</h1><p>Explore model-implied futures, dependencies, interventions and structural ambiguity in a fixed offline study.</p>
 <p class="warning"><strong>Not a real-world forecast or decision system.</strong> No external data, causal identification, or action authority.</p>
@@ -252,9 +354,11 @@ small,.muted{color:var(--muted)}.warning{border-left:4px solid #f1c76b;padding-l
             + f"<div class='metric'><small>Sampled event · horizon 6</small><strong>{_number(look['estimates'][0])}</strong>{_text(p['status'])} · {look['samples']} draws</div>"
             + f"<div class='metric'><small>Paired contrast B − A · horizon 6</small><strong>{_number(paired['contrast'])}</strong>Conditional model estimate</div></div>"
         )
+        out.append(_history_plot(w["observed_history"]))
         out.append(
             "<h3>Dependency evidence</h3><p>Declared candidate ports only; these are not proven causal edges. Adaptive is experimental.</p>"
         )
+        out.append(_port_bars(w))
         out.append(
             _table(
                 "Candidate port inclusion",
@@ -301,6 +405,12 @@ small,.muted{color:var(--muted)}.warning{border-left:4px solid #f1c76b;padding-l
             "<h3>Prospective distributions</h3><p>Exact and sampled queries use different horizons; they are not accuracy comparisons.</p>"
         )
         out.append(
+            "<div class='grid'>"
+            + _heatmap(w["exact"]["pmf"], 2, False)
+            + _heatmap(w["sample"]["pmf"], 6, True)
+            + "</div>"
+        )
+        out.append(
             "<details><summary>Exact cumulative distribution · 2 steps</summary>"
             + _pmf("Exact model distribution", w["exact"]["pmf"])
             + "</details>"
@@ -334,6 +444,14 @@ small,.muted{color:var(--muted)}.warning{border-left:4px solid #f1c76b;padding-l
             "<h3>Explicit interventions</h3><p>Forced outcomes replace local mechanisms. Pairing shares simulation randomness, not identified individual disturbances.</p>"
         )
         exact = w["exact_intervention"]
+        out.append(
+            _interval_plot(
+                "Paired contrast | conditional sampling interval only",
+                paired["interval"][0],
+                paired["interval"][1],
+                paired["contrast"],
+            )
+        )
         out.append(
             _table(
                 "Conditional event contrasts",
@@ -382,6 +500,13 @@ small,.muted{color:var(--muted)}.warning{border-left:4px solid #f1c76b;padding-l
     )
     out.append(
         f"<p><strong>Scoped exact contrast bounds:</strong> {_text(bounds['lower'])} to {_text(bounds['upper'])}. Direction: {_text(bounds['direction'])}. {_text(bounds['vertices'])} vertices.</p>"
+    )
+    out.append(
+        _interval_plot(
+            "Structural sensitivity | supplied response-type class only",
+            bounds["lower"],
+            bounds["upper"],
+        )
     )
     out.append(
         "<details><summary>Witness configurations</summary>"

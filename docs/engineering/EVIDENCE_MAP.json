@@ -651,6 +651,13 @@
     "limitation": "Bounded fixed canonical replay rejects self-consistent fixture tampering, not an external authentication, code provenance or trusted runtime attestation. Independent review pending."
   },
   {
+    "id": "MM-CEN-054",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_observatory.py",
+    "function": "test_world_observatory_visuals_preserve_report",
+    "limitation": "Fixed synthetic visual report structure and payload immutability; not a comprehensive accessibility, browser compatibility, empirical or causal validation. Independent review pending."
+  },
+  {
     "id": "MM-CON-001",
     "guide": "docs/engineering/CONTRACT_WALKTHROUGH.md",
     "test": "tests/unit/test_contracts.py",

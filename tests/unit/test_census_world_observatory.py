@@ -66,3 +66,18 @@ def test_world_observatory_html_scope_and_escape():
     assert "Exact JSON" in html and "conditional sampling error only" in html
     assert "not a real-world" in html.lower() and "<caption>" in html
     assert "https://" not in html and "http://" not in html
+
+
+def test_world_observatory_visuals_preserve_report():
+    report = build_report()
+    before = canonical(report)
+    html = render_html(report)
+    assert canonical(report) == before
+    assert html.count("class='heat-grid'") == 4
+    assert html.count("class='history-cell ") == 576
+    assert html.count("class='port-row'") == 12
+    assert html.count("class='interval-track'") == 3
+    assert "Shared absolute intensity scale 0 to 1" in html
+    assert "no observed draw, not impossibility" in html
+    assert "conditional sampling interval only" in html
+    assert "supplied response-type class only" in html

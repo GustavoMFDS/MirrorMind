@@ -1358,3 +1358,17 @@ Run `python -m pytest -q tests/unit/test_census_world_observatory.py`.
 See [change request](changes/M1C_04_CENSUS_WORLD_OBSERVATORY.md).
 No empirical validation, causal identification, calibration,
 forecast eligibility, deployment or authority. Independent review pending.
+
+### Observatory visual inspection
+The same offline report now presents candidate inclusion bars,
+observed binary history rasters, joint cumulative distribution
+heatmaps with a common absolute probability scale, and signed
+contrast intervals. The exact and sampled horizons remain separate.
+A missing empirical cell means no sampled occurrence, not a zero
+model probability. Tables and exact JSON remain available; no
+numerical payload or inference changes. Proposed MM-CEN-054:
+`test_world_observatory_visuals_preserve_report` checks report
+immutability and the expected visual elements. Local headless
+Chrome checks at 1280, 390 and 320 CSS pixels found no document
+horizontal overflow, including expanded details. This is not
+a comprehensive accessibility or browser compatibility audit.

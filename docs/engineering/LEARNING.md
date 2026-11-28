@@ -1165,3 +1165,7 @@ and compare stable and shifted histories. Identify which outcomes are
 exact, sampled, experimental or conditional on a supplied SCM.
 Explain why candidate inclusion does not prove causality and why
 conditional sampling precision does not establish model adequacy.
+
+Compare the observatory's joint heatmaps with their tables. Explain
+why equal intensity scales matter, and why no sampled occurrence
+does not establish a structurally impossible outcome.
