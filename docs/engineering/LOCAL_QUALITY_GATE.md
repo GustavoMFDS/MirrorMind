@@ -34,11 +34,13 @@ skips (`deploy`, `release-rehearsal`). These results apply only to their named
 SHAs. Every later commit requires a fresh gate; the live PR body carries the
 current SHA and receipt. Do not transfer local results between `main` and PR
 heads or present them as CI. The owner-reported allowance exhaustion and zero
-paid spend remain constraints, but the previous exact PR #99 head
-`94f0850` did execute on GitHub-hosted runners. GitHub documents standard hosted runners as free for
-public repositories ([billing](https://docs.github.com/en/actions/concepts/billing-and-usage),
+paid spend remain constraints. Historical PR #99 head `4e07b33` did execute on
+GitHub-hosted runners, while the later exact head `1d653ac` returned no
+workflow runs or combined statuses. Neither query establishes account
+allowance or historical pre-start failure causes. GitHub documents standard
+hosted runners as free for public repositories
+([billing](https://docs.github.com/en/actions/concepts/billing-and-usage),
 [runner selection](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job?apiVersion=2022-11-28)).
-This does not explain historical pre-start failures or disclose account state.
 No workflow, check, protection, runner or spending setting was changed.
 
 ### Integrated main baseline — exact SHA `843fc5f`
@@ -56,7 +58,7 @@ evidence for the integrated SHA only.
 
 ### PR stack workflow routing — 2026-11-28
 
-The prior exact-head query returned 14 check-runs for PR #93 head
+An earlier exact-head query returned 14 check-runs for PR #93 head
 `76f04028a53bc1b3d008d500b31ca1f75ceb5a08` and PR #99 head
 `4fa243b654c96e928ea480bd9ee25b4d5157eddc`: 12 successes and two conditional
 skips on each. For both heads, `deploy` and `release-rehearsal` were skipped.
@@ -100,6 +102,25 @@ Evidence: [test and compatibility](https://github.com/GustavoMFDS/MirrorMind/act
 [Actions/Python analysis](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46171880987).
 This exact-head observation establishes execution, not account allowance or
 the cause of historical pre-start failures.
+
+### PR #99 subsequent exact head `4e07b33` — 2026-11-28
+
+Exact head `4e07b3318a9a2efd9d26353221c61e14f4d92a71` passed the full local
+gate with 1,032 tests, zero skips, all six checks and the pinned WorldKernel.
+Receipt: `results/local-quality-gate-4e07b3318a9a2efd9d26353221c61e14f4d92a71-workspace.json`.
+The exact GitHub query returned 14 check-runs: 12 successes and two
+conditional skips. Those results apply only to this SHA.
+
+### PR #99 subsequent status-only heads — 2026-11-28
+
+Status-only commits `53f12b0dc4c1e3af32e5a3a8edf0688e9cf6c556` and
+`1d653ac8081bb1086e96c94eb9175729dc431cef` each passed the complete local
+gate with 1,032 tests, zero skips, and all six checks. The latter receipt is
+`results/local-quality-gate-1d653ac8081bb1086e96c94eb9175729dc431cef-workspace.json`.
+GitHub returned zero workflow runs and zero combined statuses for exact head
+`1d653ac`; do not carry the previous `4e07b33` check-runs forward. These were
+documentation-only commits, and the local gate is not official CI. The live
+PR body records later head-specific evidence.
 
 ### PR #99 earlier exact head `82962e0` and runner assessment — 2026-11-28
 

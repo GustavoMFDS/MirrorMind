@@ -53,13 +53,18 @@ The later exact #99 head `94f0850d17a01e76fb1b97ec96cfcdf35c2c05fc` passed
 1,032 tests, zero skips and all six checks. Its query returned 14 check-runs:
 12 successes and two workflow-conditional skips (`deploy` and
 `release-rehearsal`), with no failures or pending checks. These results apply
-only to their named SHAs. The live PR body is authoritative for any later head
-and its validation state.
+only to their named SHAs. Later status-only commits `53f12b0` and `1d653ac`
+also passed the exact local gate: 1,032 tests, zero skips, and all six checks.
+The exact GitHub query for `1d653ac` returned zero workflow runs and combined
+statuses; no official CI pass is claimed. The live PR body is authoritative
+for any later head, receipt and hosted-check state.
 
-B-08 assessment: this repository is public. Checks for the previous exact PR #99
-head `94f0850` executed on GitHub-hosted runners, and GitHub documents standard hosted runners as free
-for public repositories. This observation does not explain historical
-pre-start failures or disclose account allowance. Self-hosted runners are not
+B-08 assessment: this repository is public. Historical checks for prior exact
+PR #99 head `4e07b33` executed on GitHub-hosted runners; GitHub documents
+standard hosted runners as free for public repositories. The later exact head
+`1d653ac` had no workflow runs or combined statuses at query time. Neither
+observation explains historical pre-start failures or discloses account
+allowance. Self-hosted runners are not
 a safe replacement for public pull-request code: GitHub warns that untrusted
 workflow code can persistently compromise a host. No runner, workflow, check,
 protection or spending setting changed; see [B-08](BLOCKERS.md).
@@ -72,7 +77,7 @@ found no comments or submissions. Earlier exact
 tree gates independently passed on #98 and #100; PR bodies for #101–#113 report
 local gates not independently reproduced in this checkpoint. #93 has 12
 official successes and two conditional skips; the live PR body records #99's
-current exact head and official result. Descendants target parent feature
+current exact head and hosted-check state. Descendants target parent feature
 branches, while repository `pull_request` workflows filter target branch
 `main`; exact #104–#109 queries returned no workflow runs and current #110–#113
 queries returned no runs or combined statuses. This routing explains absent

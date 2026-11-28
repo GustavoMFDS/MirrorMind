@@ -31,8 +31,11 @@
   historical evidence in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). The later
   exact head `94f0850d17a01e76fb1b97ec96cfcdf35c2c05fc` also passed 1,032 tests,
   zero skips and all six checks; 14 official check-runs returned 12 successes
-  and two conditional skips. The live PR body carries the currently published
-  head and its evidence.
+  and two conditional skips. Later status-only commits `53f12b0` and `1d653ac`
+  each passed the complete local gate (1,032 tests, zero skips, six checks).
+  The exact `1d653ac` GitHub query returned no workflow runs or combined
+  statuses, so no official result is claimed for it. The live PR body carries
+  any later published head, receipt and hosted-check state.
   A manual CLI smoke on code head `b8695a3` parsed both the completed experimental
   report and history-unavailable abstention, with no action authority. Results
   apply only to named SHAs. The live PR body is authoritative for current head
@@ -44,7 +47,7 @@
   synthetic research stack now has twenty open PRs (#93–#98 and #100–#113) in
   one ancestry chain. #93 is ready for independent review; its descendants
   await review. PR #99 remains a separate M2-05 candidate, ready for review;
-  its live body carries the exact head, gate receipt and official check results.
+  its live body carries the exact head, gate receipt and hosted-check state.
   The previous timeline query for #93–#109 and current queries for #110–#113
   found no comments or submissions. Earlier
   exact tree gates passed on #98 and #100 (1,116 and 1,162 tests, zero skips);
@@ -86,11 +89,12 @@
   software-development and archive route; see the updated
   [Census vintage protocol](CENSUS_ALFRED_VINTAGE_PROTOCOL.md).
 - Owner reports GitHub Actions included allowance exhausted; zero paid spend
-  remains. The previous exact PR #99 head (`94f0850`) ran 14
-  check-runs on the public repository: 12 succeeded and two were conditionally
-  skipped. GitHub documents standard hosted runners as free for public repos;
-  this observed run does not explain historical pre-start failures or disclose
-  account state. Public PR code is untrusted, so GitHub's security guidance
+  remains. Historical exact PR #99 head (`4e07b33`) ran 14 check-runs on the
+  public repository: 12 succeeded and two were conditionally skipped. The
+  later exact `1d653ac` query returned no workflow runs or combined statuses.
+  GitHub documents standard hosted runners as free for public repos; neither
+  observation explains historical pre-start failures or establishes account
+  state. Public PR code is untrusted, so GitHub's security guidance
   makes a persistent self-hosted runner an unsafe substitute. Keep the local
   gate for stacked PRs. Do not spend, change filters/protections, register a
   runner or weaken/skip checks. See [B-08](BLOCKERS.md).
