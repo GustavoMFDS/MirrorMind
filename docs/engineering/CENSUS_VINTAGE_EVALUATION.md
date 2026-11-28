@@ -1509,3 +1509,35 @@ checks the bounded issuance interface on a future-mutation fixture.
 Run `python -m pytest -q tests/unit/test_census_world_validation.py`.
 No external holdout, empirical calibration, causal claim or authority.
 Independent review and official CI pending.
+
+## Exploratory shared-innovation predictive mixture
+The [engine](../../src/mirrormind/domains/retail/census_shared_innovations.py)
+preserves each open modular one-step marginal exactly while mixing
+independent modal errors and nested common-uniform modal errors.
+Two to six axes and exactly 48 observed states. Update equal
+prior weights on the fixed grid 0, 1/4, 1/2, 3/4, 1 using 24
+prequential one-step predictions from preceding 24-state windows.
+The issued law uses the same 24-state marginal predictor and
+posterior mean grid weight. All calculations are rational.
+The mixture is a conditional predictive construction, not an
+identified latent mechanism, joint dynamic SCM or intervention
+model. Its learned weight is not a calibrated probability of
+a physical shock. No automatic fallback or default replacement.
+
+The [exploratory comparison](../../examples/m1_census_shared_innovations.py)
+uses five fresh synthetic scenarios, 60 origins and 180 scores.
+The protocol and adverse outcomes are documented in
+[change request](changes/M1C_04_CENSUS_SHARED_SHOCK.md).
+Shared and opposite-mode cases improve substantially; independent
+cases deteriorate slightly, and two-group shocks remain difficult.
+Marginal scores are unchanged by construction. This is not an
+independent external holdout or a promotion decision.
+
+Run `python -m examples.m1_census_shared_innovations --output <new-file>`.
+Replay with `python -m examples.m1_census_shared_innovations --verify <file>`.
+Proposed MM-CEN-061: `test_shared_uniform_oracle` independently
+enumerates a rational common uniform. Proposed MM-CEN-062:
+`test_shared_grid_sequential_oracle` checks exact posterior grid
+weights. Additional tests check marginal preservation and scope.
+Run `python -m pytest -q tests/unit/test_census_shared_innovations.py`.
+Independent review pending. No empirical or causal authority.

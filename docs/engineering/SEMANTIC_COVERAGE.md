@@ -444,3 +444,8 @@ The [stress example](../../examples/m1_census_world_validation.py)
 has protocol-locked fresh synthetic evaluation, common-shock
 joint reference and replay in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md),
 not external holdout, empirical calibration or causal authority.
+
+The [shared-innovation engine](../../src/mirrormind/domains/retail/census_shared_innovations.py)
+has exact marginal invariance and grid-update checks in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not latent
+causal identification, dynamic propagation or empirical calibration.

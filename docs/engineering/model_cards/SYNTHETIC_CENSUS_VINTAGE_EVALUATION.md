@@ -277,3 +277,8 @@ WO-08 fresh synthetic stress evaluation exposes failure under
 shared innovations and the absence of uniform adaptive superiority.
 No externally controlled holdout, model promotion, empirical or
 causal validation or operational authority.
+
+The shared-innovation mixture preserves one-step marginals while
+varying predictive joint dependence. Exploratory improvements are
+not empirical skill or identification of a latent physical cause.
+No multi-step or intervention semantics, default replacement or authority.

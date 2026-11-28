@@ -700,6 +700,20 @@
     "limitation": "Fixed synthetic bounded issuance interface with identical observed prefix; no external temporal provenance, independent empirical holdout or authority. Independent review pending."
   },
   {
+    "id": "MM-CEN-061",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_shared_innovations.py",
+    "function": "test_shared_uniform_oracle",
+    "limitation": "Exact finite rational common-uniform predictive law only; no latent causal identification, dynamics or empirical skill. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-062",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_shared_innovations.py",
+    "function": "test_shared_grid_sequential_oracle",
+    "limitation": "Exact finite conditional mixture grid update on specified predictive inputs; not a calibrated physical shock probability or empirical promotion. Independent review pending."
+  },
+  {
     "id": "MM-CON-001",
     "guide": "docs/engineering/CONTRACT_WALKTHROUGH.md",
     "test": "tests/unit/test_contracts.py",

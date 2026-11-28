@@ -665,3 +665,8 @@ Use a new output directory and run the module from the repository
 root. Preserve the locked protocol and report digest. Common shock
 is deliberate misspecification, not a fixture bug. Do not tune
 after inspection and call the same evaluation a holdout.
+
+### Shared innovation mixture
+Use 48 observed states, at most six axes, valid modular scope and
+strict rational marginals. Check exact mass and marginal invariance.
+The grid is a predictive mixture weight, not a latent causal probability.

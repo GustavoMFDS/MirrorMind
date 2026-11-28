@@ -1193,3 +1193,9 @@ Compare the [stress example](../../examples/m1_census_world_validation.py)
 across independent and common-shock worlds. Explain why accurate
 marginal probabilities need not imply accurate joint probabilities,
 and why paired path means do not establish independent-origin tests.
+
+### Exercise: shared errors
+Use the [shared-innovation engine](../../src/mirrormind/domains/retail/census_shared_innovations.py)
+to compare joint distributions with identical marginal probabilities.
+Explain why a nested common-error law cannot generally represent
+two independently shocked groups.

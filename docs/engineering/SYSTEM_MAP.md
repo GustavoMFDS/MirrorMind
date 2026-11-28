@@ -499,3 +499,8 @@ no production model selection, API or storage change.
 The [stress example](../../examples/m1_census_world_validation.py)
 evaluates unchanged hypotheses under fresh synthetic independent,
 cross, double-shift and common-shock fixtures. No core API or storage.
+
+### Shared-innovation predictive research
+The [shared-innovation engine](../../src/mirrormind/domains/retail/census_shared_innovations.py)
+mixes one-step joint error laws with exactly preserved marginals.
+Separate exploratory entry point; no dynamic SCM or action authority.

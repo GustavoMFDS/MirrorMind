@@ -406,6 +406,22 @@ Static imports (including inside functions): `__future__`, `collections`, `datac
 | `score_discrete_pmf` | function | `def score_discrete_pmf(pmf: PMF, observed: int) -> DiscreteScores` | Exact CRPS and three fixed quantile scores; no calibration claim. | [L175](../../../src/mirrormind/domains/retail/census_probability.py#L175) |
 | `reference_interval_coverage` | function | `def reference_interval_coverage(pmf: PMF, reference: PMF) -> Fraction` | Mass of an explicitly supplied reference law inside inclusive 10/90 bounds. | [L197](../../../src/mirrormind/domains/retail/census_probability.py#L197) |
 
+## `mirrormind.domains.retail.census_shared_innovations`
+
+Source: [`src/mirrormind/domains/retail/census_shared_innovations.py`](../../../src/mirrormind/domains/retail/census_shared_innovations.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_port_learning`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_validate_positive` | function | `def _validate_positive(positive: Positive) -> None` | — | [L18](../../../src/mirrormind/domains/retail/census_shared_innovations.py#L18) |
+| `independent_law` | function | `def independent_law(positive: Positive) -> PMF` | — | [L27](../../../src/mirrormind/domains/retail/census_shared_innovations.py#L27) |
+| `shared_law` | function | `def shared_law(positive: Positive) -> PMF` | Common uniform on modal-error events, preserving each marginal. | [L35](../../../src/mirrormind/domains/retail/census_shared_innovations.py#L35) |
+| `mixture_law` | function | `def mixture_law(positive: Positive, weight: F) -> PMF` | — | [L48](../../../src/mirrormind/domains/retail/census_shared_innovations.py#L48) |
+| `grid_update` | function | `def grid_update(positive: Positive, actual: State, weights: Positive) -> Positive` | Bayes update on a fixed prequential conditional prediction. | [L60](../../../src/mirrormind/domains/retail/census_shared_innovations.py#L60) |
+| `SharedInnovationPosterior` | class | `class SharedInnovationPosterior` | — | [L85](../../../src/mirrormind/domains/retail/census_shared_innovations.py#L85) |
+| `learn_shared_innovations` | function | `def learn_shared_innovations(history: History, modules: Modules, ports: Ports) -> SharedInnovationPosterior` | Learn a finite mixing weight from strictly historical one-step predictions. | [L99](../../../src/mirrormind/domains/retail/census_shared_innovations.py#L99) |
+
 ## `mirrormind.domains.retail.census_split`
 
 Source: [`src/mirrormind/domains/retail/census_split.py`](../../../src/mirrormind/domains/retail/census_split.py)

@@ -1361,3 +1361,10 @@ forecast claims or cross-repository changes.
 | [tests/unit/test_census_world_validation.py](../../tests/unit/test_census_world_validation.py) | Joint oracle, issuance isolation and path replay |
 
 - [docs/engineering/changes/M1C_04_CENSUS_SHARED_SHOCK.md](changes/M1C_04_CENSUS_SHARED_SHOCK.md) - shared-innovation exploratory protocol.
+
+### Shared-innovation research
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_shared_innovations.py](../../src/mirrormind/domains/retail/census_shared_innovations.py) | Exact predictive dependence mixture |
+| [tests/unit/test_census_shared_innovations.py](../../tests/unit/test_census_shared_innovations.py) | Marginal invariance and grid oracle |
+| [examples/m1_census_shared_innovations.py](../../examples/m1_census_shared_innovations.py) | Fixed exploratory evaluation and replay |
