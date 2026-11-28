@@ -27,3 +27,19 @@ scenario, fixed new seeds, one origin, horizon 2 and 3; compare
 persistent, redrawn and privileged generator law. Report both
 terminal and projected cumulative Brier, no promotion. Specify
 exact seed schedule and query before running pilot.
+
+## Pilot schedule (fixed before execution)
+Scenarios in order: independent, ring, shared_ring, shared_parity.
+Four paths per scenario, seeds 410001+10*i+j, j=0..3, 64 states.
+Initial signs fair; SHA256 of "frozen-v1:seed:t:a", first byte mod 4.
+Independent fair signs at all transitions. Ring mode uses previous
+(a-1) mod 3; parity uses self times that predecessor. Copy mode
+with probability 3/4, otherwise flip; shared cases use draw axis 0
+for all children. Three singleton modules, all six external ports.
+Origin 55, 48 observations ending at 55; ordered axes (0,2),
+horizons 2 and 3. Compare persistent, redrawn, and privileged
+true joint generator via explicit path enumeration. Terminal and
+projected cumulative Brier, total variation between fitted semantics.
+32 matched queries, 96 model score pairs. Exact score digests use
+hex rational integers; report means rounded at 1e-8. Paired
+persistent-minus-redrawn differences descriptive only. No tuning.
