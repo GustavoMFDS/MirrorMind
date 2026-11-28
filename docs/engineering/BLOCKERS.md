@@ -1,6 +1,26 @@
 # Blocker and decision register
 
-## Current B-07/B-08 reconciliation; PR #99 candidate - 2026-11-28
+## B-08 observation — PR #99 head `5fa49d6` — 2026-11-28
+
+PR #99 is open, non-draft and mergeable at exact head
+`5fa49d63c0dcf99b11192ded84feac0a9df35288`, based on main
+`843fc5f4ea8310947f2626f486561de56401f3e2`. The exact local six-check gate
+passed 1,032 tests with zero skips and the reviewed WorldKernel pin. Five
+hosted PR workflows completed successfully on merge ref
+`b7fea3aa1993cbe697263f7e8e3458af5aaf6e98`; `deploy` and
+`release-rehearsal` were conditionally skipped. Hosted pytest reports 1,029
+passed and three optional WorldKernel skips. Current review/thread queries
+found no submissions across #93–#113. Full SHA-scoped evidence is in
+[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md).
+
+These observations establish execution only for the named PR candidate. They
+do not explain historical pre-start failures or establish account allowance.
+Keep B-08's historical cause unresolved, preserve zero paid spend and all
+repository protections, and do not register a self-hosted runner.
+This observation is scoped to `5fa49d6`; use the live PR body for any later
+published candidate and its exact-head checks.
+
+## Historical B-07/B-08 reconciliation; PR #99 head `c194821` - 2026-11-28
 
 Current PR #99 is open, non-draft and mergeable at exact head
 `c194821ccff27d10d569e24b33bb1d9d6a52600e`, based on main

@@ -1,5 +1,27 @@
 # Project status — current baseline, 2026-11-28
 
+## PR #99 verified candidate snapshot — exact head `5fa49d6`
+
+At the last remote query before this documentation-only refresh, PR #99 was at
+`5fa49d63c0dcf99b11192ded84feac0a9df35288`, based on `main`
+`843fc5f4ea8310947f2626f486561de56401f3e2`; GitHub reports it open,
+non-draft and mergeable. The two commits after `c194821` only reconcile
+documentation and validation evidence; the M2-05 code did not change. The
+complete local gate passed 1,032 tests, zero skips and all six checks with
+WorldKernel `0.0.1` from reviewed commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Its receipt is in
+[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md).
+
+Five hosted pull-request workflows completed successfully on the exact merge
+ref; all executed jobs passed, with only the conditional deploy and release
+rehearsal jobs skipped. Hosted pytest reported 1,029 passed and three optional
+WorldKernel skips because the package was absent on that runner. No review
+submission or thread is present on #99; current review/thread queries also
+returned none for #93–#98 and #100–#113. The PR remains pending independent
+review. These check results do not constitute approval or merge authorization.
+This SHA-specific snapshot is superseded by any later PR head; the live PR body
+records the latest publication and validation state.
+
 ## Current baseline after PR #92 - 2026-11-28
 
 Remote `main` is `843fc5f4ea8310947f2626f486561de56401f3e2`, the normal merge
@@ -15,7 +37,7 @@ reviewed source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt:
 One existing Starlette/httpx deprecation warning appeared. This is local
 validation, not official Actions.
 
-## Latest candidate — PR #99 exact head `c194821`
+## Historical candidate — PR #99 exact head `c194821`
 
 PR #99 is open, non-draft and mergeable against the current `main` at
 documentation-only head `c194821ccff27d10d569e24b33bb1d9d6a52600e`. Its exact

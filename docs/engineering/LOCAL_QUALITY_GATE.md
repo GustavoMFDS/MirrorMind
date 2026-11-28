@@ -1,6 +1,35 @@
 # Local quality gate and historical Actions fallback
 
-## PR #99 local documentation checkpoint — `c48ea7d` — 2026-11-28
+## PR #99 verified exact checkpoint — `5fa49d6` — 2026-11-28
+
+Exact head `5fa49d63c0dcf99b11192ded84feac0a9df35288` passed the complete
+temporary local gate: 1,032 pytest tests, zero skips, and successful pytest,
+Ruff, symbol catalog, atlas, evidence and capability checks. WorldKernel
+`0.0.1` was installed from reviewed source commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt:
+`results/local-quality-gate-5fa49d63c0dcf99b11192ded84feac0a9df35288-workspace.json`.
+Receipt SHA-256:
+`30DA1B1E5F7EC1776F47EA3ACAC2C654AED75309B3890FBB16DF9345620EF85`.
+The receipt records official Actions as `not_checked_by_this_script`; this is
+local evidence only. Pytest completed in 35.04 seconds with one existing
+Starlette/httpx deprecation warning.
+
+Five official pull-request workflows completed for merge ref
+`b7fea3aa1993cbe697263f7e8e3458af5aaf6e98` (base `843fc5f` plus this head):
+[Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46189122702),
+[repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46189122719),
+[engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46189122708),
+[public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46189122750),
+and [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46189122710).
+All executed jobs succeeded. `deploy` and `release-rehearsal` were skipped by
+workflow conditions. The hosted Python test job reports 1,029 passed, three
+optional WorldKernel skips because the dependency was absent on that runner,
+and one existing Starlette deprecation warning. Review/thread queries found no
+independent review on #99; passing checks do not constitute review or merge
+approval. These exact results do not identify billing state or explain
+historical pre-start failures.
+
+## PR #99 previous local documentation checkpoint — `c48ea7d` — 2026-11-28
 
 The documentation-only checkpoint
 `c48ea7deeda9f29c282b582227a0bd9fea1b3d85` passed the complete temporary
@@ -22,7 +51,7 @@ seconds. No test was skipped and no timeout, verifier or protection changed.
 The earlier PR workflow results for `c194821` do not transfer to this SHA;
 see the live PR for later exact-head Actions evidence.
 
-## PR #99 latest documentation head — `c194821` — 2026-11-28
+## PR #99 previous published documentation head — `c194821` — 2026-11-28
 
 Exact head `c194821ccff27d10d569e24b33bb1d9d6a52600e` passed the temporary
 local six-check gate: 1,032 pytest tests, zero skips, and successful pytest,

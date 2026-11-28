@@ -1,6 +1,33 @@
 # Agent handoff — continuous engineering and documentation standard
 
-## Current continuation — PR #99 exact head `c194821` - 2026-11-28
+## Verified continuation snapshot — PR #99 head `5fa49d6` - 2026-11-28
+
+Remote `main` remains `843fc5f4ea8310947f2626f486561de56401f3e2`. PR #99 is
+open, non-draft and mergeable at exact head
+`5fa49d63c0dcf99b11192ded84feac0a9df35288` on merge ref
+`b7fea3aa1993cbe697263f7e8e3458af5aaf6e98`. Two documentation-only commits
+follow the previously published `c194821`; M2-05 code is unchanged. The exact
+local six-check gate passed 1,032 tests with zero skips and the reviewed
+WorldKernel `0.0.1` pin. Receipt:
+`results/local-quality-gate-5fa49d63c0dcf99b11192ded84feac0a9df35288-workspace.json`
+(SHA-256 `30DA1B1E5F7EC1776F47EA3ACAC2C654AED75309B3890FBB16DF9345620EF85`).
+Five hosted pull-request workflows completed all executed jobs successfully;
+`deploy` and `release-rehearsal` were conditionally skipped. Hosted pytest
+reports 1,029 passed and three optional WorldKernel tests skipped because that
+package was absent on the runner. Exact run links and job outcomes are in
+[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). These results apply only to
+`5fa49d6` and do not identify billing state or historical pre-start causes.
+
+Current review and inline-thread queries returned none across PRs #93–#113.
+Keep #99 open for independent review. The #93–#98/#100–#113 synthetic chain
+awaits review and the separate topological integration decision; do not extend
+or merge it in this checkpoint. The owner’s zero-paid-spend limit and all
+branch protections remain in force. The section below records the earlier
+`c194821` snapshot. This is the last verified published head before the
+current documentation-only refresh; the live PR body remains authoritative
+after its newer head is pushed.
+
+## Historical continuation — PR #99 head `c194821` - 2026-11-28
 
 Latest verified state: `main` remains `843fc5f4ea8310947f2626f486561de56401f3e2`;
 PR #99 is open, non-draft and mergeable at documentation-only head
