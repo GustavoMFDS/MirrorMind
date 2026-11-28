@@ -1,6 +1,59 @@
 # Project status — current baseline, 2026-11-28
 
-## PR #99 verified candidate snapshot — exact head `5fa49d6`
+## Latest independent research-stack checkpoint — PR #113 head `e9780bce`
+
+The cumulative M1C-04 synthetic stack head
+`e9780bcec355c5bae08952c06bd13361eed6f20b` (PR #113, based on PR #112) was
+checked in a detached disposable worktree. The full local six-check gate passed
+1,508 tests, zero skips and all six verifiers, with WorldKernel `0.0.1` from
+reviewed commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt:
+`results/local-quality-gate-pr113-e9780bcec355c5bae08952c06bd13361eed6f20b-workspace.json`
+(SHA-256 `441D3D19F14DE4E787797AC0E03F32C193CECF2F93153080D99E0A03C57A19F8`).
+
+The separate fixed-seed research CLI generated a synthetic report with embedded
+protocol digest `b6459e975d29fecd723ced4d45d1baa8d73df835be41308e58112c46291e6dcb`
+and artifact SHA-256
+`9ADB95820FEDB340DCF07B135C87D747B3CAE5EB63606A2DB2FB4577CB1F127F`. Running
+the CLI's independent `--verify` replay returned `REPLAY MATCH`. This experiment
+is a conditional one-step partition comparison only; its result did not
+consistently outperform the single-factor baseline, and the implementation
+explicitly denies model promotion, causal identification, forecast eligibility
+and action authority. No external dataset was read.
+
+The PR remains open, draft, mergeable and stacked on #112. Fresh exact-head
+queries found no independent review, inline thread, workflow run or combined
+status. The current `pull_request` workflows target `main`, so this parent-
+branch PR receives no runs under their present filters; absence is not CI
+success and does not establish a billing cause. See the exact commands and
+receipt in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). Review and the separate
+topological integration decision remain necessary.
+
+## PR #99 prior hosted checkpoint — exact head `1a27786`
+
+PR #99 is open, non-draft and mergeable at exact head
+`1a27786ae9a23228b25060713c3eca04dc13a1dd`, against main
+`843fc5f4ea8310947f2626f486561de56401f3e2`. Its documentation-only update
+passed the complete local gate: 1,032 tests, zero skips and all six checks with
+the reviewed WorldKernel pin. Five hosted workflows succeeded on merge ref
+`cb182fb00950bbb161d185473b5dc64a486e3e71`; two workflow-conditional jobs were
+skipped. Hosted pytest reports 1,029 passed and three optional WorldKernel
+skips because the dependency was not installed on that runner. The exact
+receipt, run links and scope limits are in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md).
+No independent review or inline thread was found; keep the PR open pending
+review and the separate integration decision.
+
+The following local documentation checkpoint
+`5f22d7e44efc3d7091e060fe200bbc80ee9fcbdf` passed the exact six-check local
+gate: 1,032 tests, zero skips and all checks with the reviewed WorldKernel pin.
+Its receipt SHA-256 is
+`B1C2A6C22BE1F1CDF6530192AF434BAE3A94387A074B49CFBBE3A6666F4C30DE`. A
+restricted-sandbox attempt was interrupted after remaining silent for over
+100 seconds; the unchanged command passed in the authorized local environment
+with loopback available. No official check result transfers from `1a27786`.
+The documentation-only descendant is gated separately before publication;
+the live PR body records the exact published head and validation.
+
+## Historical PR #99 candidate snapshot — exact head `5fa49d6`
 
 At the last remote query before this documentation-only refresh, PR #99 was at
 `5fa49d63c0dcf99b11192ded84feac0a9df35288`, based on `main`
@@ -140,8 +193,10 @@ twenty open PRs in ancestry order. #93 is ready for review; its descendants
 await review. #99 remains a separate M2-05 PR.
 The previous timeline query for #93–#109 and current queries for #110–#113
 found no comments or submissions. Earlier exact
-tree gates independently passed on #98 and #100; PR bodies for #101–#113 report
-local gates not independently reproduced in this checkpoint. #93 has 12
+tree gates independently passed on #98 and #100; #113 has now independently
+passed its exact six-check local gate and synthetic replay as recorded above.
+PR bodies for #101–#112 report local gates not independently reproduced in
+this checkpoint. #93 has 12
 official successes and two conditional skips; the live PR body records #99's
 current exact head and hosted-check state. Descendants target parent feature
 branches, while repository `pull_request` workflows filter target branch

@@ -1,6 +1,98 @@
 # Local quality gate and historical Actions fallback
 
-## PR #99 verified exact checkpoint — `5fa49d6` — 2026-11-28
+## PR #113 independent cumulative-stack gate — exact head `e9780bce` — 2026-11-28
+
+The cumulative synthetic research stack at PR #113 head
+`e9780bcec355c5bae08952c06bd13361eed6f20b` was checked in a detached worktree
+at `results/pr113-gate-20261128`. Its complete six-check local gate passed:
+1,508 tests, zero skips, and successful pytest, Ruff, symbol catalog, atlas,
+evidence and capability checks. The workspace receipt is
+`results/local-quality-gate-pr113-e9780bcec355c5bae08952c06bd13361eed6f20b-workspace.json`,
+SHA-256 `441D3D19F14DE4E787797AC0E03F32C193CECF2F93153080D99E0A03C57A19F8`.
+WorldKernel `0.0.1` was installed from the reviewed source commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. The worktree stayed clean at the
+exact head after validation. One existing Starlette/httpx deprecation warning
+appeared. This is local validation, not official CI.
+
+The example itself is not executed by pytest, so the fixed-seed research CLI
+was also run independently. It produced 60 synthetic origins across five
+scenarios and 240 model score records, each with joint and local metrics. No
+Census/ALFRED or other external bytes were read. The report's protocol digest is
+`b6459e975d29fecd723ced4d45d1baa8d73df835be41308e58112c46291e6dcb`; the
+saved artifact's SHA-256 is
+`9ADB95820FEDB340DCF07B135C87D747B3CAE5EB63606A2DB2FB4577CB1F127F`. Re-running
+the example with `--verify <report.json>` regenerated the report and returned
+`REPLAY MATCH`, establishing byte-for-byte reproducibility in this local
+environment. The embedded digest and artifact hash measure different byte
+representations and should not be conflated.
+
+To reproduce from a clean checkout of the PR head, install the repository's
+development dependencies plus the exact reviewed local WorldKernel source, set
+`PYTHONPATH` to that checkout's `src`, and run:
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path .\src).Path
+$report = Join-Path $env:TEMP "m1-census-innovation-report.json"
+python -m examples.m1_census_innovation_partitions --output $report
+python -m examples.m1_census_innovation_partitions --verify $report
+```
+
+The model card and walkthrough document the protocol and tests. The evaluator
+is a bounded one-step partition mixture; results do not consistently beat the
+single-factor baseline. No promotion, causal identification, forecast
+eligibility, action authority or real-data capability is claimed. Exact GitHub
+queries for this head found no reviews, inline threads, workflow runs or
+combined statuses. PR #113 remains open, draft and stacked on #112. Descendant
+branches target feature branches, which the current `pull_request` workflows
+exclude with their `main` branch filter; missing checks are not passes and do
+not establish a billing cause.
+
+## PR #99 latest hosted and local checkpoint — exact head `1a27786` — 2026-11-28
+
+PR #99 head `1a27786ae9a23228b25060713c3eca04dc13a1dd` is based on main
+`843fc5f4ea8310947f2626f486561de56401f3e2`; GitHub evaluated merge ref
+`cb182fb00950bbb161d185473b5dc64a486e3e71`. The documentation-only update
+passed the complete local gate: 1,032 pytest tests, zero skips and successful
+pytest, Ruff, symbol catalog, atlas, evidence and capability checks. WorldKernel
+`0.0.1` was installed from reviewed source commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt:
+`results/local-quality-gate-1a27786ae9a23228b25060713c3eca04dc13a1dd-workspace.json`,
+SHA-256 `5AC898BA04D493EFA7FD9C399129E4EA15A27756DC7B93995E26901E850461F0`.
+The receipt records Actions as `not_checked_by_this_script`; pytest completed
+in 32.17 seconds with one existing Starlette/httpx deprecation warning.
+
+Five official PR workflows completed all executed jobs successfully on this
+exact head and merge ref: [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46190435665),
+[repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46190435722),
+[engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46190435740),
+[public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46190435724),
+and [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46190435654).
+`deploy` and `release-rehearsal` were conditionally skipped. Hosted pytest
+reported 1,029 passed and three optional WorldKernel skips because that package
+was absent on the hosted runner. No independent review or inline thread was
+found on #99. The observed workflows apply only to this exact head and do not
+establish a billing cause or explain historical pre-start failures.
+
+## PR #99 local documentation checkpoint — exact head `5f22d7e` — 2026-11-28
+
+Exact local head `5f22d7e44efc3d7091e060fe200bbc80ee9fcbdf` passed the
+complete temporary six-check gate: 1,032 pytest tests, zero skips, and
+successful pytest, Ruff, symbol catalog, atlas, evidence and capability checks.
+WorldKernel `0.0.1` was installed from reviewed source commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt:
+`results/local-quality-gate-5f22d7e44efc3d7091e060fe200bbc80ee9fcbdf-workspace.json`,
+SHA-256 `B1C2A6C22BE1F1CDF6530192AF434BAE3A94387A074B49CFBBE3A6666F4C30DE`.
+One existing Starlette/httpx deprecation warning appeared. This is local
+validation, not official CI.
+
+An initial restricted-sandbox invocation remained silent for over 100 seconds
+and was interrupted before producing a result or receipt. It is an interrupted
+environment attempt, not a failed test result. The unchanged command then
+passed in the authorized local environment with loopback available. No tests,
+timeouts, verifiers or protections changed. This documentation-only checkpoint
+does not transfer the hosted workflow results observed on `1a27786`.
+
+## PR #99 previous verified checkpoint — `5fa49d6` — 2026-11-28
 
 Exact head `5fa49d63c0dcf99b11192ded84feac0a9df35288` passed the complete
 temporary local gate: 1,032 pytest tests, zero skips, and successful pytest,
@@ -269,7 +361,8 @@ no workflow runs; current #110–#113 queries returned no runs or combined
 statuses. These branches target feature branches and are excluded by the
 repository's current main-target filter. PR bodies for #101–#113 report local
 gates, but these exact gates were not independently reproduced in this status
-update. Missing runs and body claims are not passes or reviews.
+update, except for the exact #113 gate and deterministic synthetic report
+replay recorded above. Missing runs and body claims are not passes or reviews.
 
 ### PR #99 local gate — initial exact head `62912e11`
 

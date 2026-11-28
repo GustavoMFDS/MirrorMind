@@ -1,6 +1,38 @@
 # Agent handoff — continuous engineering and documentation standard
 
-## Verified continuation snapshot — PR #99 head `5fa49d6` - 2026-11-28
+## Latest independent research-stack checkpoint — PR #113 — 2026-11-28
+
+PR #113 head `e9780bcec355c5bae08952c06bd13361eed6f20b` was independently
+validated in a detached worktree. The complete local gate passed 1,508 tests,
+zero skips and all six checks with WorldKernel `0.0.1` installed from reviewed
+commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`; receipt SHA-256 is
+`441D3D19F14DE4E787797AC0E03F32C193CECF2F93153080D99E0A03C57A19F8`.
+The fixed-seed synthetic report was separately regenerated and `--verify`
+returned `REPLAY MATCH`. Embedded protocol digest:
+`b6459e975d29fecd723ced4d45d1baa8d73df835be41308e58112c46291e6dcb`;
+artifact SHA-256:
+`9ADB95820FEDB340DCF07B135C87D747B3CAE5EB63606A2DB2FB4577CB1F127F`.
+The experiment remains conditional, synthetic and unpromoted. The exact GitHub
+query found no review, thread, workflow run or combined status. Keep #113 open
+and draft; do not merge before independent review and the separate topological
+owner decision. PR #113's live body holds reproduction commands and candidate
+scope. Other descendants still require their own exact-head evidence.
+
+PR #99's latest published head is `1a27786ae9a23228b25060713c3eca04dc13a1dd`
+against main `843fc5f4ea8310947f2626f486561de56401f3e2`; its exact local gate
+passed 1,032 tests, zero skips and six checks, and five hosted workflows passed
+all executed jobs with two conditional skips. Exact links and limits are in
+[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md); no independent review was found.
+
+Local docs checkpoint `5f22d7e44efc3d7091e060fe200bbc80ee9fcbdf` also passed
+1,032 tests, zero skips and all six checks; receipt SHA-256 is
+`B1C2A6C22BE1F1CDF6530192AF434BAE3A94387A074B49CFBBE3A6666F4C30DE`. The
+restricted-sandbox attempt was interrupted after 100 seconds without a result;
+the unchanged command passed with loopback in the authorized local environment.
+Hosted results above do not transfer to this SHA. Gate any later documentation
+head and use the live PR body for its exact receipt and hosted-check state.
+
+## Historical continuation snapshot — PR #99 head `5fa49d6` - 2026-11-28
 
 Remote `main` remains `843fc5f4ea8310947f2626f486561de56401f3e2`. PR #99 is
 open, non-draft and mergeable at exact head
@@ -18,14 +50,16 @@ package was absent on the runner. Exact run links and job outcomes are in
 [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). These results apply only to
 `5fa49d6` and do not identify billing state or historical pre-start causes.
 
-Current review and inline-thread queries returned none across PRs #93–#113.
-Keep #99 open for independent review. The #93–#98/#100–#113 synthetic chain
-awaits review and the separate topological integration decision; do not extend
-or merge it in this checkpoint. The owner’s zero-paid-spend limit and all
+At the current query, reviews and inline threads remain absent across PRs
+#93–#113. Keep #99 open for independent review. The #93–#98/#100–#113 synthetic
+chain awaits review and the separate topological integration decision; #113's
+exact local gate and replay are independently reproduced, while other
+descendants remain individually unverified here. Do not extend or merge it in
+this checkpoint. The owner’s zero-paid-spend limit and all
 branch protections remain in force. The section below records the earlier
-`c194821` snapshot. This is the last verified published head before the
-current documentation-only refresh; the live PR body remains authoritative
-after its newer head is pushed.
+`c194821` snapshot and other historical evidence. Use each exact SHA's record
+only for that revision; the latest PR #99 state is summarized above and in its
+live body.
 
 ## Historical continuation — PR #99 head `c194821` - 2026-11-28
 
