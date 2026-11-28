@@ -470,3 +470,9 @@ The [adaptive engine](../../src/mirrormind/domains/retail/census_modular_adaptiv
 shares the modular candidate scope and local evidence, mixing fixed
 reset hypotheses independently per child. Separate experimental
 entry point, no default replacement, API, storage or authority.
+
+### Offline synthetic world observatory
+The [World Observatory](../../examples/m1_census_world_observatory.py)
+is a fixed local example combining the modular engines and a separate
+supplied structural SCM into canonical JSON and static HTML. No
+new API, storage schema, external data or action authority.

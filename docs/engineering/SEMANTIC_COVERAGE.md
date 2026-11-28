@@ -419,3 +419,8 @@ The [adaptive engine](../../src/mirrormind/domains/retail/census_modular_adaptiv
 has bounded reset-mixture evidence checks in
 [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not calibrated
 change detection, empirical skill or automatic promotion.
+
+The [World Observatory](../../examples/m1_census_world_observatory.py)
+has bounded integrated fixed-fixture execution, canonical replay
+and tamper checks in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md),
+not a live simulation service, empirical validation or causal authority.

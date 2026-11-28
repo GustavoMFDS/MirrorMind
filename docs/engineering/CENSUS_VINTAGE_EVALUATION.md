@@ -1324,3 +1324,37 @@ Run `python -m pytest -q tests/unit/test_census_modular_adaptive.py`.
 See [change request](changes/M1C_04_CENSUS_MODULAR_ADAPTIVE.md).
 Independent review pending. No causal identification, automatic
 port admission, forecast eligibility or action authority.
+
+## Offline integrated synthetic world observatory
+The [World Observatory example](../../examples/m1_census_world_observatory.py)
+runs two fixed six-axis histories with three modules and declared
+candidate ports, including a synthetic regime shift. It combines
+exact horizon-two and sampled horizon-six prospective distributions,
+finite-look event precision, exact and paired intervention contrasts,
+fixed and experimental adaptive candidate inclusion, and a separate
+retrospective known three-axis SCM with exact response-type bounds.
+The retrospective factual data are not used by the prospective
+model. Horizons differ and are not accuracy comparisons.
+The HTML is static, local, responsive, without remote dependencies
+or executable script. Displayed decimals are rounded; accompanying
+canonical JSON preserves rational fractions and fixture history.
+The report digest and exact bounded replay are computation checks,
+not external authentication or a trusted attestation.
+
+Run `python examples/m1_census_world_observatory.py --output-dir <new-directory>`
+and open world_observatory.html alongside world_observatory.json.
+Replay with `python examples/m1_census_world_observatory.py --verify <json-path>`.
+The output directory must not exist; verification reads at most
+512 KiB plus one byte. The example has fixed scenarios and queries,
+not a general interactive world simulator or data-admission service.
+
+Proposed MM-CEN-052: `test_world_observatory_integrated_report`
+checks mass, event parity, structure evidence, retrospective bounds
+and digest. Proposed MM-CEN-053:
+`test_world_observatory_exact_replay_and_tampering` rejects
+self-consistently rehashed alterations and oversized payloads.
+HTML escaping and section navigation are also checked.
+Run `python -m pytest -q tests/unit/test_census_world_observatory.py`.
+See [change request](changes/M1C_04_CENSUS_WORLD_OBSERVATORY.md).
+No empirical validation, causal identification, calibration,
+forecast eligibility, deployment or authority. Independent review pending.

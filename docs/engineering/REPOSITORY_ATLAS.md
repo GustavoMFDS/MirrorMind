@@ -1322,3 +1322,10 @@ forecast claims or cross-repository changes.
 | [src/mirrormind/domains/retail/census_modular_adaptive.py](../../src/mirrormind/domains/retail/census_modular_adaptive.py) | Finite reset posterior mixture |
 | [tests/unit/test_census_modular_adaptive.py](../../tests/unit/test_census_modular_adaptive.py) | Independent evidence and scope tests |
 | [docs/engineering/changes/M1C_04_CENSUS_MODULAR_ADAPTIVE.md](changes/M1C_04_CENSUS_MODULAR_ADAPTIVE.md) | Scoped acceptance and impact map |
+
+### Offline synthetic world observatory
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_world_observatory.py](../../examples/m1_census_world_observatory.py) | Integrated fixed synthetic report and static HTML |
+| [tests/unit/test_census_world_observatory.py](../../tests/unit/test_census_world_observatory.py) | Report integration, replay, tamper and rendering tests |
+| [docs/engineering/changes/M1C_04_CENSUS_WORLD_OBSERVATORY.md](changes/M1C_04_CENSUS_WORLD_OBSERVATORY.md) | Scoped acceptance and impact map |

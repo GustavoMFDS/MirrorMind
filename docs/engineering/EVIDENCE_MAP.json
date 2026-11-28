@@ -637,6 +637,20 @@
     "limitation": "Bounded conditional synthetic local reset hypotheses; exact evidence comparison only, no calibrated change detection, empirical skill, causal identification or admission. Independent review pending."
   },
   {
+    "id": "MM-CEN-052",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_observatory.py",
+    "function": "test_world_observatory_integrated_report",
+    "limitation": "Fixed offline synthetic report across two histories and separate known SCM; no live data, general interactive simulation, empirical skill, causal identification or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-053",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_observatory.py",
+    "function": "test_world_observatory_exact_replay_and_tampering",
+    "limitation": "Bounded fixed canonical replay rejects self-consistent fixture tampering, not an external authentication, code provenance or trusted runtime attestation. Independent review pending."
+  },
+  {
     "id": "MM-CON-001",
     "guide": "docs/engineering/CONTRACT_WALKTHROUGH.md",
     "test": "tests/unit/test_contracts.py",

@@ -635,3 +635,9 @@ Use exactly 48 observed states and the existing bounded scope.
 Check normalization of each child's reset and parent-subset
 posteriors. A reset posterior is conditional on fixed candidate
 hypotheses, not a calibrated change detector.
+
+### Integrated world report
+Use a new output directory. Keep JSON beside HTML. Exact replay
+compares canonical bytes from fixed fixtures; it is not external
+authentication. Distinguish prospective and retrospective sections,
+and sampling error from structural/model uncertainty.

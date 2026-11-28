@@ -252,3 +252,8 @@ The experimental local reset mixture compares five fixed hypotheses
 per child. Synthetic exploratory results do not establish superiority
 to fixed windows, calibration, empirical change detection or authority.
 No default replacement or automatic promotion.
+
+The offline World Observatory joins fixed synthetic prospective
+queries and a separate supplied retrospective SCM in a static report.
+It is a research inspection tool, not an interactive live world
+model, empirical forecast service or decision authority.

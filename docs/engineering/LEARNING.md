@@ -1158,3 +1158,10 @@ Use the [adaptive engine](../../src/mirrormind/domains/retail/census_modular_ada
 to compare candidate inclusion with the fixed-history engine.
 Explain why prefix and suffix share a boundary but no transitions,
 and why a mixture need not outperform the best fixed window.
+
+### Exercise: integrated synthetic observatory
+Run the [World Observatory](../../examples/m1_census_world_observatory.py)
+and compare stable and shifted histories. Identify which outcomes are
+exact, sampled, experimental or conditional on a supplied SCM.
+Explain why candidate inclusion does not prove causality and why
+conditional sampling precision does not establish model adequacy.
