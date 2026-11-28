@@ -1,5 +1,22 @@
 # Blocker and decision register
 
+## B-08 latest observation — PR #99 head `520db4e` — 2026-11-28
+
+Before the current documentation refresh, PR #99 was open, non-draft and
+mergeable at exact head `520db4e57e6a1de4334a8aff5e6a1c299e1ddca5`, based on
+main `843fc5f4ea8310947f2626f486561de56401f3e2`. Its exact six-check local
+gate passed 1,032 tests, zero skips and the reviewed WorldKernel pin; receipt
+SHA-256 is
+`BA0A615DA903273CC3992834EE9BA1EC6BE95D925E6FCA5319028063D7677305`. Six
+official workflows executed on merge ref
+`afdf9cc1796fc21b5ef001a696d7dc9fccb71bd1`; 12 check-runs succeeded and two
+workflow-conditional jobs (`deploy`, `release-rehearsal`) skipped. No failure
+or pending run was observed. These results apply only to this candidate.
+They do not identify account allowance or explain prior pre-start failures.
+Use the live PR body for any later published SHA; do not attribute historical
+failures to billing without direct evidence or replace the hosted runner with
+a persistent self-hosted runner for untrusted pull-request code.
+
 ## B-08 observation — PR #99 head `5fa49d6` — 2026-11-28
 
 PR #99 is open, non-draft and mergeable at exact head

@@ -20,8 +20,15 @@ scope. Its parent #112 also passed an independent six-check gate with 1,497
 tests and zero skips; its fixed-seed report passed `--verify` with
 `REPLAY MATCH`. Exact receipt, report digest and reproduction steps are in
 [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md) and #112's live PR body. Both PRs
-remain draft and await independent review; other descendants still require
-their own exact-head evidence.
+remain draft and await independent review. Ancestor PR #111 was also
+independently gated at `d0aa96d12b4fea619592abc71f3eda0ffaaa8987`: 1,486 tests,
+zero skips and all six checks. Its matched-hypotheses and WO-08 reports both
+returned `REPLAY MATCH` with digests
+`81007efa825ec95cb1125ee7c19704ce74f7f42264a46013fec69db6ffbaed33` and
+`36c3b3aa21b0d67ac545aaadcc435b2bed2ffe8a3e767ee408382aa747f2dc6f`. PR #111
+has no independent review or official checks and remains draft. These exact
+results do not validate sibling or descendant heads; #110 and earlier
+descendants still need their own evidence.
 
 PR #99's previous published head was
 `1a27786ae9a23228b25060713c3eca04dc13a1dd` against main
@@ -60,10 +67,10 @@ package was absent on the runner. Exact run links and job outcomes are in
 
 At the current query, reviews and inline threads remain absent across PRs
 #93–#113. Keep #99 open for independent review. The #93–#98/#100–#113 synthetic
-chain awaits review and the separate topological integration decision; #113's
-exact local gate and replay are independently reproduced, while other
-descendants remain individually unverified here. Do not extend or merge it in
-this checkpoint. The owner’s zero-paid-spend limit and all
+chain awaits review and the separate topological integration decision; #111–#113
+have independently reproduced exact local gates and synthetic report replays,
+while #110 and earlier descendants remain individually unverified here. Do not
+extend or merge the chain. The owner’s zero-paid-spend limit and all
 branch protections remain in force. The section below records the earlier
 `c194821` snapshot and other historical evidence. Use each exact SHA's record
 only for that revision; the latest PR #99 state is summarized above and in its

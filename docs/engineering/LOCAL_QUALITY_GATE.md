@@ -1,5 +1,46 @@
 # Local quality gate and historical Actions fallback
 
+## PR #111 independent ancestor-stack gate — exact head `d0aa96d1` — 2026-11-28
+
+PR #111 head `d0aa96d12b4fea619592abc71f3eda0ffaaa8987` was checked in a
+detached worktree at `results/pr111-gate-20261128`. The complete temporary
+six-check gate passed 1,486 tests, zero skips, and successful pytest, Ruff,
+symbol catalog, atlas, evidence and capability checks. The receipt is
+`results/local-quality-gate-pr111-d0aa96d12b4fea619592abc71f3eda0ffaaa8987-workspace.json`,
+SHA-256 `F976A25E3DB4F55FBF2B8BC9BA33F4A55EA004CB5D5F015FE7A68C41DB9CC804`.
+WorldKernel `0.0.1` was installed from reviewed source commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. One existing Starlette/httpx
+deprecation warning appeared. This is local validation, not official CI.
+
+The matched-hypotheses example produced 64 synthetic origins and 384 score
+records. Its embedded report digest is
+`81007efa825ec95cb1125ee7c19704ce74f7f42264a46013fec69db6ffbaed33`; the JSON
+artifact SHA-256 is
+`83F0FE5F9B5DEB1FD686E73CE0756AB26C8CD98767124D09B578FC4CAEBCF82F`. The
+precommitted WO-08 protocol produced 128 synthetic origins and 1,024 scores;
+report digest `36c3b3aa21b0d67ac545aaadcc435b2bed2ffe8a3e767ee408382aa747f2dc6f`
+matches its documented execution record, and the JSON artifact SHA-256 is
+`37721D0E4A137FCD165C14013696DD84CEF99E76FCBBDCA0394522FC9488F99E`. Both
+independent `--verify` replays returned `REPLAY MATCH`. No external data bytes
+were read.
+
+Reproduce from a clean checkout of the exact PR head after installing the
+repository dependencies and reviewed local WorldKernel source:
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path .\src).Path
+python -m examples.m1_census_world_hypotheses --output-dir <new-hypotheses-dir>
+python -m examples.m1_census_world_hypotheses --verify <new-hypotheses-dir>\world_hypotheses.json
+python -m examples.m1_census_world_validation --output-dir <new-validation-dir>
+python -m examples.m1_census_world_validation --verify <new-validation-dir>\world_validation.json
+```
+
+Exact GitHub queries found no reviews, threads, workflow runs, check-runs or
+combined statuses for this head. The PR remains open and draft, stacked on
+#110. Its synthetic outcomes carry no promotion, causal, holdout, forecast or
+action authority. The parent-feature target is excluded by the current `main`
+workflow filter; missing checks are not passes or evidence of billing.
+
 ## PR #112 independent cumulative-stack gate — exact head `6814ce95` — 2026-11-28
 
 PR #112 head `6814ce95ad23bdaaf6f3924cb22be5670bb9fe60` was checked in a
@@ -399,15 +440,30 @@ hosts exposed to untrusted pull requests ([secure use](https://docs.github.com/e
 No self-hosted runner, workflow change or protection change is recommended or
 configured. Preserve the owner-approved local gate for stacked PRs.
 
+## PR #99 latest published documentation head before this refresh — `520db4e` — 2026-11-28
+
+PR #99 head `520db4e57e6a1de4334a8aff5e6a1c299e1ddca5` was open, non-draft
+and mergeable against main `843fc5f4ea8310947f2626f486561de56401f3e2`.
+Its documentation-only changes passed 1,032 tests, zero skips and all six
+local checks with the reviewed WorldKernel pin. Receipt:
+`results/local-quality-gate-520db4e57e6a1de4334a8aff5e6a1c299e1ddca5-workspace.json`,
+SHA-256 `BA0A615DA903273CC3992834EE9BA1EC6BE95D925E6FCA5319028063D7677305`.
+Six official workflows completed on merge ref
+`afdf9cc1796fc21b5ef001a696d7dc9fccb71bd1`: 12 check-runs succeeded and two
+conditional jobs (`deploy`, `release-rehearsal`) were skipped. These results
+apply only to this head and merge ref. No independent review or inline thread
+was found. The current documentation refresh must be gated separately, and the
+live PR body remains authoritative for any later published SHA.
+
 The previous timeline query for PRs #93–#109 and current queries for #110–#113
 found no comments or review submissions. Exact #100–#109 head queries returned
 no workflow runs; current #110–#113 queries returned no runs or combined
 statuses. These branches target feature branches and are excluded by the
 repository's current main-target filter. PR bodies for #101–#113 report local
 gates, but these exact gates were not independently reproduced in this status
-update, except for exact PR #112 and #113 gates and deterministic synthetic
-report replays recorded above. Missing runs and body claims are not passes or
-reviews.
+update for #101–#110. Exact PR #111–#113 gates and deterministic synthetic
+report replays are recorded above. Missing runs and body claims are not passes
+or reviews.
 
 ### PR #99 local gate — initial exact head `62912e11`
 

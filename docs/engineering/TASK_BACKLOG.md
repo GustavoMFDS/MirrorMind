@@ -3,16 +3,18 @@
 ## Latest verified PR checkpoint — 2026-11-28
 
 Immediately before this documentation refresh, PR #99 was open, non-draft and
-mergeable at exact published head `1a27786ae9a23228b25060713c3eca04dc13a1dd`
+mergeable at exact published head `520db4e57e6a1de4334a8aff5e6a1c299e1ddca5`
 against `main`
 `843fc5f4ea8310947f2626f486561de56401f3e2`. Its complete temporary local
 gate passed 1,032 tests, zero skips and all six checks with reviewed WorldKernel
-`0.0.1`; receipt and exact workflow evidence are in
-[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). Five hosted workflows completed
-all executed jobs successfully on that head's merge ref; `deploy` and
-`release-rehearsal` were conditional skips. Hosted pytest reported 1,029 passed
-and three optional WorldKernel skips because the dependency was absent there.
-No independent review or inline thread was found on #99.
+`0.0.1`; receipt SHA-256 is
+`BA0A615DA903273CC3992834EE9BA1EC6BE95D925E6FCA5319028063D7677305`. Six hosted
+workflows completed on merge ref `afdf9cc1796fc21b5ef001a696d7dc9fccb71bd1`:
+12 check-runs succeeded and two workflow-conditional jobs (`deploy`,
+`release-rehearsal`) were skipped. The hosted evidence applies only to this
+exact head and merge ref. No independent review or inline thread was found on
+#99. Its live body is authoritative for any later published head; this
+documentation refresh requires its own exact local gate.
 
 The local documentation candidate `5f22d7e44efc3d7091e060fe200bbc80ee9fcbdf`
 then passed the complete gate: 1,032 tests, zero skips and all six checks with
@@ -52,10 +54,22 @@ PR #112 remains open and draft, stacked on #111. Receipt, model scope and
 reproduction commands are recorded in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md)
 and its live PR body.
 
-This checkpoint supersedes older summary claims that #113's gate was not
-independently reproduced. PR #112 is now also independently validated.
-Other descendants remain subject to their own exact-head validation; evidence
-does not transfer along the stack.
+The ancestor PR #111 head
+`d0aa96d12b4fea619592abc71f3eda0ffaaa8987` was independently gated: 1,486
+tests, zero skips and all six local checks with the reviewed WorldKernel pin.
+Its fixed-seed matched-hypotheses and locked WO-08 reports both returned
+`REPLAY MATCH`, with digests
+`81007efa825ec95cb1125ee7c19704ce74f7f42264a46013fec69db6ffbaed33` and
+`36c3b3aa21b0d67ac545aaadcc435b2bed2ffe8a3e767ee408382aa747f2dc6f`.
+Exact GitHub queries found no reviews, threads, workflows, check-runs or
+combined statuses. Keep #111 open and draft pending independent review; the
+missing workflow runs are expected for the feature-branch target and do not
+show a billing cause. Detailed receipts and commands are in
+[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md) and the live PR body.
+
+This checkpoint supersedes older summary claims that #111–#113 gates were not
+independently reproduced. Other descendants, including #110, remain subject
+to exact-head validation; evidence does not transfer along the stack.
 
 ## Historical PR #99 checkpoint before `1a27786` — 2026-11-28
 
@@ -137,20 +151,20 @@ claimed for this SHA; the observed workflows above remain specific to
 | --- | --- | --- |
 | PRs #87–#92 | Integrated normally; #87 fixes nested provider-turn revalidation, and #89–#92 deliver retrieval/search improvements. | Do not replay commits; preserve branches needed by separate work. Do not transfer PR-head gate evidence to merge SHAs. |
 | PRs #60/#61 | Merged into main; GitHub reports merge commits `8c871adeef3b7f74e0c30cd20be49c86105dca78` and `eea114554615509d8a0286621b81c323c2779c7a`. | Treat as incorporated; do not replay their commits or refer to them as open. |
-| M1C-04 synthetic research stack (#93–#98, #100–#113) | Twenty open PRs form one ancestry chain. Current review and thread queries found no submissions on #93–#98 or #100–#113; #99 was checked separately and is also review-pending. Exact local tree gates were independently run earlier for #98/#100 (1,116/1,162 tests) and now #112/#113 (1,497/1,508 tests, zero skips, six checks plus deterministic synthetic report replays); other PR bodies #101–#111 report local gates not independently reproduced in this checkpoint. #93 and #99 target `main`; #93 has 12 official successes and two conditional skips, while #99's latest `1a27786` checks are documented below. Descendants target parent feature branches and are excluded by current `pull_request` filters; exact queries returned no workflow runs or combined statuses for #104–#113. | Stop extending the stack. Keep outputs synthetic; obtain independent review and the separate owner integration decision in topological order. Census acquisition and empirical evaluation remain blocked by B-01/B-02; the UCI source attempt is separately stopped by its group cap. Missing checks and PR-body gate claims are not independent validation. |
+| M1C-04 synthetic research stack (#93–#98, #100–#113) | Twenty open PRs form one ancestry chain. Current review and thread queries found no submissions on #93–#98 or #100–#113; #99 was checked separately and is also review-pending. Exact local tree gates were independently run earlier for #98/#100 (1,116/1,162 tests) and now #111–#113 (1,486/1,497/1,508 tests, zero skips, six checks plus deterministic synthetic report replays); PR #110 and bodies #101–#110 remain unverified in this checkpoint. #93 and #99 target `main`; #93 has 12 official successes and two conditional skips, while #99's latest pre-refresh `520db4e` checks are documented above. Descendants target parent feature branches and are excluded by current `pull_request` filters; exact queries returned no workflow runs or combined statuses for #104–#113. | Stop extending the stack. Keep outputs synthetic; obtain independent review and the separate owner integration decision in topological order. Census acquisition and empirical evaluation remain blocked by B-01/B-02; the UCI source attempt is separately stopped by its group cap. Missing checks and PR-body gate claims are not independent validation. |
 | M1 synthetic vertical slice | Integrated through PR #62; remains experimental. | Keep M1 empirical and production criteria open until source rights, availability evidence, temporal evaluation and service controls pass. |
 | UCI #352 pilot | MM-024 invoice classification is present; 11 dedicated synthetic regressions pass. A focused rerun collected 18 cases across four regression functions and passed. The earlier approved source attempt already excluded unverified prefixes before aggregation but stopped above 250,000 product-day groups, with no projection or metrics. | No retry, chunking, sampling or cap increase; preserve aggregate-only exclusions and delete private snapshot by `2026-12-26`. |
 | B-01/B-02 Census lane | Protocol and metadata only; no Census/FRED/ALFRED bytes acquired. The current inspection-only proposal is the October 2026 Advance MARTS report (CB26-181), dated November 17; the public historical index excludes the current release and lists through September. FRED/ALFRED remains NO-GO under posted development and retention terms. | Obtain owner approval for this exact single report PDF for quarantine/notice/provenance/schema inspection only. That approval must not be treated as permission to parse values or acquire other vintages; then obtain separate artifact rights and processing approval. Continue the fixed synthetic-only evaluation protocol. |
 | M2-03 | Integrated by PR #87 as local experimental scripted orchestration. | Preserve fixed tools, budgets, untrusted draft and no-action boundary; live provider remains gated by B-05. |
-| M2-05 | [PR #99](https://github.com/GustavoMFDS/MirrorMind/pull/99) remains open, non-draft and mergeable; exact latest head, local receipt, workflow results and review state are maintained in its live body. Immediately before this docs refresh, head `b3dc0da67468c0c628e49862106900c951ecb86a` passed 1,032 tests, zero skips and all six local checks; six hosted workflows returned 12 successes and two conditional skips on merge ref `117ddd95d1c80c4ed31e5313ab60b9eb25492681`. No independent review was found. CLI smoke remains scoped to prior code head `b8695a37ccb8ec68aebc75003f5d3c0ed3879e5b`. | Await independent review; preserve experimental/offline limits. Gate each later head. Do not merge without the separate integration decision. |
-| B-08 Actions | The owner reports included allowance exhaustion and zero paid spend. PR #99 head `b3dc0da` had six hosted workflows complete with 12 successes and two conditional skips; this confirms execution only for that exact candidate and does not identify account allowance or historical pre-start causes. #94–#98/#100–#113 target parent branches excluded by `pull_request.branches: [main]`. | Keep zero spend and protections. Continue the documented local gate for stacked branches. Do not register a self-hosted runner or change filters, checks, or verifiers. |
+| M2-05 | [PR #99](https://github.com/GustavoMFDS/MirrorMind/pull/99) remains open, non-draft and mergeable; its live body is the source for the exact current head, local receipt, workflow results and review state. Before this documentation refresh, head `520db4e57e6a1de4334a8aff5e6a1c299e1ddca5` passed 1,032 tests, zero skips and all six local checks; six hosted workflows returned 12 successes and two conditional skips on merge ref `afdf9cc1796fc21b5ef001a696d7dc9fccb71bd1`. No independent review was found. CLI smoke remains scoped to prior code head `b8695a37ccb8ec68aebc75003f5d3c0ed3879e5b`. | Await independent review; preserve experimental/offline limits. Gate each later head. Do not merge without the separate integration decision. |
+| B-08 Actions | The owner reports included allowance exhaustion and zero paid spend. PR #99 head `520db4e` had six hosted workflows complete with 12 successes and two conditional skips; this confirms execution only for that exact candidate and does not identify account allowance or historical pre-start causes. #94–#98/#100–#113 target parent branches excluded by `pull_request.branches: [main]`. | Keep zero spend and protections. Continue the documented local gate for stacked branches. Do not register a self-hosted runner or change filters, checks, or verifiers. |
 
 ### Newly observed research stack heads — 2026-11-28
 
 | PR | Reported head | Current evidence |
 | --- | --- | --- |
 | [#110](https://github.com/GustavoMFDS/MirrorMind/pull/110) | `ac474649976bdef1627389d084f9ace47b361fa1` | Open, stacked on #109; no comments/reviews or exact-head check-runs/statuses. PR body reports a local gate, not independently reproduced here. |
-| [#111](https://github.com/GustavoMFDS/MirrorMind/pull/111) | `d0aa96d12b4fea619592abc71f3eda0ffaaa8987` | Open, stacked on #110; no comments/reviews or exact-head check-runs/statuses. PR body reports a local gate, not independently reproduced here. |
+| [#111](https://github.com/GustavoMFDS/MirrorMind/pull/111) | `d0aa96d12b4fea619592abc71f3eda0ffaaa8987` | Open draft, stacked on #110; independently reproduced 1,486-test, zero-skip, six-check local gate and two byte-for-byte synthetic CLI replays. Exact GitHub query found no reviews, threads, workflow runs, check-runs or statuses. |
 | [#112](https://github.com/GustavoMFDS/MirrorMind/pull/112) | `6814ce95ad23bdaaf6f3924cb22be5670bb9fe60` | Open draft, stacked on #111; independently reproduced 1,497-test, zero-skip, six-check local gate and byte-for-byte synthetic CLI replay. Exact GitHub query found no reviews, threads, workflow runs, check-runs or statuses. |
 | [#113](https://github.com/GustavoMFDS/MirrorMind/pull/113) | `e9780bcec355c5bae08952c06bd13361eed6f20b` | Open draft, stacked on #112; independently reproduced 1,508-test, zero-skip, six-check local gate and byte-for-byte synthetic CLI replay. Exact GitHub query found no reviews, threads, workflow runs or combined statuses. |
 

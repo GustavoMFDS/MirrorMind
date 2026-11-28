@@ -38,6 +38,31 @@ query found no reviews, threads, workflows, check-runs or combined statuses;
 #112 remains draft and unmerged. See its live PR body and the local receipt in
 [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md).
 
+Ancestor PR #111 head `d0aa96d12b4fea619592abc71f3eda0ffaaa8987` was
+independently gated in a separate detached worktree after its descendants were
+reproduced: 1,486 tests, zero skips and all six checks with the same reviewed
+WorldKernel pin. The matched-hypotheses report verified with digest
+`81007efa825ec95cb1125ee7c19704ce74f7f42264a46013fec69db6ffbaed33`; the
+locked WO-08 report verified with digest
+`36c3b3aa21b0d67ac545aaadcc435b2bed2ffe8a3e767ee408382aa747f2dc6f`. Both
+canonical replays returned `REPLAY MATCH`. Exact GitHub queries found no
+reviews, threads, workflows, check-runs or combined statuses. PR #111 remains
+open and draft; its validation does not transfer to other stack heads. See
+[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md) and the live PR body for the
+receipt, artifact hashes and reproduction commands.
+
+## PR #99 latest published documentation head before this refresh — `520db4e`
+
+PR #99 was open, non-draft and mergeable at exact head
+`520db4e57e6a1de4334a8aff5e6a1c299e1ddca5`, against main
+`843fc5f4ea8310947f2626f486561de56401f3e2`. Its full local gate passed 1,032
+tests, zero skips and all six checks with the reviewed WorldKernel pin. Six
+official workflows completed on merge ref
+`afdf9cc1796fc21b5ef001a696d7dc9fccb71bd1` with 12 successes and two
+workflow-conditional skips; none failed or remained pending. No independent
+review or inline thread was found. These results apply only to this SHA and
+merge ref; the live PR body records any later published head.
+
 ## PR #99 prior hosted checkpoint — exact head `1a27786`
 
 PR #99 is open, non-draft and mergeable at exact head
@@ -204,9 +229,9 @@ twenty open PRs in ancestry order. #93 is ready for review; its descendants
 await review. #99 remains a separate M2-05 PR.
 The previous timeline query for #93–#109 and current queries for #110–#113
 found no comments or submissions. Earlier exact
-tree gates independently passed on #98 and #100; #112 and #113 have now
+tree gates independently passed on #98 and #100; #111–#113 have now
 independently passed their exact six-check local gates and synthetic replays as
-recorded above. PR bodies for #101–#111 report local gates not independently
+recorded above. PR bodies for #101–#110 report local gates not independently
 reproduced in this checkpoint. #93 has 12
 official successes and two conditional skips; the live PR body records #99's
 current exact head and hosted-check state. Descendants target parent feature
