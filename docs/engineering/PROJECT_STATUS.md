@@ -1,6 +1,156 @@
 # Project status — current baseline, 2026-11-28
 
-## Current review reconciliation - 2026-11-28
+## Current baseline after PR #92 - 2026-11-28
+
+Remote `main` is `843fc5f4ea8310947f2626f486561de56401f3e2`, the normal merge
+of PR #92. PRs #87–#92 are integrated; #87 delivers the
+bounded M2-03 orchestration correction at merge commit
+`45a84d2a4528755a88fccf8d766b5ef18518b9d8`. Earlier local and hosted results
+remain scoped to their recorded PR heads. The complete six-check local gate
+has now passed on exact integrated `main` SHA
+`843fc5f4ea8310947f2626f486561de56401f3e2`: 1,027 tests, zero skips, Ruff,
+catalog, atlas, evidence and capabilities. WorldKernel `0.0.1` came from
+reviewed source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt:
+`results/local-quality-gate-main-843fc5f4ea8310947f2626f486561de56401f3e2-workspace.json`.
+One existing Starlette/httpx deprecation warning appeared. This is local
+validation, not official Actions.
+
+The current local candidate is
+`codex/m2-05-usable-decision-workflow-20261128`, based on `843fc5f` through
+ancestry-preserving merges. Its M2-05 change request is
+[M2_05_LOCAL_DECISION_REPORT](changes/M2_05_LOCAL_DECISION_REPORT.md).
+Implementation reuses M1F-02 and M2-03: default offline HTML keeps the exact
+M1 payload; explicit `--agent-preview` adds matching bounded inputs, fixed
+tool receipts and an untrusted digest-linked draft. An incomplete-history
+request renders abstention and sanitized `tool_failed`. No API route, live
+provider, persistence, data source or authorization is added. Capability
+labels remain experimental. Feature commit
+`2d592bd50b15c3b0d463c94e58a70be78553e8a6` passed the complete local gate:
+1,032 tests, zero skips and all six checks, with the exact WorldKernel pin.
+The receipt is
+`results/local-quality-gate-2d592bd50b15c3b0d463c94e58a70be78553e8a6-workspace.json`.
+That SHA had one existing Starlette/httpx deprecation warning. A sandboxed
+attempt timed out in `test_health` because the Windows Proactor loopback
+socketpair blocked inside the restricted sandbox; the unchanged isolated test
+and full gate passed with loopback available. This is local environment
+evidence, not official Actions. Any later documentation commit needs its own
+exact-head gate before publication; the final PR body carries the published
+SHA and receipt.
+PR #99 is open against `main`, mergeable and ready for independent review.
+Previous exact head `94f0850d17a01e76fb1b97ec96cfcdf35c2c05fc` passed the
+complete local gate: 1,032 tests, zero skips and all six checks. Its official
+exact-head query returned 12 successes and two conditional skips. The live
+PR body is authoritative for the current head, receipt and checks.
+Immediately before the status refresh commit, its code head was
+`b8695a37ccb8ec68aebc75003f5d3c0ed3879e5b`; that exact SHA passed 1,032 tests,
+zero skips, all six local checks and the documented CLI smoke. The status
+commits `4fa243b654c96e928ea480bd9ee25b4d5157eddc` and
+`34141eba0d4ea6b76b06fdce57a89afddd6743de` and recorded PR #99 head
+`82962e06e7d76f901092721a32742f59b261cef7` also passed 1,032 tests, zero skips
+and all six local checks. The #829 receipt is historical:
+`results/local-quality-gate-82962e06e7d76f901092721a32742f59b261cef7-workspace.json`.
+The later exact #99 head `94f0850d17a01e76fb1b97ec96cfcdf35c2c05fc` passed
+1,032 tests, zero skips and all six checks. Its query returned 14 check-runs:
+12 successes and two workflow-conditional skips (`deploy` and
+`release-rehearsal`), with no failures or pending checks. These results apply
+only to their named SHAs. Later status-only commits `53f12b0` and `1d653ac`
+also passed the exact local gate: 1,032 tests, zero skips, and all six checks.
+The exact GitHub query for `1d653ac` returned zero workflow runs and combined
+statuses at that time; no official CI pass is claimed for that head. The
+PR #99 was at head `7ceda9c5811b8f220f955501478d0539a9be1e56` when that
+workflow query ran, based on
+`main` at `843fc5f4ea8310947f2626f486561de56401f3e2`. A later query returned
+five pull-request workflows on hosted runners, testing merge ref
+`271bcd4d832f48cd5a371a3ef4a0c9bf26a4c2f5`: Python API CI, repository
+quality, engineering documentation catalog, public portfolio site, and
+research maintenance. All executed jobs succeeded; deploy and release
+rehearsal were skipped by workflow conditions. The Python API log reports
+1,029 passed, three optional WorldKernel tests skipped because the package
+was absent from that hosted job, and one existing Starlette warning. The
+exact-head local gate receipt separately records six passing checks with the
+reviewed WorldKernel installed. The combined-status endpoint returned no
+legacy status records; it does not negate the workflow records. No inference
+about billing or historical pre-start failures follows. See [B-08](BLOCKERS.md)
+and [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md) for exact evidence. The
+subsequent documentation-only local commit `47ac2d6759208998315e1a7554895741e0a898fe`
+also passed the full gate: 1,032 tests, zero skips and all six checks with
+the reviewed WorldKernel pin. Receipt:
+`results/local-quality-gate-47ac2d6759208998315e1a7554895741e0a898fe-workspace.json`.
+
+B-08 assessment: this repository is public. Historical checks for prior exact
+PR #99 head `4e07b33` executed on GitHub-hosted runners; GitHub documents
+standard hosted runners as free for public repositories. The later exact head
+`1d653ac` had no workflow runs or combined statuses at query time, while
+the queried `7ceda9c` head has the five hosted workflows recorded above. Neither
+observation explains historical pre-start failures or discloses account
+allowance. Self-hosted runners are not
+a safe replacement for public pull-request code: GitHub warns that untrusted
+workflow code can persistently compromise a host. No runner, workflow, check,
+protection or spending setting changed; see [B-08](BLOCKERS.md).
+
+The open synthetic research stack now contains #93–#98 and #100–#113:
+twenty open PRs in ancestry order. #93 is ready for review; its descendants
+await review. #99 remains a separate M2-05 PR.
+The previous timeline query for #93–#109 and current queries for #110–#113
+found no comments or submissions. Earlier exact
+tree gates independently passed on #98 and #100; PR bodies for #101–#113 report
+local gates not independently reproduced in this checkpoint. #93 has 12
+official successes and two conditional skips; the live PR body records #99's
+current exact head and hosted-check state. Descendants target parent feature
+branches, while repository `pull_request` workflows filter target branch
+`main`; exact #104–#109 queries returned no workflow runs and current #110–#113
+queries returned no runs or combined statuses. This routing explains absent
+runs, not historical pre-start failures or account allowance.
+
+The chain extends fictional probability, temporal, modular and counterfactual
+experiments. It adds no source acquisition, real-data evaluation or M1
+production capability. Stop extending it; preserve drafts and ancestry until
+independent review and a separate topological owner decision. Do not treat
+local PR-body claims or absent checks as review or validation.
+
+The full local gate passed on the exact remote #98 tree
+`dda5ebd9ca82cd0b2bbc2b6eec4e330afa3710e1` (1,116 tests, zero skips, six
+checks) and the integrated #100 tree
+`6df9d110c05fb8238d1d0270abcd835c46396b0c` (1,162 tests, zero skips, six
+checks). Both runs used scratch commits with matching tree IDs, not the
+published commit IDs; local-only receipts are
+`results/local-quality-gate-pr98-tree-dda5ebd9ca82cd0b2bbc2b6eec4e330afa3710e1.json`
+and
+`results/local-quality-gate-pr100-tree-6df9d110c05fb8238d1d0270abcd835c46396b0c.json`.
+These are local tree-equivalent results, not official CI or independent
+review. Keep the stack synthetic and
+do not integrate without the separate review/decision. B-01/B-02 still block
+real-source bytes and empirical claims. PRs #60 and #61 are already merged;
+do not replay their commits.
+
+The user-approved UCI #352 local reader profile remains tightly scoped. The
+MM-024 classification is implemented and its synthetic regression set passed
+11 tests: six-digit IDs process normally, exact uppercase `C` plus six digits
+means cancellation, other single ASCII-letter prefixes are excluded under one
+aggregate class, and other forms fail closed. The earlier attempt already
+excluded those rows before aggregation and exceeded the 250,000 product-day
+group ceiling; no complete projection or metrics exist. A focused rerun of
+four synthetic regression functions collected 18 cases and passed; no private
+source was reread. Do not retry, chunk,
+sample or expand the cap. Delete the private snapshot by `2026-12-26`.
+B-01/B-02 still gate Census/ALFRED source bytes and empirical temporal claims;
+B-04 remains a separate WorldKernel production-isolation gate.
+
+Metadata review on 2026-11-28 refreshed the B-01/B-02 artifact candidate to
+the October 2026 Advance MARTS report (CB26-181), released November 17. The
+official sales page exposes the report and tables, while the historical
+archive explicitly omits the most-current data and currently lists through
+September. This is a proposal for one quarantined notice/provenance/schema
+inspection only; it is not source approval. No Census/FRED/ALFRED bytes or
+credentials were acquired. Keep the direct Census artifact behind owner
+approval and a separate rights/processing decision, and keep FRED/ALFRED
+excluded under current service/API terms. See the
+[Census vintage protocol](CENSUS_ALFRED_VINTAGE_PROTOCOL.md).
+
+Historical continuation text below records the pre-#87-merge baseline and
+must not be read as current PR or branch status.
+
+## Historical pre-#87 review reconciliation - 2026-11-28
 
 Remote `main` is `00e6cf11ac05a94055242573fd3cfc18086bad10`, merged through
 PR #88 as a direct child

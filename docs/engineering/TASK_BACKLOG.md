@@ -1,6 +1,68 @@
 # Task backlog — prioritized execution register
 
-## Current checkpoint - 2026-11-28
+## Current checkpoint after PR #92 - 2026-11-28
+
+Remote `main` is `843fc5f4ea8310947f2626f486561de56401f3e2`, merge commit for
+PR #92. PRs #87–#92 are integrated; PR #87's corrected
+M2-03 implementation is available to downstream work. Earlier gate evidence
+remains scoped to its exact recorded SHA. A complete local gate has now passed
+on integrated `main` SHA `843fc5f4ea8310947f2626f486561de56401f3e2`: 1,027
+tests, zero skips and all six checks with WorldKernel at the reviewed pin.
+Receipt: `results/local-quality-gate-main-843fc5f4ea8310947f2626f486561de56401f3e2-workspace.json`.
+The current local candidate
+`codex/m2-05-usable-decision-workflow-20261128` advances M2-05 with an
+abstention-safe offline report and opt-in scripted orchestration preview.
+The documentation-inclusive candidate is [PR #99](https://github.com/GustavoMFDS/MirrorMind/pull/99).
+Immediately before its latest status refresh, code head
+`b8695a37ccb8ec68aebc75003f5d3c0ed3879e5b` passed 1,032 tests, zero skips,
+all six local checks and the success/abstention CLI smoke. Status commits
+`4fa243b654c96e928ea480bd9ee25b4d5157eddc` and
+`34141eba0d4ea6b76b06fdce57a89afddd6743de` and recorded PR #99 head
+`82962e06e7d76f901092721a32742f59b261cef7` each passed 1,032 tests, zero skips
+and all six local checks. The #829 receipt is historical:
+`results/local-quality-gate-82962e06e7d76f901092721a32742f59b261cef7-workspace.json`;
+its exact official query returned 12 successes and two conditional skips. A
+later exact PR #99 head `94f0850d17a01e76fb1b97ec96cfcdf35c2c05fc` passed
+1,032 tests, zero skips and all six checks; GitHub returned 12 successes and
+two conditional skips among 14 check-runs. Later status-only commits `53f12b0`
+and `1d653ac` also passed the exact local gate with 1,032 tests, zero skips
+and all six checks. The `1d653ac` exact-head query returned zero workflow runs
+or combined statuses at that time. PR #99 was at head
+`7ceda9c5811b8f220f955501478d0539a9be1e56` has five observed pull-request
+workflow runs on hosted runners, testing merge ref
+`271bcd4d832f48cd5a371a3ef4a0c9bf26a4c2f5`: all executed jobs succeeded,
+with `deploy` and `release-rehearsal` conditionally skipped. Its Python API
+log reports 1,029 passed and three optional WorldKernel tests skipped because
+that dependency was absent in the hosted job. The exact-head local receipt
+records all six checks passed with the reviewed WorldKernel installed. The
+legacy combined-status query returned no records. These results remain
+SHA-specific; gate each later commit. The subsequent documentation-only local
+commit `47ac2d6759208998315e1a7554895741e0a898fe` also passed 1,032 tests,
+zero skips and all six checks with the reviewed WorldKernel pin. Receipt:
+`results/local-quality-gate-47ac2d6759208998315e1a7554895741e0a898fe-workspace.json`.
+
+| Work | Current state | Next acceptance gate |
+| --- | --- | --- |
+| PRs #87–#92 | Integrated normally; #87 fixes nested provider-turn revalidation, and #89–#92 deliver retrieval/search improvements. | Do not replay commits; preserve branches needed by separate work. Do not transfer PR-head gate evidence to merge SHAs. |
+| PRs #60/#61 | Merged into main; GitHub reports merge commits `8c871adeef3b7f74e0c30cd20be49c86105dca78` and `eea114554615509d8a0286621b81c323c2779c7a`. | Treat as incorporated; do not replay their commits or refer to them as open. |
+| M1C-04 synthetic research stack (#93–#98, #100–#113) | Twenty open PRs form one ancestry chain: #93 is ready; the other descendants await independent review. The previous timeline query for #93–#109 and current queries for #110–#113 found no comments or review submissions. Exact local tree gates were independently run earlier for #98/#100 (1,116/1,162 tests); PR bodies for #101–#113 report local gates not independently reproduced in this checkpoint. #93 and #99 target `main`; #93 has 12 official successes and two conditional skips, while #99's current exact head and checks are documented below. Descendants target parent feature branches and are excluded by current `pull_request` filters; exact #104–#109 queries returned no workflow runs, and current #110–#113 queries returned no runs or combined statuses. | Stop extending the stack. Keep outputs synthetic; obtain independent review and the separate owner integration decision in topological order. Census acquisition and empirical evaluation remain blocked by B-01/B-02; the UCI source attempt is separately stopped by its group cap. Missing checks and PR-body gate claims are not independent validation. |
+| M1 synthetic vertical slice | Integrated through PR #62; remains experimental. | Keep M1 empirical and production criteria open until source rights, availability evidence, temporal evaluation and service controls pass. |
+| UCI #352 pilot | MM-024 invoice classification is present; 11 dedicated synthetic regressions pass. A focused rerun collected 18 cases across four regression functions and passed. The earlier approved source attempt already excluded unverified prefixes before aggregation but stopped above 250,000 product-day groups, with no projection or metrics. | No retry, chunking, sampling or cap increase; preserve aggregate-only exclusions and delete private snapshot by `2026-12-26`. |
+| B-01/B-02 Census lane | Protocol and metadata only; no Census/FRED/ALFRED bytes acquired. The current inspection-only proposal is the October 2026 Advance MARTS report (CB26-181), dated November 17; the public historical index excludes the current release and lists through September. FRED/ALFRED remains NO-GO under posted development and retention terms. | Obtain owner approval for this exact single report PDF for quarantine/notice/provenance/schema inspection only. That approval must not be treated as permission to parse values or acquire other vintages; then obtain separate artifact rights and processing approval. Continue the fixed synthetic-only evaluation protocol. |
+| M2-03 | Integrated by PR #87 as local experimental scripted orchestration. | Preserve fixed tools, budgets, untrusted draft and no-action boundary; live provider remains gated by B-05. |
+| M2-05 | [PR #99](https://github.com/GustavoMFDS/MirrorMind/pull/99) is open, mergeable and ready for independent review against `main`. The queried feature head `7ceda9c5811b8f220f955501478d0539a9be1e56` passed the local gate: 1,032 tests, zero skips, and all six checks with the reviewed WorldKernel pin. Its five observed pull-request workflows tested merge ref `271bcd4d832f48cd5a371a3ef4a0c9bf26a4c2f5`; all executed jobs succeeded, two conditional jobs skipped, and the Python API job reports 1,029 passed/3 optional WorldKernel skips. The subsequent status-only documentation commit `47ac2d6759208998315e1a7554895741e0a898fe` also passed the full local gate (1,032 tests, zero skips, six checks); receipt is listed above. CLI smoke remains scoped to prior code head `b8695a37ccb8ec68aebc75003f5d3c0ed3879e5b`. | Await independent review; preserve the experimental/offline capability limits. Gate any later head. Do not merge without the separate integration decision. |
+| B-08 Actions | Owner reports included allowance exhaustion and no paid spend is authorized. The queried #99 head `7ceda9c` has five observed hosted pull-request workflow runs on merge ref `271bcd4`: executed jobs succeeded, with two conditional skips; Python tests had three optional WorldKernel skips. The subsequent status-only local commit `47ac2d6` passed all six checks with the pinned dependency. Previous #99 head `1d653ac` had no runs at query time. These observations do not explain historical pre-start failures or account allowance. #94–#98/#100–#113 target parent branches excluded by `pull_request.branches: [main]`. | Keep zero spend and protections. Continue the documented local gate for stacked branches. Do not register a self-hosted runner or change filters, checks, or verifiers. |
+
+### Newly observed research stack heads — 2026-11-28
+
+| PR | Reported head | Current evidence |
+| --- | --- | --- |
+| [#110](https://github.com/GustavoMFDS/MirrorMind/pull/110) | `ac474649976bdef1627389d084f9ace47b361fa1` | Open, stacked on #109; no comments/reviews or exact-head check-runs/statuses. PR body reports a local gate, not independently reproduced here. |
+| [#111](https://github.com/GustavoMFDS/MirrorMind/pull/111) | `d0aa96d12b4fea619592abc71f3eda0ffaaa8987` | Open, stacked on #110; no comments/reviews or exact-head check-runs/statuses. PR body reports a local gate, not independently reproduced here. |
+| [#112](https://github.com/GustavoMFDS/MirrorMind/pull/112) | `6814ce95ad23bdaaf6f3924cb22be5670bb9fe60` | Open, stacked on #111; no comments/reviews or exact-head check-runs/statuses. PR body reports a local gate, not independently reproduced here. |
+| [#113](https://github.com/GustavoMFDS/MirrorMind/pull/113) | `e9780bcec355c5bae08952c06bd13361eed6f20b` | Open, stacked on #112; no comments/reviews or exact-head check-runs/statuses. PR body reports a local gate, not independently reproduced here. |
+
+## Historical pre-#87 checkpoint - 2026-11-28
 
 Remote `main` is `00e6cf11ac05a94055242573fd3cfc18086bad10`, merged through
 PR #88 as a child of `d41e661`; its exact SHA has 11 successful official check-runs.
@@ -95,7 +157,7 @@ preserve ancestry and must not be replayed. See [PROJECT_STATUS](PROJECT_STATUS.
 [MASTER_EXECUTION_PLAN](MASTER_EXECUTION_PLAN.md),
 [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) and [BLOCKERS](BLOCKERS.md).
 
-## Current follow-up queue
+## Historical follow-up queue before PR #87 integration
 
 | Work | Current state | Next acceptance gate |
 | --- | --- | --- |
@@ -285,9 +347,9 @@ coverage/selection diagnostic modules merely because they are local.
 | --- | --- | --- | --- | --- |
 | M2-01 | P1 | integrated (experimental) | M1F-01 | PR #60 capability merged through PR #66: strict typed query/result contracts and bounded in-memory fictional retrieval, filters caller-declared scope before ranking, binds exact excerpts to digests and labels all retrieved text untrusted. No route, identity or real-source permission. |
 | M2-02 | P1 | integrated (experimental) | M2-01 | PR #82 merged at `c31ecd6`: bounded synthetic evaluation with citation support, abstention, lineage and scope regressions; no real-corpus quality claim. |
-| M2-03 | P1 | review correction; re-review pending | M1F-02, M2-01 | PR #87 implements typed local orchestration over fixed fictional retrieval and decision tools. Commit `48e7efe` serializes the exact provider `AgentTurn` into plain data and strictly reconstructs nested contracts before use; regressions reproduce empty summaries, status/citation mismatch, malformed tool calls and missing payloads. That exact commit passed 1,019 tests, zero skips and six local checks. Current published SHA and official checks are in the live PR. No live provider, route, persistence or action authority. |
+| M2-03 | P1 | integrated (experimental) | M1F-02, M2-01 | PR #87 merged normally at `45a84d2`. Typed local orchestration uses fixed fictional retrieval and decision tools. Nested provider turns are rebuilt from plain data and strictly revalidated before use; regression coverage is in `tests/unit/test_bounded_tool_orchestration.py`. No live provider, route, persistence or action authority. |
 | M2-04 | P1 | planned | M2-02, M2-03 | Real provider evaluation only with B-05 approval; trace tool calls, model/call budgets, evidence refs, limitations and human confirmation; no unsupported numeric claims. |
-| M2-05 | P1 | planned | M1F-02, M2-03 | Usable local/API/UI decision workflow with status, reproducible reports, uncertainty and review; demonstrate normal and failure paths. |
+| M2-05 | P1 | in progress | M1F-02, M2-03 | Optional offline report composes the existing M1 output and scripted M2-03 report with identical bounded inputs, digest linkage, receipts, mandatory review and abstention rendering. API remains unchanged. Complete docs/gates on exact head; then independent review. |
 | M2-06 | P1 | planned | M1F-03, M2-04, M2-05 | Reviewed applied-AI acceptance with approved data, grounded comparison and explicit human approval. |
 
 Security and budget controls cannot be postponed until after an
