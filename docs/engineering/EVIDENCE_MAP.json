@@ -728,6 +728,20 @@
     "limitation": "Exact bounded predictive partition posterior against direct finite likelihood calculation, not physical shock identification, dynamics, calibrated probabilities or authority. Independent review pending."
   },
   {
+    "id": "MM-CEN-065",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_innovation_intensity.py",
+    "function": "test_intensity_oracle",
+    "limitation": "Exact bounded conditional predictive likelihood and marginals; not physical latent identification, empirical calibration or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-066",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_innovation_intensity.py",
+    "function": "test_intensity_fixed_reference",
+    "limitation": "Fixed-mode parity and bounded history construction only; no general provenance of externally supplied predictions, causal or multi-step semantics. Independent review pending."
+  },
+  {
     "id": "MM-CON-001",
     "guide": "docs/engineering/CONTRACT_WALKTHROUGH.md",
     "test": "tests/unit/test_contracts.py",

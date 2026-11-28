@@ -238,6 +238,19 @@ Static imports (including inside functions): `__future__`, `collections.abc`, `c
 | `CensusExperimentJournal.read` | method | `def read(self, experiment_id: str) -> dict[str, object]` | Read unverified metadata; use verify_stored for explicit local replay. | [L210](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L210) |
 | `read_census_journal_snapshot` | function | `def read_census_journal_snapshot(path: Path) -> tuple[dict[str, object], ...]` | Read existing caller-owned metadata in one bounded read-only transaction. | [L237](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L237) |
 
+## `mirrormind.domains.retail.census_innovation_intensity`
+
+Source: [`src/mirrormind/domains/retail/census_innovation_intensity.py`](../../../src/mirrormind/domains/retail/census_innovation_intensity.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_innovation_partitions`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_port_learning`, `mirrormind.domains.retail.census_shared_innovations`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `IntensityPosterior` | class | `class IntensityPosterior` | — | [L30](../../../src/mirrormind/domains/retail/census_innovation_intensity.py#L30) |
+| `_prior` | function | `def _prior(d: int, fixed: bool) -> tuple[tuple[Hypothesis, F], ...]` | — | [L45](../../../src/mirrormind/domains/retail/census_innovation_intensity.py#L45) |
+| `fit_predictions` | function | `def fit_predictions(predictions: tuple[Positive, ...], actual: History, positive: Positive, *, fixed: bool=False) -> IntensityPosterior` | Conditional diagnostic on supplied predictions; caller owns temporal provenance. | [L54](../../../src/mirrormind/domains/retail/census_innovation_intensity.py#L54) |
+| `learn_partition_intensity` | function | `def learn_partition_intensity(history: History, modules: Modules, ports: Ports) -> IntensityPosterior` | — | [L127](../../../src/mirrormind/domains/retail/census_innovation_intensity.py#L127) |
+
 ## `mirrormind.domains.retail.census_innovation_partitions`
 
 Source: [`src/mirrormind/domains/retail/census_innovation_partitions.py`](../../../src/mirrormind/domains/retail/census_innovation_partitions.py)

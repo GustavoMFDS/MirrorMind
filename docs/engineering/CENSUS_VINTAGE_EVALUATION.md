@@ -1574,3 +1574,36 @@ complete bounded enumeration and prior. Proposed MM-CEN-064:
 posterior and joint law to a direct likelihood calculation.
 Run `python -m pytest -q tests/unit/test_census_innovation_partitions.py`.
 Independent review pending.
+
+## Exploratory joint partition and intensity posterior
+The [intensity engine](../../src/mirrormind/domains/retail/census_innovation_intensity.py)
+extends the bounded partition family with a common mixing intensity
+per non-singleton partition, chosen from 1/4, 1/2, 3/4 and 1.
+The singleton partition has intensity zero and is not duplicated.
+The partition prior is retained and split uniformly across its
+conditional intensities. There are 809 hypotheses at six axes.
+Exactly 24 prequential updates use preceding 24-state windows,
+and issuance uses the last 24 observed states. All probabilities
+are rational. The diagnostic fit accepts supplied marginal predictions
+with caller-owned temporal provenance; the history-based entry point
+constructs its own predictions without future observations.
+The fixed diagnostic mode reproduces the preceding partition law.
+No inferred overlapping groups, per-block intensities, physical
+latent identification, dynamic SCM or multi-step interventions.
+
+The [diagnostic example](../../examples/m1_census_innovation_intensity.py)
+uses a [locked protocol](changes/M1C_04_CENSUS_INNOVATION_INTENSITY.md)
+and compares four learned-marginal laws against a privileged
+generator oracle. Two further diagnostic laws use known generator
+marginals throughout their updates and issuance. These are not
+deployable predictors. All laws within each marginal family
+preserve the same local Brier loss. Twenty matched origins,
+140 joint/local score pairs; no external holdout or promotion.
+Run `python -m examples.m1_census_innovation_intensity --output <new-file>`
+and replay with `--verify <file>`.
+Proposed MM-CEN-065: `test_intensity_oracle` checks exact
+finite mixture likelihood, posterior and marginals. Proposed
+MM-CEN-066: `test_intensity_fixed_reference` checks exact parity
+with the previous partition engine and history-based issuance.
+Run `python -m pytest -q tests/unit/test_census_innovation_intensity.py`.
+Independent review pending.

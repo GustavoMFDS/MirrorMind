@@ -1205,3 +1205,9 @@ Compare the [partition engine](../../src/mirrormind/domains/retail/census_innova
 with the single-factor mixture. Explain why posterior pair
 co-membership need not identify a physical cause and why the
 number of partitions grows rapidly.
+
+### Exercise: separate dependence and marginal errors
+Compare the [intensity diagnostic](../../examples/m1_census_innovation_intensity.py)
+under learned and known marginals. Explain why a better joint
+score with privileged marginals does not by itself establish
+a better deployable model or physical latent identification.

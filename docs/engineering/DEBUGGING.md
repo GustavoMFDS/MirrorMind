@@ -676,3 +676,9 @@ Use two to six binary axes and 48 observations. Check partition
 coverage, prior normalization, full support and marginal
 invariance. The posterior is conditional on fixed contamination
 and a restricted hypothesis family.
+
+### Partition-intensity diagnostic
+Check the 24 historical predictive updates, exact prior normalization,
+singleton uniqueness, marginal invariance and fixed-mode parity.
+Supplied diagnostic predictions require caller-owned provenance.
+Known generator marginals are privileged, not learned forecasts.

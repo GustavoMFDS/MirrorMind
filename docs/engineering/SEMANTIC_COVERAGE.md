@@ -454,3 +454,8 @@ The [partition engine](../../src/mirrormind/domains/retail/census_innovation_par
 has bounded enumeration, exact marginal and posterior checks in
 [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not general
 overlapping latent structure, empirical or causal identification.
+
+The [intensity engine](../../src/mirrormind/domains/retail/census_innovation_intensity.py)
+has finite posterior, marginal invariance and fixed reference
+checks in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not
+empirical calibration, overlapping factors, dynamics or causal authority.

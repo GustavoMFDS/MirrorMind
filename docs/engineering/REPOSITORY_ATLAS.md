@@ -1379,3 +1379,10 @@ forecast claims or cross-repository changes.
 | [examples/m1_census_innovation_partitions.py](../../examples/m1_census_innovation_partitions.py) | Fixed exploratory comparison and replay |
 
 - [docs/engineering/changes/M1C_04_CENSUS_INNOVATION_INTENSITY.md](changes/M1C_04_CENSUS_INNOVATION_INTENSITY.md) - exploratory intensity protocol.
+
+### Joint innovation partition and intensity
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_innovation_intensity.py](../../src/mirrormind/domains/retail/census_innovation_intensity.py) | Exact bounded joint partition-intensity posterior |
+| [tests/unit/test_census_innovation_intensity.py](../../tests/unit/test_census_innovation_intensity.py) | Finite likelihood and fixed-reference parity |
+| [examples/m1_census_innovation_intensity.py](../../examples/m1_census_innovation_intensity.py) | Matched learned and privileged marginal diagnostic |

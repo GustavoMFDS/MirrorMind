@@ -288,3 +288,8 @@ conditional one-step law. Fixed contamination and bounded
 partition family do not identify physical latent causes or
 support overlapping or time-varying factors. No empirical
 calibration, multi-step intervention semantics or promotion.
+
+Joint partition-intensity learning is an experimental one-step
+conditional law. Known-marginal diagnostics use privileged
+generator information. No empirical validation, overlapping
+factor inference, dynamic SCM, promotion or causal authority.

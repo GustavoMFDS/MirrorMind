@@ -510,3 +510,9 @@ The [partition engine](../../src/mirrormind/domains/retail/census_innovation_par
 adds a separate one-step joint predictive law with exact
 marginal invariance, canonical partitions and pair evidence.
 No dynamic SCM, causal or operational authority.
+
+### Joint predictive partition and intensity research
+The [intensity engine](../../src/mirrormind/domains/retail/census_innovation_intensity.py)
+extends the disjoint partition posterior with one common mixing
+intensity. Separate bounded one-step predictive law; no core API,
+dynamic SCM or operational authority.
