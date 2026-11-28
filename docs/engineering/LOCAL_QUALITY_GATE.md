@@ -35,9 +35,10 @@ SHAs. Every later commit requires a fresh gate; the live PR body carries the
 current SHA and receipt. Do not transfer local results between `main` and PR
 heads or present them as CI. The owner-reported allowance exhaustion and zero
 paid spend remain constraints. Historical PR #99 head `4e07b33` did execute on
-GitHub-hosted runners, while the later exact head `1d653ac` returned no
-workflow runs or combined statuses. Neither query establishes account
-allowance or historical pre-start failure causes. GitHub documents standard
+GitHub-hosted runners; later exact head `1d653ac` had no runs when queried.
+Current head `7ceda9c` has five observed pull-request workflows, documented
+below. Neither absence nor execution establishes account allowance or
+historical pre-start failure causes. GitHub documents standard
 hosted runners as free for public repositories
 ([billing](https://docs.github.com/en/actions/concepts/billing-and-usage),
 [runner selection](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job?apiVersion=2022-11-28)).
@@ -121,6 +122,30 @@ GitHub returned zero workflow runs and zero combined statuses for exact head
 `1d653ac`; do not carry the previous `4e07b33` check-runs forward. These were
 documentation-only commits, and the local gate is not official CI. The live
 PR body records later head-specific evidence.
+
+### PR #99 current hosted workflow observation — head `7ceda9c` — 2026-11-28
+
+The exact PR head `7ceda9c5811b8f220f955501478d0539a9be1e56` has five
+observed pull-request workflow runs: [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46179601424),
+[repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46179601282),
+[engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46179601245),
+[public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46179601318),
+and [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46179601273).
+The Python and quality workflows completed their test, compatibility, typing,
+package and smoke jobs successfully. The site `deploy` and research
+`release-rehearsal` jobs were skipped by their conditions. Workflow logs show
+checkout of PR merge ref `271bcd4d832f48cd5a371a3ef4a0c9bf26a4c2f5`, created
+from base `843fc5f4ea8310947f2626f486561de56401f3e2` and the current PR head.
+The hosted pytest summary is **1,029 passed, 3 skipped** because the optional
+WorldKernel package was not installed on that runner, plus one existing
+Starlette deprecation warning. This differs from the exact-head local gate,
+which passed 1,032 tests with zero skips and the reviewed WorldKernel pin;
+its receipt is `results/local-quality-gate-7ceda9c5811b8f220f955501478d0539a9be1e56-workspace.json`
+(SHA-256 `79990EE5F908DD694288D6DFE6F4D0833FB148D34AD79720C5203E2F436025E4`).
+The legacy combined-status endpoint returned no records; the Actions workflow
+records are separate evidence. These results apply only to this PR candidate
+and its then-current merge ref. They do not explain the earlier pre-start
+failures or reveal account allowance. No runner or workflow change was made.
 
 ### PR #99 earlier exact head `82962e0` and runner assessment — 2026-11-28
 

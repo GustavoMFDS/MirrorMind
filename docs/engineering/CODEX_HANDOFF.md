@@ -33,9 +33,15 @@
   zero skips and all six checks; 14 official check-runs returned 12 successes
   and two conditional skips. Later status-only commits `53f12b0` and `1d653ac`
   each passed the complete local gate (1,032 tests, zero skips, six checks).
-  The exact `1d653ac` GitHub query returned no workflow runs or combined
-  statuses, so no official result is claimed for it. The live PR body carries
-  any later published head, receipt and hosted-check state.
+  The exact `1d653ac` query returned no workflow runs or combined statuses at
+  that time. Current head `7ceda9c5811b8f220f955501478d0539a9be1e56` has five
+  observed hosted pull-request workflows on merge ref
+  `271bcd4d832f48cd5a371a3ef4a0c9bf26a4c2f5`; all executed jobs succeeded,
+  with two conditional skips. Its hosted pytest log reports 1,029 passed and
+  three optional WorldKernel tests skipped because the package was not
+  installed there. The exact-head local gate passed with the reviewed
+  WorldKernel pin. Run links and limits are in [B-08](BLOCKERS.md) and
+  [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). Do not infer a billing cause.
   A manual CLI smoke on code head `b8695a3` parsed both the completed experimental
   report and history-unavailable abstention, with no action authority. Results
   apply only to named SHAs. The live PR body is authoritative for current head
@@ -90,10 +96,9 @@
   [Census vintage protocol](CENSUS_ALFRED_VINTAGE_PROTOCOL.md).
 - Owner reports GitHub Actions included allowance exhausted; zero paid spend
   remains. Historical exact PR #99 head (`4e07b33`) ran 14 check-runs on the
-  public repository: 12 succeeded and two were conditionally skipped. The
-  later exact `1d653ac` query returned no workflow runs or combined statuses.
-  GitHub documents standard hosted runners as free for public repos; neither
-  observation explains historical pre-start failures or establishes account
+  public repository: 12 succeeded and two were conditionally skipped. Current
+  head evidence is recorded above; neither historical nor current workflow
+  observations explain historical pre-start failures or establish account
   state. Public PR code is untrusted, so GitHub's security guidance
   makes a persistent self-hosted runner an unsafe substitute. Keep the local
   gate for stacked PRs. Do not spend, change filters/protections, register a

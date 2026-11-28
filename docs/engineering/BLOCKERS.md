@@ -1,6 +1,6 @@
 # Blocker and decision register
 
-## Current B-07/B-08 reconciliation after PR #92 - 2026-11-28
+## Current B-07/B-08 reconciliation; PR #99 candidate - 2026-11-28
 
 Current `main` is `843fc5f4ea8310947f2626f486561de56401f3e2`; PRs #87–#92 are
 merged. The complete local gate on this exact integrated SHA passed 1,027
@@ -35,6 +35,26 @@ or successful validation. This does not explain historical pre-start failures
 or establish current account allowance. Preserve the local gate for the
 stacked PRs; do not alter workflow filters, spend, runners, checks or
 protections without a separate decision.
+
+The current PR #99 head `7ceda9c5811b8f220f955501478d0539a9be1e56` now has
+five observed pull-request workflow runs: [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46179601424),
+[repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46179601282),
+[engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46179601245),
+[public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46179601318),
+and [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46179601273).
+Their workflows checked PR merge ref `271bcd4d832f48cd5a371a3ef4a0c9bf26a4c2f5`
+(base `843fc5f` plus the current head). All executed jobs completed
+successfully; `deploy` and `release-rehearsal` were conditionally skipped.
+The Python API job log reports 1,029 passed, three optional WorldKernel tests
+skipped because that package was not installed in the hosted job, and one
+existing Starlette deprecation warning. Separately, the exact-head local gate
+receipt records all six checks passed; the reviewed WorldKernel was installed
+for that local run. The legacy combined-status endpoint returned no status
+records, which does not negate the Actions workflow records. These newer
+runs establish execution for this PR candidate only. They do not explain
+historical pre-start failures or identify account allowance. No paid capacity,
+runner, workflow, verifier or protection change is authorized or needed for
+this observation.
 
 Use the temporary complete local gate in
 [LOCAL_QUALITY_GATE.md](LOCAL_QUALITY_GATE.md). No check, verifier, branch
@@ -196,7 +216,7 @@ that has not actually been granted.
 | B-05 | Live LLM/provider use and spend | Explicit credentials, permitted provider/data transfer, price/budget approval, evaluation and safe tool access; keep secrets out of Git | Project owner | Local M2-03 scripted provider, fixed synthetic retrieval/decision tools, strict contracts, refusal and prompt-injection regressions; no live provider or provider-data transfer |
 | B-06 | Production environment and release | Approved hosting, identities/tenancy, security and privacy review, budget, operational targets, measured load/failure/backup/restore evidence and license/release decision | Project owner / deployment operator | Local integration, reproducibility, auth/isolation, job/monitoring/recovery tests |
 | B-07 | The historical timeout on `8f906b8` remains unexplained. On integrated candidate `e3e55d4635a2ee0dd355de995ff704cca4afe0e3`, the sandboxed gate timed out in `pytest` at its 900-second limit (receipt `results/local-quality-gate-e3e55d4635a2ee0dd355de995ff704cca4afe0e3.json`). A diagnostic faulthandler trace on `tests/integration/test_api.py::test_health` stopped in Starlette TestClient -> AnyIO -> Windows asyncio Proactor self-pipe initialization at `socket.accept`; an isolated `socketpair()` probe also failed to return within five seconds in the sandbox. Without source or test changes, that exact test passed outside the sandbox (one existing Starlette deprecation warning), and the complete exact-head gate passed 989 tests, zero skips and all six checks (receipt `results/local-quality-gate-e3e55d4635a2ee0dd355de995ff704cca4afe0e3-workspace.json`). This reproduces a sandbox loopback-socket restriction for this run; it does not explain the earlier `8f906b8` incident or establish an application defect. | If the symptom recurs, capture the exact SHA, interpreter/dependency paths and a bounded faulthandler/thread dump. Run the unchanged gate with local loopback access only after confirming tests do not use external services; do not raise its 900-second check timeout or skip the health test. | Codex execution sandbox / project maintainer | Preserve both receipts, use the documented six-check gate, and distinguish this environment-specific timeout from a code failure; do not weaken checks or infer the old timeout's cause. |
-| B-08 | The owner reports included allowance exhaustion. Historical exact PR #93 (`76f0402`) and PR #99 head (`4e07b33`) each had 12 successful runs and two conditional skips on hosted runners. Later PR #99 head `1d653ac` had zero workflow runs or combined statuses; the absence does not establish its cause. Current `pull_request` workflows filter target branch `main`; #94–#98/#100–#113 target parent branches and are excluded by those filters. Exact #104–#109 head queries returned no workflow runs; #110–#113 queries returned no runs or combined statuses. This explains descendant absences, not historical pre-start failures or account allowance. No paid spend or limit increase is authorized. | Preserve exact-SHA evidence; if a failure recurs, collect run annotations/state before assigning a cause. | GitHub account owner / repository administrator | Use authorized temporary local full gate for stacked branches. No runner, protection, workflow or verifier changes; do not spend, register a runner or infer billing cause. |
+| B-08 | The owner reports included allowance exhaustion; no paid spend or limit increase is authorized. Current PR #99 head `7ceda9c` has five observed pull-request workflow runs on hosted runners, checking merge ref `271bcd4`; all executed jobs succeeded, with two conditional skips (`deploy`, `release-rehearsal`). Its Python suite reports 1,029 passed and three optional WorldKernel tests skipped because the package was not installed on that runner. The exact-head local gate separately passed all six checks with the reviewed WorldKernel installed. The legacy combined-status endpoint returned no records. Prior #99 head `1d653ac` had no workflow runs at query time; absence does not establish cause. PRs #94–#98/#100–#113 target parent branches excluded by `pull_request.branches: [main]`; this explains those absences, not historical pre-start failures or account allowance. | Preserve SHA-scoped Actions and local-gate evidence; if a failure recurs, collect run annotations and steps before assigning a cause. | GitHub account owner / repository administrator | Keep zero spend and protections. Use the authorized local gate for stacked PRs. Do not register a self-hosted runner, change workflows or weaken/skip verifiers. |
 
 ## PR #65 parser-review reconciliation - 2026-11-27
 

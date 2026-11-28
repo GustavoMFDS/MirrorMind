@@ -56,13 +56,27 @@ The later exact #99 head `94f0850d17a01e76fb1b97ec96cfcdf35c2c05fc` passed
 only to their named SHAs. Later status-only commits `53f12b0` and `1d653ac`
 also passed the exact local gate: 1,032 tests, zero skips, and all six checks.
 The exact GitHub query for `1d653ac` returned zero workflow runs and combined
-statuses; no official CI pass is claimed. The live PR body is authoritative
-for any later head, receipt and hosted-check state.
+statuses at that time; no official CI pass is claimed for that head. The
+current PR #99 head is `7ceda9c5811b8f220f955501478d0539a9be1e56`, based on
+`main` at `843fc5f4ea8310947f2626f486561de56401f3e2`. A later query returned
+five pull-request workflows on hosted runners, testing merge ref
+`271bcd4d832f48cd5a371a3ef4a0c9bf26a4c2f5`: Python API CI, repository
+quality, engineering documentation catalog, public portfolio site, and
+research maintenance. All executed jobs succeeded; deploy and release
+rehearsal were skipped by workflow conditions. The Python API log reports
+1,029 passed, three optional WorldKernel tests skipped because the package
+was absent from that hosted job, and one existing Starlette warning. The
+exact-head local gate receipt separately records six passing checks with the
+reviewed WorldKernel installed. The combined-status endpoint returned no
+legacy status records; it does not negate the workflow records. No inference
+about billing or historical pre-start failures follows. See [B-08](BLOCKERS.md)
+and [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md) for exact evidence.
 
 B-08 assessment: this repository is public. Historical checks for prior exact
 PR #99 head `4e07b33` executed on GitHub-hosted runners; GitHub documents
 standard hosted runners as free for public repositories. The later exact head
-`1d653ac` had no workflow runs or combined statuses at query time. Neither
+`1d653ac` had no workflow runs or combined statuses at query time, while
+current head `7ceda9c` has the five hosted workflows recorded above. Neither
 observation explains historical pre-start failures or discloses account
 allowance. Self-hosted runners are not
 a safe replacement for public pull-request code: GitHub warns that untrusted
