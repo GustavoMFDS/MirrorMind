@@ -1404,3 +1404,5 @@ forecast claims or cross-repository changes.
 | [src/mirrormind/domains/retail/census_joint_family.py](../../src/mirrormind/domains/retail/census_joint_family.py) | Exact bounded joint family-partition posterior and comparison laws |
 | [tests/unit/test_census_joint_family.py](../../tests/unit/test_census_joint_family.py) | Finite enumeration and fixed partition reference |
 | [examples/m1_census_joint_family.py](../../examples/m1_census_joint_family.py) | Locked matched family weighting diagnostic and replay |
+
+- [docs/engineering/changes/M1C_04_CENSUS_FROZEN_DYNAMICS.md](changes/M1C_04_CENSUS_FROZEN_DYNAMICS.md) - frozen predictive dynamics protocol.
