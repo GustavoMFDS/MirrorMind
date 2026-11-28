@@ -1292,3 +1292,35 @@ Earlier synthetic experiments found recovery degraded after regime
 shifts and no universally best prior. No automatic model promotion,
 calibrated graph discovery, causal identification or action authority.
 Independent review pending.
+
+## Experimental modular reset mixture
+The [adaptive engine](../../src/mirrormind/domains/retail/census_modular_adaptive.py)
+requires exactly 48 observed binary states and the existing bounded
+modular scope. For each child independently, it mixes no reset
+and reset before the last 4, 8, 12 or 16 observed transitions,
+with respective fixed priors 1/2, 1/8, 1/8, 1/8, 1/8.
+The prefix and suffix share one boundary state and partition the
+47 transitions without overlap. Independent local graph and
+parameter priors are renewed at a reset. Exact conditional evidence
+weights the hypotheses, and the current segment determines the
+one-step prediction and parent-subset posterior. Both existing
+parent-set size priors are supported. No future reset hazard,
+adaptive threshold or external-parent penalty is implemented here.
+Reset mass is not a calibrated change probability.
+
+The exploratory synthetic study over 2,400 model scores found
+that the mixture improved on fixed-48 after regime shifts but
+did not beat the best fixed window in any aggregate scenario.
+The study was reproduced locally; it is not an independent
+holdout or a promotion decision. This separate entry point
+does not replace the default predictor. The generalized scoped
+engine is not empirically validated on larger systems.
+
+Proposed MM-CEN-051: `test_adaptive_sequential_oracle` independently
+checks sequential evidence, reset and parent posteriors, candidate
+port mass and one-step probabilities under both priors. Additional
+tests check replay, twelve-axis scope and invalid history.
+Run `python -m pytest -q tests/unit/test_census_modular_adaptive.py`.
+See [change request](changes/M1C_04_CENSUS_MODULAR_ADAPTIVE.md).
+Independent review pending. No causal identification, automatic
+port admission, forecast eligibility or action authority.

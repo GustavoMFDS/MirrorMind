@@ -247,3 +247,8 @@ prospective forecast claim or operational authority.
 Candidate port learning reports conditional posterior inclusion
 under supplied scopes and local priors, not discovered causal
 structure or authenticated graph admission. No empirical validation.
+
+The experimental local reset mixture compares five fixed hypotheses
+per child. Synthetic exploratory results do not establish superiority
+to fixed windows, calibration, empirical change detection or authority.
+No default replacement or automatic promotion.

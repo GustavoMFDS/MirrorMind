@@ -1152,3 +1152,9 @@ Use [port learning](../../src/mirrormind/domains/retail/census_port_learning.py)
 to compare inclusion probabilities with and without an external-parent
 penalty. Explain why a restricted candidate scope cannot disprove
 an unlisted edge and why a high posterior is not causal evidence.
+
+### Exercise: finite reset mixture
+Use the [adaptive engine](../../src/mirrormind/domains/retail/census_modular_adaptive.py)
+to compare candidate inclusion with the fixed-history engine.
+Explain why prefix and suffix share a boundary but no transitions,
+and why a mixture need not outperform the best fixed window.

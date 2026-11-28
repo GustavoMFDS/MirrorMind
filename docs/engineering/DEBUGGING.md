@@ -629,3 +629,9 @@ a directional claim. Exact bounds apply only to the stated class.
 Check declared directed ports, complete partition, observed history
 and exact rational external penalty. Unlisted ports are not evaluated.
 MAP subsets and posterior inclusion mass do not establish causality.
+
+### Adaptive modular evidence
+Use exactly 48 observed states and the existing bounded scope.
+Check normalization of each child's reset and parent-subset
+posteriors. A reset posterior is conditional on fixed candidate
+hypotheses, not a calibrated change detector.

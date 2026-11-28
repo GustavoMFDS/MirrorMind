@@ -414,3 +414,8 @@ The [port learning engine](../../src/mirrormind/domains/retail/census_port_learn
 has bounded sequential likelihood and conditional candidate inclusion
 tests in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not
 empirical graph calibration, causal discovery or admission.
+
+The [adaptive engine](../../src/mirrormind/domains/retail/census_modular_adaptive.py)
+has bounded reset-mixture evidence checks in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not calibrated
+change detection, empirical skill or automatic promotion.

@@ -630,6 +630,13 @@
     "limitation": "Bounded synthetic supplied candidate scopes and independent local priors; exact posterior inclusion only, no empirical graph calibration, causal identification or admission authority. Independent review pending."
   },
   {
+    "id": "MM-CEN-051",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_modular_adaptive.py",
+    "function": "test_adaptive_sequential_oracle",
+    "limitation": "Bounded conditional synthetic local reset hypotheses; exact evidence comparison only, no calibrated change detection, empirical skill, causal identification or admission. Independent review pending."
+  },
+  {
     "id": "MM-CON-001",
     "guide": "docs/engineering/CONTRACT_WALKTHROUGH.md",
     "test": "tests/unit/test_contracts.py",

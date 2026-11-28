@@ -284,6 +284,18 @@ Static imports (including inside functions): `__future__`, `collections`, `fract
 | `_law` | function | `def _law(positive: tuple[Fraction, ...]) -> PMF` | — | [L147](../../../src/mirrormind/domains/retail/census_modular.py#L147) |
 | `predict_modular` | function | `def predict_modular(history: History, modules: Modules, ports: Ports, axes: State, horizon: int, *, balanced: bool=False) -> tuple[PMF, State]` | Return exact cumulative subset PMF and enumerated first-step axes. | [L160](../../../src/mirrormind/domains/retail/census_modular.py#L160) |
 
+## `mirrormind.domains.retail.census_modular_adaptive`
+
+Source: [`src/mirrormind/domains/retail/census_modular_adaptive.py`](../../../src/mirrormind/domains/retail/census_modular_adaptive.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `fractions`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_port_learning`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `AdaptivePortPosterior` | class | `class AdaptivePortPosterior` | — | [L25](../../../src/mirrormind/domains/retail/census_modular_adaptive.py#L25) |
+| `_evidence` | function | `def _evidence(row: LocalRow) -> F` | — | [L40](../../../src/mirrormind/domains/retail/census_modular_adaptive.py#L40) |
+| `learn_adaptive_ports` | function | `def learn_adaptive_ports(history: History, modules: Modules, ports: Ports, *, balanced: bool=False) -> AdaptivePortPosterior` | Mix five per-child reset hypotheses over 47 observed transitions. | [L44](../../../src/mirrormind/domains/retail/census_modular_adaptive.py#L44) |
+
 ## `mirrormind.domains.retail.census_modular_interventions`
 
 Source: [`src/mirrormind/domains/retail/census_modular_interventions.py`](../../../src/mirrormind/domains/retail/census_modular_interventions.py)

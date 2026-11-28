@@ -1315,3 +1315,10 @@ forecast claims or cross-repository changes.
 | [src/mirrormind/domains/retail/census_port_learning.py](../../src/mirrormind/domains/retail/census_port_learning.py) | Exact conditional candidate port inclusion |
 | [tests/unit/test_census_port_learning.py](../../tests/unit/test_census_port_learning.py) | Sequential likelihood and scope tests |
 | [docs/engineering/changes/M1C_04_CENSUS_PORT_LEARNING.md](changes/M1C_04_CENSUS_PORT_LEARNING.md) | Scoped acceptance and impact map |
+
+### Experimental adaptive modular research
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_modular_adaptive.py](../../src/mirrormind/domains/retail/census_modular_adaptive.py) | Finite reset posterior mixture |
+| [tests/unit/test_census_modular_adaptive.py](../../tests/unit/test_census_modular_adaptive.py) | Independent evidence and scope tests |
+| [docs/engineering/changes/M1C_04_CENSUS_MODULAR_ADAPTIVE.md](changes/M1C_04_CENSUS_MODULAR_ADAPTIVE.md) | Scoped acceptance and impact map |

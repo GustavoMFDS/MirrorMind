@@ -464,3 +464,9 @@ storage, learned causal mechanism or operational authority.
 The [port learning engine](../../src/mirrormind/domains/retail/census_port_learning.py)
 shares the exact modular scope and local priors to estimate
 candidate dependency inclusion probabilities. No admission or API.
+
+### Experimental modular reset mixture
+The [adaptive engine](../../src/mirrormind/domains/retail/census_modular_adaptive.py)
+shares the modular candidate scope and local evidence, mixing fixed
+reset hypotheses independently per child. Separate experimental
+entry point, no default replacement, API, storage or authority.
