@@ -22,8 +22,9 @@ the reviewed WorldKernel pin. Receipt:
 An initial restricted-sandbox attempt exceeded 100 seconds without producing
 a result or receipt; the unchanged gate then passed with loopback in the
 authorized local environment. This is local evidence only. Hosted workflows
-above apply to `1a27786`, not to `5f22d7e` or later commits. Re-gate the final
-documentation-inclusive head and record its exact result in the live PR body.
+above apply only to `1a27786`. The final documentation-inclusive descendant
+was gated separately; its exact published head, local receipt and current
+GitHub query belong in the live PR body. Any later commit needs a fresh gate.
 
 PR #113's cumulative synthetic head
 `e9780bcec355c5bae08952c06bd13361eed6f20b` was independently gated in a

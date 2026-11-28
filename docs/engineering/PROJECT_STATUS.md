@@ -50,8 +50,9 @@ Its receipt SHA-256 is
 restricted-sandbox attempt was interrupted after remaining silent for over
 100 seconds; the unchanged command passed in the authorized local environment
 with loopback available. No official check result transfers from `1a27786`.
-The documentation-only descendant is gated separately before publication;
-the live PR body records the exact published head and validation.
+The final documentation-only descendant was gated separately before
+publication. The live PR body records its exact published head, local receipt
+and current GitHub query; hosted evidence above applies only to `1a27786`.
 
 ## Historical PR #99 candidate snapshot — exact head `5fa49d6`
 

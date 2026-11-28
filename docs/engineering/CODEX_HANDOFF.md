@@ -18,11 +18,14 @@ and draft; do not merge before independent review and the separate topological
 owner decision. PR #113's live body holds reproduction commands and candidate
 scope. Other descendants still require their own exact-head evidence.
 
-PR #99's latest published head is `1a27786ae9a23228b25060713c3eca04dc13a1dd`
-against main `843fc5f4ea8310947f2626f486561de56401f3e2`; its exact local gate
-passed 1,032 tests, zero skips and six checks, and five hosted workflows passed
-all executed jobs with two conditional skips. Exact links and limits are in
-[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md); no independent review was found.
+PR #99's previous published head was
+`1a27786ae9a23228b25060713c3eca04dc13a1dd` against main
+`843fc5f4ea8310947f2626f486561de56401f3e2`; its exact local gate passed 1,032
+tests, zero skips and six checks, and five hosted workflows passed all executed
+jobs with two conditional skips. Those hosted results apply only to `1a27786`.
+The final documentation-only descendant passed its separate local gate; the
+live PR body records its exact published head, receipt and current GitHub
+query. No independent review was found.
 
 Local docs checkpoint `5f22d7e44efc3d7091e060fe200bbc80ee9fcbdf` also passed
 1,032 tests, zero skips and all six checks; receipt SHA-256 is

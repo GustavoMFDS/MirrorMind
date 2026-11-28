@@ -47,7 +47,7 @@ branches target feature branches, which the current `pull_request` workflows
 exclude with their `main` branch filter; missing checks are not passes and do
 not establish a billing cause.
 
-## PR #99 latest hosted and local checkpoint — exact head `1a27786` — 2026-11-28
+## PR #99 previous hosted checkpoint — exact head `1a27786` — 2026-11-28
 
 PR #99 head `1a27786ae9a23228b25060713c3eca04dc13a1dd` is based on main
 `843fc5f4ea8310947f2626f486561de56401f3e2`; GitHub evaluated merge ref
@@ -72,6 +72,11 @@ reported 1,029 passed and three optional WorldKernel skips because that package
 was absent on the hosted runner. No independent review or inline thread was
 found on #99. The observed workflows apply only to this exact head and do not
 establish a billing cause or explain historical pre-start failures.
+
+The final documentation-only descendant of this checkpoint was separately
+gated before publication. Its live PR body records the exact SHA, receipt,
+review state and current hosted-workflow/status query. Do not transfer the
+workflow results above to that descendant.
 
 ## PR #99 local documentation checkpoint — exact head `5f22d7e` — 2026-11-28
 
