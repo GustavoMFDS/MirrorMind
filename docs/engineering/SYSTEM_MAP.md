@@ -522,3 +522,9 @@ The [structured marginal engine](../../src/mirrormind/domains/retail/census_stru
 is an exploratory exact one-step mixture of context-table and
 compact response families. No default model, API, dynamic SCM
 or authority changes.
+
+### Joint predictive family and partition
+The [joint family engine](../../src/mirrormind/domains/retail/census_joint_family.py)
+combines two existing marginal predictors with fixed partition
+laws using exact conditional prequential evidence. Separate
+one-step exploratory API, no dynamic SCM or authority changes.

@@ -688,3 +688,10 @@ Check exact flexible-reference parity and independent sequential
 family evidence. Keep privileged marginal reference separate
 from a correlated joint oracle. Improved partition posterior
 mass need not imply lower predictive Brier loss.
+
+### Joint family diagnostic
+Verify fixed within-family parity, equal prior, 24 past-only
+predictive updates, normalization of both family weight rules
+and full-support joint laws. Distinguish independent marginal
+evidence from full partition likelihood. Supplied predictions
+require caller-owned temporal provenance.

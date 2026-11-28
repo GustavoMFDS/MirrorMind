@@ -299,3 +299,9 @@ one-step response-family comparison. It was not consistently
 superior to the flexible reference. Better synthetic partition
 mass did not imply improved joint score. No general mechanism
 identification, empirical calibration, default replacement or authority.
+
+The joint family-partition mixture is a bounded conditional
+one-step predictive comparison. Exact posterior evidence within
+its fixed candidate family does not identify a latent physical
+mechanism. No default replacement, empirical skill, dynamic SCM,
+intervention semantics or causal authority.

@@ -1397,3 +1397,10 @@ forecast claims or cross-repository changes.
 | [examples/m1_census_structured_marginals.py](../../examples/m1_census_structured_marginals.py) | Locked exploratory and integrated diagnostic |
 
 - [docs/engineering/changes/M1C_04_CENSUS_JOINT_FAMILY.md](changes/M1C_04_CENSUS_JOINT_FAMILY.md) - joint predictive family protocol.
+
+### Joint predictive family research
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_joint_family.py](../../src/mirrormind/domains/retail/census_joint_family.py) | Exact bounded joint family-partition posterior and comparison laws |
+| [tests/unit/test_census_joint_family.py](../../tests/unit/test_census_joint_family.py) | Finite enumeration and fixed partition reference |
+| [examples/m1_census_joint_family.py](../../examples/m1_census_joint_family.py) | Locked matched family weighting diagnostic and replay |

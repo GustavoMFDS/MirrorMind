@@ -1217,3 +1217,10 @@ Compare the [structured marginal diagnostic](../../examples/m1_census_structured
 across signed-product and asymmetric context generators. Explain
 why compact inductive bias and family posterior probability
 do not establish general predictive or causal superiority.
+
+### Exercise: joint predictive evidence
+Compare the [joint family diagnostic](../../examples/m1_census_joint_family.py)
+under equal, marginal-evidence and joint-evidence weights.
+Explain why exact conditional Bayes updating does not establish
+empirical calibration, physical mechanism identification or
+guaranteed improvement in finite realized samples.

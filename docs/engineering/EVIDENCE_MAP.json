@@ -756,6 +756,20 @@
     "limitation": "Fixed bounded flexible-family prediction parity only; no general model superiority, dynamic SCM or causal claim. Independent review pending."
   },
   {
+    "id": "MM-CEN-069",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_joint_family.py",
+    "function": "test_joint_family_direct_oracle",
+    "limitation": "Exact finite predictive family-partition likelihood and mixture only; no physical mechanism identification, empirical calibration, dynamics or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-070",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_joint_family.py",
+    "function": "test_joint_family_fixed_parity",
+    "limitation": "Bounded fixed within-family partition law and identical-family parity only; no general temporal provenance, intervention semantics or empirical superiority. Independent review pending."
+  },
+  {
     "id": "MM-CON-001",
     "guide": "docs/engineering/CONTRACT_WALKTHROUGH.md",
     "test": "tests/unit/test_contracts.py",

@@ -268,6 +268,21 @@ Static imports (including inside functions): `__future__`, `dataclasses`, `fract
 | `PartitionPosterior` | class | `class PartitionPosterior` | — | [L88](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L88) |
 | `learn_innovation_partitions` | function | `def learn_innovation_partitions(history: History, modules: Modules, ports: Ports) -> PartitionPosterior` | — | [L101](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L101) |
 
+## `mirrormind.domains.retail.census_joint_family`
+
+Source: [`src/mirrormind/domains/retail/census_joint_family.py`](../../../src/mirrormind/domains/retail/census_joint_family.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `fractions`, `math`, `mirrormind.domains.retail.census_innovation_partitions`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_port_learning`, `mirrormind.domains.retail.census_shared_innovations`, `mirrormind.domains.retail.census_structured_marginals`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `FamilyFit` | class | `class FamilyFit` | — | [L29](../../../src/mirrormind/domains/retail/census_joint_family.py#L29) |
+| `JointFamilyPosterior` | class | `class JointFamilyPosterior` | — | [L37](../../../src/mirrormind/domains/retail/census_joint_family.py#L37) |
+| `fit_family` | function | `def fit_family(predictions: tuple[Positive, ...], actual: History, positive: Positive) -> FamilyFit` | Conditional likelihood for supplied past predictions; caller owns provenance. | [L52](../../../src/mirrormind/domains/retail/census_joint_family.py#L52) |
+| `_mix` | function | `def _mix(fits: tuple[FamilyFit, ...], weights: Positive) -> PMF` | — | [L91](../../../src/mirrormind/domains/retail/census_joint_family.py#L91) |
+| `combine_families` | function | `def combine_families(predictions: tuple[tuple[Positive, ...], ...], actual: History, positive: tuple[Positive, ...]) -> JointFamilyPosterior` | — | [L98](../../../src/mirrormind/domains/retail/census_joint_family.py#L98) |
+| `learn_joint_family` | function | `def learn_joint_family(history: History, modules: Modules, ports: Ports) -> JointFamilyPosterior` | — | [L122](../../../src/mirrormind/domains/retail/census_joint_family.py#L122) |
+
 ## `mirrormind.domains.retail.census_joint_markov`
 
 Source: [`src/mirrormind/domains/retail/census_joint_markov.py`](../../../src/mirrormind/domains/retail/census_joint_markov.py)

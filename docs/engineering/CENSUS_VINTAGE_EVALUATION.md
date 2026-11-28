@@ -1640,3 +1640,38 @@ exact evidence and predictions independently. Proposed MM-CEN-068:
 reference. Run
 `python -m pytest -q tests/unit/test_census_structured_marginals.py`.
 Independent review pending; no empirical calibration or causal authority.
+
+## Joint predictive family and partition mixture
+The [joint family engine](../../src/mirrormind/domains/retail/census_joint_family.py)
+uses two existing marginal predictors, open and structured,
+and the fixed contaminated partition likelihood. Equal family
+prior, unchanged partition prior, 24 prequential likelihood updates
+with preceding 24-state windows. The last 24 states determine
+issuance marginals. Up to 406 family-partition hypotheses.
+The engine preserves each within-family joint law and separately
+returns equal-family, independent-marginal-evidence-weighted
+and partition-evidence-weighted mixtures. The third is the exact
+posterior predictive mixture for this conditional hypothesis family.
+The marginal-weighted rule is a comparison, not the full joint
+posterior. Supplied predictions require caller-owned provenance;
+the history entry point constructs its own predictive windows.
+No physical causal interpretation, full dynamic SCM, intervention
+semantics, default replacement or empirical promotion.
+
+The [joint diagnostic](../../examples/m1_census_joint_family.py)
+uses the [locked protocol](changes/M1C_04_CENSUS_JOINT_FAMILY.md).
+Seven synthetic scenarios, 28 matched origins and six score pairs
+per origin (five fitted laws and one privileged generator reference).
+Joint and local Brier, structured family weight and true partition
+mass where applicable. Exact score hashes encode rational integers
+in hexadecimal; published means are rounded at 1e-8. No tuning
+or external holdout. Run
+`python -m examples.m1_census_joint_family --output <new-file>`
+and replay with `--verify <file>`.
+Proposed MM-CEN-069: `test_joint_family_direct_oracle` compares
+exact joint likelihood and posterior predictive against direct
+finite enumeration. Proposed MM-CEN-070:
+`test_joint_family_fixed_parity` checks unchanged within-family
+partition law and identical-family parity.
+Run `python -m pytest -q tests/unit/test_census_joint_family.py`.
+Independent review pending.

@@ -464,3 +464,8 @@ The [structured marginal engine](../../src/mirrormind/domains/retail/census_stru
 has exact sequential family evidence and flexible reference checks
 in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not empirical
 model selection, general mathematical discovery or causal authority.
+
+The [joint family engine](../../src/mirrormind/domains/retail/census_joint_family.py)
+has finite conditional likelihood enumeration and fixed partition
+parity in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not
+physical latent inference, dynamics, interventions or empirical claims.
