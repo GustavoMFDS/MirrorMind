@@ -1,27 +1,32 @@
 # Blocker and decision register
 
-## B-08 current observation — PR #99 head `a6249f4` — 2026-11-28
+## B-08 current observation — PR #99 head `53bcedf` — 2026-11-28
 
 The owner reports the included Actions allowance exhausted; paid usage and
 spending-limit increases are not authorized. PR #99 head
-`a6249f453b191dc4e4a8bb7e5b8de159ce76b3ec` locally passed 1,032 tests,
-zero skips and all six checks. Its exact-head query returned 14 check-runs:
-12 successes, two workflow-conditional skips and no failed/pending check.
-The combined-status endpoint had no legacy records. This confirms execution
-for this SHA, not account state or the cause of historical pre-start failures.
+`53bcedf7c5f65d09a7b439016328ccde64a1f6e0`, based on main
+`843fc5f4ea8310947f2626f486561de56401f3e2`, passed the full local gate:
+1,032 tests, zero skips and all six checks. Receipt SHA-256:
+`BDB7292E6A48EEA6909069D79CD1FE02BD656F87AC042D84A375DB0DF2EC8D3B`.
+Five official PR workflows completed successfully on exact merge ref
+`2c2c8a044b177cac293895b0605db454b3851de7`; every executed job passed,
+with `deploy` and `release-rehearsal` conditionally skipped. The combined
+status endpoint has no legacy records. These runs show execution for this
+head, not current account state or the cause of historical pre-start failures.
 
-#110–#113 have no hosted runs/statuses on their exact heads because repository
-`pull_request` workflows filter for base branch `main` and these stacked PRs
-target parent features. This is trigger-filter evidence, not billing evidence
-or CI success. The complete local gates are recorded in
-[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md).
+PRs #110–#113 have no hosted workflow runs, check-runs or combined statuses
+on their exact heads. The repository `pull_request` workflows filter base
+branch `main`, while those PRs target parent features. This is expected
+trigger filtering, not billing evidence or CI success. Exact local receipts
+are recorded in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md).
 
 A persistent self-hosted runner on the shared workstation is unsafe for
 untrusted PR code; no dedicated isolated ephemeral host is selected or
-authorized. B-08 may limit future hosted checks under current constraints; the successful runs above are exact evidence for `a6249f4` only. It does not block independent local work. Keep checks, filters and protections intact;
-do
-not spend, increase limits, register a runner, or attribute old failures to
-billing without direct evidence. Historical cause remains unresolved.
+authorized. B-08 may constrain future hosted checks, but does not block
+independent local work. Preserve all checks and protections. Do not spend,
+increase limits, register a runner, alter workflow filters, or attribute old
+failures to billing without direct evidence. Historical cause remains
+unresolved.
 
 ## Historical B-08 observation — PR #99 head `520db4e` — 2026-11-28
 

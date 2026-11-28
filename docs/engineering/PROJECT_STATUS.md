@@ -24,15 +24,18 @@ branches. Missing runs are expected from the filter, not successful CI or
 billing evidence. Independent review and the topological integration decision
 remain pending.
 
-PR #99, a separate M2-05 candidate, was open, non-draft and mergeable at
-`a6249f453b191dc4e4a8bb7e5b8de159ce76b3ec` against main
-`843fc5f4ea8310947f2626f486561de56401f3e2`. Its exact local gate passed
-1,032 tests, zero skips and all six checks; receipt SHA-256
-`9E05E17A69824E14464DDF23CF78D93AF3A3BFAC38CAC60E7BDECF8348A62D09`.
-Its exact GitHub check query returned 14 jobs (12 success, two conditional
-skips, no failure/pending); no independent review or thread was found. Those
-results apply only to `a6249f4`. This documentation refresh needs a new exact
-gate; the live PR body will carry the final SHA and receipt.
+PR #99 is a separate M2-05 candidate, open and non-draft at head
+`53bcedf7c5f65d09a7b439016328ccde64a1f6e0` against main
+`843fc5f4ea8310947f2626f486561de56401f3e2`. Its exact local six-check gate
+passed 1,032 tests, zero skips, with receipt SHA-256
+`BDB7292E6A48EEA6909069D79CD1FE02BD656F87AC042D84A375DB0DF2EC8D3B`.
+Five official PR workflows completed on merge ref
+`2c2c8a044b177cac293895b0605db454b3851de7`: Python API CI, repository
+quality, engineering documentation catalog, public portfolio and research
+maintenance. All executed jobs succeeded; `deploy` and `release-rehearsal`
+were conditionally skipped. The combined-status endpoint returned no legacy
+records. No independent review or inline thread was found. This documents
+`53bcedf` only; the live PR body carries the current published head.
 
 ## Historical pre-reconciliation research-stack checkpoint — PR #113 head `e9780bce`
 

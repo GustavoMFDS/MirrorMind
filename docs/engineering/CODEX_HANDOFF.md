@@ -16,16 +16,15 @@ reviews or threads were found. Their absent hosted workflows follow the
 `main` base filter; do not claim CI or infer billing. Do not merge or mark
 ready before independent reviews and the separate topological decision.
 
-PR #99 remains a separate M2-05 candidate at published head
-`a6249f453b191dc4e4a8bb7e5b8de159ce76b3ec`. Its local gate passed 1,032
-tests, zero skips, six checks; hosted checks were 12 successes and two
-conditional skips. No review/thread was found. This docs refresh requires a
-new exact-head gate before fast-forward push.
-
-B-01/B-02 still gate real data acquisition and evaluation. Preserve synthetic
-tests. The owner reports Actions allowance exhaustion and zero paid budget.
-Do not buy capacity, increase limits, register a shared self-hosted runner,
-change filters, weaken checks or protections. See [B-08](BLOCKERS.md).
+PR #99 is a separate M2-05 candidate, open and non-draft at published head
+`53bcedf7c5f65d09a7b439016328ccde64a1f6e0` against main. Its exact local
+gate passed 1,032 tests, zero skips and all six checks; receipt SHA-256 is
+`BDB7292E6A48EEA6909069D79CD1FE02BD656F87AC042D84A375DB0DF2EC8D3B`.
+Five official workflows completed on merge ref
+`2c2c8a044b177cac293895b0605db454b3851de7`; executed jobs succeeded, and
+deploy/release rehearsal were conditionally skipped. No independent review
+or thread was found. The exact PR body records that SHA; any next commit
+requires its own gate and exact-head status query.
 
 ## Next actions
 

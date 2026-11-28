@@ -18,11 +18,14 @@ Receipts, hashes and exact commands are in
 No external research data was acquired; these experiments remain synthetic
 and unpromoted.
 
-PR #99 is separate and open/non-draft at published head
-`a6249f453b191dc4e4a8bb7e5b8de159ce76b3ec`. Its exact local gate passed
-1,032 tests with zero skips. Its exact-head hosted check-runs were 12
-successes and two conditional skips; no review was found. Gate the next
-documentation commit on its exact clean SHA before pushing.
+PR #99 is a separate M2-05 candidate, open/non-draft at published head
+`53bcedf7c5f65d09a7b439016328ccde64a1f6e0`. Its exact local gate passed
+1,032 tests, zero skips and all six checks; receipt SHA-256
+`BDB7292E6A48EEA6909069D79CD1FE02BD656F87AC042D84A375DB0DF2EC8D3B`.
+Five exact-head hosted workflows completed successfully on merge ref
+`2c2c8a044b177cac293895b0605db454b3851de7`, with deploy and release
+rehearsal conditionally skipped. No review or inline thread was found.
+This is the exact state of `53bcedf`; gate the next commit on its own SHA.
 
 Priorities: preserve the M1 synthetic end-to-end path, keep real UCI/Census/
 ALFRED acquisition and evaluation behind B-01/B-02 permissions, then advance
