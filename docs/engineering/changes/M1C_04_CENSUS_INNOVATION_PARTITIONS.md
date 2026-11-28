@@ -24,3 +24,21 @@ rounded 1e-8 aggregate means and path wins/ties/losses of partition
 versus single-factor, posterior probability of true grouping where
 defined, and mean pair co-membership Brier against generator grouping.
 No model promotion, no external holdout. Fix before execution.
+
+## Execution record
+Protocol 83725522bb69753555486aa0b05edae5523a4996.
+All 60 origins and 240 scores completed and replayed byte-identically.
+Report digest b6459e975d29fecd723ced4d45d1baa8d73df835be41308e58112c46291e6dcb.
+
+| Scenario | Independent | Single | Partition | True partition mass | Pair Brier |
+|---|---:|---:|---:|---:|---:|
+| Independent | 0.988272 | 0.989537 | 0.988330 | 0.99109965 | 0.00000841 |
+| Cross | 0.958631 | 0.957680 | 0.957916 | 0.92242263 | 0.00560643 |
+| Shared | 0.914781 | 0.636956 | 0.638133 | 0.99902810 | 0.00000189 |
+| Two groups | 0.970248 | 0.953153 | 0.970107 | 0.25018300 | 0.19007064 |
+| Opposite | 0.858834 | 0.627610 | 0.653671 | 0.92053726 | 0.04119952 |
+
+Paired partition versus single wins/ties/losses: 4/0/0, 2/0/2,
+2/0/2, 2/0/2, 0/0/4. No default replacement or promotion.
+Fixed contamination and inadequate modal predictors are plausible
+limitations, not established explanations of these results.
