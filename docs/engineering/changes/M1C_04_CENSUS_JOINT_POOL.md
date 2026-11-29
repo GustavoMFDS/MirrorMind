@@ -76,3 +76,21 @@ cost about 4.95 seconds for that fixture in the local Windows test; full
 trajectory cost needs measurement before integration. No new dependencies.
 A future bounded chronological runner must compose the expert issuance
 with the pool state; no default/API/WorldKernel changes.
+
+## INT-03: chronological composition
+[run_joint_sequence](../../../src/mirrormind/domains/retail/census_joint_sequence.py)
+accepts 48 to 96 ordered binary observations (2-6 axes). For each cutoff
+t=48..len(history), fit the four expert laws on history[t-48:t] once,
+issue equal, cumulative and fixed-share pools from their current states,
+then update those states using history[t] only if observed. The final step
+has no target. Index t is the target index, corresponding to research
+origin t-1. Up to 49 issuances and 48 updates are allowed. All three
+strategies share the same expert laws. The caller owns data provenance;
+an ordered tuple is not evidence of actual release-time chronology.
+The runner is a one-step rolling experiment, not a multistep simulator.
+
+Acceptance tests in tests/unit/test_census_joint_sequence.py compare
+explicit sequential composition, future mutation and prefix invariance,
+bounded update count and shared fitting (mocked at the maximum), invalid
+history rejection before fitting. Full P3-F replay and performance
+optimization are deferred. No API, defaults, storage or new dependency.

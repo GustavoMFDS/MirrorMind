@@ -343,6 +343,18 @@ Static imports (including inside functions): `__future__`, `dataclasses`, `itert
 | `issue_joint_pool` | function | `def issue_joint_pool(state: JointPoolState, laws: tuple[JointLaw, ...]) -> JointIssuance` | Pool complete expert laws before observing the next target. | [L96](../../../src/mirrormind/domains/retail/census_joint_pool.py#L96) |
 | `observe_joint_pool` | function | `def observe_joint_pool(issuance: JointIssuance, target: State) -> JointPoolState` | Return the next weights; the caller owns chronology and observation identity. | [L112](../../../src/mirrormind/domains/retail/census_joint_pool.py#L112) |
 
+## `mirrormind.domains.retail.census_joint_sequence`
+
+Source: [`src/mirrormind/domains/retail/census_joint_sequence.py`](../../../src/mirrormind/domains/retail/census_joint_sequence.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `mirrormind.domains.retail.census_joint_experts`, `mirrormind.domains.retail.census_joint_pool`, `mirrormind.domains.retail.census_modular`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `JointSequenceStep` | class | `class JointSequenceStep` | — | [L23](../../../src/mirrormind/domains/retail/census_joint_sequence.py#L23) |
+| `JointSequence` | class | `class JointSequence` | — | [L30](../../../src/mirrormind/domains/retail/census_joint_sequence.py#L30) |
+| `run_joint_sequence` | function | `def run_joint_sequence(history: History) -> JointSequence` | Issue once per cutoff, then update on the corresponding observed target. | [L38](../../../src/mirrormind/domains/retail/census_joint_sequence.py#L38) |
+
 ## `mirrormind.domains.retail.census_models`
 
 Source: [`src/mirrormind/domains/retail/census_models.py`](../../../src/mirrormind/domains/retail/census_models.py)

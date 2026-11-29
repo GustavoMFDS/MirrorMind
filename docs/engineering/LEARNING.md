@@ -1270,3 +1270,9 @@ derive the Beta(1,1) predictive probability for a constant-positive
 24-state history, then compare the 12-state recency component. Explore
 why joint distributions with matched marginals can disagree. The locked
 six-axis reference checks all issued masses, but only at one origin.
+
+In [test_census_joint_sequence.py](../../tests/unit/test_census_joint_sequence.py),
+compare an issuance with a manual fit/issue/observe loop. Change the
+target at index 48 and check that the issued PMFs at 48 are unchanged
+while the next adaptive weights may differ. Distinguish a next-step
+rolling forecast from a rollout of unobserved future states.

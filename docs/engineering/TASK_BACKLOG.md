@@ -599,3 +599,7 @@ No empirical data or production capability approval.
 INT-02 in the same experimental PR adds the four frozen marginal experts
 and exact partition-intensity composition. A bounded chronological runner,
 full P3-F parity/replay and World Laboratory wiring remain separate.
+
+INT-03 adds the bounded chronological three-strategy runner to the same
+experimental PR. The full prototype replay and laboratory integration
+remain outstanding; no default promotion.

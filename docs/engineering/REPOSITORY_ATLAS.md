@@ -1421,3 +1421,6 @@ forecast claims or cross-repository changes.
 
 - [src/mirrormind/domains/retail/census_joint_experts.py](../../src/mirrormind/domains/retail/census_joint_experts.py) - fixed four-expert historical composition.
 - [tests/unit/test_census_joint_experts.py](../../tests/unit/test_census_joint_experts.py) - analytical, scope and frozen six-axis reference tests.
+
+- [src/mirrormind/domains/retail/census_joint_sequence.py](../../src/mirrormind/domains/retail/census_joint_sequence.py) - bounded chronological three-strategy composition.
+- [tests/unit/test_census_joint_sequence.py](../../tests/unit/test_census_joint_sequence.py) - explicit reference, prefix and budget tests.

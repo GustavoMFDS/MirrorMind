@@ -725,3 +725,10 @@ fixed 24-state cutoff. An all-axis context scope is intentional in this
 specific experiment. Compare the frozen six-axis regression before changing
 family priors, recency windows or intensity fitting. Exact rational fitting
 is potentially expensive; do not silently replace it with an approximation.
+
+For the sequence runner, check that target index 48 uses exactly the
+first 48 observations and uniform weights; compare prefixes when testing
+a suspected look-ahead. The final step has no observed target.
+The cap is 96 observed states, not 97; the 97th state can be used
+externally for scoring the final issuance. Do not mistake a valid binary
+tuple for authenticated chronology.

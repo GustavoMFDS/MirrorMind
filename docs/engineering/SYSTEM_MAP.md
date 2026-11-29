@@ -552,3 +552,9 @@ now supplies four ordered joint laws from a bounded 48-state history using
 existing exact intensity fitting. Its 24 prequential updates exclude the
 next target. It has no persistent ensemble weights; use the separate joint
 pool for weighting and keep time binding in a future caller.
+
+The [chronological sequence runner](../../src/mirrormind/domains/retail/census_joint_sequence.py)
+fits the four experts once per observed cutoff and shares their laws among
+the three pool strategies. It records each issuance before updating on
+that index's target, ending with an unscored next-state prediction.
+No actual timestamp provenance, persistent state or multi-step simulation.
