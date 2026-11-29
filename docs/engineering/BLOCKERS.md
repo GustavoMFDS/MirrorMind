@@ -2,7 +2,7 @@
 
 ## Current integration checkpoint — 2026-11-29
 
-PR #99 is integrated at `f94296fdbc6128037fc11591c97bc5d5793369cc`. Its exact head `f267d1e660369a9d79d9cf576ba714d7479d6b02` had five successful official workflows and was integrated under the owner's explicit exception; this does not resolve B-08 or change protections. PR #116 consolidated #110–#113; #117 and #62 are integrated. The origin query returned no open PRs at this checkpoint.
+PR #99 is integrated at `f94296fdbc6128037fc11591c97bc5d5793369cc`. Its exact head `f267d1e660369a9d79d9cf576ba714d7479d6b02` had five successful official workflows and was integrated under the owner's explicit exception; this does not resolve B-08 or change protections. PR #116 consolidated #110–#113; #117 and #62 are integrated. PR #119 is open as a draft from `agent/p3-joint-pool-20261129` at `2de3b73`, based on `f94296f`; review submissions and queried combined statuses are empty. Its latest owner comment reports a full local gate, while official hosted checks remain pending. P3-C remains a separate local branch because five overlapping documentation files must be reconciled after #119's review/integration decision; do not duplicate or overwrite #119.
 
 | Blocker | Current state | Safe work and resolution evidence |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ PR #99 is integrated at `f94296fdbc6128037fc11591c97bc5d5793369cc`. Its exact he
 | B-02 — Census/ALFRED | Owner selected option B: wait for a release-specific archived artifact. No download, current-endpoint read or processing is authorized now. | Continue local adapter/evaluator work with fictional fixtures. Reopen only when the exact archive, rights, privacy, availability-time and retention conditions are reviewed. |
 | B-08 — GitHub Actions | Owner reports included Actions allowance exhausted; paid spend and limit increases are prohibited. The five successful #99 runs are exact-head evidence only and do not imply quota recovery. | Use the unchanged temporary procedure in [LOCAL_QUALITY_GATE.md](LOCAL_QUALITY_GATE.md). Keep required workflows/protections; no persistent shared-workstation runner or check bypass. |
 
-No human decision is needed for the synthetic-only Issue #118 P3-C work. Its complete replay is deterministic and local. The code-bearing head passed the full local gate (1,565 tests, zero skips, six checks) with the reviewed WorldKernel pin; re-run the exact gate after any documentation-only receipt update and before publication. No real-source bytes or values were acquired in this checkpoint.
+No human decision is needed to complete the synthetic-only Issue #118 P3-C study. Its complete replay is deterministic and local; code and documentation checkpoints passed the full local gate with the reviewed WorldKernel pin. Publication is sequenced after PR #119's separate review because its branch overlaps five of P3-C's human-written documentation files. Re-run the exact gate on any final descendant before publication. No real-source bytes or values were acquired in this checkpoint.
 
 All older checkpoint sections below are historical, including their then-current queue and review instructions; they do not override this record or live GitHub state.
 
