@@ -14,7 +14,7 @@ import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Annotated, Any
+from typing import Annotated, Any, TypeGuard
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, HTTPSHandler, build_opener
@@ -232,7 +232,7 @@ class _BoundedPyJWKClient(jwt.PyJWKClient):
         """Fetch at most 256 KiB and 32 keys without following redirects."""
         try:
             request = URLRequest(self.uri, headers=self.headers)
-            handlers = [_RejectRedirectHandler()]
+            handlers: list[Any] = [_RejectRedirectHandler()]
             if self.ssl_context is not None:
                 handlers.append(HTTPSHandler(context=self.ssl_context))
             opener = build_opener(*handlers)
@@ -313,7 +313,7 @@ def _identity_from_claims(claims: dict[str, Any], settings: OIDCSettings) -> _Ve
     )
 
 
-def _bounded_identifier(value: Any, maximum_length: int) -> bool:
+def _bounded_identifier(value: Any, maximum_length: int) -> TypeGuard[str]:
     """Accept non-empty printable claim identifiers without changing their case."""
     return (
         isinstance(value, str)
@@ -322,7 +322,7 @@ def _bounded_identifier(value: Any, maximum_length: int) -> bool:
     )
 
 
-def _numeric_date(value: Any) -> bool:
+def _numeric_date(value: Any) -> TypeGuard[int | float]:
     """Reject booleans, non-numbers and non-finite JWT NumericDate values."""
     if not isinstance(value, (int, float)) or isinstance(value, bool):
         return False
