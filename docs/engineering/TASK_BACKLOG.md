@@ -2,13 +2,18 @@
 
 ## Current integration checkpoint — 2026-11-29
 
-Main advanced through [PR #116](https://github.com/GustavoMFDS/MirrorMind/pull/116) (`f59996613d285b0da4925f17f3932d1f1975f1ae`) and [PR #117](https://github.com/GustavoMFDS/MirrorMind/pull/117) (`f72deb57e6e6ae5132f0861483ab4387752a1d89`). The synthetic research stack and M2-05 preview are integrated, not promoted to empirical or production readiness. PR #93 is recorded as merged; #110–#113 are closed following consolidation, not outstanding review candidates. Do not replay their feature commits.
+Current `main` is `f94296fdbc6128037fc11591c97bc5d5793369cc` (PR #99 merge). PR #99's exact head `f267d1e660369a9d79d9cf576ba714d7479d6b02` passed five official workflows and was integrated under the owner's explicit exception; no protection changed and no new local gate is claimed for that merge. PR #116 consolidated #110–#113, #117 is integrated, and PRs #52–#59 are incorporated through #62. The origin query returned no open PRs at this checkpoint; do not recreate or replay integrated work.
 
-PR #99's prior published head `103092797203209059dfff5f60381200bc00bc4a` has no independent review. The remaining candidate reconciles documentation and preserves both histories; no new research feature or code change is intended relative to integrated main. Gate the exact candidate and obtain the separate integration decision. Local execution became unavailable due to the Desktop Commander usage limit; no local receipt for this candidate is claimed.
+M1's end-to-end synthetic workflow and M2-05 offline preview are integrated but remain experimental. Real-source and empirical acceptance remain blocked by B-01/B-02. Owner chose Census option B: wait for a release-specific archived artifact; no data acquisition or UCI snapshot reread is authorized. B-08 remains under the zero-paid-spend temporary local gate.
 
-B-01/B-02 remain unresolved: the prior PDF proposal and the newer current-workbook metadata proposal are unapproved alternatives, not permission to fetch either artifact. No new source bytes or values were acquired during this reconciliation. Keep FRED/ALFRED NO-GO, the UCI group cap and deletion deadline, and the existing provider, WorldKernel, security and no-paid-spend boundaries.
+| Active task | State | Next action / boundary |
+| --- | --- | --- |
+| Issue #118 P3-C | Research implementation and two deterministic 36-path/144-origin replays complete; focused tests and Ruff passed before docs refresh. Not promoted. | Finish full documentation and local gate, preserve the shared-residual failure and superseded run records, then prepare one reviewable research-only increment. |
+| M1B-01 UCI #352 | Adapter and synthetic protocol exist; prior authorized local attempt stopped at the approved 250,000 product-day-group ceiling before full projection. | No reread, retry, sampling, chunking or limit increase. Keep only synthetic coverage and document incomplete status. |
+| M1C-03/04 Census | Synthetic adapter/evaluator work exists; source pilot awaits a specific archived release artifact. | Continue synthetic temporal evaluator work only; no current-endpoint request, acquisition or release processing. |
+| M2-05 | Integrated experimental offline preview through PR #99. | Continue only after current M1/M2 acceptance; preserve abstention, human review and offline-only status. |
 
-M2-05 is an integrated experimental offline preview; further usable workflow improvements must retain abstention and human review, while M2-04/live-provider work remains subject to existing approval gates. Scientific synthetic results do not unblock M1 empirical acceptance.
+The previous candidate queue and branch rows below are historical. Their integration outcomes above supersede old "open", "await review" and "gate before merge" instructions.
 
 All older checkpoint sections below are historical, including their then-current queue and review instructions; they do not override this record or live GitHub state.
 

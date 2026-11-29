@@ -1242,6 +1242,29 @@ to compare persistent and redrawn predictive mixtures. Explain
 why equality of one-step laws does not imply equal trajectory
 laws and why a frozen predictive kernel is not a causal SCM.
 
+## Guided exercise — joint lag structure and intensity (45 minutes)
+
+Read the [Issue #118 P3-C protocol](changes/M1C_04_ISSUE_118_P3C.md),
+[model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md),
+[`candidate_models`](../../scripts/research/issue118_p3c.py) and the
+focused [regressions](../../tests/unit/test_issue118_p3c.py). Verify the 124
+hypotheses by counting one intercept plus, for each of 41 non-empty parent
+sets of size one through three, one context family and two signed-relation
+polarities. Derive the size-balanced prior from that construction. For one
+context, calculate the integrated Beta(1,1) evidence
+`r! s! / (r+s+1)!` and predictive positive probability `(r+1)/(r+s+2)`;
+compare it with `beta_bernoulli_evidence` and `fit_node`.
+
+Trace the sequence `generate_path` → `forecast_at_origin` → `fit_node` →
+`fit_joint_family` → `_joint_law` → the exact-oracle metrics. Explain why the
+64-state product conserves fitted marginals yet fails the shared same-step
+shock scenario, and why posterior mass on the known synthetic parent set is
+not causal identification. Run the future-mutation, sparse-oracle and
+canonical-parent regressions. Compare the full-24 and recent-12 paired path
+means; origins overlap, there are only four generated paths per scenario, and
+the protocol supplies no confidence intervals. Conclude why a replayable
+synthetic result can still be a no-promotion result.
+
 ## Guided exercise — render a decision run and abstention (35 minutes)
 
 Read the [offline report walkthrough](PORTFOLIO_DEMO.md) and run its success

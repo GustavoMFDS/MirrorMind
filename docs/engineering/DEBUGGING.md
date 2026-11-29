@@ -710,3 +710,29 @@ Check one-step parity, fixed evidence, exact probability mass,
 and path enumeration. Persistent and redrawn semantics differ
 after one step; neither learns from simulated outcomes. Pilot
 scores are descriptive synthetic results, not independent evidence.
+
+### Issue #118 P3-C replay, sparse oracle or structure diagnostic
+Run `uv run --no-sync --extra dev python -m pytest -q tests/unit/test_issue118_p3c.py`
+from the repository root, then invoke
+`uv run --no-sync --extra dev python scripts/research/issue118_p3c.py --output $env:TEMP\issue118-p3c-unique.json`
+with a new output path each time. The CLI uses exclusive creation and prints
+the canonical report and source SHA-256 values; it writes aggregate metrics,
+never generated paths. Two accepted full runs both produced report digest
+`98cf396b3c277696511f0aebb6ae51590b38b2f64c8af5eb4db4e11d821448db`.
+
+The first complete scoring attempt stopped with `KeyError` when an exact truth
+PMF omitted impossible states but `_brier_excess` indexed them as if listed.
+Omitted truth states now have probability zero; candidate predictions must
+still cover all 64 states. The regression is
+`test_brier_scoring_treats_omitted_oracle_states_as_zero_probability`.
+Three later report files with digest `6fc7f38b...` are superseded: cyclic
+parent tuples were not canonical before the diagnostic compared tuple keys,
+which hid true structure mass for wraparound parent sets. The fix sorts parent
+axes; `test_cyclic_true_parent_sets_use_canonical_axis_order` and
+`test_parity_three_diagnostics_assign_mass_to_the_true_structure` pin it.
+An earlier diagnostic average over symmetric polarities was also removed;
+the report now gives the conditional Beta mean for the exact true hypothesis.
+Do not cite metrics from either the incomplete attempt or the superseded
+digest. Accepted protocol, full tables and interpretation are in the
+[P3-C record](changes/M1C_04_ISSUE_118_P3C.md) and
+[model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md).

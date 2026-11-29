@@ -2,13 +2,15 @@
 
 ## Current integration checkpoint — 2026-11-29
 
-Main advanced through [PR #116](https://github.com/GustavoMFDS/MirrorMind/pull/116) (`f59996613d285b0da4925f17f3932d1f1975f1ae`) and [PR #117](https://github.com/GustavoMFDS/MirrorMind/pull/117) (`f72deb57e6e6ae5132f0861483ab4387752a1d89`). The synthetic research stack and M2-05 preview are integrated, not promoted to empirical or production readiness. PR #93 is recorded as merged; #110–#113 are closed following consolidation, not outstanding review candidates. Do not replay their feature commits.
+PR #99 is integrated at `f94296fdbc6128037fc11591c97bc5d5793369cc`. Its exact head `f267d1e660369a9d79d9cf576ba714d7479d6b02` had five successful official workflows and was integrated under the owner's explicit exception; this does not resolve B-08 or change protections. PR #116 consolidated #110–#113; #117 and #62 are integrated. The origin query returned no open PRs at this checkpoint.
 
-PR #117's exact head `3ac84b19fe84c6c43a02c8883974ff0305011222` passed 1,548 tests, zero skips, six local checks and one existing Starlette/httpx deprecation warning (pytest 179.78s). Receipt SHA-256: `FEC69732C64E8CF2F4AE364D2962F365D8E71C5D0FBD32BC3A3358C053FC4880`. Its five queried hosted workflows succeeded, including [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218088523) and [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218088429). The fix preserves production expiry enforcement. The prior local and hosted results apply to that head, not automatically to the merge commit or this reconciliation.
+| Blocker | Current state | Safe work and resolution evidence |
+| --- | --- | --- |
+| B-01 — UCI #352 | The earlier authorized local attempt stopped before a complete projection after exceeding the approved 250,000 product-day-group ceiling. Do not reread `OnlineRetail.zip`, retry, sample, chunk or increase limits. | Continue synthetic tests and document the incomplete attempt; real-source acceptance remains blocked. |
+| B-02 — Census/ALFRED | Owner selected option B: wait for a release-specific archived artifact. No download, current-endpoint read or processing is authorized now. | Continue local adapter/evaluator work with fictional fixtures. Reopen only when the exact archive, rights, privacy, availability-time and retention conditions are reviewed. |
+| B-08 — GitHub Actions | Owner reports included Actions allowance exhausted; paid spend and limit increases are prohibited. The five successful #99 runs are exact-head evidence only and do not imply quota recovery. | Use the unchanged temporary procedure in [LOCAL_QUALITY_GATE.md](LOCAL_QUALITY_GATE.md). Keep required workflows/protections; no persistent shared-workstation runner or check bypass. |
 
-B-01/B-02 remain unresolved: the prior PDF proposal and the newer current-workbook metadata proposal are unapproved alternatives, not permission to fetch either artifact. No new source bytes or values were acquired during this reconciliation. Keep FRED/ALFRED NO-GO, the UCI group cap and deletion deadline, and the existing provider, WorldKernel, security and no-paid-spend boundaries.
-
-PR #99's prior published head `103092797203209059dfff5f60381200bc00bc4a` has no independent review. The remaining candidate reconciles documentation and preserves both histories; no new research feature or code change is intended relative to integrated main. Gate the exact candidate and obtain the separate integration decision. Local execution became unavailable due to the Desktop Commander usage limit; no local receipt for this candidate is claimed.
+No human decision is needed for the synthetic-only Issue #118 P3-C work. Its current complete replay is deterministic and local; the full local quality gate remains required before preparing the branch for review. No real-source bytes or values were acquired in this checkpoint.
 
 All older checkpoint sections below are historical, including their then-current queue and review instructions; they do not override this record or live GitHub state.
 

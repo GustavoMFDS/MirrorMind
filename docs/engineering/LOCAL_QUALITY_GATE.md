@@ -2,11 +2,9 @@
 
 ## Current integration checkpoint — 2026-11-29
 
-PR #117's exact head `3ac84b19fe84c6c43a02c8883974ff0305011222` passed 1,548 tests, zero skips, six local checks and one existing Starlette/httpx deprecation warning (pytest 179.78s). Receipt SHA-256: `FEC69732C64E8CF2F4AE364D2962F365D8E71C5D0FBD32BC3A3358C053FC4880`. Its five queried hosted workflows succeeded, including [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218088523) and [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218088429). The fix preserves production expiry enforcement. The prior local and hosted results apply to that head, not automatically to the merge commit or this reconciliation.
+`main` is `f94296fdbc6128037fc11591c97bc5d5793369cc`, the merge commit for PR #99. Its exact head `f267d1e660369a9d79d9cf576ba714d7479d6b02` passed five official workflows; the owner authorized normal integration without an independent review or new local gate. This is a scoped exception for that documentation-only head. It does not change required checks or establish restored Actions allowance. PR #117's earlier local receipt and hosted runs remain tied to its exact tested head, not the #99 merge commit.
 
-The receipt is stored locally as `results/local-quality-gate-3ac84b19fe84c6c43a02c8883974ff0305011222-pr117.json`. PR #117 was normally merged at `f72deb57e6e6ae5132f0861483ab4387752a1d89`. The catalog, atlas, evidence and capability checks are structural guards, not scientific or production validation.
-
-PR #99's prior published head `103092797203209059dfff5f60381200bc00bc4a` has no independent review. The remaining candidate reconciles documentation and preserves both histories; no new research feature or code change is intended relative to integrated main. Gate the exact candidate and obtain the separate integration decision. Local execution became unavailable due to the Desktop Commander usage limit; no local receipt for this candidate is claimed.
+The temporary zero-paid-spend procedure below remains the required local fallback while the owner reports the included GitHub Actions allowance exhausted. New branches must receive the full local gate and SHA-scoped receipt. The P3-C branch is not yet fully gated; its focused 17-test suite and focused Ruff check passed before the documentation refresh. Do not report CI for it. Atlas/catalog/evidence/capability checks are structural guards, not scientific or production validation.
 
 All older checkpoint sections below are historical, including their then-current queue and review instructions; they do not override this record or live GitHub state.
 
