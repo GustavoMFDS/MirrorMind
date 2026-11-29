@@ -1,0 +1,259 @@
+{
+  "axis_count": 3,
+  "methods": [
+    "joint_partition_intensity",
+    "fixed_intensity_3_4",
+    "independent",
+    "known_generator"
+  ],
+  "model_promotion": "none",
+  "protocol": "issue118-p4e-v1",
+  "replicate_results_file": "issue118_p4e_synthetic_recovery.replicates.jsonl",
+  "replicate_results_sha256": "196cb674683eb671dcda641ab12de85a9107d39d74f3bfa94a3ba589eebaa5d3",
+  "replicates_per_scenario": 96,
+  "scenario_count": 6,
+  "scenarios": [
+    {
+      "description": "Independent axes; zero dependence intensity.",
+      "joint_expected_brier_win_rate_vs_fixed": 0.020833333333,
+      "mean_scores": {
+        "fixed_intensity_3_4": {
+          "expected_brier": 0.875945288756,
+          "expected_log_loss": 2.083996209858,
+          "held_out_brier": 0.87576661708,
+          "held_out_log_loss": 2.083255853177
+        },
+        "independent": {
+          "expected_brier": 0.875,
+          "expected_log_loss": 2.07944154168,
+          "held_out_brier": 0.875,
+          "held_out_log_loss": 2.07944154168
+        },
+        "joint_partition_intensity": {
+          "expected_brier": 0.876140308581,
+          "expected_log_loss": 2.083881428018,
+          "held_out_brier": 0.875335615861,
+          "held_out_log_loss": 2.080856239108
+        },
+        "known_generator": {
+          "expected_brier": 0.875,
+          "expected_log_loss": 2.07944154168,
+          "held_out_brier": 0.875,
+          "held_out_log_loss": 2.07944154168
+        }
+      },
+      "posterior_summary": {
+        "joint_map_recovery_rate": 0.979166666667,
+        "mean_posterior_intensity": 0.055959291112,
+        "mean_true_intensity_mass": 0.828746259126,
+        "mean_true_joint_mass": 0.828746259126,
+        "mean_true_partition_mass": 0.828746259126,
+        "recovery_applicable": true
+      },
+      "scenario_id": "independent",
+      "true_parameter_recovery_claim": true
+    },
+    {
+      "description": "Axes 0 and 1 share half-intensity innovations.",
+      "joint_expected_brier_win_rate_vs_fixed": 0.770833333333,
+      "mean_scores": {
+        "fixed_intensity_3_4": {
+          "expected_brier": 0.858210863444,
+          "expected_log_loss": 2.015780192536,
+          "held_out_brier": 0.856013281039,
+          "held_out_log_loss": 2.006326885091
+        },
+        "independent": {
+          "expected_brier": 0.875,
+          "expected_log_loss": 2.07944154168,
+          "held_out_brier": 0.875,
+          "held_out_log_loss": 2.07944154168
+        },
+        "joint_partition_intensity": {
+          "expected_brier": 0.856521225885,
+          "expected_log_loss": 2.00242867522,
+          "held_out_brier": 0.854315312552,
+          "held_out_log_loss": 1.993701736917
+        },
+        "known_generator": {
+          "expected_brier": 0.84375,
+          "expected_log_loss": 1.948629505739,
+          "held_out_brier": 0.841688368056,
+          "held_out_log_loss": 1.939569768983
+        }
+      },
+      "posterior_summary": {
+        "joint_map_recovery_rate": 0.145833333333,
+        "mean_posterior_intensity": 0.317446577696,
+        "mean_true_intensity_mass": 0.258366262086,
+        "mean_true_joint_mass": 0.19704045571,
+        "mean_true_partition_mass": 0.455213275175,
+        "recovery_applicable": true
+      },
+      "scenario_id": "pair_mid",
+      "true_parameter_recovery_claim": true
+    },
+    {
+      "description": "Axes 0 and 1 share every partition innovation.",
+      "joint_expected_brier_win_rate_vs_fixed": 1.0,
+      "mean_scores": {
+        "fixed_intensity_3_4": {
+          "expected_brier": 0.757854929356,
+          "expected_log_loss": 1.519939872504,
+          "held_out_brier": 0.757779928457,
+          "held_out_log_loss": 1.519767818676
+        },
+        "independent": {
+          "expected_brier": 0.875,
+          "expected_log_loss": 2.07944154168,
+          "held_out_brier": 0.875,
+          "held_out_log_loss": 2.07944154168
+        },
+        "joint_partition_intensity": {
+          "expected_brier": 0.75001388073,
+          "expected_log_loss": 1.391501356574,
+          "held_out_brier": 0.750007253325,
+          "held_out_log_loss": 1.391487997606
+        },
+        "known_generator": {
+          "expected_brier": 0.75,
+          "expected_log_loss": 1.38629436112,
+          "held_out_brier": 0.75,
+          "held_out_log_loss": 1.38629436112
+        }
+      },
+      "posterior_summary": {
+        "joint_map_recovery_rate": 1.0,
+        "mean_posterior_intensity": 0.98961458496,
+        "mean_true_intensity_mass": 0.959719289091,
+        "mean_true_joint_mass": 0.959719289091,
+        "mean_true_partition_mass": 0.999629135894,
+        "recovery_applicable": true
+      },
+      "scenario_id": "pair_full",
+      "true_parameter_recovery_claim": true
+    },
+    {
+      "description": "All axes share three-quarter-intensity innovations.",
+      "joint_expected_brier_win_rate_vs_fixed": 0.0,
+      "mean_scores": {
+        "fixed_intensity_3_4": {
+          "expected_brier": 0.664473375941,
+          "expected_log_loss": 1.383492949417,
+          "held_out_brier": 0.670931342389,
+          "held_out_log_loss": 1.405666091054
+        },
+        "independent": {
+          "expected_brier": 0.875,
+          "expected_log_loss": 2.07944154168,
+          "held_out_brier": 0.875,
+          "held_out_log_loss": 2.07944154168
+        },
+        "joint_partition_intensity": {
+          "expected_brier": 0.668307448462,
+          "expected_log_loss": 1.39784785575,
+          "held_out_brier": 0.673953144347,
+          "held_out_log_loss": 1.419739414432
+        },
+        "known_generator": {
+          "expected_brier": 0.6640625,
+          "expected_log_loss": 1.381714549862,
+          "held_out_brier": 0.6708984375,
+          "held_out_log_loss": 1.405092994527
+        }
+      },
+      "posterior_summary": {
+        "joint_map_recovery_rate": 0.833333333333,
+        "mean_posterior_intensity": 0.69884029672,
+        "mean_true_intensity_mass": 0.781614726755,
+        "mean_true_joint_mass": 0.778612986405,
+        "mean_true_partition_mass": 0.984088521904,
+        "recovery_applicable": true
+      },
+      "scenario_id": "global_075",
+      "true_parameter_recovery_claim": true
+    },
+    {
+      "description": "Pair intensity 1/8 is outside the fitted grid.",
+      "joint_expected_brier_win_rate_vs_fixed": 0.770833333333,
+      "mean_scores": {
+        "fixed_intensity_3_4": {
+          "expected_brier": 0.876134512976,
+          "expected_log_loss": 2.086012486563,
+          "held_out_brier": 0.875603614536,
+          "held_out_log_loss": 2.083482928305
+        },
+        "independent": {
+          "expected_brier": 0.875,
+          "expected_log_loss": 2.07944154168,
+          "held_out_brier": 0.875,
+          "held_out_log_loss": 2.07944154168
+        },
+        "joint_partition_intensity": {
+          "expected_brier": 0.875217358682,
+          "expected_log_loss": 2.080729146376,
+          "held_out_brier": 0.875125795243,
+          "held_out_log_loss": 2.080111799202
+        },
+        "known_generator": {
+          "expected_brier": 0.873046875,
+          "expected_log_loss": 2.071608568396,
+          "held_out_brier": 0.872884114583,
+          "held_out_log_loss": 2.070954103739
+        }
+      },
+      "posterior_summary": {
+        "joint_map_recovery_rate": null,
+        "mean_posterior_intensity": 0.083802122364,
+        "mean_true_intensity_mass": null,
+        "mean_true_joint_mass": null,
+        "mean_true_partition_mass": null,
+        "recovery_applicable": false
+      },
+      "scenario_id": "pair_oob_0125",
+      "true_parameter_recovery_claim": false
+    },
+    {
+      "description": "Pair structure is redrawn each transition.",
+      "joint_expected_brier_win_rate_vs_fixed": 0.90625,
+      "mean_scores": {
+        "fixed_intensity_3_4": {
+          "expected_brier": 0.866754119554,
+          "expected_log_loss": 2.05111639608,
+          "held_out_brier": 0.86928619553,
+          "held_out_log_loss": 2.063029467455
+        },
+        "independent": {
+          "expected_brier": 0.875,
+          "expected_log_loss": 2.07944154168,
+          "held_out_brier": 0.875,
+          "held_out_log_loss": 2.07944154168
+        },
+        "joint_partition_intensity": {
+          "expected_brier": 0.857587618978,
+          "expected_log_loss": 2.012839795276,
+          "held_out_brier": 0.85830251245,
+          "held_out_log_loss": 2.01745784459
+        },
+        "known_generator": {
+          "expected_brier": 0.83984375,
+          "expected_log_loss": 1.921253032028,
+          "held_out_brier": 0.84033203125,
+          "held_out_log_loss": 1.922351563345
+        }
+      },
+      "posterior_summary": {
+        "joint_map_recovery_rate": null,
+        "mean_posterior_intensity": 0.319816869508,
+        "mean_true_intensity_mass": null,
+        "mean_true_joint_mass": null,
+        "mean_true_partition_mass": null,
+        "recovery_applicable": false
+      },
+      "scenario_id": "switching_pairs",
+      "true_parameter_recovery_claim": false
+    }
+  ],
+  "scored_transitions_per_replicate": 24,
+  "training_transitions": 24
+}

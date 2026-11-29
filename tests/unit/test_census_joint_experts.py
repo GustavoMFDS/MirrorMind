@@ -70,3 +70,9 @@ def test_joint_experts_locked_six_axis_p3f_reference():
         sha256(",".join(f"{v:.9f}" for _, v in law).encode()).hexdigest() for law in laws
     )
     assert digests == expected
+
+
+@pytest.mark.parametrize("history", [1, 3.0, {0: (1, 1)}, None, "x", [(1, 1)] * 24, ()])
+def test_expert_marginals_invalid_history_preserves_value_error(history):
+    with pytest.raises(ValueError):
+        expert_marginals(history)

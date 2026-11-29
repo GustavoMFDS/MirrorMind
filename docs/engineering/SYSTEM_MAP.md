@@ -1,6 +1,6 @@
 # MirrorMind — system map
 
-Updated against current `main` `00e6cf11ac05a94055242573fd3cfc18086bad10` on 2026-11-28. PR #88's exact main commit has 11 successful official check-runs. The M2-03 branch is ancestry-synced with that baseline through merge `66b591317b375a270b5d0ed682c94e161d52a956` and remains open as PR #87. Previous published candidate `b931bbe2279dd0865f535e0f56e5165ed402ef96` passed 1,014 local tests, zero skips and six checks; its exact official result was 12 successes and two conditional skips. Independent review reproduced Pydantic `model_copy(update=...)` bypasses in nested provider turns. The current PR candidate adds plain-data reconstruction and strict validation before dispatch or draft handling, with five regression cases; exact current gate evidence and official check state are in the live PR. Local container smoke remains unavailable because this host has no Docker engine; evidence is always SHA-scoped. The approved UCI source call stopped above the unchanged 250,000 product-day-group ceiling without a projection or metric. No authenticated RBAC, public agent route, live provider, production data permission, deployment or empirical forecast is claimed.
+Updated against directly fetched GitHub `main` baseline `f94296fdbc6128037fc11591c97bc5d5793369cc` on 2026-11-29; this merge commit integrates PR #99 atop its `f72deb5` parent. PR #119 remains open on this main; PR #120 is an open draft stacked on #119. P4-D replay and P4-E synthetic structure/intensity evaluation are separate evidence: published P4-E head `8878793` passed the six-check local gate, while the live PR description remains authoritative for current exact head, receipt and hosted status. The complete P4-D replay is still bound to core `4aa0e18`. PRs #119/#120 await independent review and separate integration decisions. Census option B awaits a release-specific archived artifact; no source acquisition or UCI reread is authorized. The integrated synthetic M1 path does not establish real-source performance or production readiness.
 
 
 
@@ -569,3 +569,40 @@ configuration mode. It uses a generated stable/shift sequence with
 0-8 observed updates and reports observed one-step Brier scores,
 weights and final unscored PMFs. The browser and original modular
 configuration paths are unchanged; no API or deployment.
+
+### Experimental frozen joint trajectories
+The [frozen trajectory predictor](../../src/mirrormind/domains/retail/census_joint_trajectory.py)
+is an experimental opt-in library path in PR #120. It freezes observed P3
+pool weights and partition/intensity posteriors, evaluates the four marginal
+experts at hypothetical input states, and enumerates complete paths for up
+to five transitions on two or three axes. It returns float64 path, terminal
+and projected cumulative laws. Explicit semantics distinguish redrawn,
+expert-persistent and full-persistent identity. No simulated outcome is
+training evidence. See the [technical and learning walkthrough](CENSUS_JOINT_TRAJECTORY.md)
+and [change request](changes/M1C_04_CENSUS_JOINT_TRAJECTORY.md).
+
+A separate offline World Laboratory trajectory mode accepts a bounded
+synthetic configuration and reports the complete frozen future law and
+projections. It generates only the observed prefix and leaves future
+observations and scores null. No browser or API wiring.
+
+### Joint structure/intensity recovery study
+The offline [P4-E study runner](../../scripts/research/issue118_p4e.py)
+generates six exact three-axis synthetic laws, then calls the existing
+`fit_predictions` estimator on fixed 24-transition windows with oracle
+marginals. It scores a separate synthetic 24-transition block against exact
+generator expectations and compares joint fitting with fixed-strength,
+independent and known-law references. The data flow ends in a compact JSON
+summary and per-replicate JSONL report under
+[`engineering evidence`](evidence/issue118_p4e_synthetic_recovery.json);
+it is not imported by the product package and creates no API capability,
+default selection or data-source access. See the
+[diagnostic card](model_cards/ISSUE118_P4E_SYNTHETIC_RECOVERY.md) for results,
+negative findings, reproduction and limitations.
+
+P4-E offline report linkage: the research CLI derives the JSONL sibling
+from the selected summary output path and records that sibling's basename
+before serializing the summary. No runtime capability or model changes.
+
+Frozen trajectory internals explicitly type the nested kernel rows and
+alternative weighted-kernel mixtures; the public contract is unchanged.

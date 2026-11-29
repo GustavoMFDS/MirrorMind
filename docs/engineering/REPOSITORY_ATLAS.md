@@ -1430,3 +1430,17 @@ forecast claims or cross-repository changes.
 - [examples/m1_census_joint_pool_replay.py](../../examples/m1_census_joint_pool_replay.py) - explicit maximum-history frozen single-path replay.
 
 - [tests/unit/test_census_joint_lab.py](../../tests/unit/test_census_joint_lab.py) - offline joint-pool report, input bounds and core parity.
+
+### Experimental frozen joint trajectories (Issue #118 P4)
+- [Change request](changes/M1C_04_CENSUS_JOINT_TRAJECTORY.md) - frozen evidence and bounded semantics.
+- [docs/engineering/CENSUS_JOINT_TRAJECTORY.md](CENSUS_JOINT_TRAJECTORY.md) - architecture, probability construction, method semantics, tests, diagnostics and research limitations.
+- [src/mirrormind/domains/retail/census_joint_trajectory.py](../../src/mirrormind/domains/retail/census_joint_trajectory.py) - complete path law and projections.
+- [tests/unit/test_census_joint_trajectory.py](../../tests/unit/test_census_joint_trajectory.py) - P3 parity, projections and frozen P4-B reference.
+- [P4-E recovery protocol](changes/M1C_04_ISSUE_118_P4E_RECOVERY.md) - preregistered synthetic structure/intensity learning study.
+- [P4-E model card](model_cards/ISSUE118_P4E_SYNTHETIC_RECOVERY.md) - results, negative evidence, reproduction and limits.
+- [P4-E study runner](../../scripts/research/issue118_p4e.py) - deterministic synthetic data generator, fit, scoring and report writer.
+- [P4-E protocol tests](../../tests/unit/test_issue118_p4e.py) - law/marginal, SHA sampling, Brier and locked replay checks.
+- [P4-E generated report](evidence/issue118_p4e_synthetic_recovery.json) - 96-replicate-per-scenario synthetic output.
+- [P4-E per-replicate JSONL](evidence/issue118_p4e_synthetic_recovery.replicates.jsonl) - metric and posterior records for all 576 deterministic runs.
+
+- [tests/unit/test_census_trajectory_lab.py](../../tests/unit/test_census_trajectory_lab.py) - explicit offline frozen-trajectory lab report and configuration bounds.

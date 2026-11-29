@@ -1287,3 +1287,54 @@ Use the offline joint-pool laboratory mode with two axes and two
 updates. Compare the three weight strategies and observed Brier scores;
 then run with zero updates and confirm uniform initialization.
 The last PMF is a one-step issuance, not a simulated future trajectory.
+
+### Frozen joint trajectory exercise
+Start with the [P4 source walkthrough](CENSUS_JOINT_TRAJECTORY.md), then
+In [test_census_joint_trajectory.py](../../tests/unit/test_census_joint_trajectory.py)
+compare the three H1 laws, then the H3 path laws. Sum complete path
+probabilities to recover terminal and cumulative projections. Explain why
+mixing transition kernels before multiplication differs from mixing whole
+path laws after multiplication. No hypothetical state changes the learned
+posterior. The H5 reference is synthetic and does not establish real skill.
+
+Use the offline trajectory mode to compare redrawn and persistent reports
+on identical synthetic observed histories. Confirm equal history digests
+and weights, and check path law differences at H5. Future observation and
+score fields must remain null.
+
+### Joint structure/intensity learning exercise
+Read the frozen [P4-E change request](changes/M1C_04_ISSUE_118_P4E_RECOVERY.md),
+then trace the [study runner](../../scripts/research/issue118_p4e.py) into
+`fit_predictions`. Reproduce the
+[report](evidence/issue118_p4e_synthetic_recovery.json) and inspect its
+[diagnostic card](model_cards/ISSUE118_P4E_SYNTHETIC_RECOVERY.md).
+
+1. Derive the one-transition law for a partition by assigning one
+   Bernoulli(1/2) draw to each block, then mixing with independent axes.
+2. Explain why the moderate pair case can score better than fixed intensity
+   while assigning little posterior mass to the exact partition/intensity.
+3. Explain why the matched global `3/4` generator still loses to the fixed
+   baseline in all 96 expected-Brier comparisons.
+4. Compare parameter recovery only for the four in-family generators. For
+   out-of-grid and switching cases, use score differences as misspecification
+   diagnostics, not latent-parameter recovery.
+5. Regenerate the JSON and verify its hash. Change one seed label locally and
+   observe the digest failure; do not alter the frozen v1 protocol or call a
+   new output a replay match.
+
+These exercises demonstrate finite synthetic behavior. They do not identify
+physical dependencies, support model promotion or replace a temporal holdout
+on authorized real observations.
+
+### P4-E report packaging
+
+The scientific payload is independent of its chosen output filename.
+The CLI binds the evidence basename before serializing the summary; the
+default protocol digests remain stable. A custom summary digest may differ
+because the file reference differs, while identical replicate bytes retain
+their digest. Verify the referenced file, not merely the printed digest.
+
+Static type checks are separate from the local pytest/structural gate.
+An explicit variadic WeightedKernels annotation allows all three frozen
+mixture semantics without treating the redrawn singleton as the only
+permitted tuple shape. This does not change predictive behavior.

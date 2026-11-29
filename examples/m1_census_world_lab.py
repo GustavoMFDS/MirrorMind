@@ -17,6 +17,7 @@ from urllib.parse import parse_qs
 
 from mirrormind.domains.retail.census_joint_experts import EXPERT_NAMES
 from mirrormind.domains.retail.census_joint_sequence import STRATEGIES, run_joint_sequence
+from mirrormind.domains.retail.census_joint_trajectory import SEMANTICS, predict_frozen_joint
 from mirrormind.domains.retail.census_modular import (
     History,
     Modules,
@@ -334,6 +335,79 @@ def run_joint_lab(c: JointLabConfig) -> dict[str, Any]:
     return result
 
 
+def parse_trajectory_config(raw: bytes) -> dict[str, Any]:
+    """Explicit offline configuration; no external observations or intervention."""
+    if len(raw) > LIMIT:
+        raise ValueError("configuration too large")
+
+    def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result: dict[str, Any] = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate configuration field")
+            result[key] = value
+        return result
+
+    return _trajectory_config(json.loads(raw.decode("utf-8", errors="strict"), object_pairs_hook=unique))
+
+
+def _trajectory_config(fields: dict[str, str]) -> dict[str, Any]:
+    required = {"scenario", "dimension", "seed", "updates", "axes", "horizon", "strategy", "semantics"}
+    if type(fields) is not dict or set(fields) != required:
+        raise ValueError("trajectory mode requires exactly eight fields")
+    if any(type(v) is not str or len(v) > 32 for v in fields.values()):
+        raise ValueError("trajectory fields must be bounded strings")
+    base = _joint_config({k: fields[k] for k in ("scenario", "dimension", "seed", "updates")})
+    if base.dimension > 3:
+        raise ValueError("trajectory dimension must be two or three")
+    axes = tuple(_integer(v, 0, base.dimension - 1) for v in fields["axes"].split(","))
+    if not 1 <= len(axes) <= 2 or len(set(axes)) != len(axes):
+        raise ValueError("one or two distinct ordered axes required")
+    if fields["strategy"] not in STRATEGIES or fields["semantics"] not in SEMANTICS:
+        raise ValueError("explicit valid strategy and semantics required")
+    return {
+        **asdict(base),
+        "axes": axes,
+        "horizon": _integer(fields["horizon"], 1, 5),
+        "strategy": fields["strategy"],
+        "semantics": fields["semantics"],
+    }
+
+
+def run_trajectory_lab(raw: bytes) -> dict[str, Any]:
+    """Unscored synthetic future law, with evidence restricted to the observed prefix."""
+    c = parse_trajectory_config(raw)
+    history = _synthetic_history(c["scenario"], c["dimension"], c["seed"], 48 + c["updates"])
+    result = predict_frozen_joint(
+        history, c["axes"], c["horizon"], strategy=c["strategy"], semantics=c["semantics"]
+    )
+    payload = {
+        "schema": "mirrormind.synthetic-world-lab.joint-trajectory.v1",
+        "config": c,
+        "history_sha256": sha256(canonical(history)).hexdigest(),
+        "last_observed_state": history[-1],
+        "first_target_index": len(history),
+        "expert_order": EXPERT_NAMES,
+        "weights": result.weights,
+        "updates": result.updates,
+        "paths": result.paths,
+        "terminal": result.terminal,
+        "cumulative": result.cumulative,
+        "path_count": len(result.paths),
+        "observed_future": None,
+        "observed_score": None,
+        "scope": result.scope,
+        "synthetic_only": True,
+        "multistep": True,
+        "forecast_eligible": False,
+        "action_authorized": False,
+        "causal_identification": False,
+    }
+    report: dict[str, Any] = json.loads(canonical(payload))
+    report["report_sha256"] = sha256(canonical(report)).hexdigest()
+    return report
+
+
 def parse_form(raw: bytes) -> dict[str, str]:
     if len(raw) > LIMIT:
         raise ValueError("request too large")
@@ -495,7 +569,16 @@ def main() -> int:
         "--joint-pool-config", type=Path,
         help="explicit offline synthetic joint-pool JSON (0-8 observed updates)",
     )
+    group.add_argument(
+        "--trajectory-config", type=Path,
+        help="explicit offline synthetic frozen trajectory JSON (2-3 axes, 1-5 steps)",
+    )
     args = parser.parse_args()
+    if args.trajectory_config:
+        with args.trajectory_config.open("rb") as stream:
+            raw = stream.read(LIMIT + 1)
+        print(canonical(run_trajectory_lab(raw)).decode("ascii"))
+        return 0
     if args.joint_pool_config:
         with args.joint_pool_config.open("rb") as stream:
             raw = stream.read(LIMIT + 1)
