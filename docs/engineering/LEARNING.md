@@ -1278,3 +1278,35 @@ touching success-only fields. Inspect the fixed `tool_failed` refusal and
 describe which detail is intentionally omitted. Finally run
 `test_agent_preview_escapes_both_embedded_payloads` and state why source-level
 payload/guard tests do not certify a real browser DOM or accessibility.
+
+### Complete joint pool exercise
+In [test_census_joint_pool.py](../../tests/unit/test_census_joint_pool.py),
+start with four equally weighted two-axis laws. Compute the posterior
+weights for the first state by hand, then mix one eighth uniform weight
+back in. Compare the pool's marginal with the weighted sum of expert
+marginals. Contrast pooling complete distributions with reconstructing a
+joint law from averaged marginals. The latter need not preserve dependence.
+The exercise establishes numerical mechanics, not improved real forecasts.
+
+In [test_census_joint_experts.py](../../tests/unit/test_census_joint_experts.py),
+derive the Beta(1,1) predictive probability for a constant-positive
+24-state history, then compare the 12-state recency component. Explore
+why joint distributions with matched marginals can disagree. The locked
+six-axis reference checks all issued masses, but only at one origin.
+
+In [test_census_joint_sequence.py](../../tests/unit/test_census_joint_sequence.py),
+compare an issuance with a manual fit/issue/observe loop. Change the
+target at index 48 and check that the issued PMFs at 48 are unchanged
+while the next adaptive weights may differ. Distinguish a next-step
+rolling forecast from a rollout of unobserved future states.
+
+Compare the PMF-only implementation with the full rational fit in
+[test_census_joint_exact.py](../../tests/unit/test_census_joint_exact.py).
+Prove that multiplying each hypothesis likelihood by the same positive
+constant cancels in the normalized posterior. The optimization exploits
+that identity rather than relaxing accuracy.
+
+Use the offline joint-pool laboratory mode with two axes and two
+updates. Compare the three weight strategies and observed Brier scores;
+then run with zero updates and confirm uniform initialization.
+The last PMF is a one-step issuance, not a simulated future trajectory.

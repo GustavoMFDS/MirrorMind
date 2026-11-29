@@ -10,10 +10,13 @@ from fractions import Fraction as F
 from hashlib import sha256
 from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from math import fsum
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs
 
+from mirrormind.domains.retail.census_joint_experts import EXPERT_NAMES
+from mirrormind.domains.retail.census_joint_sequence import STRATEGIES, run_joint_sequence
 from mirrormind.domains.retail.census_modular import (
     History,
     Modules,
@@ -149,27 +152,33 @@ def parse_config(fields: dict[str, str]) -> Config:
     )
 
 
-def fixture(c: Config) -> History:
-    """Fixed generator; scenario selection changes history, not the candidate graph."""
+def _synthetic_history(scenario: str, dimension: int, seed: int, count: int) -> History:
+    """Shared fixed generator; the bounded caller chooses the history length."""
 
     def draw(t: int, a: int) -> int:
-        return sha256(f"lab-v1:{c.seed}:{t}:{a}".encode("ascii")).digest()[0] % 4
+        return sha256(f"lab-v1:{seed}:{t}:{a}".encode("ascii")).digest()[0] % 4
 
-    out = [tuple(1 if draw(0, a) < 2 else -1 for a in range(c.dimension))]
-    for t in range(1, 48):
+    out = [tuple(1 if draw(0, a) < 2 else -1 for a in range(dimension))]
+    for t in range(1, count):
         prev = out[-1]
         out.append(
             tuple(
                 (
                     prev[a]
-                    if c.scenario == "shift" and t < 40
-                    else prev[a] * prev[(a - 1) % c.dimension]
+                    if scenario == "shift" and t < 40
+                    else prev[a] * prev[(a - 1) % dimension]
                 )
                 * (1 if draw(t, a) < 3 else -1)
-                for a in range(c.dimension)
+                for a in range(dimension)
             )
         )
     return tuple(out)
+
+
+
+def fixture(c: Config) -> History:
+    """Fixed generator; scenario selection changes history, not the candidate graph."""
+    return _synthetic_history(c.scenario, c.dimension, c.seed, 48)
 
 
 def canonical(report: Any) -> bytes:
@@ -231,6 +240,94 @@ def run(c: Config) -> dict[str, Any]:
         "forecast_eligible": False,
         "action_authorized": False,
         "causal_identification": False,
+    }
+    result: dict[str, Any] = json.loads(canonical(payload))
+    result["report_sha256"] = sha256(canonical(result)).hexdigest()
+    return result
+
+
+@dataclass(frozen=True, slots=True)
+class JointLabConfig:
+    scenario: str
+    dimension: int
+    seed: int
+    updates: int
+
+
+def _joint_config(fields: dict[str, str]) -> JointLabConfig:
+    if type(fields) is not dict or set(fields) != {"scenario", "dimension", "seed", "updates"}:
+        raise ValueError("joint pool requires exactly scenario, dimension, seed, updates")
+    if any(type(v) is not str or len(v) > 32 for v in fields.values()):
+        raise ValueError("joint pool fields must be bounded strings")
+    if fields["scenario"] not in ("stable", "shift"):
+        raise ValueError("unknown synthetic scenario")
+    return JointLabConfig(
+        fields["scenario"],
+        _integer(fields["dimension"], 2, 6),
+        _integer(fields["seed"], 0, 2**32 - 1),
+        _integer(fields["updates"], 0, 8),
+    )
+
+
+def parse_joint_config(raw: bytes) -> JointLabConfig:
+    """Offline-only bounded JSON; reject duplicate keys rather than overwrite."""
+    if len(raw) > LIMIT:
+        raise ValueError("configuration too large")
+
+    def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result: dict[str, Any] = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate configuration field")
+            result[key] = value
+        return result
+
+    fields = json.loads(raw.decode("utf-8", errors="strict"), object_pairs_hook=unique)
+    return _joint_config(fields)
+
+
+def run_joint_lab(c: JointLabConfig) -> dict[str, Any]:
+    """Explicit one-step synthetic report; never a browser or intervention route."""
+    if type(c) is not JointLabConfig or (
+        type(c.dimension) is not int or type(c.seed) is not int or type(c.updates) is not int
+        or type(c.scenario) is not str
+    ):
+        raise ValueError("joint laboratory configuration required")
+    _joint_config({key: str(value) for key, value in asdict(c).items()})
+    history = _synthetic_history(c.scenario, c.dimension, c.seed, 48 + c.updates)
+    sequence = run_joint_sequence(history)
+    names = EXPERT_NAMES + STRATEGIES
+    rows = []
+    for step in sequence.steps:
+        laws = step.pools[0].laws + tuple(pool.pmf for pool in step.pools)
+        scores = None
+        if step.observed is not None:
+            scores = {
+                name: fsum((probability - (state == step.observed)) ** 2
+                           for state, probability in law)
+                for name, law in zip(names, laws, strict=True)
+            }
+        rows.append({
+            "target_index": step.target_index,
+            "observed": step.observed,
+            "weights": {name: pool.state.weights
+                        for name, pool in zip(STRATEGIES, step.pools, strict=True)},
+            "observed_joint_brier": scores,
+        })
+    final = sequence.steps[-1]
+    final_laws = final.pools[0].laws + tuple(pool.pmf for pool in final.pools)
+    payload = {
+        "schema": "mirrormind.synthetic-world-lab.joint-pool.v1",
+        "config": asdict(c),
+        "history_sha256": sha256(canonical(history)).hexdigest(),
+        "expert_order": EXPERT_NAMES,
+        "steps": rows,
+        "final_pmfs": dict(zip(names, final_laws, strict=True)),
+        "synthetic_only": True,
+        "forecast_eligible": False,
+        "action_authorized": False,
+        "causal_identification": False,
+        "multistep": False,
     }
     result: dict[str, Any] = json.loads(canonical(payload))
     result["report_sha256"] = sha256(canonical(result)).hexdigest()
@@ -394,7 +491,16 @@ def main() -> int:
     group.add_argument(
         "--serve", action="store_true", help="explicit loopback-only local browser interface"
     )
+    group.add_argument(
+        "--joint-pool-config", type=Path,
+        help="explicit offline synthetic joint-pool JSON (0-8 observed updates)",
+    )
     args = parser.parse_args()
+    if args.joint_pool_config:
+        with args.joint_pool_config.open("rb") as stream:
+            raw = stream.read(LIMIT + 1)
+        print(canonical(run_joint_lab(parse_joint_config(raw))).decode("ascii"))
+        return 0
     if args.config:
         with args.config.open("rb") as stream:
             raw = stream.read(LIMIT + 1)

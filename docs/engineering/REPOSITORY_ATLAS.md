@@ -1423,3 +1423,20 @@ forecast claims or cross-repository changes.
 | [tests/unit/test_issue118_p3c.py](../../tests/unit/test_issue118_p3c.py) | Prior/evidence, sparse oracle, chronology, canonical structure and PMF regressions |
 | [docs/engineering/changes/M1C_04_ISSUE_118_P3C.md](changes/M1C_04_ISSUE_118_P3C.md) | Frozen protocol, implementation walkthrough, failure history and execution evidence |
 | [docs/engineering/model_cards/ISSUE_118_P3C_SYNTHETIC.md](model_cards/ISSUE_118_P3C_SYNTHETIC.md) | Complete synthetic metrics, paired comparisons, uncertainty limits and no-promotion decision |
+
+### Experimental complete joint pool (Issue #118)
+- [Change request](changes/M1C_04_CENSUS_JOINT_POOL.md) - scope and acceptance.
+- [src/mirrormind/domains/retail/census_joint_pool.py](../../src/mirrormind/domains/retail/census_joint_pool.py) - bounded four-law pool and immutable update.
+- [tests/unit/test_census_joint_pool.py](../../tests/unit/test_census_joint_pool.py) - numerical oracles, parity and invalid-input regressions.
+
+- [src/mirrormind/domains/retail/census_joint_experts.py](../../src/mirrormind/domains/retail/census_joint_experts.py) - fixed four-expert historical composition.
+- [tests/unit/test_census_joint_experts.py](../../tests/unit/test_census_joint_experts.py) - analytical, scope and frozen six-axis reference tests.
+
+- [src/mirrormind/domains/retail/census_joint_sequence.py](../../src/mirrormind/domains/retail/census_joint_sequence.py) - bounded chronological three-strategy composition.
+- [tests/unit/test_census_joint_sequence.py](../../tests/unit/test_census_joint_sequence.py) - explicit reference, prefix and budget tests.
+
+- [src/mirrormind/domains/retail/census_joint_exact.py](../../src/mirrormind/domains/retail/census_joint_exact.py) - exact common-denominator PMF-only fit.
+- [tests/unit/test_census_joint_exact.py](../../tests/unit/test_census_joint_exact.py) - rational equality against the diagnostic learner.
+- [examples/m1_census_joint_pool_replay.py](../../examples/m1_census_joint_pool_replay.py) - explicit maximum-history frozen single-path replay.
+
+- [tests/unit/test_census_joint_lab.py](../../tests/unit/test_census_joint_lab.py) - offline joint-pool report, input bounds and core parity.
