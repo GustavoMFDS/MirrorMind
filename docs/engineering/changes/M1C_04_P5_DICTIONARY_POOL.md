@@ -42,3 +42,15 @@ Preserve separate Codex PR #122 and checkout.
 
 
 Focused validation: 11 passed in 13.95s, Ruff targeted passed. Full gate, independent review and full native replay remain separate. No externally visible capability change.
+
+## Completed native evidence checkpoint
+
+INT-03 gate on 74ca8723c6c784cc09316d1ff762015b9b61e778:
+1701 passed, 0 skips, 6 checks, 245.11s total; receipt SHA256
+b2475096897290fc1bb8c144ce6b342b5bd06bf4c9afb50d6f051b2e3d91ac52.
+Both mypy invocations passed (102 package files, 5 strict retrieval files).
+INT-04 native replay: 144/144 paths matched, 144144 native PMFs, 112896
+native scores; full evidence and limits in the
+[dictionary pool guide](../CENSUS_DICTIONARY_POOL.md).
+This supersedes the earlier pending local validation note. No formal
+independent review, hosted CI approval, merge or promotion is asserted.

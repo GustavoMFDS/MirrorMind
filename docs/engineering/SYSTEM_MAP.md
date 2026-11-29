@@ -632,7 +632,7 @@ alternative weighted-kernel mixtures; the public contract is unchanged.
 
 ## P5-INT-01 isolated experimental component
 
-[Structural residual posterior](CENSUS_STRUCTURAL_RESIDUAL.md): observed binary history -> map/residual counts -> exact family likelihoods -> eight-state PMF and diagnostic masses. No inbound API or existing workflow caller; separate from P3/P4. P5-INT-02/03 remain pending.
+[Structural residual posterior](CENSUS_STRUCTURAL_RESIDUAL.md): observed binary history -> map/residual counts -> exact family likelihoods -> eight-state PMF and diagnostic masses. No inbound API or existing workflow caller; separate from P3/P4. P5-INT-02/03 compose this component below.
 
 ## P5-INT-02 experimental sequence
 

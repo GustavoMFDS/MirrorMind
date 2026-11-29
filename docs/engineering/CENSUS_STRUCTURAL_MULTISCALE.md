@@ -37,8 +37,10 @@ checks weights and predictions at targets 49 and 97 of seed 551101
 against the frozen P5-E float prototype to absolute tolerance 1e-12.
 [Tests](../../tests/unit/test_census_structural_multiscale.py) also cover
 malformed late input, future mutation, uniform prior and equal strategy.
-Fourteen focused tests passed before static fixes; exact committed gate
-is separate. Full pilot replay remains INT-04.
+Fourteen focused tests passed before static fixes. The exact INT-02
+local gate passed 1690 tests and six checks on 7ad54c43. The integrated
+P5-F replay is recorded in the [dictionary pool guide](CENSUS_DICTIONARY_POOL.md);
+this is not a full replay of all P5-E ablations.
 
 A longer training window does not add higher-order state context. Fixed
 share adapts memory emphasis, not the true change-point process.

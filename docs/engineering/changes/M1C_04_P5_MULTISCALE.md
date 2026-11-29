@@ -41,3 +41,12 @@ No official CI is asserted for the local branch.
 
 
 Focused tests: 14 passed in 10.88s before static corrections. Initial import-order lint and mypy inferred fixed-length weight tuple were corrected (explicit Weights annotation); no math change. Full gate and review are separate. No externally visible capability change.
+
+## Completed local checkpoint
+
+Exact head 7ad54c43fe7106c3285b99e5caab2fc8acc5f2e5 passed 1690 tests,
+zero skips and six checks (194.85s total). Receipt SHA256
+7c0d124ac732fd5aa1a7d463657d6b17a7294fc25ff4343a655095293a7eaf8a.
+The [integrated P5-F replay](../CENSUS_DICTIONARY_POOL.md) is complete
+on descendant 74ca872, not a full replay of all P5-E ablations.
+Independent review and hosted CI remain separate.

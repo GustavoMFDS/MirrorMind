@@ -52,3 +52,11 @@ review remain pending until actual execution. No independent approval implied.
 
 
 Focused validation: 20 tests passed (0.58s), Ruff src/tests passed; whole-package mypy 100 files and strict retrieval mypy 5 files passed. Initial test-only Ruff B023 loop closure diagnostic corrected with explicit binding. Full gate and review pending. No externally visible capability changed; no capability ledger/API update required.
+
+## Completed local checkpoint
+
+Exact head 3746a2020448ef6cb8b7370c9cd426dab41fc83b passed 1676 tests,
+zero skips and six checks (224.47s total). Receipt SHA256
+fc19fcb79b9ea775aee3c3dd560ee8ec8d038f16623751d436b0b6683cd9468e.
+The [integrated P5-F replay](../CENSUS_DICTIONARY_POOL.md) is complete
+on descendant 74ca872; independent review and hosted CI are separate.
