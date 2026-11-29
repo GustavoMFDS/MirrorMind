@@ -629,3 +629,7 @@ before serializing the summary. No runtime capability or model changes.
 
 Frozen trajectory internals explicitly type the nested kernel rows and
 alternative weighted-kernel mixtures; the public contract is unchanged.
+
+## P5-INT-01 isolated experimental component
+
+[Structural residual posterior](CENSUS_STRUCTURAL_RESIDUAL.md): observed binary history -> map/residual counts -> exact family likelihoods -> eight-state PMF and diagnostic masses. No inbound API or existing workflow caller; separate from P3/P4. P5-INT-02/03 remain pending.

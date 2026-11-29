@@ -1361,3 +1361,7 @@ Static type checks are separate from the local pytest/structural gate.
 An explicit variadic WeightedKernels annotation allows all three frozen
 mixture semantics without treating the redrawn singleton as the only
 permitted tuple shape. This does not change predictive behavior.
+
+## P5-INT-01 exercise
+
+Derive the two evidence denominators for n=2 transitions and verify that the expanded prior assigns exactly half to each map group. Trace [the structural residual implementation](CENSUS_STRUCTURAL_RESIDUAL.md), then compare its eight exact probabilities to the sequential reference. Explain why a longer memory is not a lag2 predictor.

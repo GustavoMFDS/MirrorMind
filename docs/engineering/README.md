@@ -147,3 +147,5 @@ These conventions are shared across WorldKernel, MirrorMind and NeuroShift, but 
   provided by this repository. See its [change request](changes/G01_CURRENT_HEAD_SERVICE_RESPONSE.md).
 
 - [Offline interactive report](PORTFOLIO_DEMO.md): exact M1 snapshot with an optional bounded M2-03 scripted preview and explicit abstention rendering; not a hosted UI.
+
+- [Experimental P5 structural residual posterior](CENSUS_STRUCTURAL_RESIDUAL.md) - isolated exact three-axis research estimator; no default or API change.

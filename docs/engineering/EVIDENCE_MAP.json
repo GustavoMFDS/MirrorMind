@@ -2098,5 +2098,12 @@
     "test": "tests/unit/test_issue118_p4e.py",
     "function": "test_default_p4e_report_matches_frozen_protocol_digest",
     "limitation": "The locked report replays six synthetic three-axis laws with oracle marginals and 24 training transitions; it does not establish empirical skill, causal identification, significance or model promotion."
+  },
+  {
+    "id": "MM-STRRES-001",
+    "guide": "docs/engineering/CENSUS_STRUCTURAL_RESIDUAL.md",
+    "test": "tests/unit/test_census_structural_residual.py",
+    "function": "test_exact_sequential_reference",
+    "limitation": "Exact synthetic three-axis short-prefix sequential reference checks predictive and family masses for both fixed dictionaries; does not establish empirical skill, arbitrary structural identification, chronology certification or action authority."
   }
 ]

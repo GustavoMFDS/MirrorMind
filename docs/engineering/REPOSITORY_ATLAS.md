@@ -1454,3 +1454,10 @@ forecast claims or cross-repository changes.
 - [P4-E per-replicate JSONL](evidence/issue118_p4e_synthetic_recovery.replicates.jsonl) - metric and posterior records for all 576 deterministic runs.
 
 - [tests/unit/test_census_trajectory_lab.py](../../tests/unit/test_census_trajectory_lab.py) - explicit offline frozen-trajectory lab report and configuration bounds.
+
+## P5-INT-01 experimental additions
+
+- [Structural residual implementation](../../src/mirrormind/domains/retail/census_structural_residual.py) - exact local predictive law.
+- [Unit tests](../../tests/unit/test_census_structural_residual.py) - reference, fixture and guards.
+- [Change request](changes/M1C_04_P5_STRUCTURAL_RESIDUAL.md) - scope and acceptance.
+- [Walkthrough](CENSUS_STRUCTURAL_RESIDUAL.md) - mathematics, limits, and reproduction.

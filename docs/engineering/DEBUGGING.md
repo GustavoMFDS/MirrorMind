@@ -825,3 +825,7 @@ mypy beyond the temporary six-check local gate. If the frozen trajectory
 kernel accumulator or mixture branches fail inference, check the explicit
 nested row and WeightedKernels annotations rather than changing weights,
 formulas or suppressing diagnostics.
+
+## P5-INT-01 exact structural prediction
+
+For mismatched mass, inspect residual XOR, bit order and common likelihood/predictive denominators before changing priors. Run `python -m pytest -q tests/unit/test_census_structural_residual.py`; compare sequential Fraction oracle and frozen P5-E fixture. Never clip a failed mass check or infer source/causal authority. See [walkthrough](CENSUS_STRUCTURAL_RESIDUAL.md).

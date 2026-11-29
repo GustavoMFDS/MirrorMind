@@ -484,3 +484,8 @@ replays match, but the candidate has worse macro joint error than the existing
 adaptive baseline and severe error when same-step residuals are shared. See
 the [model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md); no production,
 empirical or causal claim follows from these tests or scores.
+
+
+| Source module | Level | Current behavior and learning guide |
+| --- | :---: | --- |
+| [Structural residual](../../src/mirrormind/domains/retail/census_structural_residual.py) | G | [Bounded exact three-axis posterior](CENSUS_STRUCTURAL_RESIDUAL.md); experimental local opt-in only. |

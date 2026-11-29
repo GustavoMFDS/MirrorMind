@@ -569,6 +569,19 @@ Static imports (including inside functions): `__future__`, `dataclasses`, `datet
 | `census_schedule_sha256` | function | `def census_schedule_sha256(plan: CensusOriginSchedule) -> str` | Fingerprint validated schedule and fixed partition policy. | [L75](../../../src/mirrormind/domains/retail/census_split.py#L75) |
 | `evaluate_frozen_census_split` | function | `def evaluate_frozen_census_split(records: tuple[CensusVintageRecord, ...], *, plan: CensusOriginSchedule, expected_schedule_sha256: str, split: Literal['validation', 'holdout']) -> dict[str, object]` | Compare a caller-retained schedule digest before fictional scoring. | [L93](../../../src/mirrormind/domains/retail/census_split.py#L93) |
 
+## `mirrormind.domains.retail.census_structural_residual`
+
+Source: [`src/mirrormind/domains/retail/census_structural_residual.py`](../../../src/mirrormind/domains/retail/census_structural_residual.py)
+
+Static imports (including inside functions): `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_modular`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_maps` | function | `def _maps(size: int) -> tuple[tuple[tuple[int, ...], bool], ...]` | — | [L20](../../../src/mirrormind/domains/retail/census_structural_residual.py#L20) |
+| `StructuralResidual` | class | `class StructuralResidual` | One-step synthetic posterior predictive; not an authority receipt. | [L33](../../../src/mirrormind/domains/retail/census_structural_residual.py#L33) |
+| `_encode` | function | `def _encode(state: State) -> int` | — | [L47](../../../src/mirrormind/domains/retail/census_structural_residual.py#L47) |
+| `fit_structural_residual` | function | `def fit_structural_residual(history: History, *, dictionary: str) -> StructuralResidual` | Integrate all map/family/parameter hypotheses on 0..96 observed transitions. | [L51](../../../src/mirrormind/domains/retail/census_structural_residual.py#L51) |
+
 ## `mirrormind.domains.retail.census_structured_marginals`
 
 Source: [`src/mirrormind/domains/retail/census_structured_marginals.py`](../../../src/mirrormind/domains/retail/census_structured_marginals.py)
