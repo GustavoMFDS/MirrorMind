@@ -1959,6 +1959,7 @@ def test_remote_https_fetch_uses_fresh_nonce_and_never_calls_real_network(
 ):
     bundle = prepared_remote_registry(tmp_path)
     seen = []
+
     def fake_read(endpoint, nonce, packet_sha256):
         seen.append((endpoint, nonce, packet_sha256))
         assert endpoint == REMOTE_FENCE_ENDPOINT
@@ -1966,9 +1967,12 @@ def test_remote_https_fetch_uses_fresh_nonce_and_never_calls_real_network(
         assert packet_sha256 == bundle['case']['packet'].declaration_sha256
         return remote_client._signed_wire(
             make_signed_remote_head(
-                bundle, nonce=nonce, at=datetime.now(UTC)
+                bundle, nonce=nonce, at=REMOTE_TIME
             )
         )
+    # Keep the local current-head check and fake signed response on one fixed
+    # instant; the persisted local fence has a seven-day fixture lifetime.
+    monkeypatch.setattr(remote_client, "_local_utc_now", lambda: REMOTE_TIME)
     monkeypatch.setattr(remote_client.secrets, "token_hex", lambda n: REMOTE_NONCE)
     monkeypatch.setattr(remote_client, "_https_read", fake_read)
     result = remote_client.fetch_and_compare_remote_head(
