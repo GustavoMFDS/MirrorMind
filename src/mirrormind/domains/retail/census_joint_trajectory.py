@@ -55,7 +55,7 @@ def _components(history: History, states: tuple[State, ...]) -> tuple[WeightedKe
     experts = []
     for i, fit in enumerate(fits):
         hypotheses = tuple((part, g, w) for (part, g), w in fit.posterior if w)
-        rows = [[] for _ in hypotheses]
+        rows: list[list[tuple[float, ...]]] = [[] for _ in hypotheses]
         for marginals in queries:
             p = marginals[i]
             independent = dict(independent_law(p))
@@ -122,6 +122,7 @@ def predict_frozen_joint(
             raise ArithmeticError("frozen expert differs from P3 issuance")
     if any(abs(p - q) > 1e-12 for p, (_, q) in zip(mixed[start], issuance.pmf, strict=True)):
         raise ArithmeticError("frozen pool differs from P3 issuance")
+    rows: WeightedKernels
     if semantics == "redrawn":
         rows = ((1.0, mixed),)
     elif semantics == "expert_persistent":

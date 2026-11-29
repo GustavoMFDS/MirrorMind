@@ -793,3 +793,9 @@ equal the basename of the actual sibling JSONL. Resolve it relative to the
 summary directory and compare its bytes against replicate_results_sha256.
 The focused regression test_p4e_custom_output_links_actual_replicate_file
 exercises a custom multi-suffix basename in a fresh directory.
+
+P4 hosted quality checks include whole-package mypy and strict retrieval
+mypy beyond the temporary six-check local gate. If the frozen trajectory
+kernel accumulator or mixture branches fail inference, check the explicit
+nested row and WeightedKernels annotations rather than changing weights,
+formulas or suppressing diagnostics.

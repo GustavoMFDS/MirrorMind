@@ -114,3 +114,13 @@ full native replay remains bound to core commit
 `4aa0e1813b06fac52c719d19af629b68e9780ce2`, before this guard, and was not
 rerun on the descendant. Review that limitation together with the focused
 regressions when evaluating the candidate.
+
+## Hosted typing correction
+
+The first official P4 PR quality job (run 46303881104) passed coverage but
+reported three mypy errors: the nested kernel accumulator lacked an
+annotation and the variable holding alternative mixtures was inferred as
+a fixed-length singleton tuple. Add the precise existing kernel types.
+Acceptance: whole-package mypy and strict retrieval mypy pass unchanged;
+focused trajectory tests pass; the source logic and evidence remain
+unchanged. Impact: internal annotations only, no runtime/API/model change.

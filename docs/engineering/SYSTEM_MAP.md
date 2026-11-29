@@ -603,3 +603,6 @@ negative findings, reproduction and limitations.
 P4-E offline report linkage: the research CLI derives the JSONL sibling
 from the selected summary output path and records that sibling's basename
 before serializing the summary. No runtime capability or model changes.
+
+Frozen trajectory internals explicitly type the nested kernel rows and
+alternative weighted-kernel mixtures; the public contract is unchanged.

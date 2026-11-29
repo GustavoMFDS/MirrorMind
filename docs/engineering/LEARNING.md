@@ -1333,3 +1333,8 @@ The CLI binds the evidence basename before serializing the summary; the
 default protocol digests remain stable. A custom summary digest may differ
 because the file reference differs, while identical replicate bytes retain
 their digest. Verify the referenced file, not merely the printed digest.
+
+Static type checks are separate from the local pytest/structural gate.
+An explicit variadic WeightedKernels annotation allows all three frozen
+mixture semantics without treating the redrawn singleton as the only
+permitted tuple shape. This does not change predictive behavior.
