@@ -30,6 +30,7 @@ This is the entry point for **understanding, changing, testing and maintaining**
 - [M1E-04 WorldKernel policy world](WORLDKERNEL_POLICY_WORLD.md) — explains the code-owned fixed handler, versioned mapping, paired demand stream, local worker, parent validation, parity tests and limits.
 - [Synthetic forecast model card](model_cards/SYNTHETIC_RETAIL_DECISION_WORKFLOW.md) — fixed seasonal-naive profile, split dates, baselines, uncertainty limits and upgrade gates.
 - [API walkthrough](API_WALKTHROUGH.md) — health, capability, validation and synthetic decision routes plus the interface-only simulation gateway.
+- [OIDC API authentication](OIDC_API_AUTHENTICATION.md) — experimental RFC 9068-style access-token verification, route scopes, tenant claim checks, generated-key regressions and production limits.
 - [Curated evidence map](EVIDENCE_MAP.json) — human-reviewed claim IDs mapped to cited pytest functions and explicit limitations.
 - [Capability truth ledger](CAPABILITY_LEDGER.json) and [promotion gates](CAPABILITY_GATES.md) — distinguish implemented/experimental/interface-only/planned capabilities; CI and API regressions detect drift.
 - [M1 synthetic observation preflight](M1_DATA_PREFLIGHT.md) — source-reviewed local demo of bounded date/cutoff validation, **not** authorized ingestion or forecasting.

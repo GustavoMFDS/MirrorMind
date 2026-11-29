@@ -31,6 +31,27 @@ Never paste secrets, access tokens, user records, raw customer datasets or priva
 - Missing capability: check `GET /v1/capabilities` and [ROADMAP](../ROADMAP.md) before diagnosing a future feature as broken.
 - Integrating WorldKernel: inspect `modules/simulation/gateway.py` and versioned contracts. An interface is not live execution.
 
+## OIDC API authentication failures
+
+Start with the [OIDC walkthrough](OIDC_API_AUTHENTICATION.md) and inspect
+`api/auth.py:OIDCSettings.from_environment`,
+`OIDCAuthenticator.authenticate` and `require_tenant_scope` in that order.
+Do not copy a bearer token, full claims or private identity data into logs or
+incident notes.
+
+| Symptom | Likely boundary | Safe check |
+| --- | --- | --- |
+| Sensitive POST returns 503 `identity verification is not configured` | No complete verifier was installed | Confirm all three base env names are present: issuer, audience and JWKS URI. Do not use placeholder URLs. |
+| App creation reports incomplete OIDC configuration | Partial env tuple | Set or remove the full tuple together; partial config must not enable anonymous routes. |
+| 401 `invalid bearer token` | Access-token type, signature, issuer, audience, date, key id or claim shape | Check `at+jwt`, RS256, exact issuer/audience, signed required claims, issuer clock and JWKS key id. Never print the token. |
+| 403 `forbidden` | Tenant selector or required scope not present in the signed claims | Compare `X-Tenant-ID` exactly with the signed tenant claim; check `scenarios:validate` or `decisions:execute`. Body fields cannot widen access. |
+| 503 `identity verification is temporarily unavailable` | Fixed JWKS URI could not be reached, redirected, or returned malformed/over-limit keys | Check outbound TLS/DNS, endpoint status and JWKS size/key count. Preserve fail-closed behavior; do not bypass verification. |
+
+Reproduce without an external issuer with
+`tests/integration/test_api.py::test_oidc_jwks_transport_failure_is_unavailable`
+or the generated-key OIDC cases. These prove local error mapping only, not
+real IdP connectivity or key rotation in a deployment.
+
 ## Decision trace validation or review-digest mismatch
 
 Run the focused synthetic tests in

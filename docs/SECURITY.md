@@ -6,7 +6,13 @@
 - Model calls and job execution must have server-side budgets, timeouts, cancellation and audit once they are implemented; prompt-only limits are insufficient.
 - Track provenance and evaluated model versions; do not present simulated outcomes as guaranteed forecasts or causal proof.
 - Logging must redact credentials and sensitive user content.
-- The M0 scaffold has **no real authentication, connectors or execution enforcement** and is not production-ready.
+- The API now has an **experimental OIDC access-token verifier** for the two
+  sensitive POST routes; see the [OIDC walkthrough](engineering/OIDC_API_AUTHENTICATION.md).
+  It uses one operator-configured issuer/audience/JWKS URI and generated-key
+  local tests. No provider or deployment is configured. Local retrieval/tool
+  contexts remain caller-declared, and the project still lacks tenant storage,
+  resource-level ACLs, rate/concurrency controls, jobs, monitoring and
+  production acceptance. Authentication is not production readiness.
 
 ## Experimental M1 synthetic fixture boundary
 

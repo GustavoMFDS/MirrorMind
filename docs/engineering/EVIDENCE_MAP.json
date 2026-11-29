@@ -2098,5 +2098,82 @@
     "test": "tests/unit/test_issue118_p4e.py",
     "function": "test_default_p4e_report_matches_frozen_protocol_digest",
     "limitation": "The locked report replays six synthetic three-axis laws with oracle marginals and 24 training transitions; it does not establish empirical skill, causal identification, significance or model promotion."
+  },
+  {
+    "id": "MM-OIDC-001",
+    "guide": "docs/engineering/OIDC_API_AUTHENTICATION.md",
+    "test": "tests/integration/test_api.py",
+    "function": "test_oidc_authorizes_signed_tenant_and_required_scope_only",
+    "limitation": "Generated RSA keys and an in-memory JWKS seam prove current route policy only; no tenant-specific records, real issuer, key custody or deployed resource ACL is exercised."
+  },
+  {
+    "id": "MM-OIDC-002",
+    "guide": "docs/engineering/OIDC_API_AUTHENTICATION.md",
+    "test": "tests/integration/test_api.py",
+    "function": "test_oidc_rejects_invalid_access_token_profile",
+    "limitation": "Synthetic signed tokens exercise selected claim/type failures; they do not establish real provider issuance compatibility or exhaustive JWT/JWK conformance."
+  },
+  {
+    "id": "MM-OIDC-003",
+    "guide": "docs/engineering/OIDC_API_AUTHENTICATION.md",
+    "test": "tests/integration/test_api.py",
+    "function": "test_oidc_rejects_wrong_signature_and_unknown_key",
+    "limitation": "A local key stub proves wrong signatures, key ids, algorithms and token redaction on this process; it does not prove real JWKS rotation, TLS, proxy policy or key custody."
+  },
+  {
+    "id": "MM-OIDC-004",
+    "guide": "docs/engineering/OIDC_API_AUTHENTICATION.md",
+    "test": "tests/integration/test_api.py",
+    "function": "test_oidc_sensitive_routes_fail_closed_when_unconfigured",
+    "limitation": "The generated local app proves sensitive routes return 503 without verifier configuration; it does not verify deployment orchestration or production readiness."
+  },
+  {
+    "id": "MM-OIDC-005",
+    "guide": "docs/engineering/OIDC_API_AUTHENTICATION.md",
+    "test": "tests/integration/test_api.py",
+    "function": "test_oidc_jwks_transport_failure_is_unavailable",
+    "limitation": "A fake transport exception proves generic fail-closed 503 mapping; no actual identity-provider endpoint is contacted."
+  },
+  {
+    "id": "MM-OIDC-006",
+    "guide": "docs/engineering/OIDC_API_AUTHENTICATION.md",
+    "test": "tests/integration/test_api.py",
+    "function": "test_oidc_jwks_response_size_is_bounded",
+    "limitation": "Fake responses verify declared and streamed size caps; no real redirect, proxy, TLS or identity-provider transport is exercised."
+  },
+  {
+    "id": "MM-OIDC-007",
+    "guide": "docs/engineering/OIDC_API_AUTHENTICATION.md",
+    "test": "tests/integration/test_api.py",
+    "function": "test_oidc_jwks_redirects_are_rejected",
+    "limitation": "A captured urllib opener verifies the redirect handler rejects a redirect; real proxy and TLS behavior remain untested."
+  },
+  {
+    "id": "MM-OIDC-008",
+    "guide": "docs/engineering/OIDC_API_AUTHENTICATION.md",
+    "test": "tests/integration/test_api.py",
+    "function": "test_oidc_jwks_deeply_nested_json_is_rejected",
+    "limitation": "A bounded fake response exercises Python JSON recursion handling; it does not simulate all malformed issuer responses or resource quotas."
+  },
+  {
+    "id": "MM-OIDC-009",
+    "guide": "docs/engineering/OIDC_API_AUTHENTICATION.md",
+    "test": "tests/integration/test_api.py",
+    "function": "test_oidc_unsafe_jwks_response_is_unavailable",
+    "limitation": "An oversized declared fake response maps to generic 503 without body disclosure; real endpoint availability and transport are not exercised."
+  },
+  {
+    "id": "MM-OIDC-010",
+    "guide": "docs/engineering/OIDC_API_AUTHENTICATION.md",
+    "test": "tests/integration/test_api.py",
+    "function": "test_openapi_version_matches_project_version",
+    "limitation": "Static documentation endpoints respond locally without OIDC config; this does not establish deployment ingress controls or future dynamic metadata behavior."
+  },
+  {
+    "id": "MM-OIDC-011",
+    "guide": "docs/engineering/OIDC_API_AUTHENTICATION.md",
+    "test": "tests/integration/test_api.py",
+    "function": "test_oidc_configured_jwks_verifies_signed_token_with_pinned_uri",
+    "limitation": "A generated RSA token and fake bounded response exercise PyJWT JWK parsing, signature verification and fixed-URI use; no live issuer, TLS or rotation is exercised."
   }
 ]

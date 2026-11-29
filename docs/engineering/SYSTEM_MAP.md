@@ -2,12 +2,28 @@
 
 Updated against GitHub `main` `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85` on 2026-11-29. This merge integrates PR #121 from exact head `281e4937281cd0c37d0006fa75e0f65d3a9e90ea`; PR #119 and #120 are also integrated. PR #99's offline M2-05 workflow is integrated at `f94296f`. P3-C is a six-axis synthetic dependency-structure/intensity diagnostic with a negative comparison and no model promotion; the P4-D replay remains bound to core `4aa0e1813b06fac52c719d19af629b68e9780ce2`, and P4-E's synthetic recovery findings remain negative. Census option B awaits a release-specific archived artifact; no source acquisition or UCI reread is authorized. The integrated M1 path remains experimental and does not establish real-source performance or production readiness.
 
+The current PR #122 worktree adds the M3-01 OIDC boundary below. Its source,
+test and documentation changes are not part of `main` until reviewed and
+integrated; use the exact PR head and local receipt for candidate evidence.
+
 
 
 
 ## Current request path
 
-HTTP request → `src/mirrormind/api/app.py` → thin routes `api/routes/system.py`, `api/routes/scenarios.py` or `api/routes/decisions.py` → validation and service composition → response. The decision route uses generated fixture bytes and the in-process test double. Separately, trusted local CLI composition can send either an explicitly mapped `ScenarioSpec` through M1E-02 or an M1E-03 policy request through M1E-04 to the fixed, optional WorldKernel worker. These paths are not reachable from HTTP.
+HTTP request → `api/app.py:create_app` → public system router or protected
+route dependency → `api/auth.py:OIDCAuthenticator` → one configured HTTPS JWKS
+key set → verified access-token claims → tenant selector and code-owned scope
+check → scenario validation or synthetic decision route. The latter still
+uses generated fixture bytes and the in-process test double. Health,
+capabilities and static OpenAPI/Swagger/ReDoc metadata remain public and
+return no user data. When OIDC is absent,
+sensitive routes return 503; partial configuration fails app creation.
+
+The local CLI is a separate boundary: trusted local composition can send an
+explicitly mapped `ScenarioSpec` through M1E-02 or an M1E-03 policy request
+through M1E-04 to the fixed optional WorldKernel worker. It does not use the
+HTTP verifier and these engine paths are not reachable from HTTP.
 
 The local retail policy test double remains the default library/CLI path: a
 caller supplies a strict 28-day profile and inventory/cost assumptions to
@@ -42,15 +58,18 @@ absent product-day as zero, freezes its product cohort from fit dates, and
 returns ordinal-only product summaries. This path does not fetch real source
 bytes and does not convert `InvoiceDate` into publication availability.
 
-Current supported routes: `GET /health`, `GET /v1/capabilities`,
-`POST /v1/scenarios/validate`, and the experimental
-`POST /v1/decision-workflows/retail/synthetic`. The latter runs only a bounded
-fictional fixture through the local service; the scaffold has no
-authentication, explicit request body-size limit, rate limit or concurrency
-control and is not safe for public exposure. Externally declared capabilities
-must match the reviewed [capability ledger](CAPABILITY_LEDGER.json) and
-[promotion gates](CAPABILITY_GATES.md). See [CONTRACTS](../CONTRACTS.md) and
-[STRUCTURE](../STRUCTURE.md).
+Current supported routes: public `GET /health`, public
+`GET /v1/capabilities`, static `/openapi.json`, `/docs` and `/redoc`, and the sensitive POST routes
+`POST /v1/scenarios/validate` and
+`POST /v1/decision-workflows/retail/synthetic`. Both POST routes require the
+experimental OIDC bearer verifier, a tenant selector contained in the signed
+membership claim and the route's required scope. This authenticates the
+current API request only. There is no tenant database, resource-level ACL,
+retrieval/tool route, request body-size limit, rate limit, concurrency control
+or production deployment acceptance. See the [OIDC walkthrough](OIDC_API_AUTHENTICATION.md),
+[API guide](API_WALKTHROUGH.md), [capability ledger](CAPABILITY_LEDGER.json)
+and [promotion gates](CAPABILITY_GATES.md). See [CONTRACTS](../CONTRACTS.md)
+and [STRUCTURE](../STRUCTURE.md).
 
 ## Change-location guide
 | User request | Inspect first | Evidence |

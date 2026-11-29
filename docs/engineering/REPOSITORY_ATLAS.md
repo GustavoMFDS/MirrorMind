@@ -1455,3 +1455,8 @@ forecast claims or cross-repository changes.
 - [P4-E per-replicate JSONL](evidence/issue118_p4e_synthetic_recovery.replicates.jsonl) - metric and posterior records for all 576 deterministic runs.
 
 - [tests/unit/test_census_trajectory_lab.py](../../tests/unit/test_census_trajectory_lab.py) - explicit offline frozen-trajectory lab report and configuration bounds.
+
+### M3-01 API identity and tenant authorization
+
+- [src/mirrormind/api/auth.py](../../src/mirrormind/api/auth.py) — bounded OIDC access-token verifier and immutable request principal; configured issuer/JWKS only.
+- [OIDC API authentication walkthrough](OIDC_API_AUTHENTICATION.md) — route policy, configuration, failure semantics, tests, exercises and limits.
