@@ -256,9 +256,16 @@ paired path outcomes, structural posterior diagnostics and limitations are
 in the [P3-C synthetic model card](../model_cards/ISSUE_118_P3C_SYNTHETIC.md).
 
 The 17 focused regression tests passed and focused Ruff passed before the
-documentation refresh. The full repository local quality gate is required
-after this change set is complete; no CI result is claimed. These results are
-synthetic, small-sample, one-step diagnostics only. The candidate is not
-promoted, does not alter runtime behavior or capabilities, and does not
-identify a causal graph or estimate retail demand. In particular, the
+documentation refresh. Code-bearing commit
+`056e5e95d4df163a0416fe8e9132f8bfd8e31eda` then passed the full local quality
+gate: 1,565 tests, zero skips, six successful checks, and one existing
+Starlette/httpx TestClient deprecation warning in 204.93 seconds. WorldKernel
+`0.0.1` was installed from reviewed commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt SHA-256 is
+`E9043019203CAB7E54BE2EC9B946D4F8B673C2375EB82FC7393EAD52D2F54DBD`; the
+receipt explicitly records that GitHub Actions were not checked. The final
+documentation-inclusive head must be re-gated before publication. These
+results are synthetic, small-sample, one-step diagnostics only. The candidate
+is not promoted, does not alter runtime behavior or capabilities, and does
+not identify a causal graph or estimate retail demand. In particular, the
 factorized model cannot represent a shared same-step shock.

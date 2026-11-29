@@ -8,7 +8,7 @@ M1's end-to-end synthetic workflow and M2-05 offline preview are integrated but 
 
 | Active task | State | Next action / boundary |
 | --- | --- | --- |
-| Issue #118 P3-C | Research implementation and two deterministic 36-path/144-origin replays complete; focused tests and Ruff passed before docs refresh. Not promoted. | Finish full documentation and local gate, preserve the shared-residual failure and superseded run records, then prepare one reviewable research-only increment. |
+| Issue #118 P3-C | Research implementation and two deterministic 36-path/144-origin replays complete; code-bearing head `056e5e9` passed the local gate (1,565 tests, zero skips, six checks). Not promoted. | Re-run the full gate on the final documentation-inclusive head, preserve the shared-residual failure and superseded run records, then prepare one reviewable research-only increment. |
 | M1B-01 UCI #352 | Adapter and synthetic protocol exist; prior authorized local attempt stopped at the approved 250,000 product-day-group ceiling before full projection. | No reread, retry, sampling, chunking or limit increase. Keep only synthetic coverage and document incomplete status. |
 | M1C-03/04 Census | Synthetic adapter/evaluator work exists; source pilot awaits a specific archived release artifact. | Continue synthetic temporal evaluator work only; no current-endpoint request, acquisition or release processing. |
 | M2-05 | Integrated experimental offline preview through PR #99. | Continue only after current M1/M2 acceptance; preserve abstention, human review and offline-only status. |

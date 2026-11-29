@@ -241,8 +241,15 @@ true relation hypothesis in the shared-residual and regime-shift scenarios.
 
 Focused evidence before the documentation refresh: 17 focused tests passed
 with no skips; Ruff passed for the P3-C module, package initializers and test
-file. The complete local gate remains pending and must be recorded before the
-research increment is prepared for review. No CI evidence is claimed here.
+file. Code-bearing head `056e5e95d4df163a0416fe8e9132f8bfd8e31eda` passed the
+full local gate with 1,565 tests, zero skips and six checks. Pytest took
+204.93 seconds and emitted one existing Starlette/httpx TestClient deprecation
+warning. WorldKernel `0.0.1` came from reviewed commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt:
+`results/local-quality-gate-056e5e95d4df163a0416fe8e9132f8bfd8e31eda-authorized.json`
+(SHA-256 `E9043019203CAB7E54BE2EC9B946D4F8B673C2375EB82FC7393EAD52D2F54DBD`).
+The receipt records official Actions as not checked; no CI evidence is claimed.
+Re-run the exact gate after any later documentation-only commit before review.
 
 ## 5. Decision-use boundary
 

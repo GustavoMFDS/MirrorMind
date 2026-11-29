@@ -10,7 +10,7 @@ PR #99 is integrated at `f94296fdbc6128037fc11591c97bc5d5793369cc`. Its exact he
 | B-02 — Census/ALFRED | Owner selected option B: wait for a release-specific archived artifact. No download, current-endpoint read or processing is authorized now. | Continue local adapter/evaluator work with fictional fixtures. Reopen only when the exact archive, rights, privacy, availability-time and retention conditions are reviewed. |
 | B-08 — GitHub Actions | Owner reports included Actions allowance exhausted; paid spend and limit increases are prohibited. The five successful #99 runs are exact-head evidence only and do not imply quota recovery. | Use the unchanged temporary procedure in [LOCAL_QUALITY_GATE.md](LOCAL_QUALITY_GATE.md). Keep required workflows/protections; no persistent shared-workstation runner or check bypass. |
 
-No human decision is needed for the synthetic-only Issue #118 P3-C work. Its current complete replay is deterministic and local; the full local quality gate remains required before preparing the branch for review. No real-source bytes or values were acquired in this checkpoint.
+No human decision is needed for the synthetic-only Issue #118 P3-C work. Its complete replay is deterministic and local. The code-bearing head passed the full local gate (1,565 tests, zero skips, six checks) with the reviewed WorldKernel pin; re-run the exact gate after any documentation-only receipt update and before publication. No real-source bytes or values were acquired in this checkpoint.
 
 All older checkpoint sections below are historical, including their then-current queue and review instructions; they do not override this record or live GitHub state.
 
