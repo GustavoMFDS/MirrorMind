@@ -2,6 +2,41 @@
 
 ## Current integration checkpoint — 2026-11-29
 
+Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
+PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.
+Both exact PR heads (2de3b73 and 160c52d) passed 12 official checks with
+two expected conditional skips. See [integration evidence](https://github.com/GustavoMFDS/MirrorMind/issues/118#issuecomment-7262049546).
+The #120 final tree equals the tested PR tree. The owner-side technical
+review exception was scoped to those integrations; no independent formal
+approval is asserted. Main post-merge CI is separate.
+
+This isolated P3-C reconciliation preserves the committed ancestry at
+`d31405a3f3915b211edd9118eeab58a186af2c67` and the integrated main; the original Codex worktree is untouched.
+P3-C is an offline synthetic diagnostic, not a promoted estimator. Its
+36-path/144-origin replays and prior receipts are recorded in the
+[P3-C change request](changes/M1C_04_ISSUE_118_P3C.md) and
+[model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md). Earlier receipts
+do not attest to this combined descendant. No new full gate is claimed
+until a receipt exists for the exact candidate.
+
+Keep the no-acquisition/no-UCI-reread boundary, existing retention and caps,
+zero paid Actions spend, required checks and branch protections. Census
+release identity, rights and temporal evaluation remain separate gates.
+No production readiness, forecast promotion, causal or action authorization.
+
+The temporary six-check local gate does not include mypy. The hosted
+quality job initially failed three type diagnostics, corrected at
+160c52d; whole-package typing, strict retrieval, coverage and all official
+checks subsequently passed. Run both pinned mypy commands on new code
+before publication. Do not label local receipts hosted CI.
+
+The P4-E corrected head 1ee07b5 passed 1,639 tests and six checks;
+receipt SHA-256 BC98397E1D2FF8D4F2914C809214D4FA05AB1481C9585D3D27A70F3A90761950.
+The full gate does not transfer to a later SHA. Earlier checkpoint
+details are retained below as historical evidence.
+
+### Historical parent checkpoints (superseded status, exact receipts retained)
+
 PR #119 exact head `2de3b73ed75d3f973ddd7b7cdfde7272cdafbcb2` passed 1,597 tests, zero skips and all six local checks. Its exact-head hosted query reported 12 successful jobs and two conditional skips; evidence is in [the PR timeline](https://github.com/GustavoMFDS/MirrorMind/pull/119#issuecomment-7251949633). These checks do not substitute for independent review or an integration decision.
 
 PR #120 source/guard head `6cd8ea80066ffd5113381b579a858d88a06a5eec` previously passed 1,633 tests, zero skips and all six local checks. Documentation-only follow-ups at `799528606f2165a4fce4396f687939f1a5b29640` and `36aedb630c5d8068930ed5593ab854f5d408189e` also passed the complete gate. On `36aedb6`, 1,633 tests passed with zero skips and all six checks; pytest took 156.62 seconds with one existing Starlette/httpx warning. Receipt: `D:\MirrorMind\results\local-quality-gate-36aedb630c5d8068930ed5593ab854f5d408189e.json`, SHA-256 `FDA5365ADFEBBC320B9B6216592FD2DB08F58C8269552A82D45DB3E86B1C2192`. Its `official_github_actions_status` is `not_checked_by_this_script`. A restricted sandbox run timed out because Starlette TestClient's Windows AnyIO portal blocks in `socket.accept()` during `socket.socketpair()`; the direct probe blocked in both installed Python runtimes, while the same probe and exact gate completed outside that sandbox restriction. No tests, timeout values or verifiers were changed. GitHub reported no workflow run or commit status for `36aedb6`; local validation is not CI. The live PR description holds the current exact branch head and most recent receipt.
@@ -18,7 +53,14 @@ The receipt is stored locally as `results/local-quality-gate-3ac84b19fe84c6c43a0
 
 PR #99 was already merged normally at main `f94296fdbc6128037fc11591c97bc5d5793369cc` from exact head `f267d1e660369a9d79d9cf576ba714d7479d6b02`. The exact-head workflow query returned five completed/success runs: [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218644047), [Repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218644013), [Engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218644065), [Research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218644020), and [Public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218644021). This turn did not merge or replay #99. The current `main` merge commit has parent `f72deb5`, matching the previously reported pre-merge baseline.
 
+`main` is `f94296fdbc6128037fc11591c97bc5d5793369cc`, the merge commit for PR #99. Its exact head `f267d1e660369a9d79d9cf576ba714d7479d6b02` passed five official workflows; the owner authorized normal integration without an independent review or new local gate. This is a scoped exception for that documentation-only head. It does not change required checks or establish restored Actions allowance. PR #117's earlier local receipt and hosted runs remain tied to its exact tested head, not the #99 merge commit.
+
+The temporary zero-paid-spend procedure below remains the local fallback when exact hosted evidence is unavailable; the owner prohibits paid usage and increased spending limits. New branches must receive the full local gate and SHA-scoped receipt. On code commit `056e5e95d4df163a0416fe8e9132f8bfd8e31eda`, P3-C passed 1,565 tests, zero skips and all six checks; pytest took 204.93 seconds and emitted the existing Starlette/httpx TestClient deprecation warning. WorldKernel was `0.0.1` from reviewed commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt: `results/local-quality-gate-056e5e95d4df163a0416fe8e9132f8bfd8e31eda-authorized.json` (SHA-256 `E9043019203CAB7E54BE2EC9B946D4F8B673C2375EB82FC7393EAD52D2F54DBD`). The receipt marks official Actions as `not_checked_by_this_script`; no CI result is claimed. A first restricted-sandbox attempt was interrupted without producing a receipt and is not counted. Documentation-inclusive commit `5a34b7ac9f1fd9eaa5a08b50809e4aaf7cedb80f` also passed the full gate in 174.88 seconds with the same 1,565 tests and six checks; receipt `results/local-quality-gate-5a34b7ac9f1fd9eaa5a08b50809e4aaf7cedb80f-authorized.json` has SHA-256 `6F4F991C517E39D7F5ADF3FBBC2C1FBAA75EF0515EE0E9CDA3BD6C38A23AB887`. Queue checkpoint `a1a57eba8bd1a3bde20a6f2106fd7205aedea724` passed the full gate: 1,565 tests, zero skips, six checks, 183.04 seconds; receipt SHA-256 `55FDF74BEF759ADF9E5F4ABE8AD114079B755BDE65326F0892BD107CCFA0CF81`. Final P3-C head `f80d9ecdd7772a43acb6703178f4fc2d68971afd` also passed the full gate with 1,565 tests, zero skips, six checks and one existing TestClient deprecation warning (193.23 seconds), using WorldKernel `0.0.1` at reviewed commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`; receipt SHA-256 `A6507D409409F545B6756D00574A5676C4F6E9CECC1BDB063A4F8231DA1C4F8B`. Separately, exact PR #119 head `2de3b73ed75d3f973ddd7b7cdfde7272cdafbcb2` has six hosted workflow runs with 12 check runs succeeded and two conditionally skipped; see [the PR evidence](https://github.com/GustavoMFDS/MirrorMind/pull/119#issuecomment-7251949633). This hosted evidence applies only to that SHA and does not prove allowance recovery. Do not treat any local receipt as CI. Atlas/catalog/evidence/capability checks are structural guards, not scientific or production validation. Re-run the exact local gate before any later publication.
+
+
 All older checkpoint sections below are historical, including their then-current queue and review instructions; they do not override this record or live GitHub state.
+
+The origin-reconciliation documentation commit `0d6df6464692f0b08b81ed0953136f4f634c91b6` passed the complete gate with 1,565 tests, zero skips, and all six checks: pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger. Pytest took 184.64 seconds and emitted one existing Starlette/httpx TestClient deprecation warning. The exact-head receipt is `results/local-quality-gate-0d6df64-authorized.json` (SHA-256 `3F2F7564B2996B436CC0A79B032A5E92F39DF03B067E26FF8B25FC42F8C26964`); official GitHub Actions were not checked by the local script.
 
 ## Historical PR #99 documentation correction candidate - exact SHA 47bacc6 - 2026-11-29
 

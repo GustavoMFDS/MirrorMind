@@ -2,19 +2,43 @@
 
 ## Current integration checkpoint — 2026-11-29
 
-Baseline `main` is `f94296fdbc6128037fc11591c97bc5d5793369cc` (PR #99 merge). PRs #52–#59 are integrated through #62; #60/#61, #116 and #117 are also integrated. Keep the synthetic M1 end-to-end path distinct from empirical acceptance and do not replay already incorporated commits.
+Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
+PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.
+Both exact PR heads (2de3b73 and 160c52d) passed 12 official checks with
+two expected conditional skips. See [integration evidence](https://github.com/GustavoMFDS/MirrorMind/issues/118#issuecomment-7262049546).
+The #120 final tree equals the tested PR tree. The owner-side technical
+review exception was scoped to those integrations; no independent formal
+approval is asserted. Main post-merge CI is separate.
 
-| Work item | Status | Next action | Blocker / boundary |
-| --- | --- | --- | --- |
-| PR #119 / P3 joint pool | Review pending; open, non-draft, exact head `2de3b73ed75d3f973ddd7b7cdfde7272cdafbcb2`, based on `main` `f94296f`. Exact local gate: 1,597 passed, zero skips, six checks. | Obtain independent review and separate integration decision; preserve published history. | No review/thread at latest query. Hosted check evidence is scoped to this exact head. |
-| Issue #118 P4-D / PR #120 | P4-D implementation and replay evidence complete; PR #120 remains draft and stacked on #119. P4-E adds a synthetic recovery study in the same scope. | Keep draft pending independent review and #119 disposition. Use the live PR body for current exact head and receipt; do not add another model family or auto-select a method. | No independent review/thread; hosted status must be queried on the published head. |
-| Issue #118 P4-E recovery study | Published as a descendant on the existing #120 draft. Six generators × 96 deterministic replicates; summary and 576 per-replicate rows reproduce digests `87f86c7` / `196cb67`. Exact published head `8878793` passed 1,638 tests, zero skips and six checks locally. | Keep #120 draft and await independent review plus #119 disposition; preserve no-promotion conclusion. Live PR body is authoritative for the exact head, gate receipt and hosted status. | Synthetic/oracle-marginal only; no independent review, empirical skill, significance or causal evidence. |
-| Issue #118 negative evidence | P4-A/P4-B found scenario- and horizon-dependent trade-offs. P4-E adds weak exact recovery for the moderate pair, a 0/96 expected-Brier win rate for joint vs fixed on the matched global `3/4` law, and slight independent-baseline advantage under independence. No universal winner. | Retain all P4-B and P4-E outputs and exact SHA boundaries. Any further experiment needs a separately frozen protocol. | Synthetic only; no empirical promotion. |
-| Census pilot | Blocked at acquisition; owner selected option B. | Wait for a release-specific archive artifact; continue only synthetic methodological preparation. | No Census acquisition, current workbook capture, or UCI snapshot reread. B-02 chronology/evaluation remains open. |
-| M1 synthetic workflow | Integrated; end-to-end synthetic capability is present. | Continue only acceptance work not already covered by integrated code; keep real-source and production claims gated. | B-01/B-02/B-04/B-06/B-08 apply to distinct external/operational claims, not all project work. |
-| Independent local P4 variant | Uncommitted overlapping work remains in `results/worktrees/p4-integration-20261129` on `codex/issue118-p4-dynamics-20261129`, based on #119. | Preserve for later comparison; do not publish, cherry-pick, or create a duplicate PR while #120 covers this slice. | Redundant to the reviewed #120 scope unless a concrete unique requirement is established. |
+This isolated P3-C reconciliation preserves the committed ancestry at
+`d31405a3f3915b211edd9118eeab58a186af2c67` and the integrated main; the original Codex worktree is untouched.
+P3-C is an offline synthetic diagnostic, not a promoted estimator. Its
+36-path/144-origin replays and prior receipts are recorded in the
+[P3-C change request](changes/M1C_04_ISSUE_118_P3C.md) and
+[model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md). Earlier receipts
+do not attest to this combined descendant. No new full gate is claimed
+until a receipt exists for the exact candidate.
 
-GitHub Actions remains constrained by the owner's zero-paid-spend decision. Preserve required checks and branch protections; do not register a shared workstation runner. Exact local gate receipts are not official CI evidence.
+Keep the no-acquisition/no-UCI-reread boundary, existing retention and caps,
+zero paid Actions spend, required checks and branch protections. Census
+release identity, rights and temporal evaluation remain separate gates.
+No production readiness, forecast promotion, causal or action authorization.
+
+| Work item | Status | Next action / boundary |
+| --- | --- | --- |
+| P3-F / #119 | Integrated | Preserve archive evidence and corrected replay note; no duplicate merge |
+| P4-D/E / #120 | Integrated | No duplicate implementation, no promotion |
+| P3-C | Isolated reconciliation | Exact candidate gate, review and separate PR |
+| UCI #352 | Stopped at approved group cap | No reread, retry, sampling, chunking or cap increase |
+| Census | Archived release prerequisite | No acquisition or processing absent separate approval |
+| WorldKernel | Optional local handler | No hostile-code isolation claim; B-04 open |
+| M1 synthetic / M2-05 | Integrated experimental | Preserve offline and human-review boundaries |
+| Parallel P4 variant | Preserved | No duplicate publication |
+
+Further experiments require a distinct frozen protocol and concrete question.
+Retain negative findings, exact receipt boundaries and historical records.
+
+Historical checkpoint text is preserved in parent commits ed21a16a06704f894caa7b241dc698ec0eb32591 and d31405a3f3915b211edd9118eeab58a186af2c67.
 
 All older checkpoint sections below are historical, including their then-current queue and review instructions; they do not override this record or live GitHub state.
 

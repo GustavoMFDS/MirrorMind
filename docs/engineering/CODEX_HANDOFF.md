@@ -2,15 +2,34 @@
 
 ## Current integration checkpoint — 2026-11-29
 
-Direct `git fetch origin main` confirms `main` at `f94296fdbc6128037fc11591c97bc5d5793369cc`; local `main` was not checked out or changed. The integrated PR #52–#62 and #60/#61/#116/#117 work is already in the baseline. The synthetic M1 path exists; real-source and production acceptance remain separately gated.
+Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
+PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.
+Both exact PR heads (2de3b73 and 160c52d) passed 12 official checks with
+two expected conditional skips. See [integration evidence](https://github.com/GustavoMFDS/MirrorMind/issues/118#issuecomment-7262049546).
+The #120 final tree equals the tested PR tree. The owner-side technical
+review exception was scoped to those integrations; no independent formal
+approval is asserted. Main post-merge CI is separate.
 
-PR #119 is open, non-draft and mergeable at `2de3b73ed75d3f973ddd7b7cdfde7272cdafbcb2` on `main` `f94296f`. Its exact local gate passed 1,597 tests, zero skips and all six checks. The queried hosted runs reported 12 successful jobs and two conditional skips. Independent review and inline-thread queries are empty; no integration decision has been made.
+This isolated P3-C reconciliation preserves the committed ancestry at
+`d31405a3f3915b211edd9118eeab58a186af2c67` and the integrated main; the original Codex worktree is untouched.
+P3-C is an offline synthetic diagnostic, not a promoted estimator. Its
+36-path/144-origin replays and prior receipts are recorded in the
+[P3-C change request](changes/M1C_04_ISSUE_118_P3C.md) and
+[model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md). Earlier receipts
+do not attest to this combined descendant. No new full gate is claimed
+until a receipt exists for the exact candidate.
 
-PR #120 is open and draft, stacked on #119. Its published P4-E descendant `88787935b6f6cc135ba6c5c1a906c9b79d3da100` passed 1,638 tests, zero skips and all six local checks with `PYTHONPATH=src`; the receipt is in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). GitHub reported zero workflow runs, check-runs or commit statuses on this exact head. The live PR body remains authoritative for current SHA and local receipt. P4-D native replay remains bound to core `4aa0e18`, before the malformed-history guard; no full replay rerun is claimed on descendants. The existing Starlette/httpx warning remains. No CI result follows from a local gate. Keep the PR draft and preserve #119 ancestry until independent review and integration decisions.
+Keep the no-acquisition/no-UCI-reread boundary, existing retention and caps,
+zero paid Actions spend, required checks and branch protections. Census
+release identity, rights and temporal evaluation remain separate gates.
+No production readiness, forecast promotion, causal or action authorization.
 
-An uncommitted alternative P4 worktree remains at `results/worktrees/p4-integration-20261129` on `codex/issue118-p4-dynamics-20261129`, based on #119. It overlaps the published #120 scope. Preserve it for comparison, but do not publish or cherry-pick duplicate implementation while #120 is under review.
+Next: gate the exact reconciled P3-C candidate, including both hosted
+mypy commands, and publish one separate PR only if validated. Do not
+repeat completed P3-F/P4 replays or modify the parallel Codex checkout.
+The stale P3-F replay-pending change note is corrected by this merge.
 
-Census is option B: wait for a release-specific archived artifact. Do not acquire Census data or reread UCI #352. Keep the UCI 250,000 group ceiling and deletion deadline. B-08 permits only the documented exact-head local gate under zero paid spend; preserve checks/protections and do not register a shared-workstation runner. Continue independent backlog work without bypassing the #119/#120 review sequence.
+Historical checkpoint text is preserved in parent commits ed21a16a06704f894caa7b241dc698ec0eb32591 and d31405a3f3915b211edd9118eeab58a186af2c67.
 
 All older checkpoint sections below are historical, including their then-current queue and review instructions; they do not override this record or live GitHub state.
 
