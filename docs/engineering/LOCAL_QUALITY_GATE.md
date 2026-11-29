@@ -1,5 +1,52 @@
 # Local quality gate and historical Actions fallback
 
+## PR #99 remote-head clock correction — exact head `e8a9fd5` — 2026-11-29
+
+The published M2-05 PR #99 head
+`e8a9fd56fbe557058c58bb2d726dea1c6d5987d8` is a direct descendant of the
+previous published head `2d3756e95e3f75160763007b8bd94cb7fa545192` on the same
+feature branch. It changes no public contract: the network client still uses
+the local UTC wall clock, and expiry validation remains fail-closed. The
+private `_local_utc_now()` helper gives the fake-transport test a deterministic
+clock seam; its signed response and local fence now use the same fixture time.
+
+The complete temporary local gate passed on the exact SHA: **1,032 tests, zero
+skips, and all six checks** (pytest, Ruff, symbol catalog, repository atlas,
+evidence map and capability ledger). WorldKernel `0.0.1` came from reviewed
+commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Pytest took 45.34 seconds
+and emitted one existing Starlette/httpx deprecation warning. Receipt:
+`results/local-quality-gate-e8a9fd56fbe557058c58bb2d726dea1c6d5987d8-loopback.json`
+(SHA-256 `F2550778A7F6F884CBD61F0F28B5EB5F8EF515D576148D9C3E7358AC7AC2A6AF`).
+This is local validation, not official CI. After publication, exact GitHub
+queries found no workflow run, combined status, review submission or inline
+thread for this head.
+
+## Integrated review candidate diagnosis — exact head `2b192da` — 2026-11-29
+
+An ancestry-preserving local merge candidate combined PR #99 head `2d3756e`
+with review-integration head `a0d6f23`; its parents were retained and no
+conflict or duplicate commit was found. The first gate attempt ended at its
+900-second sandbox timeout without a test result. The second attempt in the
+approved local environment produced **1,547 passed and one failure** in
+`test_remote_https_fetch_uses_fresh_nonce_and_never_calls_real_network`.
+The test used a fake response at `2026-11-21`, while the real client clock was
+`2026-11-29`; the seven-day fixture fence expired on `2026-11-28`. Reproduction
+confirmed the production expiry guard was correctly rejecting that stale
+fixture. Existing
+`test_separate_registry_rejects_missing_recreate_alias_and_expiry` continued
+to verify fail-closed local expiry.
+
+After adding the private clock seam and deterministic test, the complete gate
+passed on exact integrated candidate SHA
+`2b192da1fc81965d9d9418465a0a0080a3a95f06`: **1,548 tests, zero skips, and all
+six checks** with the reviewed WorldKernel pin. Pytest took 196.62 seconds and
+emitted one existing Starlette/httpx deprecation warning. Receipt:
+`results/local-quality-gate-2b192da1fc81965d9d9418465a0a0080a3a95f06-loopback.json`
+(SHA-256 `18B2E83532FA884E5C793C4F85D4A2F59A8831D2B2438B5CDEC3B3A888CF69EB`).
+This merged integration candidate was for combined-state verification only;
+its unrelated Census research stack was not pushed to PR #99. No official CI
+result is claimed for this local candidate.
+
 ## PR #99 pre-refresh published checkpoint — exact head `eb6b7aa` — 2026-11-28
 
 PR #99 is open, non-draft and mergeable against main

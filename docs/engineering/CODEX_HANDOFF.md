@@ -1,6 +1,6 @@
 # Agent handoff — continuous engineering and documentation standard
 
-## Current handoff — reconciled queue — 2026-11-28
+## Current handoff — reconciled queue — 2026-11-29
 
 Main is `843fc5f4ea8310947f2626f486561de56401f3e2`. The active M1C-04
 stack is #110 `ce9eb9f` → #111 `0837d80` → #112 `d51378d` → #113 `f93f41e`.
@@ -16,6 +16,18 @@ reviews or threads were found. Their absent hosted workflows follow the
 `main` base filter; do not claim CI or infer billing. Do not merge or mark
 ready before independent reviews and the separate topological decision.
 
+M2-05 PR #99 is open, non-draft and mergeable at published head
+`e8a9fd56fbe557058c58bb2d726dea1c6d5987d8`, based on main
+`843fc5f4ea8310947f2626f486561de56401f3e2`. This descendant adds a private
+UTC clock seam for the existing fake-HTTPS regression; production still reads
+the local UTC wall clock and rejects expired local fences. Its exact local
+gate passed 1,032 tests, zero skips and all six checks with the reviewed
+WorldKernel pin. Receipt SHA-256 is
+`F2550778A7F6F884CBD61F0F28B5EB5F8EF515D576148D9C3E7358AC7AC2A6AF`.
+The post-push query found no review, inline thread, workflow run or combined
+status for this head. This is local evidence only; do not claim official CI or
+merge approval. Keep #99 open for independent review.
+
 At the pre-refresh checkpoint, PR #99 was open, non-draft and mergeable at
 exact published head `eb6b7aa490a0a1ed63d5bf481659a1402a0d6238` against main
 `843fc5f4ea8310947f2626f486561de56401f3e2`. Its exact local gate passed
@@ -30,7 +42,8 @@ exact-head status query.
 
 ## Next actions
 
-1. Keep #110–#113 open and draft pending review and topological integration.
+1. Keep #99 open for independent review; keep #110–#113 open and draft
+   pending review and topological integration.
 2. Continue only independent backlog work that respects B-01/B-02; acquire no
    real data and add no unrelated feature.
 3. Gate each later code or docs commit on its exact clean SHA; reproduce

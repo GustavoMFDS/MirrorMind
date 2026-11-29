@@ -1,6 +1,6 @@
 # Task backlog — prioritized execution register
 
-## Current queue checkpoint — 2026-11-28
+## Current queue checkpoint — 2026-11-29
 
 Main is `843fc5f4ea8310947f2626f486561de56401f3e2`. The synthetic M1C-04
 stack is #110 `ce9eb9f` → #111 `0837d80` → #112 `d51378d` → #113 `f93f41e`.
@@ -17,6 +17,20 @@ Receipts, hashes and exact commands are in
 [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md) and the live PR descriptions.
 No external research data was acquired; these experiments remain synthetic
 and unpromoted.
+
+## M2-05 PR #99 current checkpoint — 2026-11-29
+
+PR #99 is open, non-draft and mergeable at exact published head
+`e8a9fd56fbe557058c58bb2d726dea1c6d5987d8`, based on main
+`843fc5f4ea8310947f2626f486561de56401f3e2`. The regression correction adds a
+private local-UTC clock provider so the fake response and its seven-day local
+fence fixture share one deterministic instant. The normal provider remains
+`datetime.now(UTC)`, and existing expired-fence rejection is unchanged. The
+complete local gate passed 1,032 tests, zero skips and six checks with the
+reviewed WorldKernel pin; receipt and diagnosis are in
+[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). GitHub has no review, thread,
+workflow run or combined status on this new head. Keep #99 review-pending;
+do not report CI or merge approval.
 
 Before this documentation-only refresh, PR #99 was open/non-draft and
 mergeable at published head `eb6b7aa490a0a1ed63d5bf481659a1402a0d6238`.
