@@ -580,3 +580,8 @@ projected cumulative laws along with the complete path law. Explicit
 semantics distinguish redrawn, expert-persistent and full-persistent
 identity. No simulated outcome is training evidence. See the
 [change request](changes/M1C_04_CENSUS_JOINT_TRAJECTORY.md).
+
+A separate offline World Laboratory trajectory mode accepts a bounded
+synthetic configuration and reports the complete frozen future law and
+projections. It generates only the observed prefix and leaves future
+observations and scores null. No browser or API wiring.

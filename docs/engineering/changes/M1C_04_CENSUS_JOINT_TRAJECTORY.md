@@ -48,3 +48,30 @@ not the entire P4-B experiment. The original P3 locked six-axis expert
 reference is also retained. Full exact-head gate and independent review
 pending. No default recommendation; full persistence only narrowly
 improved mean H5 path error relative to expert persistence in P4-B.
+
+## P4-D.3 candidate: offline World Laboratory
+The existing [World Laboratory](../../../examples/m1_census_world_lab.py)
+offers an explicit mutually exclusive `--trajectory-config` mode.
+Its bounded JSON object requires eight string fields: scenario
+(stable/shift), dimension (2-3), seed (uint32), updates (0-8), axes
+(one or two comma-separated ordered distinct indices), horizon (1-5),
+strategy (equal/cumulative/fixed_share), and semantics
+(redrawn/expert_persistent/full_persistent). Unknown, duplicate, missing,
+oversized and unsupported values are rejected before fitting.
+The generator emits only the observed prefix. The report includes
+the complete path, terminal and cumulative laws, observed history hash,
+issuance weights, explicit null future observations/scores and canonical
+report digest. There is no browser route, external history, intervention
+or automatic choice.
+
+Example: save the following JSON in a local file and explicitly run
+`python examples/m1_census_world_lab.py --trajectory-config config.json`.
+
+```json
+{"scenario":"shift","dimension":"3","seed":"320101","updates":"8","axes":"0,2","horizon":"5","strategy":"fixed_share","semantics":"full_persistent"}
+```
+
+The [tests](../../../tests/unit/test_census_trajectory_lab.py) compare the
+complete report with the core prediction and exercise input rejection.
+The candidate is separate from the clean exact-head native P4-B replay.
+Publication remains conditional on replay disposition and review.

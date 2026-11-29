@@ -751,3 +751,8 @@ A one-step parity or probability audit failure is an error, not a reason
 to substitute a different prediction. Zero individual component masses
 are valid; the pooled complete law must have positive support. Compare the
 locked H5 test against the frozen P4-B report before changing semantics.
+
+For the offline trajectory configuration, verify exactly eight string fields,
+the 2-3 axis and 1-5 horizon bounds, and distinct ordered projection indices.
+A large H5 report is expected (32768 paths at three axes). The report is
+unscored; do not substitute simulated future states for actual evidence.

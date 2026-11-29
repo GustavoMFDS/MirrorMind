@@ -1295,3 +1295,8 @@ probabilities to recover terminal and cumulative projections. Explain why
 mixing transition kernels before multiplication differs from mixing whole
 path laws after multiplication. No hypothetical state changes the learned
 posterior. The H5 reference is synthetic and does not establish real skill.
+
+Use the offline trajectory mode to compare redrawn and persistent reports
+on identical synthetic observed histories. Confirm equal history digests
+and weights, and check path law differences at H5. Future observation and
+score fields must remain null.

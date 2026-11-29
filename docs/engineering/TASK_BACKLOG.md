@@ -615,3 +615,7 @@ P4-D first candidate adds bounded frozen complete trajectory predictions
 with three explicit persistence semantics. The P4-B locked H5 fixture is
 covered; wider replay, review and any future laboratory extension remain
 separate. No default promotion or external data authorization.
+
+P4-D.3 offline laboratory candidate is prepared separately while the
+native P4-B replay runs on the unchanged P4-D.1 commit. Hold publication
+until replay disposition. No browser/API/default changes.

@@ -1435,3 +1435,5 @@ forecast claims or cross-repository changes.
 - [Change request](changes/M1C_04_CENSUS_JOINT_TRAJECTORY.md) - frozen evidence and bounded semantics.
 - [src/mirrormind/domains/retail/census_joint_trajectory.py](../../src/mirrormind/domains/retail/census_joint_trajectory.py) - complete path law and projections.
 - [tests/unit/test_census_joint_trajectory.py](../../tests/unit/test_census_joint_trajectory.py) - P3 parity, projections and frozen P4-B reference.
+
+- [tests/unit/test_census_trajectory_lab.py](../../tests/unit/test_census_trajectory_lab.py) - explicit offline frozen-trajectory lab report and configuration bounds.
