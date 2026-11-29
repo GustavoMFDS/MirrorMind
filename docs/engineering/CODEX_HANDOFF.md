@@ -16,19 +16,18 @@ reviews or threads were found. Their absent hosted workflows follow the
 `main` base filter; do not claim CI or infer billing. Do not merge or mark
 ready before independent reviews and the separate topological decision.
 
-M2-05 PR #99 received code-fix commit
-`e8a9fd56fbe557058c58bb2d726dea1c6d5987d8` on the existing feature branch,
-based on main `843fc5f4ea8310947f2626f486561de56401f3e2`. It adds a private UTC
-clock seam for the existing fake-HTTPS regression; production still reads the
-local UTC wall clock and rejects expired local fences. That exact code head
-passed 1,032 tests, zero skips and all six checks with the reviewed
-WorldKernel pin. Receipt SHA-256 is
-`F2550778A7F6F884CBD61F0F28B5EB5F8EF515D576148D9C3E7358AC7AC2A6AF`.
-The immediate post-push query found no review, inline thread, workflow run or
-combined status for that head. The subsequent documentation checkpoint was
-also gated; see [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). These are local
-results, not official CI or merge approval. Keep #99 open for independent
-review.
+The last recorded published M2-05 PR #99 gate checkpoint was exact head
+`d464299dccd7c872947622209d1f53ba96049874`, based on main
+`843fc5f4ea8310947f2626f486561de56401f3e2`. Code-fix commit `e8a9fd5` adds a
+private UTC clock seam for the existing fake-HTTPS regression; production
+still reads the local UTC wall clock and rejects expired local fences. That
+checkpoint passed 1,032 tests, zero skips and all six checks with the reviewed
+WorldKernel pin; receipt SHA-256 is
+`9449EB104B564C1304A8B1D1FD5287FF50658CAF8AC3BEDE3BA95477E78FB28D`.
+Queries found no review, inline thread, workflow run or combined status on
+that head. These facts do not transfer to the documentation refresh in this
+branch. After its gate and publication, the live PR description is authoritative
+for the exact current SHA and receipt. Keep #99 open pending independent review.
 
 At the pre-refresh checkpoint, PR #99 was open, non-draft and mergeable at
 exact published head `eb6b7aa490a0a1ed63d5bf481659a1402a0d6238` against main
@@ -251,16 +250,19 @@ newer validation.
   and passed; no private source was reread. Do not retry, chunk, sample or
   raise the cap; retain snapshot deletion deadline `2026-12-26`. Census/ALFRED
   bytes remain gated by B-01/B-02; WorldKernel service isolation remains B-04.
-- Census metadata was refreshed on 2026-11-28. The proposed one-file
-  inspection target is the October 2026 Advance MARTS report (CB26-181),
-  released November 17; the historical archive omits current data and presently
-  lists through September. This is still only a candidate: no Census/FRED/
-  ALFRED bytes or credentials were acquired. Request explicit approval before
-  fetching that exact PDF, restrict the first stage to quarantined notice,
-  provenance and schema inspection, then require separate rights and
-  processing decisions. Current FRED Services/API terms prohibit the proposed
-  software-development and archive route; see the updated
-  [Census vintage protocol](CENSUS_ALFRED_VINTAGE_PROTOCOL.md).
+- Census metadata identifies the October 2026 Advance MARTS release
+  CB26-181 (published November 17). The official sales page labels an
+  “Advance Monthly Retail Trade Report Tables” link and says release files are
+  available as Excel or PDF. We selected that link label for schema inspection
+  but did not follow it; exact URL, media type, and hash remain unpinned, and
+  the current-labeled PDF endpoint is not verified to pin a vintage. Resolve the direct link
+  through page metadata only, then request owner approval for one pinned file
+  before any download. Inspection scope stays quarantined notices, provenance,
+  and schema only; numeric parsing and evaluation require separate approval.
+  No Census/FRED/ALFRED files or API values were acquired. Headline values on
+  the landing page were viewed incidentally, not transcribed, copied, or used.
+  FRED Services/API terms still block the proposed software-development and
+  archive route; see [Census vintage protocol](CENSUS_ALFRED_VINTAGE_PROTOCOL.md).
 - Owner reports GitHub Actions included allowance exhausted; zero paid spend
   remains. Historical exact PR #99 head (`4e07b33`) ran 14 check-runs on the
   public repository: 12 succeeded and two were conditionally skipped. Current

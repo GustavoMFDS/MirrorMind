@@ -18,21 +18,19 @@ Receipts, hashes and exact commands are in
 No external research data was acquired; these experiments remain synthetic
 and unpromoted.
 
-## M2-05 PR #99 code-fix checkpoint — 2026-11-29
+## M2-05 PR #99 previous checkpoint — 2026-11-29
 
-PR #99's code-fix publication advanced the branch to exact head
-`e8a9fd56fbe557058c58bb2d726dea1c6d5987d8`, based on main
-`843fc5f4ea8310947f2626f486561de56401f3e2`. At the immediate post-push query,
-the PR was open, non-draft and mergeable. The regression correction adds a
-private local-UTC clock provider so the fake response and its seven-day local
-fence fixture share one deterministic instant. The normal provider remains
-`datetime.now(UTC)`, and existing expired-fence rejection is unchanged. The
-complete local gate passed 1,032 tests, zero skips and six checks with the
-reviewed WorldKernel pin; receipt and diagnosis are in
-[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). GitHub has no review, thread,
-workflow run or combined status on that head. A subsequent documentation-
-only checkpoint is recorded in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md).
-Keep #99 review-pending; do not report CI or merge approval.
+The last recorded published gate checkpoint was exact head
+`d464299dccd7c872947622209d1f53ba96049874`, based on main
+`843fc5f4ea8310947f2626f486561de56401f3e2`. Code-fix commit `e8a9fd5` adds
+the private local-UTC clock seam while retaining `datetime.now(UTC)` and the
+existing expired-fence rejection. That checkpoint passed 1,032 tests, zero
+skips and all six checks with the reviewed WorldKernel pin; receipt and history
+are in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). No review, thread, workflow
+run or combined status was found on that head. This evidence does not transfer
+to the later documentation refresh. The live PR description is authoritative
+for the latest exact head, receipt and review status; keep #99 review-pending
+and do not report CI or merge approval.
 
 Before this documentation-only refresh, PR #99 was open/non-draft and
 mergeable at published head `eb6b7aa490a0a1ed63d5bf481659a1402a0d6238`.
@@ -205,10 +203,10 @@ claimed for this SHA; the observed workflows above remain specific to
 | M1C-04 synthetic research stack (#110–#113) | Four open, draft, mergeable PRs form the current validated ancestry chain: #110 `ce9eb9f` → #111 `0837d80` → #112 `d51378d` → #113 `f93f41e`. Exact local gates passed 1,480/1,486/1,497/1,508 tests, zero skips and all six checks. Synthetic CLI reports for #111–#113 replayed exactly; #110 observatory/timeline replayed and its lab default was deterministic. Current review/thread queries found none. The PRs target parent branches and receive no hosted workflows under the repository's `main`-only pull-request filters; this is not CI evidence. | Stop extending the stack. Keep outputs synthetic; obtain independent review and the separate owner integration decision in topological order. Census acquisition and empirical evaluation remain blocked by B-01/B-02; the UCI source attempt is separately stopped by its group cap. |
 | M1 synthetic vertical slice | Integrated through PR #62; remains experimental. | Keep M1 empirical and production criteria open until source rights, availability evidence, temporal evaluation and service controls pass. |
 | UCI #352 pilot | MM-024 invoice classification is present; 11 dedicated synthetic regressions pass. A focused rerun collected 18 cases across four regression functions and passed. The earlier approved source attempt already excluded unverified prefixes before aggregation but stopped above 250,000 product-day groups, with no projection or metrics. | No retry, chunking, sampling or cap increase; preserve aggregate-only exclusions and delete private snapshot by `2026-12-26`. |
-| B-01/B-02 Census lane | Protocol and metadata only; no Census/FRED/ALFRED bytes acquired. The current inspection-only proposal is the October 2026 Advance MARTS report (CB26-181), dated November 17; the public historical index excludes the current release and lists through September. FRED/ALFRED remains NO-GO under posted development and retention terms. | Obtain owner approval for this exact single report PDF for quarantine/notice/provenance/schema inspection only. That approval must not be treated as permission to parse values or acquire other vintages; then obtain separate artifact rights and processing approval. Continue the fixed synthetic-only evaluation protocol. |
+| B-01/B-02 Census lane | Protocol and metadata only; no Census/FRED/ALFRED files or API value records acquired. The official landing page displayed headline values incidentally; none was transcribed, copied, or used. CB26-181 (October 2026, released November 17) is the release candidate; the chosen inspection target is its “Advance Monthly Retail Trade Report Tables” link. The page says release files are Excel or PDF, but the link was not followed and exact URL/media type/hash remain unpinned; the current-labeled PDF endpoint is not verified to pin a vintage. FRED/ALFRED remains NO-GO under posted development and retention terms. | Resolve the CB26-181 report-tables target and media type through page metadata only. If no vintage-pinned artifact URL is available, keep acquisition blocked. Then request owner approval for that one exact file in local quarantine for notices/provenance/schema only; no numeric parsing, evaluation, or other-vintage fetch. Obtain separate artifact-rights and processing approval afterward. Continue the fixed synthetic-only protocol. |
 | M2-03 | Integrated by PR #87 as local experimental scripted orchestration. | Preserve fixed tools, budgets, untrusted draft and no-action boundary; live provider remains gated by B-05. |
-| M2-05 | [PR #99](https://github.com/GustavoMFDS/MirrorMind/pull/99) was open, non-draft and mergeable at the latest observed pre-refresh head `800b37603b099445680c7d6534aee4c4382a6081`; its six-check local gate passed 1,032 tests, zero skips (receipt SHA-256 `DB9128C71316EB2E4AB77B22671DC281A5200C6C7D5F34B278B5794910A5A5A9`). Five official workflows succeeded on merge ref `c631ccf6e9f57f3daf7fb196d349b473f2d93553`, with deploy and release rehearsal conditionally skipped. No independent review was found. CLI smoke remains scoped to prior code head `b8695a37ccb8ec68aebc75003f5d3c0ed3879e5b`. The live PR body is authoritative after this checkpoint. | Await independent review; preserve experimental/offline limits. Gate each later head. Do not merge without the separate integration decision. |
-| B-08 Actions | The owner reports included allowance exhaustion and zero paid spend. PR #99 head `800b376` had five hosted workflows succeed with two conditional skips; this confirms execution only for that exact candidate and does not identify account allowance or historical pre-start causes. #110–#113 target parent branches excluded by `pull_request.branches: [main]`. | Keep zero spend and protections. Continue the documented local gate for stacked branches. Do not register a self-hosted runner or change filters, checks, or verifiers. |
+| M2-05 | [PR #99](https://github.com/GustavoMFDS/MirrorMind/pull/99) is open, non-draft and mergeable at published head `d464299dccd7c872947622209d1f53ba96049874`. Exact local gate passed 1,032 tests, zero skips and all six checks with reviewed WorldKernel; receipt SHA-256 `9449EB104B564C1304A8B1D1FD5287FF50658CAF8AC3BEDE3BA95477E78FB28D`. The post-push query found no workflow runs/statuses, reviews or threads. CLI smoke remains scoped to prior code head `b8695a37ccb8ec68aebc75003f5d3c0ed3879e5b`. | Await independent review; preserve experimental/offline limits. Do not merge without the separate integration decision. |
+| B-08 Actions | The owner reports allowance exhaustion and zero paid spend. PR #99 head `d464299` has no workflow runs or status entries; earlier `800b376` workflow results apply only to that exact head and do not explain the current absence. #110–#113 target parent branches excluded by `pull_request.branches: [main]`. A persistent shared workstation runner would execute untrusted PR code with host access; no runner was registered. | Keep zero spend and protections. Use the exact-head local gate for stacked branches. Revisit hosted Actions only when allowance changes; any runner proposal must use a disposable isolated executor with least privilege and preserve every verifier. Do not change filters, required checks, or verifiers. |
 
 ### Newly observed research stack heads — 2026-11-28
 

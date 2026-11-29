@@ -24,18 +24,18 @@ branches. Missing runs are expected from the filter, not successful CI or
 billing evidence. Independent review and the topological integration decision
 remain pending.
 
-M2-05 PR #99 received code-fix commit
-`e8a9fd56fbe557058c58bb2d726dea1c6d5987d8`, based on main
-`843fc5f4ea8310947f2626f486561de56401f3e2`. The focused correction makes the
-existing remote-head test clock deterministic while leaving local-fence
-expiry enforcement unchanged. This exact code head passed the local six-check
+The last recorded M2-05 PR #99 checkpoint was exact published head
+`d464299dccd7c872947622209d1f53ba96049874`, based on main
+`843fc5f4ea8310947f2626f486561de56401f3e2`. Code-fix commit `e8a9fd5` makes
+the existing remote-head test clock deterministic without changing
+local-fence expiry enforcement. That checkpoint passed the local six-check
 gate with 1,032 tests, zero skips and reviewed WorldKernel `0.0.1`; receipt
-SHA-256 is `F2550778A7F6F884CBD61F0F28B5EB5F8EF515D576148D9C3E7358AC7AC2A6AF`.
-At the immediate post-push query, GitHub reported the PR open, non-draft and
-mergeable, with no review, inline thread, workflow run or combined status for
-that head. A later documentation-only checkpoint is separately gated in
-[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). This is local evidence only; keep
-the PR open pending independent review.
+SHA-256 is
+`9449EB104B564C1304A8B1D1FD5287FF50658CAF8AC3BEDE3BA95477E78FB28D`.
+The post-push query found no review, inline thread, workflow run or combined
+status on that exact head. A subsequent documentation refresh must pass its
+own exact-head gate; consult the live PR description for the latest published
+SHA, receipt and review status. Keep the PR open pending independent review.
 
 At the pre-refresh checkpoint, PR #99 was open, non-draft and mergeable at
 exact head `eb6b7aa490a0a1ed63d5bf481659a1402a0d6238` against main
@@ -325,16 +325,20 @@ sample or expand the cap. Delete the private snapshot by `2026-12-26`.
 B-01/B-02 still gate Census/ALFRED source bytes and empirical temporal claims;
 B-04 remains a separate WorldKernel production-isolation gate.
 
-Metadata review on 2026-11-28 refreshed the B-01/B-02 artifact candidate to
-the October 2026 Advance MARTS report (CB26-181), released November 17. The
-official sales page exposes the report and tables, while the historical
-archive explicitly omits the most-current data and currently lists through
-September. This is a proposal for one quarantined notice/provenance/schema
-inspection only; it is not source approval. No Census/FRED/ALFRED bytes or
-credentials were acquired. Keep the direct Census artifact behind owner
-approval and a separate rights/processing decision, and keep FRED/ALFRED
-excluded under current service/API terms. See the
-[Census vintage protocol](CENSUS_ALFRED_VINTAGE_PROTOCOL.md).
+Metadata review refreshed the B-01/B-02 candidate to the October 2026
+Advance MARTS release CB26-181, published November 17. The official sales page
+labels an “Advance Monthly Retail Trade Report Tables” link and says files are
+available as Excel or PDF. The link was not followed; its exact URL, media
+type, and hash remain unpinned. The visible current-PDF endpoint is a moving
+alias. The historical archive omits the current release and presently lists
+through September. This is a release-and-link proposal for one quarantined
+notice/provenance/schema inspection, not exact-file approval. No Census/FRED/
+ALFRED files, API value records, or credentials were acquired. The page
+included headline values, viewed incidentally; none was transcribed, copied,
+or used. Resolve the direct link through metadata only; keep acquisition
+blocked until the owner approves one pinned artifact, then require separate
+rights and processing decisions. FRED/ALFRED remains excluded under current
+service/API terms. See the [Census vintage protocol](CENSUS_ALFRED_VINTAGE_PROTOCOL.md).
 
 Historical continuation text below records the pre-#87-merge baseline and
 must not be read as current PR or branch status.
