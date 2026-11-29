@@ -399,6 +399,391 @@
     "limitation": "Synthetic full-result replay and historical uppercase-default input digest under Decimal capitals 0/1; no cross-language canonicalization or verified publisher bytes."
   },
   {
+    "id": "MM-CEN-018",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_vintage_evaluation.py",
+    "function": "test_descriptive_receipt_exact_pairs_and_v2_compatibility",
+    "limitation": "Fictional exact paired losses, v2 parity and digest only; no verified holdout lock, source authenticity, inference calibration or empirical comparison. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-019",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_split.py",
+    "function": "test_frozen_split_binds_schedule_and_preserves_abstention",
+    "limitation": "Fictional partition and digest replay only; no verified registration, independent data lock, empirical scoring or inference. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-020",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_experiment.py",
+    "function": "test_experiment_commitment_and_complete_replay",
+    "limitation": "Fictional normalized manifest and full canonical replay only; no independent registration, trusted code attestation, blind holdout, persistence or empirical inference. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-021",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_experiment_journal.py",
+    "function": "test_journal_reopen_and_replay",
+    "limitation": "Fictional local metadata persistence and explicit canonical replay only; plain read is unverified, no independent registration, attestation, blind holdout, power-loss durability or empirical inference. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-022",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/integration/test_census_research_runner.py",
+    "function": "test_runner_demo_replays_both_splits_and_reports_actual_metrics",
+    "limitation": "Fixed fictional CLI replay and descriptive metrics only; no independent registration, source authority, empirical skill, calibrated inference or deployment. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-023",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/integration/test_census_research_observatory.py",
+    "function": "test_observatory_offline_reproducible_report",
+    "limitation": "Fixed fictional reproducible HTML and offline markup only; no independent registration, empirical inference, browser accessibility audit or deployment. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-024",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/integration/test_census_research_scenarios.py",
+    "function": "test_scenario_full_replay_and_expected_metrics",
+    "limitation": "Four fixed fictional scenarios and descriptive replay only; no stochastic replication, empirical skill, calibrated inference or independent holdout. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-025",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/integration/test_census_research_observatory.py",
+    "function": "test_comparative_observatory_replays_all_scenarios_and_unique_anchors",
+    "limitation": "Fictional comparison and local deterministic replay only; no independent registration, empirical skill, calibrated inference, browser accessibility certification or deployment. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-026",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/integration/test_census_research_history.py",
+    "function": "test_history_snapshot_replay_does_not_write",
+    "limitation": "Fictional metadata snapshot and explicitly selected local replay only; no chronology, execution counts, independent custody, historical code attestation or inference. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-027",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/integration/test_census_research_sensitivity.py",
+    "function": "test_sensitivity_grid_replays_unique_cells_and_preserves_reference",
+    "limitation": "Fixed fictional one-factor grid and exact descriptive replay only; no independent replications, cross-axis ranking, empirical skill, calibrated inference or independent holdout. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-028",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_models.py",
+    "function": "test_validation_break_catalog_and_replay",
+    "limitation": "Five fixed fictional validation scenarios and exact common-sample forecasts/replay only; no holdout execution, empirical skill, independent registration, calibrated inference or winner. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-029",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_probability.py",
+    "function": "test_crps_against_direct_pair_and_cdf_oracles",
+    "limitation": "Exact bounded discrete mathematical operations and scoring oracles only; no fitted model, reference-law authenticity, empirical calibration, inference or operational forecasting. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-030",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/integration/test_census_probability_study.py",
+    "function": "test_study_identity_and_complete_replay",
+    "limitation": "Fixed fictional probability study and complete local replay only; no independent samples, holdout, calibration, empirical skill, runtime attestation or winner. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-031",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/integration/test_census_probability_observatory.py",
+    "function": "test_probability_observatory_replayed_metrics_and_examples",
+    "limitation": "Offline fixed fictional replay report and PMF examples only; no empirical calibration, independent registration, accessibility certification or operational forecasting. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-032",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_bivariate.py",
+    "function": "test_joint_brier_exact_proper_score_identity",
+    "limitation": "Exact bounded bivariate probability operations only; no learned dependence, serial dynamics, reference authenticity, causal effects, calibration or operational forecasting. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-033",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/integration/test_census_bivariate_study.py",
+    "function": "test_bivariate_study_exact_replay_and_matched_marginals",
+    "limitation": "Fixed synthetic bivariate study and local replay only; no independent registration, causal effects, serial dependence, empirical calibration or statistical winner. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-034",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/integration/test_census_bivariate_observatory.py",
+    "function": "test_bivariate_observatory_replayed_report_and_matrices",
+    "limitation": "Offline replayed fixed bivariate report and example matrices only; no empirical calibration, accessibility certification, causal effects or operational forecasting. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-035",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_joint_markov.py",
+    "function": "test_joint_markov_enumeration",
+    "limitation": "Exact four-state paired Markov propagation of supplied bounded schedules; no transition estimation, reference authenticity, causal effects, empirical calibration or operational authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-036",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_temporal_models.py",
+    "function": "test_temporal_estimators_direct_counting",
+    "limitation": "Fixed bounded paired-state transition estimators only; no authenticated availability, causal effects, adaptive selection, empirical calibration or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-037",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/integration/test_census_temporal_study.py",
+    "function": "test_temporal_study_exact_replay",
+    "limitation": "Fixed fictional paired-state temporal comparison and local replay only; no independent registration, causal effects, empirical calibration, inference or operational authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-038",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/integration/test_census_temporal_observatory.py",
+    "function": "test_temporal_observatory_replay_and_matrices",
+    "limitation": "Offline replayed fixed temporal study and transition examples only; no empirical calibration, causal effects, accessibility certification or operational authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-039",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_network3.py",
+    "function": "test_network3_lineage_parity",
+    "limitation": "Exact bounded three-axis supplied transition schedules and bijective lineage parity only; no graph learning, general speed guarantee, causal effects, empirical calibration or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-040",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_network_structure.py",
+    "function": "test_parent_average_complete_graph_mixture",
+    "limitation": "Exact bounded local parent evidence and one-step integration under independent priors only; no causal identification, multistep Bayesian integration, empirical calibration or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-041",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_network_bayes.py",
+    "function": "test_persistent_bayes_graph_oracle",
+    "limitation": "Exact bounded persistent graph and parameter integration under local priors only; no causal effects, dynamic graph posterior, empirical calibration or general scalability. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-042",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/integration/test_census_network_bayes_study.py",
+    "function": "test_persistent_study_exact_replay",
+    "limitation": "Fixed fictional exploratory fixture reuse and canonical local replay; no independent registration, holdout, statistical superiority, calibration, causal claims or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-043",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_modular.py",
+    "function": "test_modular_graph_oracle",
+    "limitation": "Bounded synthetic independent local graph/parameter priors and explicit candidate ports; exact two-step graph oracle only, no empirical skill, causal identification, automatic port admission or arbitrary scalability. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-044",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_modular_sampling.py",
+    "function": "test_sampling_exact_reference",
+    "limitation": "Empirical fixed-seed synthetic PMF comparison to bounded exact model only; no general sampling accuracy, empirical skill or causal identification. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-045",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_modular_sampling.py",
+    "function": "test_sampling_streamed_looks",
+    "limitation": "Finite-look conditional event precision under ideal iid draws and fixed query parameters; no PRNG certification, full PMF bound, empirical calibration or operational authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-046",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_modular_interventions.py",
+    "function": "test_intervention_no_forced_update",
+    "limitation": "Bounded synthetic mechanism replacement under specified persistent local priors; not empirical causal identification or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-047",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_modular_interventions.py",
+    "function": "test_intervention_paired_reference",
+    "limitation": "Fixed-seed paired simulation compared to exact conditional model marginals on bounded fixtures; no general variance reduction, cross-world identification, empirical calibration or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-048",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_counterfactual.py",
+    "function": "test_counterfactual_exogenous_oracle",
+    "limitation": "Exact bounded supplied synthetic mechanisms with complete factual history and independent response types; not learned causal structure or empirical identification. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-049",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_counterfactual.py",
+    "function": "test_counterfactual_nonidentification",
+    "limitation": "Constructive synthetic equal-likelihood nonidentification and sharp contrast bounds for specified response-type class only; no universal SCM bounds, empirical causal claim or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-050",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_port_learning.py",
+    "function": "test_port_learning_sequential_oracle",
+    "limitation": "Bounded synthetic supplied candidate scopes and independent local priors; exact posterior inclusion only, no empirical graph calibration, causal identification or admission authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-051",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_modular_adaptive.py",
+    "function": "test_adaptive_sequential_oracle",
+    "limitation": "Bounded conditional synthetic local reset hypotheses; exact evidence comparison only, no calibrated change detection, empirical skill, causal identification or admission. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-052",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_observatory.py",
+    "function": "test_world_observatory_integrated_report",
+    "limitation": "Fixed offline synthetic report across two histories and separate known SCM; no live data, general interactive simulation, empirical skill, causal identification or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-053",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_observatory.py",
+    "function": "test_world_observatory_exact_replay_and_tampering",
+    "limitation": "Bounded fixed canonical replay rejects self-consistent fixture tampering, not an external authentication, code provenance or trusted runtime attestation. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-054",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_observatory.py",
+    "function": "test_world_observatory_visuals_preserve_report",
+    "limitation": "Fixed synthetic visual report structure and payload immutability; not a comprehensive accessibility, browser compatibility, empirical or causal validation. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-055",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_lab.py",
+    "function": "test_world_lab_exact_replay",
+    "limitation": "Bounded synthetic configurable report replay, not production authentication, external provenance, empirical calibration, causal identification or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-056",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_timeline.py",
+    "function": "test_timeline_no_future_leakage",
+    "limitation": "Fixed synthetic first-origin future mutation check; not general temporal provenance, empirical holdout, calibrated change detection or causal authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-057",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_hypotheses.py",
+    "function": "test_hypothesis_joint_score_oracle",
+    "limitation": "Fixed synthetic six-axis factorized joint Brier enumeration only; not general empirical skill, calibration or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-058",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_hypotheses.py",
+    "function": "test_hypothesis_matched_issuance_and_scope",
+    "limitation": "Fixed synthetic matched candidate scopes and target-independent issuance check; not external temporal provenance, independent holdout, causal identification or promotion. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-059",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_validation.py",
+    "function": "test_world_validation_oracle_enumeration",
+    "limitation": "Exact synthetic joint reference and score enumeration only; no empirical calibration, causal identification or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-060",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_world_validation.py",
+    "function": "test_world_validation_future_isolation",
+    "limitation": "Fixed synthetic bounded issuance interface with identical observed prefix; no external temporal provenance, independent empirical holdout or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-061",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_shared_innovations.py",
+    "function": "test_shared_uniform_oracle",
+    "limitation": "Exact finite rational common-uniform predictive law only; no latent causal identification, dynamics or empirical skill. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-062",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_shared_innovations.py",
+    "function": "test_shared_grid_sequential_oracle",
+    "limitation": "Exact finite conditional mixture grid update on specified predictive inputs; not a calibrated physical shock probability or empirical promotion. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-063",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_innovation_partitions.py",
+    "function": "test_partition_enumeration",
+    "limitation": "Complete canonical enumeration and prior for two to six axes only; no latent identification, overlapping factors or empirical claim. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-064",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_innovation_partitions.py",
+    "function": "test_partition_posterior_sequential_oracle",
+    "limitation": "Exact bounded predictive partition posterior against direct finite likelihood calculation, not physical shock identification, dynamics, calibrated probabilities or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-065",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_innovation_intensity.py",
+    "function": "test_intensity_oracle",
+    "limitation": "Exact bounded conditional predictive likelihood and marginals; not physical latent identification, empirical calibration or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-066",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_innovation_intensity.py",
+    "function": "test_intensity_fixed_reference",
+    "limitation": "Fixed-mode parity and bounded history construction only; no general provenance of externally supplied predictions, causal or multi-step semantics. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-067",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_structured_marginals.py",
+    "function": "test_structured_sequential_oracle",
+    "limitation": "Exact bounded conditional response-family evidence and marginal predictions only; no empirical calibration, mathematical mechanism identification or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-068",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_structured_marginals.py",
+    "function": "test_structured_flexible_parity",
+    "limitation": "Fixed bounded flexible-family prediction parity only; no general model superiority, dynamic SCM or causal claim. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-069",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_joint_family.py",
+    "function": "test_joint_family_direct_oracle",
+    "limitation": "Exact finite predictive family-partition likelihood and mixture only; no physical mechanism identification, empirical calibration, dynamics or authority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-070",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_joint_family.py",
+    "function": "test_joint_family_fixed_parity",
+    "limitation": "Bounded fixed within-family partition law and identical-family parity only; no general temporal provenance, intervention semantics or empirical superiority. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-071",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_frozen_dynamics.py",
+    "function": "test_frozen_one_step_parity",
+    "limitation": "Bounded synthetic one-step parity for frozen predictive dynamics; not causal, empirical or multi-step calibration evidence. Independent review pending."
+  },
+  {
+    "id": "MM-CEN-072",
+    "guide": "docs/engineering/CENSUS_VINTAGE_EVALUATION.md",
+    "test": "tests/unit/test_census_frozen_dynamics.py",
+    "function": "test_frozen_path_oracle",
+    "limitation": "Explicit finite path enumeration under supplied frozen fitted kernels; not structural causal identification, empirical skill or intervention semantics. Independent review pending."
+  },
+  {
     "id": "MM-CON-001",
     "guide": "docs/engineering/CONTRACT_WALKTHROUGH.md",
     "test": "tests/unit/test_contracts.py",
@@ -1559,6 +1944,34 @@
     "test": "tests/integration/test_portfolio_demo.py",
     "function": "test_offline_report_preserves_exact_workflow_result",
     "limitation": "Embedded JSON equals the existing synthetic service output and retains nonauthorization flags; this is a static local report, not a live agent, empirical evaluation, browser security certification or production UI."
+  },
+  {
+    "id": "MM-PORT-002",
+    "guide": "docs/engineering/PORTFOLIO_DEMO.md",
+    "test": "tests/integration/test_portfolio_demo.py",
+    "function": "test_agent_preview_composes_matching_bounded_workflow_and_digest",
+    "limitation": "The opt-in local scripted preview passes matching synthetic parameters, preserves minimized receipts and binds its untrusted draft to the M1 workflow digest; this does not authenticate either execution, prove citation entailment, execute a browser DOM or establish empirical forecast quality."
+  },
+  {
+    "id": "MM-PORT-003",
+    "guide": "docs/engineering/PORTFOLIO_DEMO.md",
+    "test": "tests/integration/test_portfolio_demo.py",
+    "function": "test_abstention_payload_and_renderer_guard_handle_missing_success_fields",
+    "limitation": "The fixture reproduces incomplete seven-day history and the fixed tool_failed refusal; the regression inspects embedded payloads and source guard order, not browser execution, temporal source authenticity or model quality."
+  },
+  {
+    "id": "MM-PORT-004",
+    "guide": "docs/engineering/PORTFOLIO_DEMO.md",
+    "test": "tests/integration/test_portfolio_demo.py",
+    "function": "test_agent_preview_escapes_both_embedded_payloads",
+    "limitation": "Hostile script terminators are escaped in both locally embedded JSON payloads; this regression is not a browser security certification or isolation guarantee."
+  },
+  {
+    "id": "MM-PORT-005",
+    "guide": "docs/engineering/PORTFOLIO_DEMO.md",
+    "test": "tests/integration/test_portfolio_demo.py",
+    "function": "test_agent_preview_rejects_more_than_three_replications_before_output",
+    "limitation": "The preview enforces the existing three-replication tool cap before creating output; this does not impose process-level CPU or memory isolation."
   },
   {
     "id": "MM-RETR-009",

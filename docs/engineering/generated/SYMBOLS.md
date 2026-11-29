@@ -142,6 +142,42 @@ Static imports (including inside functions): `__future__`, `bisect`, `dataclasse
 | `DeclaredCalendarCoverage.receipt` | method | `def receipt(self) -> dict[str, str \| int]` | Keep the unverified calendar and unknown publisher availability explicit. | [L29](../../../src/mirrormind/domains/retail/calendar_coverage.py#L29) |
 | `summarize_declared_calendar_coverage` | function | `def summarize_declared_calendar_coverage(projection: UciRetailProjection, declared_days: tuple[date, ...]) -> DeclaredCalendarCoverage` | Count only absent *declared* dates between observed positive product-days. | [L44](../../../src/mirrormind/domains/retail/calendar_coverage.py#L44) |
 
+## `mirrormind.domains.retail.census_bivariate`
+
+Source: [`src/mirrormind/domains/retail/census_bivariate.py`](../../../src/mirrormind/domains/retail/census_bivariate.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `fractions`, `math`, `mirrormind.domains.retail.census_probability`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_validate` | function | `def _validate(pmf: JointPMF, *, canonical: bool=True) -> int` | — | [L19](../../../src/mirrormind/domains/retail/census_bivariate.py#L19) |
+| `canonical_joint_pmf` | function | `def canonical_joint_pmf(weights: JointPMF) -> JointPMF` | Reduce sorted, unique, positive weights by their common divisor. | [L47](../../../src/mirrormind/domains/retail/census_bivariate.py#L47) |
+| `convolve_joint_increments` | function | `def convolve_joint_increments(laws: tuple[JointPMF, ...]) -> JointPMF` | Sum up to six independent-in-time paired increment laws. | [L54](../../../src/mirrormind/domains/retail/census_bivariate.py#L54) |
+| `joint_marginal` | function | `def joint_marginal(pmf: JointPMF, axis: int) -> PMF` | — | [L77](../../../src/mirrormind/domains/retail/census_bivariate.py#L77) |
+| `independent_joint_projection` | function | `def independent_joint_projection(pmf: JointPMF) -> JointPMF` | Replace dependence with independence, preserving exact marginals. | [L87](../../../src/mirrormind/domains/retail/census_bivariate.py#L87) |
+| `joint_covariance` | function | `def joint_covariance(pmf: JointPMF) -> Fraction` | — | [L97](../../../src/mirrormind/domains/retail/census_bivariate.py#L97) |
+| `joint_positive_probability` | function | `def joint_positive_probability(pmf: JointPMF) -> Fraction` | — | [L104](../../../src/mirrormind/domains/retail/census_bivariate.py#L104) |
+| `joint_brier_score` | function | `def joint_brier_score(pmf: JointPMF, observed: tuple[int, int]) -> Fraction` | — | [L109](../../../src/mirrormind/domains/retail/census_bivariate.py#L109) |
+| `reference_joint_brier_excess` | function | `def reference_joint_brier_excess(pmf: JointPMF, reference: JointPMF) -> Fraction` | Squared probability-vector distance to a supplied, unverified reference. | [L121](../../../src/mirrormind/domains/retail/census_bivariate.py#L121) |
+
+## `mirrormind.domains.retail.census_counterfactual`
+
+Source: [`src/mirrormind/domains/retail/census_counterfactual.py`](../../../src/mirrormind/domains/retail/census_counterfactual.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_modular_interventions`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_validate` | function | `def _validate(factual: History, graph: Graph, axes: State) -> int` | — | [L23](../../../src/mirrormind/domains/retail/census_counterfactual.py#L23) |
+| `_sign` | function | `def _sign(prev: State, parents: State) -> int \| None` | — | [L57](../../../src/mirrormind/domains/retail/census_counterfactual.py#L57) |
+| `_positive` | function | `def _positive(factual_sign: int \| None, factual_value: int, alternative_sign: int \| None, theta: F) -> F` | — | [L61](../../../src/mirrormind/domains/retail/census_counterfactual.py#L61) |
+| `_likelihood` | function | `def _likelihood(factual: History, graph: Graph) -> F` | — | [L76](../../../src/mirrormind/domains/retail/census_counterfactual.py#L76) |
+| `_distribution` | function | `def _distribution(factual: History, graph: Graph, axes: State, force: dict[Key, int], theta: Theta) -> PMF` | — | [L87](../../../src/mirrormind/domains/retail/census_counterfactual.py#L87) |
+| `CounterfactualResult` | class | `class CounterfactualResult` | — | [L119](../../../src/mirrormind/domains/retail/census_counterfactual.py#L119) |
+| `counterfactual` | function | `def counterfactual(factual: History, graph: Graph, axes: State, interventions: Schedule=(), *, mechanism: Literal['flip', 'threshold']) -> CounterfactualResult` | Abduct response types from natural factual transitions, then replace mechanisms. | [L128](../../../src/mirrormind/domains/retail/census_counterfactual.py#L128) |
+| `StructuralBounds` | class | `class StructuralBounds` | — | [L155](../../../src/mirrormind/domains/retail/census_counterfactual.py#L155) |
+| `counterfactual_bounds` | function | `def counterfactual_bounds(factual: History, graph: Graph, axes: State, event: State, schedule_a: Schedule, schedule_b: Schedule) -> StructuralBounds` | Sharp contrast bounds over independent occurrence-specific response laws. | [L170](../../../src/mirrormind/domains/retail/census_counterfactual.py#L170) |
+
 ## `mirrormind.domains.retail.census_evaluation`
 
 Source: [`src/mirrormind/domains/retail/census_evaluation.py`](../../../src/mirrormind/domains/retail/census_evaluation.py)
@@ -156,10 +192,334 @@ Static imports (including inside functions): `__future__`, `dataclasses`, `datet
 | `_manifest_sha256` | function | `def _manifest_sha256(records: tuple[CensusVintageRecord, ...]) -> str` | — | [L67](../../../src/mirrormind/domains/retail/census_evaluation.py#L67) |
 | `_selection_receipt` | function | `def _selection_receipt(view: CensusVintageView, manifest_sha256: str) -> dict[str, object]` | Summarize a selected vintage without repeating every release identifier. | [L86](../../../src/mirrormind/domains/retail/census_evaluation.py#L86) |
 | `_validate_metric_input` | function | `def _validate_metric_input(value: Decimal) -> None` | — | [L108](../../../src/mirrormind/domains/retail/census_evaluation.py#L108) |
-| `_metric_float` | function | `def _metric_float(value: Fraction) -> float` | — | [L123](../../../src/mirrormind/domains/retail/census_evaluation.py#L123) |
-| `_sqrt_metric_float` | function | `def _sqrt_metric_float(value: Fraction) -> float` | Round a non-negative exact mean square without underflowing its root. | [L137](../../../src/mirrormind/domains/retail/census_evaluation.py#L137) |
-| `_metrics` | function | `def _metrics(forecasts: tuple[Fraction, ...], actuals: tuple[Fraction, ...]) -> dict[str, float \| None]` | — | [L173](../../../src/mirrormind/domains/retail/census_evaluation.py#L173) |
-| `evaluate_census_vintage_backtest` | function | `def evaluate_census_vintage_backtest(records: tuple[CensusVintageRecord, ...], *, series_id: str, origins: tuple[CensusForecastOrigin, ...], split: Literal['validation', 'holdout']) -> dict[str, object]` | Evaluate fixed monthly baselines using only each origin's visible vintage. | [L194](../../../src/mirrormind/domains/retail/census_evaluation.py#L194) |
+| `census_evaluation_manifest_sha256` | function | `def census_evaluation_manifest_sha256(records: tuple[CensusVintageRecord, ...], *, series_id: str, cutoff: date) -> str` | Fingerprint validated normalized input, not source bytes or eligibility. | [L123](../../../src/mirrormind/domains/retail/census_evaluation.py#L123) |
+| `_metric_float` | function | `def _metric_float(value: Fraction) -> float` | — | [L133](../../../src/mirrormind/domains/retail/census_evaluation.py#L133) |
+| `_sqrt_metric_float` | function | `def _sqrt_metric_float(value: Fraction) -> float` | Round a non-negative exact mean square without underflowing its root. | [L147](../../../src/mirrormind/domains/retail/census_evaluation.py#L147) |
+| `_metrics` | function | `def _metrics(forecasts: tuple[Fraction, ...], actuals: tuple[Fraction, ...]) -> dict[str, float \| None]` | — | [L183](../../../src/mirrormind/domains/retail/census_evaluation.py#L183) |
+| `_evaluate_census_vintage_backtest` | function | `def _evaluate_census_vintage_backtest(records: tuple[CensusVintageRecord, ...], *, series_id: str, origins: tuple[CensusForecastOrigin, ...], split: Literal['validation', 'holdout'], paired_losses: list[dict[str, object]] \| None=None) -> dict[str, object]` | Evaluate fixed monthly baselines using only each origin's visible vintage. | [L204](../../../src/mirrormind/domains/retail/census_evaluation.py#L204) |
+| `evaluate_census_vintage_backtest` | function | `def evaluate_census_vintage_backtest(records: tuple[CensusVintageRecord, ...], *, series_id: str, origins: tuple[CensusForecastOrigin, ...], split: Literal['validation', 'holdout']) -> dict[str, object]` | Evaluate fixed monthly baselines using each origin's visible vintage. | [L433](../../../src/mirrormind/domains/retail/census_evaluation.py#L433) |
+| `evaluate_census_vintage_descriptive` | function | `def evaluate_census_vintage_descriptive(records: tuple[CensusVintageRecord, ...], *, series_id: str, origins: tuple[CensusForecastOrigin, ...], split: Literal['validation', 'holdout']) -> dict[str, object]` | Opt-in fictional paired losses; never authorize statistical inference. | [L446](../../../src/mirrormind/domains/retail/census_evaluation.py#L446) |
+
+## `mirrormind.domains.retail.census_experiment`
+
+Source: [`src/mirrormind/domains/retail/census_experiment.py`](../../../src/mirrormind/domains/retail/census_experiment.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `hashlib`, `hmac`, `json`, `mirrormind.domains.retail.census_evaluation`, `mirrormind.domains.retail.census_split`, `mirrormind.domains.retail.census_vintages`, `re`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `CensusExperimentSpec` | class | `class CensusExperimentSpec` | Caller-retained commitment; declared revision is not attestation. | [L29](../../../src/mirrormind/domains/retail/census_experiment.py#L29) |
+| `_canonical` | function | `def _canonical(payload: dict[str, object]) -> bytes` | — | [L37](../../../src/mirrormind/domains/retail/census_experiment.py#L37) |
+| `_digest` | function | `def _digest(payload: dict[str, object]) -> str` | — | [L43](../../../src/mirrormind/domains/retail/census_experiment.py#L43) |
+| `census_experiment_sha256` | function | `def census_experiment_sha256(spec: CensusExperimentSpec) -> str` | Bind exact input, schedule and declared revision to the fixed protocol. | [L47](../../../src/mirrormind/domains/retail/census_experiment.py#L47) |
+| `prepare_census_experiment` | function | `def prepare_census_experiment(records: tuple[CensusVintageRecord, ...], *, plan: CensusOriginSchedule, declared_code_revision: str) -> CensusExperimentSpec` | Create a local commitment; does not evaluate or register a holdout. | [L70](../../../src/mirrormind/domains/retail/census_experiment.py#L70) |
+| `execute_census_experiment` | function | `def execute_census_experiment(records: tuple[CensusVintageRecord, ...], *, plan: CensusOriginSchedule, spec: CensusExperimentSpec, expected_experiment_sha256: str, split: Literal['validation', 'holdout'], declared_code_revision: str) -> dict[str, object]` | Evaluate only after matching the caller-retained commitment. | [L86](../../../src/mirrormind/domains/retail/census_experiment.py#L86) |
+| `verify_census_experiment_receipt` | function | `def verify_census_experiment_receipt(records: tuple[CensusVintageRecord, ...], *, plan: CensusOriginSchedule, spec: CensusExperimentSpec, expected_experiment_sha256: str, split: Literal['validation', 'holdout'], declared_code_revision: str, submitted: bytes) -> str` | Compare bounded canonical bytes to local replay, never parse submission. | [L138](../../../src/mirrormind/domains/retail/census_experiment.py#L138) |
+
+## `mirrormind.domains.retail.census_experiment_journal`
+
+Source: [`src/mirrormind/domains/retail/census_experiment_journal.py`](../../../src/mirrormind/domains/retail/census_experiment_journal.py)
+
+Static imports (including inside functions): `__future__`, `collections.abc`, `contextlib`, `hmac`, `mirrormind.domains.retail.census_experiment`, `mirrormind.domains.retail.census_split`, `mirrormind.domains.retail.census_vintages`, `pathlib`, `re`, `sqlite3`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_checked_sha` | function | `def _checked_sha(value: object) -> str` | — | [L40](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L40) |
+| `_objects` | function | `def _objects(db: sqlite3.Connection) -> tuple[tuple[object, ...], ...]` | — | [L46](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L46) |
+| `_check_schema` | function | `def _check_schema(db: sqlite3.Connection) -> None` | — | [L53](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L53) |
+| `CensusExperimentJournal` | class | `class CensusExperimentJournal` | Metadata-only journal on a caller-controlled local filesystem. | [L64](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L64) |
+| `CensusExperimentJournal.__init__` | method | `def __init__(self, path: Path) -> None` | — | [L67](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L67) |
+| `CensusExperimentJournal._transaction` | method | `def _transaction(self, *, initialize: bool=False) -> Iterator[sqlite3.Connection]` | — | [L75](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L75) |
+| `CensusExperimentJournal._read_spec` | method | `def _read_spec(db: sqlite3.Connection, experiment_id: str) -> CensusExperimentSpec` | — | [L100](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L100) |
+| `CensusExperimentJournal.register` | method | `def register(self, records: tuple[CensusVintageRecord, ...], *, plan: CensusOriginSchedule, spec: CensusExperimentSpec, expected_experiment_sha256: str, declared_code_revision: str) -> str` | — | [L111](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L111) |
+| `CensusExperimentJournal._replay` | method | `def _replay(self, experiment_id: str, records: tuple[CensusVintageRecord, ...], *, plan: CensusOriginSchedule, split: Literal['validation', 'holdout'], declared_code_revision: str, submitted: bytes) -> tuple[CensusExperimentSpec, str]` | — | [L140](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L140) |
+| `CensusExperimentJournal.admit` | method | `def admit(self, experiment_id: str, records: tuple[CensusVintageRecord, ...], *, plan: CensusOriginSchedule, split: Literal['validation', 'holdout'], declared_code_revision: str, submitted: bytes) -> str` | — | [L159](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L159) |
+| `CensusExperimentJournal.verify_stored` | method | `def verify_stored(self, experiment_id: str, records: tuple[CensusVintageRecord, ...], *, plan: CensusOriginSchedule, split: Literal['validation', 'holdout'], declared_code_revision: str, submitted: bytes) -> str` | — | [L186](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L186) |
+| `CensusExperimentJournal.read` | method | `def read(self, experiment_id: str) -> dict[str, object]` | Read unverified metadata; use verify_stored for explicit local replay. | [L210](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L210) |
+| `read_census_journal_snapshot` | function | `def read_census_journal_snapshot(path: Path) -> tuple[dict[str, object], ...]` | Read existing caller-owned metadata in one bounded read-only transaction. | [L237](../../../src/mirrormind/domains/retail/census_experiment_journal.py#L237) |
+
+## `mirrormind.domains.retail.census_frozen_dynamics`
+
+Source: [`src/mirrormind/domains/retail/census_frozen_dynamics.py`](../../../src/mirrormind/domains/retail/census_frozen_dynamics.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `dataclasses`, `fractions`, `itertools`, `mirrormind.domains.retail.census_innovation_partitions`, `mirrormind.domains.retail.census_joint_family`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_structured_marginals`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `FrozenDynamics` | class | `class FrozenDynamics` | — | [L20](../../../src/mirrormind/domains/retail/census_frozen_dynamics.py#L20) |
+| `_kernels` | function | `def _kernels(history: History, modules: Modules, ports: Ports) -> WeightedKernels` | — | [L33](../../../src/mirrormind/domains/retail/census_frozen_dynamics.py#L33) |
+| `_mix_kernels` | function | `def _mix_kernels(rows: WeightedKernels) -> Kernel` | — | [L52](../../../src/mirrormind/domains/retail/census_frozen_dynamics.py#L52) |
+| `_propagate` | function | `def _propagate(start: State, kernel: Kernel, axes: State, horizon: int) -> tuple[PMF, PMF]` | — | [L63](../../../src/mirrormind/domains/retail/census_frozen_dynamics.py#L63) |
+| `predict_frozen_dynamics` | function | `def predict_frozen_dynamics(history: History, modules: Modules, ports: Ports, axes: State, horizon: int, *, persistent: bool=True) -> FrozenDynamics` | Exact conditional future law under frozen evidence and explicit hypothesis semantics. | [L80](../../../src/mirrormind/domains/retail/census_frozen_dynamics.py#L80) |
+
+## `mirrormind.domains.retail.census_innovation_intensity`
+
+Source: [`src/mirrormind/domains/retail/census_innovation_intensity.py`](../../../src/mirrormind/domains/retail/census_innovation_intensity.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_innovation_partitions`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_port_learning`, `mirrormind.domains.retail.census_shared_innovations`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `IntensityPosterior` | class | `class IntensityPosterior` | — | [L30](../../../src/mirrormind/domains/retail/census_innovation_intensity.py#L30) |
+| `_prior` | function | `def _prior(d: int, fixed: bool) -> tuple[tuple[Hypothesis, F], ...]` | — | [L45](../../../src/mirrormind/domains/retail/census_innovation_intensity.py#L45) |
+| `fit_predictions` | function | `def fit_predictions(predictions: tuple[Positive, ...], actual: History, positive: Positive, *, fixed: bool=False) -> IntensityPosterior` | Conditional diagnostic on supplied predictions; caller owns temporal provenance. | [L54](../../../src/mirrormind/domains/retail/census_innovation_intensity.py#L54) |
+| `learn_partition_intensity` | function | `def learn_partition_intensity(history: History, modules: Modules, ports: Ports) -> IntensityPosterior` | — | [L127](../../../src/mirrormind/domains/retail/census_innovation_intensity.py#L127) |
+
+## `mirrormind.domains.retail.census_innovation_partitions`
+
+Source: [`src/mirrormind/domains/retail/census_innovation_partitions.py`](../../../src/mirrormind/domains/retail/census_innovation_partitions.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_port_learning`, `mirrormind.domains.retail.census_shared_innovations`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `partitions` | function | `def partitions(d: int) -> tuple[Partition, ...]` | — | [L22](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L22) |
+| `partition_prior` | function | `def partition_prior(d: int) -> tuple[tuple[Partition, F], ...]` | — | [L33](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L33) |
+| `_block_laws` | function | `def _block_laws(p: Positive) -> dict[State, dict[State, F]]` | — | [L51](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L51) |
+| `_block_probability` | function | `def _block_probability(blocks: dict[State, dict[State, F]], part: Partition, s: State) -> F` | — | [L63](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L63) |
+| `_block_support` | function | `def _block_support(blocks: dict[State, dict[State, F]], part: Partition) -> PMF` | — | [L67](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L67) |
+| `partition_law` | function | `def partition_law(p: Positive, part: Partition) -> PMF` | — | [L78](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L78) |
+| `PartitionPosterior` | class | `class PartitionPosterior` | — | [L88](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L88) |
+| `learn_innovation_partitions` | function | `def learn_innovation_partitions(history: History, modules: Modules, ports: Ports) -> PartitionPosterior` | — | [L101](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L101) |
+
+## `mirrormind.domains.retail.census_joint_family`
+
+Source: [`src/mirrormind/domains/retail/census_joint_family.py`](../../../src/mirrormind/domains/retail/census_joint_family.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `fractions`, `math`, `mirrormind.domains.retail.census_innovation_partitions`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_port_learning`, `mirrormind.domains.retail.census_shared_innovations`, `mirrormind.domains.retail.census_structured_marginals`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `FamilyFit` | class | `class FamilyFit` | — | [L29](../../../src/mirrormind/domains/retail/census_joint_family.py#L29) |
+| `JointFamilyPosterior` | class | `class JointFamilyPosterior` | — | [L37](../../../src/mirrormind/domains/retail/census_joint_family.py#L37) |
+| `fit_family` | function | `def fit_family(predictions: tuple[Positive, ...], actual: History, positive: Positive) -> FamilyFit` | Conditional likelihood for supplied past predictions; caller owns provenance. | [L52](../../../src/mirrormind/domains/retail/census_joint_family.py#L52) |
+| `_mix` | function | `def _mix(fits: tuple[FamilyFit, ...], weights: Positive) -> PMF` | — | [L91](../../../src/mirrormind/domains/retail/census_joint_family.py#L91) |
+| `combine_families` | function | `def combine_families(predictions: tuple[tuple[Positive, ...], ...], actual: History, positive: tuple[Positive, ...]) -> JointFamilyPosterior` | — | [L98](../../../src/mirrormind/domains/retail/census_joint_family.py#L98) |
+| `learn_joint_family` | function | `def learn_joint_family(history: History, modules: Modules, ports: Ports) -> JointFamilyPosterior` | — | [L122](../../../src/mirrormind/domains/retail/census_joint_family.py#L122) |
+
+## `mirrormind.domains.retail.census_joint_markov`
+
+Source: [`src/mirrormind/domains/retail/census_joint_markov.py`](../../../src/mirrormind/domains/retail/census_joint_markov.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `math`, `mirrormind.domains.retail.census_bivariate`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_validate` | function | `def _validate(start: State, schedule: tuple[TransitionMatrix, ...]) -> None` | — | [L18](../../../src/mirrormind/domains/retail/census_joint_markov.py#L18) |
+| `propagate_joint_markov` | function | `def propagate_joint_markov(start: State, schedule: tuple[TransitionMatrix, ...]) -> JointPMF` | Conditional sum of future paired states, excluding the start state. | [L41](../../../src/mirrormind/domains/retail/census_joint_markov.py#L41) |
+
+## `mirrormind.domains.retail.census_models`
+
+Source: [`src/mirrormind/domains/retail/census_models.py`](../../../src/mirrormind/domains/retail/census_models.py)
+
+Static imports (including inside functions): `__future__`, `datetime`, `fractions`, `hashlib`, `hmac`, `json`, `mirrormind.domains.retail.census_evaluation`, `mirrormind.domains.retail.census_experiment`, `mirrormind.domains.retail.census_split`, `mirrormind.domains.retail.census_vintages`, `re`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_Pair` | class | `class _Pair` | — | [L36](../../../src/mirrormind/domains/retail/census_models.py#L36) |
+| `_canonical` | function | `def _canonical(payload: dict[str, object]) -> bytes` | — | [L48](../../../src/mirrormind/domains/retail/census_models.py#L48) |
+| `_digest` | function | `def _digest(payload: dict[str, object]) -> str` | — | [L54](../../../src/mirrormind/domains/retail/census_models.py#L54) |
+| `census_model_comparison_sha256` | function | `def census_model_comparison_sha256(spec: CensusExperimentSpec) -> str` | Distinct method identity; the legacy two-model receipt cannot substitute. | [L58](../../../src/mirrormind/domains/retail/census_models.py#L58) |
+| `predict_census_models` | function | `def predict_census_models(history: tuple[Fraction, ...], horizon: int) -> dict[str, Fraction]` | Predict from 13 ordered consecutive monthly observations ending at origin. | [L67](../../../src/mirrormind/domains/retail/census_models.py#L67) |
+| `_offset` | function | `def _offset(month: date, offset: int) -> date` | — | [L90](../../../src/mirrormind/domains/retail/census_models.py#L90) |
+| `_mapping` | function | `def _mapping(value: object) -> dict[str, object]` | — | [L95](../../../src/mirrormind/domains/retail/census_models.py#L95) |
+| `_sequence` | function | `def _sequence(value: object) -> tuple[object, ...]` | — | [L101](../../../src/mirrormind/domains/retail/census_models.py#L101) |
+| `_string` | function | `def _string(value: object) -> str` | — | [L107](../../../src/mirrormind/domains/retail/census_models.py#L107) |
+| `_integer` | function | `def _integer(value: object) -> int` | — | [L113](../../../src/mirrormind/domains/retail/census_models.py#L113) |
+| `compare_census_models` | function | `def compare_census_models(records: tuple[CensusVintageRecord, ...], *, plan: CensusOriginSchedule, spec: CensusExperimentSpec, expected_comparison_sha256: str, declared_code_revision: str) -> dict[str, object]` | Compare only the validation partition under a retained model commitment. | [L119](../../../src/mirrormind/domains/retail/census_models.py#L119) |
+| `verify_census_model_comparison` | function | `def verify_census_model_comparison(records: tuple[CensusVintageRecord, ...], *, plan: CensusOriginSchedule, spec: CensusExperimentSpec, expected_comparison_sha256: str, declared_code_revision: str, submitted: bytes) -> str` | Verify bounded complete canonical receipt by local replay; no admission. | [L227](../../../src/mirrormind/domains/retail/census_models.py#L227) |
+
+## `mirrormind.domains.retail.census_modular`
+
+Source: [`src/mirrormind/domains/retail/census_modular.py`](../../../src/mirrormind/domains/retail/census_modular.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `fractions`, `itertools`, `math`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_validate` | function | `def _validate(history: History, modules: Modules, ports: Ports, axes: State, horizon: int, balanced: bool) -> tuple[Scope, State]` | — | [L23](../../../src/mirrormind/domains/retail/census_modular.py#L23) |
+| `_prepare` | function | `def _prepare(history: History, scope: Scope, children: State, balanced: bool) -> dict[int, LocalRow]` | — | [L93](../../../src/mirrormind/domains/retail/census_modular.py#L93) |
+| `_positive` | function | `def _positive(row: LocalRow, prev: State \| dict[int, int], *, observed_prev: State \| None=None, child: int \| None=None) -> Fraction` | — | [L121](../../../src/mirrormind/domains/retail/census_modular.py#L121) |
+| `_law` | function | `def _law(positive: tuple[Fraction, ...]) -> PMF` | — | [L147](../../../src/mirrormind/domains/retail/census_modular.py#L147) |
+| `predict_modular` | function | `def predict_modular(history: History, modules: Modules, ports: Ports, axes: State, horizon: int, *, balanced: bool=False) -> tuple[PMF, State]` | Return exact cumulative subset PMF and enumerated first-step axes. | [L160](../../../src/mirrormind/domains/retail/census_modular.py#L160) |
+
+## `mirrormind.domains.retail.census_modular_adaptive`
+
+Source: [`src/mirrormind/domains/retail/census_modular_adaptive.py`](../../../src/mirrormind/domains/retail/census_modular_adaptive.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `fractions`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_port_learning`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `AdaptivePortPosterior` | class | `class AdaptivePortPosterior` | — | [L25](../../../src/mirrormind/domains/retail/census_modular_adaptive.py#L25) |
+| `_evidence` | function | `def _evidence(row: LocalRow) -> F` | — | [L40](../../../src/mirrormind/domains/retail/census_modular_adaptive.py#L40) |
+| `learn_adaptive_ports` | function | `def learn_adaptive_ports(history: History, modules: Modules, ports: Ports, *, balanced: bool=False) -> AdaptivePortPosterior` | Mix five per-child reset hypotheses over 47 observed transitions. | [L44](../../../src/mirrormind/domains/retail/census_modular_adaptive.py#L44) |
+
+## `mirrormind.domains.retail.census_modular_interventions`
+
+Source: [`src/mirrormind/domains/retail/census_modular_interventions.py`](../../../src/mirrormind/domains/retail/census_modular_interventions.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `dataclasses`, `fractions`, `math`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_modular_sampling`, `random`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_schedule` | function | `def _schedule(value: Schedule, d: int, horizon: int) -> dict[tuple[int, int], int]` | — | [L32](../../../src/mirrormind/domains/retail/census_modular_interventions.py#L32) |
+| `intervene_modular` | function | `def intervene_modular(history: History, modules: Modules, ports: Ports, axes: State, horizon: int, interventions: Schedule=(), *, balanced: bool=False) -> tuple[PMF, State]` | Exact conditional-model intervention PMF, not identified causal effects. | [L46](../../../src/mirrormind/domains/retail/census_modular_interventions.py#L46) |
+| `_draw` | function | `def _draw(rows: Compiled, rng: Random) -> tuple[tuple[State, ...], Urns]` | — | [L90](../../../src/mirrormind/domains/retail/census_modular_interventions.py#L90) |
+| `_context` | function | `def _context(prev: State, parents: State) -> int` | — | [L102](../../../src/mirrormind/domains/retail/census_modular_interventions.py#L102) |
+| `contrast_radius` | function | `def contrast_radius(n: int, alpha: Fraction) -> tuple[Fraction, int]` | Single fixed-look conservative Hoeffding radius on [-1,1]. | [L109](../../../src/mirrormind/domains/retail/census_modular_interventions.py#L109) |
+| `InterventionContrast` | class | `class InterventionContrast` | — | [L130](../../../src/mirrormind/domains/retail/census_modular_interventions.py#L130) |
+| `compare_modular_interventions` | function | `def compare_modular_interventions(history: History, modules: Modules, ports: Ports, axes: State, horizon: int, event: State, schedule_a: Schedule, schedule_b: Schedule, *, samples: int, seed: int, coupled: bool=True, balanced: bool=False, alpha: Fraction=Fraction(1, 20)) -> InterventionContrast` | Estimate P(event\|B)-P(event\|A) with optional shared random draws. | [L154](../../../src/mirrormind/domains/retail/census_modular_interventions.py#L154) |
+
+## `mirrormind.domains.retail.census_modular_sampling`
+
+Source: [`src/mirrormind/domains/retail/census_modular_sampling.py`](../../../src/mirrormind/domains/retail/census_modular_sampling.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `collections.abc`, `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_modular`, `random`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `EventLook` | class | `class EventLook` | — | [L33](../../../src/mirrormind/domains/retail/census_modular_sampling.py#L33) |
+| `EventPrecision` | class | `class EventPrecision` | — | [L42](../../../src/mirrormind/domains/retail/census_modular_sampling.py#L42) |
+| `_request` | function | `def _request(history: History, modules: Modules, ports: Ports, axes: State, horizon: int, samples: int, seed: int, balanced: bool) -> Scope` | — | [L57](../../../src/mirrormind/domains/retail/census_modular_sampling.py#L57) |
+| `_compile` | function | `def _compile(history: History, scope: Scope, balanced: bool) -> Compiled` | — | [L77](../../../src/mirrormind/domains/retail/census_modular_sampling.py#L77) |
+| `_trajectories` | function | `def _trajectories(start: State, rows: Compiled, axes: State, horizon: int, samples: int, seed: int) -> Iterator[State]` | — | [L103](../../../src/mirrormind/domains/retail/census_modular_sampling.py#L103) |
+| `sample_modular` | function | `def sample_modular(history: History, modules: Modules, ports: Ports, axes: State, horizon: int, *, samples: int, seed: int, balanced: bool=False) -> PMF` | Empirical subset PMF from persistent graph and Beta-Bernoulli paths. | [L135](../../../src/mirrormind/domains/retail/census_modular_sampling.py#L135) |
+| `event_radius` | function | `def event_radius(n: int, m: int, alpha: Fraction) -> tuple[Fraction, int]` | Conservative rational Hoeffding/union bound for three fixed looks. | [L160](../../../src/mirrormind/domains/retail/census_modular_sampling.py#L160) |
+| `estimate_modular_events` | function | `def estimate_modular_events(history: History, modules: Modules, ports: Ports, axes: State, horizon: int, events: tuple[State, ...], *, tolerance: Fraction, alpha: Fraction, seed: int, balanced: bool=False) -> EventPrecision` | Stream nested samples and stop at a predetermined precision look. | [L182](../../../src/mirrormind/domains/retail/census_modular_sampling.py#L182) |
+
+## `mirrormind.domains.retail.census_network3`
+
+Source: [`src/mirrormind/domains/retail/census_network3.py`](../../../src/mirrormind/domains/retail/census_network3.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `itertools`, `math`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_start` | function | `def _start(start: State3) -> None` | — | [L23](../../../src/mirrormind/domains/retail/census_network3.py#L23) |
+| `_schedule` | function | `def _schedule(schedule: tuple[object, ...]) -> None` | — | [L32](../../../src/mirrormind/domains/retail/census_network3.py#L32) |
+| `_row` | function | `def _row(row: tuple[int, ...], size: int, bound: int) -> None` | — | [L37](../../../src/mirrormind/domains/retail/census_network3.py#L37) |
+| `_reduce` | function | `def _reduce(mass: dict[_K, int], den: int) -> tuple[dict[_K, int], int]` | — | [L47](../../../src/mirrormind/domains/retail/census_network3.py#L47) |
+| `_project` | function | `def _project(mass: dict[State3, int], den: int) -> PMF3` | — | [L54](../../../src/mirrormind/domains/retail/census_network3.py#L54) |
+| `propagate_network3` | function | `def propagate_network3(start: State3, schedule: tuple[Matrix3, ...]) -> PMF3` | Joint Markov law of cumulative future states, excluding the start. | [L61](../../../src/mirrormind/domains/retail/census_network3.py#L61) |
+| `_factor` | function | `def _factor(step: FactorStep) -> None` | — | [L96](../../../src/mirrormind/domains/retail/census_network3.py#L96) |
+| `factor_matrix` | function | `def factor_matrix(step: FactorStep) -> Matrix3` | Expand a validated factor law into an equivalent joint matrix. | [L116](../../../src/mirrormind/domains/retail/census_network3.py#L116) |
+| `propagate_lineages3` | function | `def propagate_lineages3(start: State3, schedule: tuple[FactorStep, ...]) -> PMF3` | Exact lineage decomposition for bijective parents at each step. | [L129](../../../src/mirrormind/domains/retail/census_network3.py#L129) |
+
+## `mirrormind.domains.retail.census_network_bayes`
+
+Source: [`src/mirrormind/domains/retail/census_network_bayes.py`](../../../src/mirrormind/domains/retail/census_network_bayes.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `fractions`, `math`, `mirrormind.domains.retail.census_network3`, `mirrormind.domains.retail.census_network_structure`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_conditional` | function | `def _conditional(history: tuple[State3, ...], prev: State3) -> tuple[Fraction, ...]` | — | [L21](../../../src/mirrormind/domains/retail/census_network_bayes.py#L21) |
+| `predict_persistent_bayes` | function | `def predict_persistent_bayes(history: tuple[State3, ...], horizon: int, *, frozen: bool=False) -> PMF3` | Integrate persistent graph/parameter uncertainty under local priors. | [L44](../../../src/mirrormind/domains/retail/census_network_bayes.py#L44) |
+
+## `mirrormind.domains.retail.census_network_structure`
+
+Source: [`src/mirrormind/domains/retail/census_network_structure.py`](../../../src/mirrormind/domains/retail/census_network_structure.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_network3`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_history` | function | `def _history(history: tuple[State3, ...]) -> None` | — | [L19](../../../src/mirrormind/domains/retail/census_network_structure.py#L19) |
+| `_context` | function | `def _context(state: State3, parent: Parent) -> int \| None` | — | [L34](../../../src/mirrormind/domains/retail/census_network_structure.py#L34) |
+| `_counts` | function | `def _counts(history: tuple[State3, ...], child: int, parent: Parent) -> Counter[tuple[int \| None, int]]` | — | [L38](../../../src/mirrormind/domains/retail/census_network_structure.py#L38) |
+| `_evidence` | function | `def _evidence(history: tuple[State3, ...], child: int, parent: Parent) -> Fraction` | — | [L44](../../../src/mirrormind/domains/retail/census_network_structure.py#L44) |
+| `parent_posterior` | function | `def parent_posterior(history: tuple[State3, ...]) -> Posterior` | Equal local structure prior; independent Beta(1,1) context priors. | [L59](../../../src/mirrormind/domains/retail/census_network_structure.py#L59) |
+| `select_parent_graphs` | function | `def select_parent_graphs(history: tuple[State3, ...]) -> tuple[Graph, Graph]` | Fixed MAP and conservative rules; no empirical calibration. | [L71](../../../src/mirrormind/domains/retail/census_network_structure.py#L71) |
+| `fit_parent_matrix` | function | `def fit_parent_matrix(history: tuple[State3, ...], graph: Graph) -> Matrix3` | Smoothed conditional laws for an explicitly supplied local graph. | [L90](../../../src/mirrormind/domains/retail/census_network_structure.py#L90) |
+| `predict_parent_average` | function | `def predict_parent_average(history: tuple[State3, ...], *, uniform: bool=False) -> PMF3` | Integrate local parent choices for exactly one future state. | [L111](../../../src/mirrormind/domains/retail/census_network_structure.py#L111) |
+
+## `mirrormind.domains.retail.census_port_learning`
+
+Source: [`src/mirrormind/domains/retail/census_port_learning.py`](../../../src/mirrormind/domains/retail/census_port_learning.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `fractions`, `mirrormind.domains.retail.census_modular`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `PortPosterior` | class | `class PortPosterior` | — | [L22](../../../src/mirrormind/domains/retail/census_port_learning.py#L22) |
+| `learn_modular_ports` | function | `def learn_modular_ports(history: History, modules: Modules, ports: Ports, *, external_penalty: F=F(1), balanced: bool=False) -> PortPosterior` | Infer parent subset and candidate port probabilities. | [L36](../../../src/mirrormind/domains/retail/census_port_learning.py#L36) |
+
+## `mirrormind.domains.retail.census_probability`
+
+Source: [`src/mirrormind/domains/retail/census_probability.py`](../../../src/mirrormind/domains/retail/census_probability.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `dataclasses`, `fractions`, `math`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_validate` | function | `def _validate(pmf: PMF) -> int` | — | [L19](../../../src/mirrormind/domains/retail/census_probability.py#L19) |
+| `_normalized` | function | `def _normalized(masses: dict[int, int]) -> PMF` | — | [L42](../../../src/mirrormind/domains/retail/census_probability.py#L42) |
+| `canonical_pmf` | function | `def canonical_pmf(weights: PMF) -> PMF` | Normalize sorted unique positive weights; reject invalid input before arithmetic. | [L49](../../../src/mirrormind/domains/retail/census_probability.py#L49) |
+| `_horizon` | function | `def _horizon(horizon: int) -> None` | — | [L73](../../../src/mirrormind/domains/retail/census_probability.py#L73) |
+| `convolve_increments` | function | `def convolve_increments(laws: tuple[PMF, ...]) -> PMF` | Distribution of the sum of up to six independent integer increments. | [L78](../../../src/mirrormind/domains/retail/census_probability.py#L78) |
+| `propagate_markov` | function | `def propagate_markov(last: int, transitions: TransitionRows, horizon: int) -> PMF` | Exact cumulative displacement conditional on a finite observed state. | [L96](../../../src/mirrormind/domains/retail/census_probability.py#L96) |
+| `_quantile` | function | `def _quantile(pmf: PMF, total: int, q: Fraction) -> int` | — | [L140](../../../src/mirrormind/domains/retail/census_probability.py#L140) |
+| `discrete_quantile` | function | `def discrete_quantile(pmf: PMF, q: Fraction) -> int` | Inverse discrete CDF, with q=0 defined as minimum support. | [L149](../../../src/mirrormind/domains/retail/census_probability.py#L149) |
+| `DiscreteScores` | class | `class DiscreteScores` | — | [L164](../../../src/mirrormind/domains/retail/census_probability.py#L164) |
+| `score_discrete_pmf` | function | `def score_discrete_pmf(pmf: PMF, observed: int) -> DiscreteScores` | Exact CRPS and three fixed quantile scores; no calibration claim. | [L175](../../../src/mirrormind/domains/retail/census_probability.py#L175) |
+| `reference_interval_coverage` | function | `def reference_interval_coverage(pmf: PMF, reference: PMF) -> Fraction` | Mass of an explicitly supplied reference law inside inclusive 10/90 bounds. | [L197](../../../src/mirrormind/domains/retail/census_probability.py#L197) |
+
+## `mirrormind.domains.retail.census_shared_innovations`
+
+Source: [`src/mirrormind/domains/retail/census_shared_innovations.py`](../../../src/mirrormind/domains/retail/census_shared_innovations.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_port_learning`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_validate_positive` | function | `def _validate_positive(positive: Positive) -> None` | — | [L18](../../../src/mirrormind/domains/retail/census_shared_innovations.py#L18) |
+| `independent_law` | function | `def independent_law(positive: Positive) -> PMF` | — | [L27](../../../src/mirrormind/domains/retail/census_shared_innovations.py#L27) |
+| `shared_law` | function | `def shared_law(positive: Positive) -> PMF` | Common uniform on modal-error events, preserving each marginal. | [L35](../../../src/mirrormind/domains/retail/census_shared_innovations.py#L35) |
+| `mixture_law` | function | `def mixture_law(positive: Positive, weight: F) -> PMF` | — | [L48](../../../src/mirrormind/domains/retail/census_shared_innovations.py#L48) |
+| `grid_update` | function | `def grid_update(positive: Positive, actual: State, weights: Positive) -> Positive` | Bayes update on a fixed prequential conditional prediction. | [L60](../../../src/mirrormind/domains/retail/census_shared_innovations.py#L60) |
+| `SharedInnovationPosterior` | class | `class SharedInnovationPosterior` | — | [L85](../../../src/mirrormind/domains/retail/census_shared_innovations.py#L85) |
+| `learn_shared_innovations` | function | `def learn_shared_innovations(history: History, modules: Modules, ports: Ports) -> SharedInnovationPosterior` | Learn a finite mixing weight from strictly historical one-step predictions. | [L99](../../../src/mirrormind/domains/retail/census_shared_innovations.py#L99) |
+
+## `mirrormind.domains.retail.census_split`
+
+Source: [`src/mirrormind/domains/retail/census_split.py`](../../../src/mirrormind/domains/retail/census_split.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `datetime`, `hashlib`, `hmac`, `itertools`, `json`, `mirrormind.domains.retail.census_evaluation`, `mirrormind.domains.retail.census_vintages`, `re`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `CensusOriginSchedule` | class | `class CensusOriginSchedule` | Caller-declared schedule, not a signed registration. | [L30](../../../src/mirrormind/domains/retail/census_split.py#L30) |
+| `_ordinal` | function | `def _ordinal(value: date) -> int` | — | [L37](../../../src/mirrormind/domains/retail/census_split.py#L37) |
+| `_partition` | function | `def _partition(plan: CensusOriginSchedule) -> tuple[tuple[CensusForecastOrigin, ...], ...]` | — | [L41](../../../src/mirrormind/domains/retail/census_split.py#L41) |
+| `census_schedule_sha256` | function | `def census_schedule_sha256(plan: CensusOriginSchedule) -> str` | Fingerprint validated schedule and fixed partition policy. | [L75](../../../src/mirrormind/domains/retail/census_split.py#L75) |
+| `evaluate_frozen_census_split` | function | `def evaluate_frozen_census_split(records: tuple[CensusVintageRecord, ...], *, plan: CensusOriginSchedule, expected_schedule_sha256: str, split: Literal['validation', 'holdout']) -> dict[str, object]` | Compare a caller-retained schedule digest before fictional scoring. | [L93](../../../src/mirrormind/domains/retail/census_split.py#L93) |
+
+## `mirrormind.domains.retail.census_structured_marginals`
+
+Source: [`src/mirrormind/domains/retail/census_structured_marginals.py`](../../../src/mirrormind/domains/retail/census_structured_marginals.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_modular`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_beta_evidence` | function | `def _beta_evidence(negative: int, positive: int) -> F` | — | [L16](../../../src/mirrormind/domains/retail/census_structured_marginals.py#L16) |
+| `StructuredMarginals` | class | `class StructuredMarginals` | — | [L21](../../../src/mirrormind/domains/retail/census_structured_marginals.py#L21) |
+| `learn_structured_marginals` | function | `def learn_structured_marginals(history: History, modules: Modules, ports: Ports) -> StructuredMarginals` | Mix context-table and signed-product likelihoods with equal family prior. | [L31](../../../src/mirrormind/domains/retail/census_structured_marginals.py#L31) |
+| `_structured_at` | function | `def _structured_at(history: History, scope: tuple[State, ...], state: State) -> StructuredMarginals` | Evaluate fixed training evidence at a supplied binary input state. | [L39](../../../src/mirrormind/domains/retail/census_structured_marginals.py#L39) |
+
+## `mirrormind.domains.retail.census_temporal_models`
+
+Source: [`src/mirrormind/domains/retail/census_temporal_models.py`](../../../src/mirrormind/domains/retail/census_temporal_models.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `itertools`, `math`, `mirrormind.domains.retail.census_bivariate`, `mirrormind.domains.retail.census_joint_markov`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_row` | function | `def _row(a: int, b: int, c: int, d: int) -> TransitionRow` | — | [L23](../../../src/mirrormind/domains/retail/census_temporal_models.py#L23) |
+| `_matrix` | function | `def _matrix(rows: list[TransitionRow]) -> TransitionMatrix` | — | [L28](../../../src/mirrormind/domains/retail/census_temporal_models.py#L28) |
+| `fit_temporal_models` | function | `def fit_temporal_models(history: tuple[State, ...]) -> dict[str, TransitionMatrix]` | Estimate fixed row laws using only the supplied 24 observed states. | [L33](../../../src/mirrormind/domains/retail/census_temporal_models.py#L33) |
+| `predict_temporal_models` | function | `def predict_temporal_models(history: tuple[State, ...], horizon: int) -> dict[str, JointPMF]` | Propagate each fixed estimated law, without selecting a model. | [L77](../../../src/mirrormind/domains/retail/census_temporal_models.py#L77) |
 
 ## `mirrormind.domains.retail.census_vintages`
 

@@ -284,3 +284,193 @@ cover revisions, same-day exclusion, matched metrics, zero-safe WAPE, split
 abstention and no-leakage behavior. The [source walkthrough](CENSUS_VINTAGE_EVALUATION.md)
 and [model card](model_cards/SYNTHETIC_CENSUS_VINTAGE_EVALUATION.md) explain
 that all scores are fixture arithmetic, not empirical forecasting evidence.
+
+The Census evaluation guide also covers its opt-in fictional paired-loss
+collector and explicit inference abstention; default v2, CLI and source
+authority are unchanged. This is guided local behavior, not empirical
+or operational acceptance.
+
+The [Census split wrapper](../../src/mirrormind/domains/retail/census_split.py)
+has guided experimental behavior in [CENSUS_VINTAGE_EVALUATION.md](CENSUS_VINTAGE_EVALUATION.md):
+predeclared partition, digest comparison and strict boundary validation,
+not trusted registration, external authorization or empirical acceptance.
+
+The [Census experiment contract](../../src/mirrormind/domains/retail/census_experiment.py)
+is guided experimental local identity and replay, not a trusted registry.
+See [evaluation guide](CENSUS_VINTAGE_EVALUATION.md).
+
+The [Census journal](../../src/mirrormind/domains/retail/census_experiment_journal.py)
+has guided experimental metadata persistence and replay admission, not
+trusted registration or source authorization. See
+[Census evaluation guide](CENSUS_VINTAGE_EVALUATION.md).
+
+The [research runner](../../examples/m1_census_research_runner.py)
+is guided experimental local CLI behavior in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not empirical acceptance.
+
+The [observatory example](../../examples/m1_census_research_observatory.py)
+has guided local static report behavior in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not deployment acceptance.
+
+The closed runner/observatory scenario catalog has guided fictional
+identity and comparison behavior in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md).
+No empirical model selection or inference.
+
+The all-scenarios observatory is guided fictional comparison and local
+replay behavior in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md);
+no inference or operational acceptance.
+
+The [history example](../../examples/m1_census_research_history.py) has
+guided read-only metadata and explicit local replay behavior in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md); not trusted audit history.
+
+The [sensitivity example](../../examples/m1_census_research_sensitivity.py)
+has guided fixed fictional sensitivity and replay behavior in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not statistical inference.
+
+The [five-model library](../../src/mirrormind/domains/retail/census_models.py)
+has guided experimental exact forecasts, common-sample validation and
+canonical replay in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md).
+No empirical selection or inference.
+
+The [probability core](../../src/mirrormind/domains/retail/census_probability.py)
+has guided exact bounded mathematical behavior in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not empirical calibration.
+
+The [probability study](../../examples/m1_census_probability_study.py)
+has guided fixed fictional design and complete receipt replay in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not operational forecasts.
+
+The [probabilistic observatory](../../examples/m1_census_probability_observatory.py)
+has guided offline fictional report and replay behavior in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md); no operational acceptance.
+
+The [bivariate core](../../src/mirrormind/domains/retail/census_bivariate.py)
+has guided finite exact joint mathematical behavior in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not fitted dependence
+or empirical calibration.
+
+The [bivariate study](../../examples/m1_census_bivariate_study.py)
+has guided exact fictional comparison and receipt replay in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not empirical skill.
+
+The [bivariate observatory](../../examples/m1_census_bivariate_observatory.py)
+has guided offline report behavior in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not operational forecasting.
+
+The [joint Markov engine](../../src/mirrormind/domains/retail/census_joint_markov.py)
+has guided exact finite transition behavior in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not fitted dynamics
+or causal identification.
+
+The [temporal estimators](../../src/mirrormind/domains/retail/census_temporal_models.py)
+have guided bounded exact estimation and forecast behavior in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not empirical skill.
+
+The [temporal study](../../examples/m1_census_temporal_study.py)
+has guided exact fictional comparison and local replay in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not empirical skill.
+
+The [temporal observatory](../../examples/m1_census_temporal_observatory.py)
+has guided offline replayed report behavior in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not operational forecasting.
+
+The [network3 engine](../../src/mirrormind/domains/retail/census_network3.py)
+has guided exact bounded joint/lineage propagation in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not graph discovery
+or arbitrary network inference.
+
+The [local structure module](../../src/mirrormind/domains/retail/census_network_structure.py)
+has guided exact bounded parent evidence and one-step integration in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not causal discovery.
+
+The [persistent engine](../../src/mirrormind/domains/retail/census_network_bayes.py)
+and [fixed study](../../examples/m1_census_network_bayes_study.py)
+have guided bounded exact prediction/replay in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not arbitrary graph
+inference, causal discovery or empirical skill.
+
+The [modular engine](../../src/mirrormind/domains/retail/census_modular.py)
+has guided exact bounded graph integration, composition and projection
+in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not automatic
+port discovery, arbitrary-horizon scalability or empirical skill.
+
+The [sampling engine](../../src/mirrormind/domains/retail/census_modular_sampling.py)
+has bounded empirical subset PMFs and simultaneous conditional
+event error arithmetic in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md),
+not empirical calibration, full-distribution certification or authority.
+
+The [intervention engine](../../src/mirrormind/domains/retail/census_modular_interventions.py)
+has bounded exact mechanism replacement and paired conditional event
+contrast tests in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md),
+not empirical causal or individual counterfactual identification.
+
+The [counterfactual engine](../../src/mirrormind/domains/retail/census_counterfactual.py)
+has bounded supplied-mechanism abduction and response-type
+sensitivity checks in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md),
+not learned SCMs or real-world causal identification.
+
+The [port learning engine](../../src/mirrormind/domains/retail/census_port_learning.py)
+has bounded sequential likelihood and conditional candidate inclusion
+tests in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not
+empirical graph calibration, causal discovery or admission.
+
+The [adaptive engine](../../src/mirrormind/domains/retail/census_modular_adaptive.py)
+has bounded reset-mixture evidence checks in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not calibrated
+change detection, empirical skill or automatic promotion.
+
+The [World Observatory](../../examples/m1_census_world_observatory.py)
+has bounded integrated fixed-fixture execution, canonical replay
+and tamper checks in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md),
+not a live simulation service, empirical validation or causal authority.
+
+The [World Laboratory](../../examples/m1_census_world_lab.py)
+has bounded configuration, exact replay and sampled scope checks
+in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not production
+hosting, authentication, empirical calibration or causal authority.
+
+The [temporal example](../../examples/m1_census_world_timeline.py)
+has fixed synthetic issuance isolation and retrospective scoring
+checks in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not
+independent holdout, empirical calibration or causal authority.
+
+The [hypothesis example](../../examples/m1_census_world_hypotheses.py)
+has matched synthetic scoring and joint Brier enumeration in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not empirical
+holdout, calibrated structure, causal identification or authority.
+
+The [stress example](../../examples/m1_census_world_validation.py)
+has protocol-locked fresh synthetic evaluation, common-shock
+joint reference and replay in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md),
+not external holdout, empirical calibration or causal authority.
+
+The [shared-innovation engine](../../src/mirrormind/domains/retail/census_shared_innovations.py)
+has exact marginal invariance and grid-update checks in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not latent
+causal identification, dynamic propagation or empirical calibration.
+
+The [partition engine](../../src/mirrormind/domains/retail/census_innovation_partitions.py)
+has bounded enumeration, exact marginal and posterior checks in
+[Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not general
+overlapping latent structure, empirical or causal identification.
+
+The [intensity engine](../../src/mirrormind/domains/retail/census_innovation_intensity.py)
+has finite posterior, marginal invariance and fixed reference
+checks in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not
+empirical calibration, overlapping factors, dynamics or causal authority.
+
+The [structured marginal engine](../../src/mirrormind/domains/retail/census_structured_marginals.py)
+has exact sequential family evidence and flexible reference checks
+in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not empirical
+model selection, general mathematical discovery or causal authority.
+
+The [joint family engine](../../src/mirrormind/domains/retail/census_joint_family.py)
+has finite conditional likelihood enumeration and fixed partition
+parity in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not
+physical latent inference, dynamics, interventions or empirical claims.
+
+The [frozen dynamics engine](../../src/mirrormind/domains/retail/census_frozen_dynamics.py)
+has exact bounded one-step parity and path enumeration checks
+in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not empirical
+multi-step calibration, intervention semantics or causal authority.

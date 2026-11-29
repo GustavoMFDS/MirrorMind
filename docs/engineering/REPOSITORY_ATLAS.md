@@ -1051,7 +1051,7 @@ forecast claims or cross-repository changes.
 - [Generator](../../examples/m2_portfolio_demo.py): bounded request, exact result embedding and explicit new HTML file.
 - [HTML template](../../examples/portfolio_demo.html): offline client-side exploration of precomputed cases.
 - [Report tests](../../tests/integration/test_portfolio_demo.py): exact JSON, escaping and failure contracts.
-- [Report guide](PORTFOLIO_DEMO.md) and [change request](changes/PORT_07_LOCAL_INTERACTIVE_REPORT.md): walkthrough, limits and acceptance.
+- [Report guide](PORTFOLIO_DEMO.md), [original report change request](changes/PORT_07_LOCAL_INTERACTIVE_REPORT.md) and [M2-05 composition/abstention change request](changes/M2_05_LOCAL_DECISION_REPORT.md): architecture, limits, acceptance and evidence.
 
 ## First public alpha release
 
@@ -1108,3 +1108,308 @@ forecast claims or cross-repository changes.
 - [Public dependency input](../../requirements/public-dev.in), [hash lock](../../requirements/public-dev.txt), [input drift checker](../../scripts/check_public_lock.py): reproducible public developer environment.
 
 - [Public lock tests](../../tests/unit/test_public_lock.py): input drift and private-source exclusion.
+
+### M1C-04 descriptive follow-up
+
+| Path | Responsibility |
+|---|---|
+| [docs/engineering/changes/M1C_04_CENSUS_DESCRIPTIVE.md](changes/M1C_04_CENSUS_DESCRIPTIVE.md) | Scoped experimental paired-loss receipt, acceptance and impact map |
+
+### Census split preparation
+
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_split.py](../../src/mirrormind/domains/retail/census_split.py) | Experimental schedule fingerprint, split boundaries and descriptive evaluation wrapper |
+| [tests/unit/test_census_split.py](../../tests/unit/test_census_split.py) | Synthetic partition, fingerprint, embargo and replay regressions |
+| [docs/engineering/changes/M1C_04_CENSUS_FROZEN_SPLIT.md](changes/M1C_04_CENSUS_FROZEN_SPLIT.md) | Scoped acceptance and impact map |
+
+### Census experiment preparation
+
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_experiment.py](../../src/mirrormind/domains/retail/census_experiment.py) | Pure fictional experiment commitment and exact receipt replay |
+| [tests/unit/test_census_experiment.py](../../tests/unit/test_census_experiment.py) | Synthetic commitment, replay and forgery regressions |
+| [docs/engineering/changes/M1C_04_CENSUS_EXPERIMENT.md](changes/M1C_04_CENSUS_EXPERIMENT.md) | Scoped acceptance and impact map |
+
+### Census experiment journal
+
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_experiment_journal.py](../../src/mirrormind/domains/retail/census_experiment_journal.py) | Local transactional metadata and replay-checked admission |
+| [tests/unit/test_census_experiment_journal.py](../../tests/unit/test_census_experiment_journal.py) | Fictional journal replay, conflict, concurrent writers and recovery |
+| [docs/engineering/changes/M1C_04_CENSUS_EXPERIMENT_JOURNAL.md](changes/M1C_04_CENSUS_EXPERIMENT_JOURNAL.md) | Scoped acceptance and impact map |
+
+### Census fictional research runner
+
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_research_runner.py](../../examples/m1_census_research_runner.py) | Fictional prepare, demo, run and replay summary |
+| [tests/integration/test_census_research_runner.py](../../tests/integration/test_census_research_runner.py) | Process-level replay and failure tests |
+| [docs/engineering/changes/M1C_04_CENSUS_RESEARCH_RUNNER.md](changes/M1C_04_CENSUS_RESEARCH_RUNNER.md) | Scoped acceptance and impact map |
+
+### Census fictional observatory
+
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_research_observatory.py](../../examples/m1_census_research_observatory.py) | Offline HTML report of freshly replayed fictional experiment |
+| [tests/integration/test_census_research_observatory.py](../../tests/integration/test_census_research_observatory.py) | HTML reproducibility, metrics, escaping and output tests |
+| [docs/engineering/changes/M1C_04_CENSUS_RESEARCH_OBSERVATORY.md](changes/M1C_04_CENSUS_RESEARCH_OBSERVATORY.md) | Scoped acceptance and impact map |
+
+### Fictional scenario catalog
+| Path | Responsibility |
+|---|---|
+| [tests/integration/test_census_research_scenarios.py](../../tests/integration/test_census_research_scenarios.py) | Scenario identity, compatibility and full replay regressions |
+| [docs/engineering/changes/M1C_04_CENSUS_RESEARCH_SCENARIOS.md](changes/M1C_04_CENSUS_RESEARCH_SCENARIOS.md) | Scoped acceptance and impact map |
+
+### Comparative observatory change
+| Path | Responsibility |
+|---|---|
+| [docs/engineering/changes/M1C_04_CENSUS_COMPARATIVE_OBSERVATORY.md](changes/M1C_04_CENSUS_COMPARATIVE_OBSERVATORY.md) | Scoped comparative mode acceptance and impact map |
+
+### Fictional experiment history
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_research_history.py](../../examples/m1_census_research_history.py) | Offline metadata snapshot and explicitly selected replay |
+| [tests/integration/test_census_research_history.py](../../tests/integration/test_census_research_history.py) | Read-only snapshot, replay and failure regressions |
+| [docs/engineering/changes/M1C_04_CENSUS_RESEARCH_HISTORY.md](changes/M1C_04_CENSUS_RESEARCH_HISTORY.md) | Scoped acceptance and impact map |
+
+### Fictional sensitivity analysis
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_research_sensitivity.py](../../examples/m1_census_research_sensitivity.py) | Fixed one-factor grid and replayed JSON/HTML summary |
+| [tests/integration/test_census_research_sensitivity.py](../../tests/integration/test_census_research_sensitivity.py) | Grid identity, exact paired difference and output regressions |
+| [docs/engineering/changes/M1C_04_CENSUS_RESEARCH_SENSITIVITY.md](changes/M1C_04_CENSUS_RESEARCH_SENSITIVITY.md) | Scoped acceptance and impact map |
+
+### Five-model fictional validation
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_models.py](../../src/mirrormind/domains/retail/census_models.py) | Pure five-model prediction, commitment and replay |
+| [examples/m1_census_model_comparison.py](../../examples/m1_census_model_comparison.py) | Fixed validation-only catalog and structural break |
+| [tests/unit/test_census_models.py](../../tests/unit/test_census_models.py) | Exact forecasts, common sample, temporal and replay regressions |
+| [docs/engineering/changes/M1C_04_CENSUS_FIVE_MODELS.md](changes/M1C_04_CENSUS_FIVE_MODELS.md) | Scoped acceptance and impact map |
+
+### Bounded discrete probability
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_probability.py](../../src/mirrormind/domains/retail/census_probability.py) | Canonical PMFs, exact propagation, quantiles and scores |
+| [tests/unit/test_census_probability.py](../../tests/unit/test_census_probability.py) | Enumeration, scoring oracles and invalid input |
+| [docs/engineering/changes/M1C_04_CENSUS_PROBABILITY.md](changes/M1C_04_CENSUS_PROBABILITY.md) | Scoped acceptance and impact map |
+
+### Fictional probability study
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_probability_study.py](../../examples/m1_census_probability_study.py) | Fixed study design, exact metrics and local replay |
+| [tests/integration/test_census_probability_study.py](../../tests/integration/test_census_probability_study.py) | Commitment, causal inputs and replay regressions |
+| [docs/engineering/changes/M1C_04_CENSUS_PROBABILITY_STUDY.md](changes/M1C_04_CENSUS_PROBABILITY_STUDY.md) | Scoped acceptance and impact map |
+
+### Fictional probabilistic observatory
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_probability_observatory.py](../../examples/m1_census_probability_observatory.py) | Offline replayed probability report and fixed PMF examples |
+| [tests/integration/test_census_probability_observatory.py](../../tests/integration/test_census_probability_observatory.py) | Report metrics, markup, reproducibility and failure tests |
+| [docs/engineering/changes/M1C_04_CENSUS_PROBABILITY_OBSERVATORY.md](changes/M1C_04_CENSUS_PROBABILITY_OBSERVATORY.md) | Scoped acceptance and impact map |
+
+### Bounded bivariate probability
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_bivariate.py](../../src/mirrormind/domains/retail/census_bivariate.py) | Exact finite joint laws and joint scoring |
+| [tests/unit/test_census_bivariate.py](../../tests/unit/test_census_bivariate.py) | Joint enumeration, marginal parity and rejection |
+| [docs/engineering/changes/M1C_04_CENSUS_BIVARIATE.md](changes/M1C_04_CENSUS_BIVARIATE.md) | Scoped acceptance and impact map |
+
+### Fictional bivariate study
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_bivariate_study.py](../../examples/m1_census_bivariate_study.py) | Fixed study commitment, matched marginal comparison and replay |
+| [tests/integration/test_census_bivariate_study.py](../../tests/integration/test_census_bivariate_study.py) | Exact replay, forgery and causal input tests |
+| [docs/engineering/changes/M1C_04_CENSUS_BIVARIATE_STUDY.md](changes/M1C_04_CENSUS_BIVARIATE_STUDY.md) | Scoped acceptance and impact map |
+
+### Bivariate observatory
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_bivariate_observatory.py](../../examples/m1_census_bivariate_observatory.py) | Replayed offline joint/marginal visualization |
+| [tests/integration/test_census_bivariate_observatory.py](../../tests/integration/test_census_bivariate_observatory.py) | Report, matrix mass and failure tests |
+| [docs/engineering/changes/M1C_04_CENSUS_BIVARIATE_OBSERVATORY.md](changes/M1C_04_CENSUS_BIVARIATE_OBSERVATORY.md) | Scoped acceptance and impact map |
+
+### Bounded joint Markov engine
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_joint_markov.py](../../src/mirrormind/domains/retail/census_joint_markov.py) | Exact paired-state transition propagation |
+| [tests/unit/test_census_joint_markov.py](../../tests/unit/test_census_joint_markov.py) | Path enumeration, schedule and bounds tests |
+| [docs/engineering/changes/M1C_04_CENSUS_JOINT_MARKOV.md](changes/M1C_04_CENSUS_JOINT_MARKOV.md) | Scoped acceptance and impact map |
+
+### Fixed temporal estimators
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_temporal_models.py](../../src/mirrormind/domains/retail/census_temporal_models.py) | Fixed paired-state estimation and conditional prediction |
+| [tests/unit/test_census_temporal_models.py](../../tests/unit/test_census_temporal_models.py) | Counting oracle, orientation and input tests |
+| [docs/engineering/changes/M1C_04_CENSUS_TEMPORAL_MODELS.md](changes/M1C_04_CENSUS_TEMPORAL_MODELS.md) | Scoped acceptance and impact map |
+
+### Fictional temporal study
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_temporal_study.py](../../examples/m1_census_temporal_study.py) | Fixed temporal study and receipt replay |
+| [tests/integration/test_census_temporal_study.py](../../tests/integration/test_census_temporal_study.py) | Commitment, replay and causal input tests |
+| [docs/engineering/changes/M1C_04_CENSUS_TEMPORAL_STUDY.md](changes/M1C_04_CENSUS_TEMPORAL_STUDY.md) | Scoped acceptance and impact map |
+
+### Dynamic network observatory
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_temporal_observatory.py](../../examples/m1_census_temporal_observatory.py) | Replayed offline temporal visualization |
+| [tests/integration/test_census_temporal_observatory.py](../../tests/integration/test_census_temporal_observatory.py) | Report, transition row mass and failure tests |
+| [docs/engineering/changes/M1C_04_CENSUS_TEMPORAL_OBSERVATORY.md](changes/M1C_04_CENSUS_TEMPORAL_OBSERVATORY.md) | Scoped acceptance and impact map |
+
+### Experimental three-axis engine
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_network3.py](../../src/mirrormind/domains/retail/census_network3.py) | Exact bounded joint and lineage propagation |
+| [tests/unit/test_census_network3.py](../../tests/unit/test_census_network3.py) | Path oracle, cross-engine parity and input rejection |
+| [docs/engineering/changes/M1C_04_CENSUS_NETWORK3.md](changes/M1C_04_CENSUS_NETWORK3.md) | Scoped acceptance and impact map |
+
+### Bounded local parent estimation
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_network_structure.py](../../src/mirrormind/domains/retail/census_network_structure.py) | Exact local evidence, graph fitting and one-step averaging |
+| [tests/unit/test_census_network_structure.py](../../tests/unit/test_census_network_structure.py) | Sequential evidence, graph-mixture oracle and invalid inputs |
+| [docs/engineering/changes/M1C_04_CENSUS_NETWORK_STRUCTURE.md](changes/M1C_04_CENSUS_NETWORK_STRUCTURE.md) | Scoped acceptance and impact map |
+
+### Persistent Bayesian research
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_network_bayes.py](../../src/mirrormind/domains/retail/census_network_bayes.py) | Persistent and frozen prediction |
+| [examples/m1_census_network_bayes_study.py](../../examples/m1_census_network_bayes_study.py) | Fixed fictional commitment and replay |
+| [tests/unit/test_census_network_bayes.py](../../tests/unit/test_census_network_bayes.py) | Persistent graph oracle and input bounds |
+| [tests/integration/test_census_network_bayes_study.py](../../tests/integration/test_census_network_bayes_study.py) | Report replay and commitment |
+| [docs/engineering/changes/M1C_04_CENSUS_NETWORK_BAYES.md](changes/M1C_04_CENSUS_NETWORK_BAYES.md) | Scoped acceptance and impact map |
+
+### Modular exact network research
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_modular.py](../../src/mirrormind/domains/retail/census_modular.py) | Exact modular subset PMFs and bounded closure |
+| [tests/unit/test_census_modular.py](../../tests/unit/test_census_modular.py) | Independent graph oracle and composition/projection |
+| [docs/engineering/changes/M1C_04_CENSUS_MODULAR.md](changes/M1C_04_CENSUS_MODULAR.md) | Scoped acceptance and impact map |
+
+### Modular posterior sampling research
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_modular_sampling.py](../../src/mirrormind/domains/retail/census_modular_sampling.py) | Bounded trajectory sampling and event precision |
+| [tests/unit/test_census_modular_sampling.py](../../tests/unit/test_census_modular_sampling.py) | Exact reference and finite-look tests |
+| [docs/engineering/changes/M1C_04_CENSUS_MODULAR_SAMPLING.md](changes/M1C_04_CENSUS_MODULAR_SAMPLING.md) | Scoped acceptance and impact map |
+
+### Modular intervention research
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_modular_interventions.py](../../src/mirrormind/domains/retail/census_modular_interventions.py) | Exact mechanism replacement and paired contrasts |
+| [tests/unit/test_census_modular_interventions.py](../../tests/unit/test_census_modular_interventions.py) | Forced-update and exact marginal reference checks |
+| [docs/engineering/changes/M1C_04_CENSUS_MODULAR_INTERVENTIONS.md](changes/M1C_04_CENSUS_MODULAR_INTERVENTIONS.md) | Scoped acceptance and impact map |
+
+### Structural counterfactual research
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_counterfactual.py](../../src/mirrormind/domains/retail/census_counterfactual.py) | Conditional alternatives and scoped exact sensitivity bounds |
+| [tests/unit/test_census_counterfactual.py](../../tests/unit/test_census_counterfactual.py) | Exogenous oracle and nonidentification checks |
+| [docs/engineering/changes/M1C_04_CENSUS_COUNTERFACTUAL.md](changes/M1C_04_CENSUS_COUNTERFACTUAL.md) | Scoped acceptance and impact map |
+
+### Candidate port learning research
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_port_learning.py](../../src/mirrormind/domains/retail/census_port_learning.py) | Exact conditional candidate port inclusion |
+| [tests/unit/test_census_port_learning.py](../../tests/unit/test_census_port_learning.py) | Sequential likelihood and scope tests |
+| [docs/engineering/changes/M1C_04_CENSUS_PORT_LEARNING.md](changes/M1C_04_CENSUS_PORT_LEARNING.md) | Scoped acceptance and impact map |
+
+### Experimental adaptive modular research
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_modular_adaptive.py](../../src/mirrormind/domains/retail/census_modular_adaptive.py) | Finite reset posterior mixture |
+| [tests/unit/test_census_modular_adaptive.py](../../tests/unit/test_census_modular_adaptive.py) | Independent evidence and scope tests |
+| [docs/engineering/changes/M1C_04_CENSUS_MODULAR_ADAPTIVE.md](changes/M1C_04_CENSUS_MODULAR_ADAPTIVE.md) | Scoped acceptance and impact map |
+
+### Offline synthetic world observatory
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_world_observatory.py](../../examples/m1_census_world_observatory.py) | Integrated fixed synthetic report and static HTML |
+| [tests/unit/test_census_world_observatory.py](../../tests/unit/test_census_world_observatory.py) | Report integration, replay, tamper and rendering tests |
+| [docs/engineering/changes/M1C_04_CENSUS_WORLD_OBSERVATORY.md](changes/M1C_04_CENSUS_WORLD_OBSERVATORY.md) | Scoped acceptance and impact map |
+
+### Configurable synthetic world laboratory
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_world_lab.py](../../examples/m1_census_world_lab.py) | Bounded synthetic config and optional loopback form |
+| [tests/unit/test_census_world_lab.py](../../tests/unit/test_census_world_lab.py) | Report and invalid input checks |
+| [docs/engineering/changes/M1C_04_CENSUS_WORLD_LAB.md](changes/M1C_04_CENSUS_WORLD_LAB.md) | Scoped acceptance and impact map |
+
+### Synthetic temporal observatory
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_world_timeline.py](../../examples/m1_census_world_timeline.py) | Fixed temporal issuance and scoring report |
+| [tests/unit/test_census_world_timeline.py](../../tests/unit/test_census_world_timeline.py) | Temporal isolation and replay |
+| [docs/engineering/changes/M1C_04_CENSUS_WORLD_TIMELINE.md](changes/M1C_04_CENSUS_WORLD_TIMELINE.md) | Scoped acceptance and impact map |
+
+### Matched synthetic hypothesis research
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_world_hypotheses.py](../../examples/m1_census_world_hypotheses.py) | Matched one-step comparison and report |
+| [tests/unit/test_census_world_hypotheses.py](../../tests/unit/test_census_world_hypotheses.py) | Scoring oracle, scope and replay |
+| [docs/engineering/changes/M1C_04_CENSUS_WORLD_HYPOTHESES.md](changes/M1C_04_CENSUS_WORLD_HYPOTHESES.md) | Scoped acceptance and impact map |
+
+### WO-08 protocol
+- [docs/engineering/changes/M1C_04_CENSUS_WORLD_VALIDATION.md](changes/M1C_04_CENSUS_WORLD_VALIDATION.md) - locked synthetic stress protocol.
+
+### WO-08 stress evaluation implementation
+| Path | Responsibility |
+|---|---|
+| [examples/m1_census_world_validation.py](../../examples/m1_census_world_validation.py) | Locked stress evaluation and report |
+| [tests/unit/test_census_world_validation.py](../../tests/unit/test_census_world_validation.py) | Joint oracle, issuance isolation and path replay |
+
+- [docs/engineering/changes/M1C_04_CENSUS_SHARED_SHOCK.md](changes/M1C_04_CENSUS_SHARED_SHOCK.md) - shared-innovation exploratory protocol.
+
+### Shared-innovation research
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_shared_innovations.py](../../src/mirrormind/domains/retail/census_shared_innovations.py) | Exact predictive dependence mixture |
+| [tests/unit/test_census_shared_innovations.py](../../tests/unit/test_census_shared_innovations.py) | Marginal invariance and grid oracle |
+| [examples/m1_census_shared_innovations.py](../../examples/m1_census_shared_innovations.py) | Fixed exploratory evaluation and replay |
+
+- [docs/engineering/changes/M1C_04_CENSUS_INNOVATION_PARTITIONS.md](changes/M1C_04_CENSUS_INNOVATION_PARTITIONS.md) - exploratory partition protocol.
+
+### Disjoint innovation partitions
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_innovation_partitions.py](../../src/mirrormind/domains/retail/census_innovation_partitions.py) | Exact bounded predictive partition posterior |
+| [tests/unit/test_census_innovation_partitions.py](../../tests/unit/test_census_innovation_partitions.py) | Enumeration, invariance and posterior oracle |
+| [examples/m1_census_innovation_partitions.py](../../examples/m1_census_innovation_partitions.py) | Fixed exploratory comparison and replay |
+
+- [docs/engineering/changes/M1C_04_CENSUS_INNOVATION_INTENSITY.md](changes/M1C_04_CENSUS_INNOVATION_INTENSITY.md) - exploratory intensity protocol.
+
+### Joint innovation partition and intensity
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_innovation_intensity.py](../../src/mirrormind/domains/retail/census_innovation_intensity.py) | Exact bounded joint partition-intensity posterior |
+| [tests/unit/test_census_innovation_intensity.py](../../tests/unit/test_census_innovation_intensity.py) | Finite likelihood and fixed-reference parity |
+| [examples/m1_census_innovation_intensity.py](../../examples/m1_census_innovation_intensity.py) | Matched learned and privileged marginal diagnostic |
+
+- [docs/engineering/changes/M1C_04_CENSUS_STRUCTURED_MARGINALS.md](changes/M1C_04_CENSUS_STRUCTURED_MARGINALS.md) - structured marginal exploratory protocol.
+
+### Structured marginal response family research
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_structured_marginals.py](../../src/mirrormind/domains/retail/census_structured_marginals.py) | Exact bounded response-family marginal mixture |
+| [tests/unit/test_census_structured_marginals.py](../../tests/unit/test_census_structured_marginals.py) | Sequential likelihood and flexible parity |
+| [examples/m1_census_structured_marginals.py](../../examples/m1_census_structured_marginals.py) | Locked exploratory and integrated diagnostic |
+
+- [docs/engineering/changes/M1C_04_CENSUS_JOINT_FAMILY.md](changes/M1C_04_CENSUS_JOINT_FAMILY.md) - joint predictive family protocol.
+
+### Joint predictive family research
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_joint_family.py](../../src/mirrormind/domains/retail/census_joint_family.py) | Exact bounded joint family-partition posterior and comparison laws |
+| [tests/unit/test_census_joint_family.py](../../tests/unit/test_census_joint_family.py) | Finite enumeration and fixed partition reference |
+| [examples/m1_census_joint_family.py](../../examples/m1_census_joint_family.py) | Locked matched family weighting diagnostic and replay |
+
+- [docs/engineering/changes/M1C_04_CENSUS_FROZEN_DYNAMICS.md](changes/M1C_04_CENSUS_FROZEN_DYNAMICS.md) - frozen predictive dynamics protocol.
+
+### Frozen predictive temporal dynamics
+| Path | Responsibility |
+|---|---|
+| [src/mirrormind/domains/retail/census_frozen_dynamics.py](../../src/mirrormind/domains/retail/census_frozen_dynamics.py) | Exact fixed-evidence finite-state predictive propagation |
+| [tests/unit/test_census_frozen_dynamics.py](../../tests/unit/test_census_frozen_dynamics.py) | One-step parity and explicit path enumeration |
+| [examples/m1_census_frozen_dynamics.py](../../examples/m1_census_frozen_dynamics.py) | Locked pilot and replay |

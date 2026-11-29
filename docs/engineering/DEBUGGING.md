@@ -402,7 +402,7 @@ verifier. Do not infer an attack or independent freshness from a mismatch.
 
 ## Offline report fails to generate or render
 
-Check the bounded workflow options and unused output path, then the browser console and embedded result. See [the report guide](PORTFOLIO_DEMO.md); do not invent missing values or overwrite earlier reports.
+Check the bounded workflow options and unused output path, then inspect the embedded M1 result and (when requested) M2 report. For a missing-history status, compare `trace` and `simulation.result` presence with the abstention object; `renderWorkflow` must take its fallback before any success-only access. Optional M2 preview rejects more than three replications; a tool failure is the fixed `tool_failed` refusal and omits raw exception detail. Reproduce both paths with `tests/integration/test_portfolio_demo.py::test_abstention_payload_and_renderer_guard_handle_missing_success_fields` and read the [report guide](PORTFOLIO_DEMO.md). Do not infer zeros, bypass the cutoff or overwrite earlier reports.
 
 ## Fictional retrieval evaluation reports a metric or citation mismatch
 
@@ -446,3 +446,258 @@ When comparing compact-index memory, allocate the generated corpus before
 starting tracemalloc and measure build separately from searches. Check
 Unicode casefold and earliest-offset regressions before changing token
 representation. Traced allocations are not total process RAM.
+
+### Census descriptive report: missing loss row or abstained inference
+
+Inspect the nested v2 origin/horizon status and selected-vintage digest;
+a missing target or unpublished history never receives a loss. Verify
+the complete descriptive digest excluding its own field. An inference
+abstention is intentional even with enough observations: no temporal
+interval protocol is calibrated or approved. Never remove it to force a
+winner. See [evaluation](CENSUS_VINTAGE_EVALUATION.md).
+
+### Census schedule mismatch or cross-split publication rejection
+Compare the full predeclared origin schedule to the retained digest, not
+just the requested split. Check the last six-month target and the next
+split's first origin/issue date. A missing or same-day earlier target
+cannot qualify. Do not regenerate an expected digest to pass a failed
+comparison; preserve the original experiment plan.
+
+### Census experiment commitment or replay mismatch
+Compare the retained specification and expected hash before evaluating;
+inspect normalized manifest, schedule and declared revision separately.
+Do not rehash a changed commitment or rewrite a submitted receipt to
+force acceptance. Reproduce with the original fictional inputs, exact
+protocol and canonical encoding. A digest match is not source authority.
+
+### Census journal conflict or incompatible database
+Use the original committed fictional records and canonical receipt for
+explicit replay. Preserve a conflicting digest rather than overwriting it.
+Check application ID, version and schema objects if the path is rejected;
+do not migrate or delete an unrelated database. A plain read is not replay.
+
+### Fictional runner failure
+Check the declared revision, retained digest and absolute path.
+No success JSON is emitted on failure; earlier committed splits may
+remain. Reproduce with the original inputs and split rather than deleting
+the journal or recomputing a commitment after seeing scores.
+
+### Observatory generation failure
+Check the declared revision, selected split and unused absolute .html
+output path. An existing report is not overwritten. Missing metrics are
+unavailable rather than zero. The output is not a historical journal.
+
+### Scenario commitment mismatch
+Use the same allowlisted scenario and declared revision in prepare and
+run. A different scenario changes the input manifest, even though its
+schedule is identical. Do not recompute the commitment after seeing results.
+
+### Comparative observatory
+Use --scenario all with a new absolute HTML output path. If a scenario
+fails, no success report is written. Inspect individual scenarios with
+the same declared revision; do not pool or replace missing results.
+
+### History replay mismatch
+Check the existing absolute journal path, selected commitment and recorded
+split. A stored digest may be syntactically valid but fail explicit replay.
+Do not replace the original receipt or recreate the journal to make replay
+pass. Current code may differ from the declared revision. Unknown fixtures
+are not reconstructed. Use a fresh HTML output path.
+
+### Sensitivity report failure
+Check the fixed grid, declared revision and explicit split. A shared zero
+baseline has one identity; do not count repeated cells as replications.
+Use a new absolute HTML path. No external inputs or automatic retries.
+
+### Five-model comparison mismatch
+Check the retained method commitment, normalized manifest and declared
+revision. The legacy loss parity check must pass before reporting a
+common pair. An unavailable 13th historical month excludes all models;
+do not substitute zero or change the sample. No holdout execution.
+
+### Probability input rejection
+Check sorted unique support, positive integer weights, canonical GCD,
+mass and horizon bounds. Normalize explicitly with canonical_pmf;
+do not silently clip or drop invalid probability mass. Markov rows
+must cover every reachable state. Coverage under a supplied reference
+law is not evidence that the law is correct.
+
+### Probabilistic study replay mismatch
+Check the declared revision, retained study commitment and exact
+canonical report bytes (without stdout newline). Do not rehash changed
+metrics to force agreement. The oracle is a privileged reference,
+not a deployable method. No automatic holdout evaluation.
+
+### Probability observatory failure
+Check the declared revision and a new absolute HTML output path. A
+replay mismatch prevents report creation. Observed and reference coverage
+are distinct; neither proves operational calibration. Exact rational
+scores appear in expandable details.
+
+### Joint probability input rejection
+Check sorted distinct support pairs, canonical positive weights, axis
+bounds and total mass. Independent projection can exceed the joint mass
+bound even when the original law is valid; reject rather than approximate
+or silently clip. An out-of-support observation within the allowed
+displacement bounds has zero predicted mass, not an invalid score.
+
+### Bivariate study replay
+Check the declared revision and retained design digest. Verify exact
+canonical receipt bytes, not a rehashed altered report. Compare joint
+and matched product within each scenario and horizon; equal marginal
+scores are expected, not evidence of equal joint predictions.
+
+### Bivariate observatory
+Use a new absolute HTML output path. Replay mismatch prevents output.
+The matrices use a common probability scale and exact fractions;
+missing cells are zero probability, not missing observations.
+
+### Joint Markov schedule rejection
+Check the exact paired start state, immutable nested tuples, one to
+six matrices, state ordering and four nonnegative integer weights per
+row with positive total. A zero-weight transition is valid; an
+all-zero row is not. The starting state is excluded from cumulative
+displacement. The engine validates inputs before arithmetic and
+returns an immutable canonical PMF, without a cache.
+
+### Temporal estimator input rejection
+Check that history consists of exactly 24 immutable paired sign states
+and horizon is 1, 3 or 6. Conditional models use 23 transitions.
+Unseen contexts are uniform because of pseudocounts. Own-axis and
+cross-axis source indexing differ; inspect the exact row probabilities
+rather than comparing unnormalized weights. No public cache.
+
+### Temporal study replay
+Check the declared revision, retained commitment and exact canonical
+receipt. Switch transition 53 affects the forecast from origin 52;
+origins before the change can target across the change. Oracle has
+privileged future schedule access. No public cache is exposed.
+
+### Temporal observatory
+Use a new absolute HTML output path. Replay mismatch prevents output.
+Rows represent previous states and columns next states; every row
+sums to one exactly. Oracle matrices are privileged per-step laws,
+not estimated parameters or observed future outcomes.
+
+### Three-axis propagation
+Check ordered signs (-1,+1), immutable schedules, one to six steps,
+eight nonempty integer rows for joint matrices, or bijective parents
+and three binary conditional laws for lineage propagation. Zero
+transitions are valid, all-zero rows are not. Expand a factor step
+with factor_matrix and compare canonical output. No automatic dispatch.
+
+### Local parent estimation
+Use exact tuples of eight or 24 binary triples, with graph labels
+None or integer axes 0..2. Boolean or float axes are invalid.
+Equal evidence ties resolve to the first label in fixed order.
+The conservative evidence rule is not an empirical confidence level.
+Averaging integrates one future state only, not a persistent random
+graph or parameter trajectory over multiple steps.
+
+### Persistent Bayesian study
+Use observed history lengths 8 or 24 and horizons 1..3. Hypothetical
+updates are branch-local. Actual future states must not enter fitting.
+At one step integrated and frozen coincide; later they need not.
+Verify retained commitment and canonical receipt before interpretation.
+
+### Modular exact queries
+Use complete disjoint modules, directed candidate ports and ordered
+distinct query axes. Closure errors mean the bounded exact contract
+cannot answer; do not silently prune allowed parents or substitute
+marginal means. Fraction results are local, not wire payloads.
+
+### Modular sample precision
+Provide an explicit seed and bounded sample budget. Sample PMFs
+are empirical. Event estimates stream fixed looks; abstained means
+the requested conditional sampling tolerance is not met. Do not
+reinterpret intervals as real-world forecast confidence.
+
+### Modular interventions
+Schedules must contain unique future-step/axis pairs and binary
+values. Forced values must not update local posterior evidence.
+Compare empty schedules with exact observational predictions.
+Paired contrast intervals cover only conditional simulation error
+under ideal iid pairs and a single fixed look.
+
+### Structural counterfactuals
+Supply a canonical three-child graph and complete natural factual
+trajectory. Distinguish retrospective factual conditioning from
+prospective prediction. An ambiguous interval does not authorize
+a directional claim. Exact bounds apply only to the stated class.
+
+### Candidate port posterior
+Check declared directed ports, complete partition, observed history
+and exact rational external penalty. Unlisted ports are not evaluated.
+MAP subsets and posterior inclusion mass do not establish causality.
+
+### Adaptive modular evidence
+Use exactly 48 observed states and the existing bounded scope.
+Check normalization of each child's reset and parent-subset
+posteriors. A reset posterior is conditional on fixed candidate
+hypotheses, not a calibrated change detector.
+
+### Integrated world report
+Use a new output directory. Keep JSON beside HTML. Exact replay
+compares canonical bytes from fixed fixtures; it is not external
+authentication. Distinguish prospective and retrospective sections,
+and sampling error from structural/model uncertainty.
+
+### World laboratory configuration
+Launch with --serve explicitly and use the printed 127.0.0.1 URL.
+Check directed candidate ports, matching thresholds, bounded schedule
+triples and explicit exact/sampled method. Unsupported closure fails
+closed. Stop the local example with Ctrl+C; do not expose it publicly.
+
+### Temporal report
+Check observed end equals issuance origin and target start follows it.
+The target must never enter the issuance function. Reset mass is not
+calibrated change detection; overlapping windows do not establish
+independent evaluation. Use bounded exact report replay.
+
+### Hypothesis comparison
+Use a new output directory. Compare identical observed windows and
+targets. Do not rank undefined structural metrics as zero, compare
+the privileged oracle as deployable, or treat overlapping origins
+as independent observations. Replay canonical output locally.
+
+### WO-08 stress replay
+Use a new output directory and run the module from the repository
+root. Preserve the locked protocol and report digest. Common shock
+is deliberate misspecification, not a fixture bug. Do not tune
+after inspection and call the same evaluation a holdout.
+
+### Shared innovation mixture
+Use 48 observed states, at most six axes, valid modular scope and
+strict rational marginals. Check exact mass and marginal invariance.
+The grid is a predictive mixture weight, not a latent causal probability.
+
+### Innovation partitions
+Use two to six binary axes and 48 observations. Check partition
+coverage, prior normalization, full support and marginal
+invariance. The posterior is conditional on fixed contamination
+and a restricted hypothesis family.
+
+### Partition-intensity diagnostic
+Check the 24 historical predictive updates, exact prior normalization,
+singleton uniqueness, marginal invariance and fixed-mode parity.
+Supplied diagnostic predictions require caller-owned provenance.
+Known generator marginals are privileged, not learned forecasts.
+
+### Structured marginal diagnostic
+Check exact flexible-reference parity and independent sequential
+family evidence. Keep privileged marginal reference separate
+from a correlated joint oracle. Improved partition posterior
+mass need not imply lower predictive Brier loss.
+
+### Joint family diagnostic
+Verify fixed within-family parity, equal prior, 24 past-only
+predictive updates, normalization of both family weight rules
+and full-support joint laws. Distinguish independent marginal
+evidence from full partition likelihood. Supplied predictions
+require caller-owned temporal provenance.
+
+### Frozen predictive dynamics
+Check one-step parity, fixed evidence, exact probability mass,
+and path enumeration. Persistent and redrawn semantics differ
+after one step; neither learns from simulated outcomes. Pilot
+scores are descriptive synthetic results, not independent evidence.
