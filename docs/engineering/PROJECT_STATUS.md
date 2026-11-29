@@ -24,18 +24,9 @@ branches. Missing runs are expected from the filter, not successful CI or
 billing evidence. Independent review and the topological integration decision
 remain pending.
 
-The last recorded M2-05 PR #99 checkpoint was exact published head
-`d464299dccd7c872947622209d1f53ba96049874`, based on main
-`843fc5f4ea8310947f2626f486561de56401f3e2`. Code-fix commit `e8a9fd5` makes
-the existing remote-head test clock deterministic without changing
-local-fence expiry enforcement. That checkpoint passed the local six-check
-gate with 1,032 tests, zero skips and reviewed WorldKernel `0.0.1`; receipt
-SHA-256 is
-`9449EB104B564C1304A8B1D1FD5287FF50658CAF8AC3BEDE3BA95477E78FB28D`.
-The post-push query found no review, inline thread, workflow run or combined
-status on that exact head. A subsequent documentation refresh must pass its
-own exact-head gate; consult the live PR description for the latest published
-SHA, receipt and review status. Keep the PR open pending independent review.
+The recorded M2-05 PR #99 checkpoint was exact published head b07441057a890be078fbf63e7681f9ad911f7ffa, based on main 843fc5f4ea8310947f2626f486561de56401f3e2. The clock-fix seam preserves local fence expiry enforcement. The docs-only follow-up reconciled source-approval and engineering status records. Its local six-check gate passed 1,032 tests, zero skips with reviewed WorldKernel 0.0.1; receipt SHA-256 932F53F2DF9645C8B62802E18570CD4C7D3A42085BADF0CFDE1B5A2BC25F887D.
+
+Five PR-triggered GitHub Actions runs were observed for this exact head: [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515869) (test and Python 3.12/3.13 compatibility succeeded), [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515892) (package, quality and container-smoke succeeded), [engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515893) (symbol-catalog succeeded), [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515867) (benchmark succeeded; release-rehearsal skipped), and [public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515894) (build-site succeeded; deploy and artifact-upload step skipped). The combined-status query returned no entries; review and inline-thread queries were empty. This evidence is scoped to b074410. Query the live PR for any later head and keep it open pending independent review.
 
 At the pre-refresh checkpoint, PR #99 was open, non-draft and mergeable at
 exact head `eb6b7aa490a0a1ed63d5bf481659a1402a0d6238` against main
@@ -325,20 +316,19 @@ sample or expand the cap. Delete the private snapshot by `2026-12-26`.
 B-01/B-02 still gate Census/ALFRED source bytes and empirical temporal claims;
 B-04 remains a separate WorldKernel production-isolation gate.
 
-Metadata review refreshed the B-01/B-02 candidate to the October 2026
-Advance MARTS release CB26-181, published November 17. The official sales page
-labels an “Advance Monthly Retail Trade Report Tables” link and says files are
-available as Excel or PDF. The link was not followed; its exact URL, media
-type, and hash remain unpinned. The visible current-PDF endpoint is a moving
-alias. The historical archive omits the current release and presently lists
-through September. This is a release-and-link proposal for one quarantined
-notice/provenance/schema inspection, not exact-file approval. No Census/FRED/
-ALFRED files, API value records, or credentials were acquired. The page
-included headline values, viewed incidentally; none was transcribed, copied,
-or used. Resolve the direct link through metadata only; keep acquisition
-blocked until the owner approves one pinned artifact, then require separate
-rights and processing decisions. FRED/ALFRED remains excluded under current
-service/API terms. See the [Census vintage protocol](CENSUS_ALFRED_VINTAGE_PROTOCOL.md).
+Metadata review identifies CB26-181, the October 2026 Advance MARTS release
+published November 17. Its official “Advance Monthly Retail Trade Report
+Tables” link resolves to [`marts_current.xlsx`](https://www.census.gov/retail/marts/www/marts_current.xlsx).
+A HEAD-only request returned Excel MIME type and Last-Modified
+`2026-11-17T13:30:10Z`, with no ETag or Content-Length; no body was requested
+or received. The current-named endpoint does not prove an immutable release
+pin. No Census/FRED/ALFRED file, API value or credential was acquired. The
+landing page displayed headline values incidentally; none was transcribed,
+copied or used. Owner decision remains: authorize one guarded, schema-only
+capture or wait for a release-specific archive artifact. No numeric parsing or
+evaluation is permitted at this stage; later processing requires separate
+rights and owner approval. FRED/ALFRED remains excluded under current terms.
+See the [Census vintage protocol](CENSUS_ALFRED_VINTAGE_PROTOCOL.md).
 
 Historical continuation text below records the pre-#87-merge baseline and
 must not be read as current PR or branch status.

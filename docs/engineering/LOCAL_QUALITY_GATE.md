@@ -1,23 +1,22 @@
 # Local quality gate and historical Actions fallback
 
-## PR #99 previous published checkpoint — exact SHA `d464299` — 2026-11-29
+## PR #99 previous published checkpoint - exact SHA b074410 - 2026-11-29
 
-At the recorded query, PR #99 was open, non-draft and mergeable on main
-`843fc5f4ea8310947f2626f486561de56401f3e2`, at exact head
-`d464299dccd7c872947622209d1f53ba96049874`. Ancestry preserves prior head
-`2d3756e95e3f75160763007b8bd94cb7fa545192`, clock-fix commit `e8a9fd5`, and
-the documentation/status checkpoints. Its full temporary local gate passed
-1,032 tests, zero skips and all six checks (pytest, Ruff, symbol catalog,
-repository atlas, evidence map and capability ledger) with the reviewed
-WorldKernel pin. Pytest took 42.88 seconds with one existing Starlette/httpx
-deprecation warning. Receipt:
-`results/local-quality-gate-d464299dccd7c872947622209d1f53ba96049874-loopback.json`
-(SHA-256 `9449EB104B564C1304A8B1D1FD5287FF50658CAF8AC3BEDE3BA95477E78FB28D`).
-Post-push queries found no workflows, combined status, review submissions or
-inline threads for that head. This receipt applies only to d464299. The
-subsequent documentation refresh requires its own exact-head gate; use the
-live PR description for the latest published SHA and receipt. No local result
-is official GitHub CI or merge approval.
+At the recorded query, PR #99 was open, non-draft and based on main 843fc5f4ea8310947f2626f486561de56401f3e2, at exact published head b07441057a890be078fbf63e7681f9ad911f7ffa. The docs-only commit reconciled the Census proposal and current engineering baseline. Its full local gate passed 1,032 tests, zero skips and all six checks (pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger) with reviewed WorldKernel 0.0.1. Pytest took 45.66 seconds; one existing Starlette/httpx deprecation warning appeared. Receipt: D:\MirrorMind\results\local-quality-gate-b07441057a890be078fbf63e7681f9ad911f7ffa.json (SHA-256 932F53F2DF9645C8B62802E18570CD4C7D3A42085BADF0CFDE1B5A2BC25F887D).
+
+Five PR-triggered GitHub Actions runs were observed for this exact head: [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515869) (test and Python 3.12/3.13 compatibility succeeded), [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515892) (package, quality and container-smoke succeeded), [engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515893) (symbol-catalog succeeded), [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515867) (benchmark succeeded; release-rehearsal skipped), and [public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515894) (build-site succeeded; deploy and artifact-upload step skipped).
+
+The combined-status query returned no entries, and review/thread queries were empty. The owner reports zero paid spend and exhausted included Actions allowance; these observed runs do not establish current quota or explain earlier no-run incidents. This evidence applies only to b074410; it is local plus hosted evidence, not merge approval. Later heads require independent exact-head queries and a fresh local gate.
+
+## PR #99 earlier published checkpoint - exact SHA `d464299` - 2026-11-29
+
+The prior docs-inclusive candidate `d464299dccd7c872947622209d1f53ba96049874`
+passed 1,032 tests, zero skips and all six checks with reviewed WorldKernel
+`0.0.1`. Pytest took 42.88 seconds with one existing Starlette/httpx warning.
+Receipt SHA-256 `9449EB104B564C1304A8B1D1FD5287FF50658CAF8AC3BEDE3BA95477E78FB28D`.
+Post-push queries found no workflow runs, combined status, review submissions
+or inline threads on that exact head. This historical receipt does not transfer
+to later heads.
 
 ## PR #99 remote-head clock correction — exact head `e8a9fd5` — 2026-11-29
 

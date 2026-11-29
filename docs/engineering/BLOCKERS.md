@@ -1,19 +1,8 @@
 # Blocker and decision register
 
-## B-08 last exact-head query — PR #99 head `d464299` — 2026-11-29
+## B-08 last exact-head query - PR #99 head b074410 - 2026-11-29
 
-At the recorded query, PR #99 was open, non-draft and mergeable at exact head
-`d464299dccd7c872947622209d1f53ba96049874`, based on main
-`843fc5f4ea8310947f2626f486561de56401f3e2`. Its local gate passed 1,032 tests,
-zero skips and all six checks with the reviewed WorldKernel pin; receipt
-SHA-256 is
-`9449EB104B564C1304A8B1D1FD5287FF50658CAF8AC3BEDE3BA95477E78FB28D`.
-Post-push queries found no workflow runs, combined statuses, review submissions
-or inline threads on that head. Five official workflows were observed on
-`2d3756e` only; those results do not transfer. No official CI result or
-specific historical pre-start cause is inferred. The later documentation
-refresh requires its own gate and post-push query; consult the live PR body for
-its exact head and current GitHub state.
+At the recorded query, PR #99 was open, non-draft and based on main 843fc5f4ea8310947f2626f486561de56401f3e2, at exact head b07441057a890be078fbf63e7681f9ad911f7ffa. Its local gate passed 1,032 tests, zero skips and all six checks with reviewed WorldKernel 0.0.1; receipt SHA-256 is 932F53F2DF9645C8B62802E18570CD4C7D3A42085BADF0CFDE1B5A2BC25F887D. Five PR-triggered GitHub Actions runs were observed for this exact head: [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515869) (test and Python 3.12/3.13 compatibility succeeded), [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515892) (package, quality and container-smoke succeeded), [engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515893) (symbol-catalog succeeded), [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515867) (benchmark succeeded; release-rehearsal skipped), and [public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515894) (build-site succeeded; deploy and artifact-upload step skipped). The combined-status query returned no entries, and review/thread queries were empty. The owner reports zero paid spend and exhausted included Actions allowance; these observed runs do not establish current quota or explain earlier no-run incidents. This is not a statement about a later head; consult the live PR for current status.
 
 PRs #110–#113 had no hosted workflow runs, check-runs or combined statuses on
 their queried heads. The repository `pull_request` workflows filter base
@@ -23,11 +12,9 @@ are recorded in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md).
 
 A persistent self-hosted runner on the shared workstation is unsafe for
 untrusted PR code; no dedicated isolated ephemeral host is selected or
-authorized. B-08 may constrain future hosted checks, but does not block
-independent local work. Preserve all checks and protections. Do not spend,
-increase limits, register a runner, alter workflow filters, or attribute old
-failures to billing without direct evidence. Historical cause remains
-unresolved.
+authorized. Preserve all checks and protections. Do not spend, increase
+limits, register a runner, alter workflow filters, or attribute old failures
+to billing without direct evidence. Historical cause remains unresolved.
 
 ## Historical B-08 observation — PR #99 head `520db4e` — 2026-11-28
 
@@ -303,14 +290,14 @@ that has not actually been granted.
 
 | ID | Scope / current state | Evidence required to resolve | Decision owner | Safe work while blocked |
 | --- | --- | --- | --- | --- |
-| B-01 | UCI #352 local non-commercial research is owner-approved in MM-017–MM-024, with CC BY 4.0 attribution, local-only retention and a 2026-12-26 deletion deadline. The 2026-11-27 clarification classifies six-digit identifiers as normal, uppercase `C` plus six digits as cancellation, and other single-ASCII-letter-plus-six-digit identifiers as an aggregate-only unverified class; unsupported forms fail closed. The unchanged 250,000 product-day group ceiling was exceeded before a complete projection, so no evaluation or metrics exist. The clarification changes only exclusion counts, not accepted sales rows/group cardinality; it does not permit chunking, sampling or a larger cap. Census remains preparation-only. Direct Census original-release files are the proposed route; the inspection proposal is the CB26-181 October 2026 release (November 17), specifically its official “Advance Monthly Retail Trade Report Tables” link. The sales page says release files are available as Excel or PDF, but the link was not followed, so its direct URL, exact media type, and hash are not pinned. The current-labeled PDF endpoint is not verified to pin a vintage. This identifies a release and link label, not a fetchable exact artifact or permission. The landing page displayed headline values incidentally; none was transcribed, copied, or used. Census public-use guidance calls for attribution when deriving estimates, and a general policy says employee-created works are generally not copyright-protected in the United States, with exceptions; neither resolves notices, provenance or third-party rights for a specific MARTS artifact. FRED/ALFRED is NO-GO under current posted FRED Services/API terms for MirrorMind development and local archival use: ALFRED is within the Services terms, which prohibit storage/cache/archive and software/AI development; the API also prohibits these uses. Reconsider only if the St. Louis Fed authorizes the intended service/API use in writing or changes its terms, and separate series-owner rights are cleared. This does not determine rights for original Census files. M5 remains NO-GO. | Preserve the UCI snapshot controls and do not claim empirical results without a complete projection. Any design that changes the source-call bounds, samples/partitions observations, or resumes after another fail-closed stop needs separate owner approval and model-review acceptance. For Census, preflight the public publisher index, landing pages, posted notices and available provenance. Before acquiring any file bytes, resolve the official CB26-181 link target and media type through page metadata only; if no vintage-pinned target is available, keep acquisition blocked. Then the owner must approve that exact artifact for quarantined inspection of embedded notices, provenance and schema only; no value parsing or evaluation. See the [Census vintage protocol](CENSUS_ALFRED_VINTAGE_PROTOCOL.md). Delete the inspection copy immediately after review and no later than the expressly approved retention limit. Then obtain artifact-specific rights review for ambiguity and a separate owner go/no-go for processing, including bounded purpose, attribution, access-controlled storage, proposed 30-day maximum retention/deletion and outputs. Citation guidance is not a file-specific license. Do not create a FRED API key, fetch FRED/ALFRED values or retain service content unless the St. Louis Fed authorizes the intended service/API use in writing or changes its terms, and separate underlying series rights permit the use and retention. | Project owner / appropriate rights reviewer | Keep automated tests synthetic; refine direct-source manifest, archive completeness checks, deletion checklist and privacy controls without retrieving real Census bytes |
+| B-01 | UCI #352 local non-commercial research is owner-approved in MM-017–MM-024, with CC BY 4.0 attribution, local-only retention and a 2026-12-26 deletion deadline. The 2026-11-27 clarification classifies six-digit identifiers as normal, uppercase `C` plus six digits as cancellation, and other single-ASCII-letter-plus-six-digit identifiers as an aggregate-only unverified class; unsupported forms fail closed. The unchanged 250,000 product-day group ceiling was exceeded before a complete projection, so no evaluation or metrics exist. The clarification changes only exclusion counts, not accepted sales rows/group cardinality; it does not permit chunking, sampling or a larger cap. Census remains preparation-only. Direct Census original-release files are the proposed route. The CB26-181 “Advance Monthly Retail Trade Report Tables” link resolves to `https://www.census.gov/retail/marts/www/marts_current.xlsx`; a metadata-only HEAD returned Excel MIME type and Last-Modified `2026-11-17T13:30:10Z`, with no ETag or Content-Length. The current-named URL is not a release-specific immutable pin, and no body was fetched. The landing page displayed headline values incidentally; none was transcribed, copied, or used. Owner must choose a guarded one-time schema-only capture or wait for a release-specific archive artifact. Census public-use guidance calls for attribution when deriving estimates, and a general policy says employee-created works are generally not copyright-protected in the United States, with exceptions; neither resolves notices, provenance or third-party rights for a specific MARTS artifact. FRED/ALFRED is NO-GO under current posted FRED Services/API terms for MirrorMind development and local archival use: ALFRED is within the Services terms, which prohibit storage/cache/archive and software/AI development; the API also prohibits these uses. Reconsider only if the St. Louis Fed authorizes the intended service/API use in writing or changes its terms, and separate series-owner rights are cleared. This does not determine rights for original Census files. M5 remains NO-GO. | Before any Census bytes, the owner must choose one guarded current-endpoint capture for quarantined notice/provenance/schema inspection only, or wait for a release-specific archive artifact. Capture requires the sales page still name CB26-181 and the URL/Last-Modified still match; otherwise do not fetch. Treat any capture as a local snapshot, not immutable-vintage proof. No numeric parsing or evaluation; obtain separate artifact-rights review and processing go/no-go. | Project owner / appropriate rights reviewer | Keep automated tests synthetic; refine direct-source manifest, archive completeness checks, deletion checklist and privacy controls without retrieving real Census bytes |
 | B-02 | Point-in-time availability and empirical evaluation remain open. UCI `InvoiceDate` is event time with no verified first-publication field; all UCI output stays `event_time_retrospective_unverified_availability`. Census's annual-revision index spans January 1992 through August 2026 but does not prove first-release completeness. The current Census sales page identifies the October 2026 advance release dated November 17, while the historical release page explicitly omits current data and presently lists September as its newest month; neither establishes a complete first-release vintage set. The schedule says 8:30 a.m. but does not identify a timezone; until an authoritative per-vintage notice establishes the full boundary, use date-only strict-before cutoffs. Historical same-day corrections may remain ambiguous. The April 2025 annual revision removed nonemployers, creating a source-definition boundary. | For UCI, retain event-time labeling and never derive `available_on` from `InvoiceDate`. Before Census acquisition, approve and inventory original first-release artifacts and exact publication boundaries, methodology edition, and a pre-registered chronological 60/20/20 development/validation/locked-holdout split. Use date-only strict-before cutoffs where timestamps/timezones cannot be authenticated; preserve gaps and abstain. Compare first estimates against fixed lag-12 and trailing-12-month baselines at 1/3/6 horizons; keep later revisions separate. Require 60 matched holdout origins per horizon for proposed 12-month block-bootstrap uncertainty, or report descriptive metrics only. Same-day corrections without orderable timestamps/original bytes remain ambiguous. | Project owner with evidence/model reviewer | Maintain synthetic delay, missingness, leakage and holdout regressions; refine the Census release inventory and versioned manifest without fabricating vintages |
 | B-03 | Independent checkpoint authority operation | G-01–03 implementation evidence, actual separately protected storage, signer key custody, operator identity/access policy, monitoring, recovery and audit review | Owner / infrastructure and security operator | Local test service, generated keys, fake/loopback transport, bounded CAS, restore and fork tests; no external deployment |
 | B-04 | The narrow local M1 runtime is implemented against reviewed WorldKernel commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`: M1E-02 runs its synthetic inventory demo and M1E-04 adds a fixed MirrorMind-owned policy world through the same optional worker. PR #62 was independently approved and merged at `a456034`; its post-merge exact-main gate passed 835 tests, zero skips and six checks with the reviewed pin (final review evidence: [comment 7181452369](https://github.com/GustavoMFDS/MirrorMind/pull/62#issuecomment-7181452369)). Broader service acceptance remains open: local process bounds do not provide hostile-code isolation, CPU/memory quotas, deployment controls or a general plugin contract. No WorldKernel repository edit is in scope. | Broader service acceptance needs its own contract, admission, authentication and operational isolation review; any external-repository change needs separate authorization. | Project owner / engine maintainer | Keep the dependency optional and policy world code-owned; use synthetic tests and document broader service limitations |
 | B-05 | Live LLM/provider use and spend | Explicit credentials, permitted provider/data transfer, price/budget approval, evaluation and safe tool access; keep secrets out of Git | Project owner | Local M2-03 scripted provider, fixed synthetic retrieval/decision tools, strict contracts, refusal and prompt-injection regressions; no live provider or provider-data transfer |
 | B-06 | Production environment and release | Approved hosting, identities/tenancy, security and privacy review, budget, operational targets, measured load/failure/backup/restore evidence and license/release decision | Project owner / deployment operator | Local integration, reproducibility, auth/isolation, job/monitoring/recovery tests |
 | B-07 | The historical timeout on `8f906b8` remains unexplained. On integrated candidate `e3e55d4635a2ee0dd355de995ff704cca4afe0e3`, the sandboxed gate timed out in `pytest` at its 900-second limit (receipt `results/local-quality-gate-e3e55d4635a2ee0dd355de995ff704cca4afe0e3.json`). A diagnostic faulthandler trace on `tests/integration/test_api.py::test_health` stopped in Starlette TestClient -> AnyIO -> Windows asyncio Proactor self-pipe initialization at `socket.accept`; an isolated `socketpair()` probe also failed to return within five seconds in the sandbox. Without source or test changes, that exact test passed outside the sandbox (one existing Starlette deprecation warning), and the complete exact-head gate passed 989 tests, zero skips and all six checks (receipt `results/local-quality-gate-e3e55d4635a2ee0dd355de995ff704cca4afe0e3-workspace.json`). This reproduces a sandbox loopback-socket restriction for this run; it does not explain the earlier `8f906b8` incident or establish an application defect. | If the symptom recurs, capture the exact SHA, interpreter/dependency paths and a bounded faulthandler/thread dump. Run the unchanged gate with local loopback access only after confirming tests do not use external services; do not raise its 900-second check timeout or skip the health test. | Codex execution sandbox / project maintainer | Preserve both receipts, use the documented six-check gate, and distinguish this environment-specific timeout from a code failure; do not weaken checks or infer the old timeout's cause. |
-| B-08 | The owner reports included allowance exhaustion; no paid spend or limit increase is authorized. PR #99 exact head `d464299dccd7c872947622209d1f53ba96049874` has no workflow runs, check-runs, or combined status entries. Older hosted results apply only to their named heads and do not explain this absence or establish the historical pre-start cause. PRs #110–#113 target parent branches excluded by `pull_request.branches: [main]`; that explains their absent runs only. A persistent shared-workstation self-hosted runner is unsafe for untrusted PR code; no isolated zero-cost ephemeral host is verified or registered. | Preserve SHA-scoped Actions and local-gate evidence; if a failure recurs, collect run annotations and steps before assigning a cause. | GitHub account owner / repository administrator | Keep zero spend and protections. Use the authorized exact-head local gate for stacked PRs. Revisit hosted Actions if allowance changes; any runner must be disposable, isolated, least-privilege and retain every verifier. Do not alter workflow filters, required checks, or protections. |
+| B-08 | The owner reports exhausted included Actions allowance and authorizes zero paid spend. Five PR-triggered hosted workflow runs on exact PR #99 head b07441057a890be078fbf63e7681f9ad911f7ffa completed with the executed jobs successful; release-rehearsal, deploy and one artifact-upload step were conditionally skipped. The combined-status query returned no entries. This evidence does not establish current quota or explain historical no-run incidents. PRs #110-#113 target parent branches excluded by pull_request.branches: [main]. A persistent shared-workstation runner is unsafe for untrusted PR code; no isolated ephemeral runner is verified or registered. | Preserve SHA-scoped hosted and local-gate evidence; collect run annotations and steps if a failure recurs. Query each later head independently. | GitHub account owner / repository administrator | Keep zero spend and protections. Use authorized exact-head local gate for stacked branches. Any future runner proposal must be disposable, isolated, least-privilege and preserve every verifier. Do not change workflow filters, required checks or protections. |
 
 ## PR #65 parser-review reconciliation - 2026-11-27
 
@@ -528,86 +515,69 @@ Census release file was downloaded; see the [Census vintage protocol](CENSUS_ALF
 
 ### B-01/B-02 current source proposal — 2026-11-29
 
-The approved strategy remains UCI #352 retrospective evaluation followed by
-Census/ALFRED publication-vintage evaluation. The UCI attempt stopped after it
-exceeded the authorized 250,000 product-day-group ceiling. Do not retry,
-partition, sample or increase that cap. No Census report PDF, workbook,
-underlying series or table dataset was downloaded. The official landing page
-displayed headline values, viewed incidentally; none was transcribed, copied
-to project files, or used for analysis.
+The approved research sequence remains UCI #352 retrospective evaluation,
+then Census publication-vintage evaluation. The approved UCI attempt stopped
+above its 250,000 product-day-group ceiling before complete projection. Do not
+retry, partition, sample or increase that cap. No Census report/table file,
+FRED/ALFRED response or credential was acquired. The Census landing page
+displayed headline values incidentally; none was transcribed, copied or used.
 
-For a single metadata-only inspection proposal, official Census metadata
-identifies the October 2026 Advance Monthly Retail Trade release as CB26-181,
-published November 17, 2026. The [release schedule](https://www.census.gov/retail/release_schedule.html)
-lists that month and an 8:30 a.m. release. The official sales page labels an
-“Advance Monthly Retail Trade Report Tables” link and says the release files
-are available as Excel or PDF; the link was not followed, so its exact URL,
-media type and file hash are not pinned. The visible [current MARTS PDF endpoint](https://www.census.gov/retail/marts/www/marts_current.pdf)
-is current-labeled and has not been verified to pin a vintage. The [historical-release index](https://www.census.gov/retail/marts/historic_releases.html)
-says its list excludes the most-current release and currently lists through
-September 2026. The proposal therefore names one release and link label, not a
-fetchable exact artifact or permission. No report or tables file was
-downloaded. The exact table row, units, embedded notices, provenance and
-artifact-specific rights remain unverified. Resolve the official link target
-as metadata only; if it is not shown to pin a release, keep acquisition blocked.
+The official sales page identifies the October 2026 Advance Monthly Retail
+Trade release as CB26-181 (published November 17) and labels its “Advance
+Monthly Retail Trade Report Tables” link. A metadata-only HTML read resolved
+that link to
+[`marts_current.xlsx`](https://www.census.gov/retail/marts/www/marts_current.xlsx).
+A HEAD-only request returned HTTP 200, the Excel OOXML media type,
+`Content-Disposition: inline; filename="marts_current.xlsx"`, and
+`Last-Modified: Tue, 17 Nov 2026 13:30:10 GMT`; it returned no `ETag` or
+`Content-Length`. No response body was requested or received. The current-
+named URL and filename are not release-specific, and the Last-Modified header
+alone does not prove immutable CB26-181 bytes. The release archive currently
+omits its newest month and lists through September. The artifact is therefore
+identified for a decision, but not pinned or approved. No row, units, embedded
+notices, provenance or file-specific rights have been inspected.
 
-Official Census [citation guidance](https://www.census.gov/about/policies/citation.html)
-directs users who derive estimates from disseminated tables to cite Census as
-the source of the original data and says analytical conclusions are the user's
-responsibility. The [Research Transparency and Public Access policy](https://www2.census.gov/foia/ds_policies/ds027.pdf)
-states that Census employee-created works are generally not protected by U.S.
-copyright, while noting exceptions for foreign copyright and non-Census
-creators. These sources support a concrete attribution pattern, but do not
-establish the creator or notices of a selected MARTS file and do not grant
-third-party rights. The official landing page displayed published headline
-values incidentally; none was transcribed, copied, or used. No exact artifact
-was downloaded into the workspace or pilot store for review; no blanket rights
-or redistribution claim is made. See the [Census protocol](CENSUS_ALFRED_VINTAGE_PROTOCOL.md)
-for the artifact review and citation checklist.
+Concrete source decision for the owner: choose between (A) authorizing one
+current-endpoint capture solely for quarantined notice/provenance/schema
+inspection, conditioned on the official page still identifying CB26-181 and
+the URL and Last-Modified value still matching; treat captured bytes as a
+local snapshot, calculate a SHA-256 immediately, and do not claim immutable
+release provenance; or (B) keep acquisition blocked until Census exposes a
+release-specific archived file. A failed precondition means no fetch. Either
+choice permits no numeric-cell parsing, evaluation, other-vintage acquisition
+or redistribution at this stage. Inspection approval remains separate from
+artifact-specific rights review and the later processing go/no-go.
 
-Current [FRED Services terms](https://fred.stlouisfed.org/legal/) apply to
-ALFRED and the API. They prohibit API use in connection with software or AI
-development and prohibit API-associated storage, caching or archiving.
-The FRED `RSAFS` page names Census as the source; it does not establish rights
-to retain FRED/ALFRED content or settle rights for the original Census files.
-Accordingly, do not use FRED/ALFRED for this pilot unless written permission or
-revised terms explicitly allow the intended development and retention.
+Proposed target after rights and processing approvals: one national
+seasonally adjusted “Retail and Food Services” total-sales row per verified
+original release. Exact row, dollar unit/scale, methodology edition and
+first-release completeness remain unverified. Attribute Census as the source
+for any permitted derived estimate, state that conclusions are MirrorMind's,
+and publish no source file or row-level values. Citation guidance is not a
+file-specific license. Store any later-approved source only in a named,
+access-controlled local path outside Git, CI, logs, prompts and external
+services. Delete the inspection copy immediately after review; any later
+source/value-bearing retention remains a separate owner decision with the
+proposed 30-day maximum and tested deletion procedure.
 
-Concrete proposed approval package: (1) direct Census MARTS original files,
-one verified national seasonally adjusted total-sales row; (2) non-commercial
-internal research with Census attribution and explicit analyst-responsibility
-disclaimer, no redistribution of files or row-level values;
-(3) first resolve the official CB26-181 report-tables link target and media
-type from page metadata without fetching the file; then request explicit owner
-approval for that one pinned artifact to enter local quarantine for
-embedded-notice, provenance and schema inspection. If the link is only a
-unverified as release-pinned, do not fetch it. Inspection approval permits no numeric parsing,
-evaluation or other-vintage acquisition. After approval, record a hash and
-source receipt, delete the artifact immediately after review and no later than
-the approved retention limit; request artifact-specific rights review for
-ambiguity, then obtain separate owner go/no-go before processing;
-(4) access-controlled local storage, no Git/CI/log/prompt or external-service
-copies, and 30-day source/value-bearing-artifact retention followed by
-deletion, keeping only rights/citation metadata, hashes and sanitized audit
-results; (5) chronological 60/20/20 development/validation/locked holdout,
-first estimates as primary targets, fixed 1/3/6-month lag-12 and trailing-mean
-baselines, and separate revised-value sensitivity; and (6) date-only
-strict-before cutoffs, preserved archive gaps and abstention on ambiguous
-same-day corrections. A proposed 12-month moving-block bootstrap requires 60
-matched holdout origins per horizon; below that, results would be descriptive
-without a winner claim. These conditions remain proposals, not owner
-authorization or evaluation evidence. No Census source was acquired.
+For B-02, the official schedule gives 8:30 a.m. but no timezone. Use
+`published_on < issue_date` with date-only boundaries unless an authoritative
+per-vintage notice establishes a full timestamp and timezone. Evaluate only
+first-advance estimates as primary targets and the latest strictly prior
+verified original release as history; keep later revisions separate. Freeze a
+chronological 60/20/20 development/validation/locked-holdout split before
+scoring; compare fixed lag-12 and trailing-12-month baselines at 1/3/6-month
+horizons; preserve gaps and abstain on ambiguous same-day corrections. Require
+60 matched holdout origins per horizon for the proposed 12-month moving-block
+bootstrap; otherwise report descriptive metrics without a winner claim. The
+April 2025 removal of nonemployers is a source-definition boundary requiring
+versioning or a reviewed comparability analysis.
 
-While B-01/B-02 remain open, independent synthetic pilot work now includes
-the normalized vintage selector and the fixed-origin, first-estimate Census
-baseline evaluator. Both are local and use generated records only. Their
-passing tests do not resolve source rights, source-vintage authenticity,
-archive completeness or empirical validation.
-
-B-04 and B-05 may be resolved if an already authorized compatible
-runtime or provider is available; do not claim they are unavailable
-without checking the relevant evidence. They are prerequisites for
-the named real integration, not a prohibition on design and tests.
+FRED/ALFRED remains NO-GO for this software-development and archive route
+under posted St. Louis Fed terms. Do not request an API key, fetch service
+values or retain content unless the Fed authorizes the intended use in writing
+or revises its terms, and separate series-owner rights are cleared. These
+proposals are not source approval or empirical evidence.
 
 ## Historical B-08 diagnostics and runner assessment — 2026-11-25
 
