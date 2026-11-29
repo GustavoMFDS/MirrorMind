@@ -25,7 +25,7 @@ No production readiness, forecast promotion, causal or action authorization.
 | M1 synthetic / M2-05 | Integrated experimental | Preserve offline and human-review boundaries |
 | M2-04 live provider | Blocked by B-05 | No provider credentials, paid service or external transfer; retain scripted provider tests |
 | M2-06 applied-AI acceptance | Blocked by dependencies | Requires M1F-03 approved evidence/forecast/simulation and M2-04 provider acceptance |
-| M3-01 identity/tenant model | In progress; OIDC choice accepted, API boundary implemented in draft PR #122 | Validate exact-head local gate and review current API coverage; retrieval/tool service boundaries, tenant store/resource ACL, real issuer and deployment acceptance remain open |
+| M3-01 identity/tenant model | In progress; OIDC choice accepted; draft PR #122 exact head `17be3b5` passed its full local gate, review pending | Await independent review; do not mark ready or merge. Any later commit needs a fresh exact-head gate. Retrieval/tool service boundaries, tenant store/resource ACL, real issuer and deployment acceptance remain open |
 | Parallel P4 variant | Preserved | No duplicate publication |
 
 Further experiments require a distinct frozen protocol and concrete question.
@@ -544,7 +544,7 @@ with each executable slice; M3 consolidates operational enforcement.
 
 | ID | Priority | Initial status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
-| M3-01 | P1 | in progress (owner selected OIDC; draft PR #122) | M1F-01 | [OIDC walkthrough](OIDC_API_AUTHENTICATION.md), [change request](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md). Current scenario and synthetic-decision POST routes validate a strict configured bearer token, signed tenant membership and route scope with generated-key cross-tenant regressions. Complete exact-head gate/review; future retrieval/tool routes, resource-level ACL, tenant provisioning and real issuer/deployment acceptance remain open. Jobs remain M3-02. |
+| M3-01 | P1 | in progress (owner selected OIDC; draft PR #122) | M1F-01 | [OIDC walkthrough](OIDC_API_AUTHENTICATION.md), [change request](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md). Current scenario and synthetic-decision POST routes validate a strict configured bearer token, signed tenant membership and route scope with generated-key cross-tenant regressions. Published head `17be3b5` passed the local gate; independent review is pending and the PR remains draft. Future retrieval/tool routes, resource-level ACL, tenant provisioning and real issuer/deployment acceptance remain open. Jobs remain M3-02. |
 | M3-02 | P1 | planned | M1F-02, M3-01 | Durable bounded job execution, idempotency, cancellation, timeout, crash recovery and versioned persisted outcomes. |
 | M3-03 | P1 | planned | M2-03, M3-02 | Enforced server budgets for model calls/tokens and separate compute/simulation work; concurrency, overspend and denial tests. |
 | M3-04 | P1 | planned | M3-01, M3-02 | Redacted logs/tracing, secret handling, health, operational metrics, recovery runbook and backup validation. |
