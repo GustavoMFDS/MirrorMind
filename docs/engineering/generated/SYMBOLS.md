@@ -308,6 +308,25 @@ Static imports (including inside functions): `__future__`, `collections`, `math`
 | `_validate` | function | `def _validate(start: State, schedule: tuple[TransitionMatrix, ...]) -> None` | — | [L18](../../../src/mirrormind/domains/retail/census_joint_markov.py#L18) |
 | `propagate_joint_markov` | function | `def propagate_joint_markov(start: State, schedule: tuple[TransitionMatrix, ...]) -> JointPMF` | Conditional sum of future paired states, excluding the start state. | [L41](../../../src/mirrormind/domains/retail/census_joint_markov.py#L41) |
 
+## `mirrormind.domains.retail.census_joint_pool`
+
+Source: [`src/mirrormind/domains/retail/census_joint_pool.py`](../../../src/mirrormind/domains/retail/census_joint_pool.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `itertools`, `math`, `mirrormind.domains.retail.census_modular`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_probability` | function | `def _probability(value: float) -> bool` | — | [L21](../../../src/mirrormind/domains/retail/census_joint_pool.py#L21) |
+| `_normalized` | function | `def _normalized(values: Weights) -> bool` | — | [L25](../../../src/mirrormind/domains/retail/census_joint_pool.py#L25) |
+| `_state_valid` | function | `def _state_valid(value: State, dimension: int) -> bool` | — | [L29](../../../src/mirrormind/domains/retail/census_joint_pool.py#L29) |
+| `JointPoolState` | class | `class JointPoolState` | — | [L38](../../../src/mirrormind/domains/retail/census_joint_pool.py#L38) |
+| `JointPoolState.__post_init__` | method | `def __post_init__(self) -> None` | — | [L43](../../../src/mirrormind/domains/retail/census_joint_pool.py#L43) |
+| `_validate_state` | function | `def _validate_state(state: JointPoolState) -> None` | — | [L47](../../../src/mirrormind/domains/retail/census_joint_pool.py#L47) |
+| `_validate_laws` | function | `def _validate_laws(laws: tuple[JointLaw, ...]) -> int` | — | [L61](../../../src/mirrormind/domains/retail/census_joint_pool.py#L61) |
+| `JointIssuance` | class | `class JointIssuance` | — | [L86](../../../src/mirrormind/domains/retail/census_joint_pool.py#L86) |
+| `issue_joint_pool` | function | `def issue_joint_pool(state: JointPoolState, laws: tuple[JointLaw, ...]) -> JointIssuance` | Pool complete expert laws before observing the next target. | [L96](../../../src/mirrormind/domains/retail/census_joint_pool.py#L96) |
+| `observe_joint_pool` | function | `def observe_joint_pool(issuance: JointIssuance, target: State) -> JointPoolState` | Return the next weights; the caller owns chronology and observation identity. | [L112](../../../src/mirrormind/domains/retail/census_joint_pool.py#L112) |
+
 ## `mirrormind.domains.retail.census_models`
 
 Source: [`src/mirrormind/domains/retail/census_models.py`](../../../src/mirrormind/domains/retail/census_models.py)

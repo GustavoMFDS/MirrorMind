@@ -1255,3 +1255,12 @@ touching success-only fields. Inspect the fixed `tool_failed` refusal and
 describe which detail is intentionally omitted. Finally run
 `test_agent_preview_escapes_both_embedded_payloads` and state why source-level
 payload/guard tests do not certify a real browser DOM or accessibility.
+
+### Complete joint pool exercise
+In [test_census_joint_pool.py](../../tests/unit/test_census_joint_pool.py),
+start with four equally weighted two-axis laws. Compute the posterior
+weights for the first state by hand, then mix one eighth uniform weight
+back in. Compare the pool's marginal with the weighted sum of expert
+marginals. Contrast pooling complete distributions with reconstructing a
+joint law from averaged marginals. The latter need not preserve dependence.
+The exercise establishes numerical mechanics, not improved real forecasts.

@@ -535,3 +535,14 @@ extends bounded joint family-partition inference with fixed-evidence
 finite-state propagation. Separate research API, no production
 or causal authority. The structured marginal helper evaluates
 a supplied current state without modifying the training window.
+
+### Experimental complete joint pool
+The [joint pool](../../src/mirrormind/domains/retail/census_joint_pool.py) accepts
+four already-issued complete binary joint PMFs, distinct from the existing
+[exact two-family predictor](../../src/mirrormind/domains/retail/census_joint_family.py).
+`issue_joint_pool` forms a convex pool using an immutable
+`JointPoolState`; `observe_joint_pool` validates that issuance and returns
+the next state using equal, cumulative or fixed-share weighting. It is not
+wired to an API, existing predictor, WorldKernel or decision workflow.
+See the [change request](changes/M1C_04_CENSUS_JOINT_POOL.md) for the
+48-update bound and caller-owned chronology.

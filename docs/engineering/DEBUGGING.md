@@ -710,3 +710,12 @@ Check one-step parity, fixed evidence, exact probability mass,
 and path enumeration. Persistent and redrawn semantics differ
 after one step; neither learns from simulated outcomes. Pilot
 scores are descriptive synthetic results, not independent evidence.
+
+### Complete joint pool: numerical rejection
+For the opt-in [joint pool](../../src/mirrormind/domains/retail/census_joint_pool.py),
+inspect each expert's canonical state order, positive finite float
+probabilities, normalization and update count. If multiplication loses support,
+the update raises rather than clipping probabilities. Preserve the original
+immutable state and investigate the upstream law; do not silently substitute
+a different prediction. This is a local research primitive, not a recovery
+or authenticated receipt service.
