@@ -1461,3 +1461,10 @@ forecast claims or cross-repository changes.
 - [Unit tests](../../tests/unit/test_census_structural_residual.py) - reference, fixture and guards.
 - [Change request](changes/M1C_04_P5_STRUCTURAL_RESIDUAL.md) - scope and acceptance.
 - [Walkthrough](CENSUS_STRUCTURAL_RESIDUAL.md) - mathematics, limits, and reproduction.
+
+## P5-INT-02 experimental additions
+
+- [Multiscale source](../../src/mirrormind/domains/retail/census_structural_multiscale.py) - bounded chronological sequence.
+- [Tests](../../tests/unit/test_census_structural_multiscale.py) - frozen fixtures and reference.
+- [Change request](changes/M1C_04_P5_MULTISCALE.md) - acceptance and impact.
+- [Walkthrough](CENSUS_STRUCTURAL_MULTISCALE.md) - data flow and limits.

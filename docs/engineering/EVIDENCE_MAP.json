@@ -2105,5 +2105,19 @@
     "test": "tests/unit/test_census_structural_residual.py",
     "function": "test_exact_sequential_reference",
     "limitation": "Exact synthetic three-axis short-prefix sequential reference checks predictive and family masses for both fixed dictionaries; does not establish empirical skill, arbitrary structural identification, chronology certification or action authority."
+  },
+  {
+    "id": "MM-MULTIS-001",
+    "guide": "docs/engineering/CENSUS_STRUCTURAL_MULTISCALE.md",
+    "test": "tests/unit/test_census_structural_multiscale.py",
+    "function": "test_chronological_reference_and_suffixes",
+    "limitation": "Synthetic prefix tests check issued window laws and bounded fixed-share chronology; do not prove real-source provenance or causal/empirical skill."
+  },
+  {
+    "id": "MM-MULTIS-002",
+    "guide": "docs/engineering/CENSUS_STRUCTURAL_MULTISCALE.md",
+    "test": "tests/unit/test_census_structural_multiscale.py",
+    "function": "test_frozen_p5e_issuances",
+    "limitation": "Two locked synthetic issuance fixtures reproduce P5-E to 1e-12; not a full native replay or production claim."
   }
 ]

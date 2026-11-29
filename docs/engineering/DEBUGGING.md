@@ -829,3 +829,7 @@ formulas or suppressing diagnostics.
 ## P5-INT-01 exact structural prediction
 
 For mismatched mass, inspect residual XOR, bit order and common likelihood/predictive denominators before changing priors. Run `python -m pytest -q tests/unit/test_census_structural_residual.py`; compare sequential Fraction oracle and frozen P5-E fixture. Never clip a failed mass check or infer source/causal authority. See [walkthrough](CENSUS_STRUCTURAL_RESIDUAL.md).
+
+## P5-INT-02 multiscale
+
+For weight mismatches check transition versus state counts, target index, and update AFTER issuing. Compare fixed-share 1/16 (not P3's 1/8) and all four full PMFs. Run `python -m pytest -q tests/unit/test_census_structural_multiscale.py`; see [walkthrough](CENSUS_STRUCTURAL_MULTISCALE.md). Initial Ruff import sorting and mypy tuple inference diagnostics corrected without changing predictive behavior.

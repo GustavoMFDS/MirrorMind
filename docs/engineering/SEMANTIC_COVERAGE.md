@@ -489,3 +489,8 @@ empirical or causal claim follows from these tests or scores.
 | Source module | Level | Current behavior and learning guide |
 | --- | :---: | --- |
 | [Structural residual](../../src/mirrormind/domains/retail/census_structural_residual.py) | G | [Bounded exact three-axis posterior](CENSUS_STRUCTURAL_RESIDUAL.md); experimental local opt-in only. |
+
+
+| Source module | Level | Current behavior and learning guide |
+| --- | :---: | --- |
+| [Structural multiscale](../../src/mirrormind/domains/retail/census_structural_multiscale.py) | G | [Chronological complete-law pooling](CENSUS_STRUCTURAL_MULTISCALE.md); opt-in experimental only. |

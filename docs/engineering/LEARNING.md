@@ -1365,3 +1365,7 @@ permitted tuple shape. This does not change predictive behavior.
 ## P5-INT-01 exercise
 
 Derive the two evidence denominators for n=2 transitions and verify that the expanded prior assigns exactly half to each map group. Trace [the structural residual implementation](CENSUS_STRUCTURAL_RESIDUAL.md), then compare its eight exact probabilities to the sequential reference. Explain why a longer memory is not a lag2 predictor.
+
+## P5-INT-02 exercise
+
+Use an invented short prefix and calculate one fixed-share update by hand. Explain why the final row is unscored, and why pooling PMFs differs from pooling marginal probabilities. See [multiscale walkthrough](CENSUS_STRUCTURAL_MULTISCALE.md).

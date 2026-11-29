@@ -149,3 +149,5 @@ These conventions are shared across WorldKernel, MirrorMind and NeuroShift, but 
 - [Offline interactive report](PORTFOLIO_DEMO.md): exact M1 snapshot with an optional bounded M2-03 scripted preview and explicit abstention rendering; not a hosted UI.
 
 - [Experimental P5 structural residual posterior](CENSUS_STRUCTURAL_RESIDUAL.md) - isolated exact three-axis research estimator; no default or API change.
+
+- [Experimental P5 multiscale learning](CENSUS_STRUCTURAL_MULTISCALE.md) - bounded chronological complete-law pooling, local only.

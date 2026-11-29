@@ -569,6 +569,20 @@ Static imports (including inside functions): `__future__`, `dataclasses`, `datet
 | `census_schedule_sha256` | function | `def census_schedule_sha256(plan: CensusOriginSchedule) -> str` | Fingerprint validated schedule and fixed partition policy. | [L75](../../../src/mirrormind/domains/retail/census_split.py#L75) |
 | `evaluate_frozen_census_split` | function | `def evaluate_frozen_census_split(records: tuple[CensusVintageRecord, ...], *, plan: CensusOriginSchedule, expected_schedule_sha256: str, split: Literal['validation', 'holdout']) -> dict[str, object]` | Compare a caller-retained schedule digest before fictional scoring. | [L93](../../../src/mirrormind/domains/retail/census_split.py#L93) |
 
+## `mirrormind.domains.retail.census_structural_multiscale`
+
+Source: [`src/mirrormind/domains/retail/census_structural_multiscale.py`](../../../src/mirrormind/domains/retail/census_structural_multiscale.py)
+
+Static imports (including inside functions): `dataclasses`, `math`, `mirrormind.domains.retail.census_joint_pool`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_structural_residual`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `StructuralIssuance` | class | `class StructuralIssuance` | — | [L20](../../../src/mirrormind/domains/retail/census_structural_multiscale.py#L20) |
+| `StructuralMultiscale` | class | `class StructuralMultiscale` | — | [L29](../../../src/mirrormind/domains/retail/census_structural_multiscale.py#L29) |
+| `_window_fits` | function | `def _window_fits(history: History, dictionary: str) -> tuple[StructuralResidual, ...]` | — | [L39](../../../src/mirrormind/domains/retail/census_structural_multiscale.py#L39) |
+| `_check_weights` | function | `def _check_weights(weights: Weights) -> None` | — | [L51](../../../src/mirrormind/domains/retail/census_structural_multiscale.py#L51) |
+| `run_structural_multiscale` | function | `def run_structural_multiscale(history: History, *, dictionary: str, strategy: str) -> StructuralMultiscale` | Issue then observe on a bounded prefix, with a final unscored prediction. | [L58](../../../src/mirrormind/domains/retail/census_structural_multiscale.py#L58) |
+
 ## `mirrormind.domains.retail.census_structural_residual`
 
 Source: [`src/mirrormind/domains/retail/census_structural_residual.py`](../../../src/mirrormind/domains/retail/census_structural_residual.py)
