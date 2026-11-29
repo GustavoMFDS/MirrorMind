@@ -2,11 +2,11 @@
 
 ## Current integration checkpoint — 2026-11-29
 
-Current `main` is `f94296fdbc6128037fc11591c97bc5d5793369cc`. The integrated PR #52–#62 and #60/#61/#116/#117 work is already in the baseline. The synthetic M1 path exists; real-source and production acceptance remain separately gated.
+Direct `git fetch origin main` confirms `main` at `f94296fdbc6128037fc11591c97bc5d5793369cc`; local `main` was not checked out or changed. The integrated PR #52–#62 and #60/#61/#116/#117 work is already in the baseline. The synthetic M1 path exists; real-source and production acceptance remain separately gated.
 
 PR #119 is open, non-draft and mergeable at `2de3b73ed75d3f973ddd7b7cdfde7272cdafbcb2` on `main` `f94296f`. Its exact local gate passed 1,597 tests, zero skips and all six checks. The queried hosted runs reported 12 successful jobs and two conditional skips. Independent review and inline-thread queries are empty; no integration decision has been made.
 
-PR #120 is open and draft, stacked on #119. P4 guard code `6cd8ea8` is unchanged; status-refresh head `36aedb6` passed 1,633 tests, zero skips and all six local checks. The live PR description holds the current exact head and latest receipt. Replay boundaries are in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md): the complete P4-D native replay used core `4aa0e18`, before the malformed-history guard, and no replay rerun is claimed on descendants. Windows socket-pair initialization blocks inside the sandbox; the gate passed outside that restriction without changing tests. The last check query returned no workflow run, independent review or inline thread for `36aedb6`. Keep the PR draft and preserve #119 ancestry until review/integration decisions.
+PR #120 is open and draft, stacked on #119. The live PR description is the source of its current published SHA, exact gate and hosted-status query. P4-D native replay remains bound to core `4aa0e18`, before the malformed-history guard; no full replay rerun is claimed on descendants. The P4-E synthetic recovery study is recorded in the same research scope. Exact candidate `e88e2d8` passed 1,638 tests, zero skips and all six local checks with `PYTHONPATH=src`; receipt/hash and the initial package-path setup failure are in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). The existing Starlette/httpx warning remains. No CI result follows from a local gate. Keep the PR draft and preserve #119 ancestry until review/integration decisions.
 
 An uncommitted alternative P4 worktree remains at `results/worktrees/p4-integration-20261129` on `codex/issue118-p4-dynamics-20261129`, based on #119. It overlaps the published #120 scope. Preserve it for comparison, but do not publish or cherry-pick duplicate implementation while #120 is under review.
 
