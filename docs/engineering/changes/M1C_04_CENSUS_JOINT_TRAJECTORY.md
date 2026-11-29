@@ -75,3 +75,14 @@ The [tests](../../../tests/unit/test_census_trajectory_lab.py) compare the
 complete report with the core prediction and exercise input rejection.
 The candidate is separate from the clean exact-head native P4-B replay.
 Publication remains conditional on replay disposition and review.
+
+## P4-D.3 review correction: malformed history compatibility
+The hypothetical-query refactor initially accessed history[-1] before
+validating the outer container. A truthy integer or float raised TypeError
+and a dictionary without key -1 raised KeyError, whereas the pre-P4
+expert_marginals entrypoint rejected these with ValueError. Restore the
+tuple/length guard before indexing, preserving all valid-input formulas.
+Seven parameterized regression cases cover malformed containers. No
+changes to trajectory enumeration, posterior fitting, laboratory schema,
+authority or default behavior. The native replay remains on its exact
+original head; the correction is in a separate descendant worktree.

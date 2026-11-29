@@ -70,7 +70,9 @@ def _family(history: History, query: State) -> Positive:
 
 def expert_marginals(history: History) -> tuple[Positive, ...]:
     """Fixed expert order and 24-state window; all axes are candidate parents."""
-    return expert_marginals_at(history, history[-1] if history else ())
+    if type(history) is not tuple or len(history) != 24:
+        raise ValueError("24 observed states required")
+    return expert_marginals_at(history, history[-1])
 
 
 def expert_marginals_at(history: History, query: State) -> tuple[Positive, ...]:

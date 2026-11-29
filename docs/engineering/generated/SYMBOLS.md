@@ -307,8 +307,8 @@ Static imports (including inside functions): `__future__`, `collections`, `fract
 | `_lag_copy` | function | `def _lag_copy(history: History, query: State) -> Positive` | — | [L47](../../../src/mirrormind/domains/retail/census_joint_experts.py#L47) |
 | `_family` | function | `def _family(history: History, query: State) -> Positive` | — | [L52](../../../src/mirrormind/domains/retail/census_joint_experts.py#L52) |
 | `expert_marginals` | function | `def expert_marginals(history: History) -> tuple[Positive, ...]` | Fixed expert order and 24-state window; all axes are candidate parents. | [L71](../../../src/mirrormind/domains/retail/census_joint_experts.py#L71) |
-| `expert_marginals_at` | function | `def expert_marginals_at(history: History, query: State) -> tuple[Positive, ...]` | Evaluate at a hypothetical state without changing observed training evidence. | [L76](../../../src/mirrormind/domains/retail/census_joint_experts.py#L76) |
-| `fit_joint_experts` | function | `def fit_joint_experts(history: History) -> tuple[JointLaw, ...]` | Fit each expert from 48 observed states, with no next-target argument. | [L99](../../../src/mirrormind/domains/retail/census_joint_experts.py#L99) |
+| `expert_marginals_at` | function | `def expert_marginals_at(history: History, query: State) -> tuple[Positive, ...]` | Evaluate at a hypothetical state without changing observed training evidence. | [L78](../../../src/mirrormind/domains/retail/census_joint_experts.py#L78) |
+| `fit_joint_experts` | function | `def fit_joint_experts(history: History) -> tuple[JointLaw, ...]` | Fit each expert from 48 observed states, with no next-target argument. | [L101](../../../src/mirrormind/domains/retail/census_joint_experts.py#L101) |
 
 ## `mirrormind.domains.retail.census_joint_family`
 
