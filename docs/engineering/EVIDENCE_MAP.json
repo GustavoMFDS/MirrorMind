@@ -2049,5 +2049,47 @@
     "test": "tests/unit/test_evidence_retrieval.py",
     "function": "test_compact_index_uses_earliest_source_offset_not_query_order",
     "limitation": "Fictional Unicode offset and excerpt-window regression only; no source authenticity, access authorization or production memory claim."
+  },
+  {
+    "id": "MM-CEN-073",
+    "guide": "docs/engineering/CENSUS_JOINT_TRAJECTORY.md",
+    "test": "tests/unit/test_census_joint_trajectory.py",
+    "function": "test_hypothetical_query_keeps_training_counts",
+    "limitation": "A fixed synthetic history proves query state does not replace observed counts; it does not authenticate source provenance, chronology or predictive skill."
+  },
+  {
+    "id": "MM-CEN-074",
+    "guide": "docs/engineering/CENSUS_JOINT_TRAJECTORY.md",
+    "test": "tests/unit/test_census_joint_trajectory.py",
+    "function": "test_trajectory_h1_matches_p3",
+    "limitation": "H1 parity is tested on generated binary histories; it does not establish multi-step or empirical accuracy."
+  },
+  {
+    "id": "MM-CEN-075",
+    "guide": "docs/engineering/CENSUS_JOINT_TRAJECTORY.md",
+    "test": "tests/unit/test_census_joint_trajectory.py",
+    "function": "test_frozen_trajectory_projections_and_distinct_semantics",
+    "limitation": "Path normalization, projections and differences among three semantics are tested on one synthetic fixture; there is no universal-ranking or significance claim."
+  },
+  {
+    "id": "MM-CEN-076",
+    "guide": "docs/engineering/CENSUS_JOINT_TRAJECTORY.md",
+    "test": "tests/unit/test_census_joint_trajectory.py",
+    "function": "test_frozen_trajectory_locked_p4b_h5_reference",
+    "limitation": "The regression reproduces one locked H5 path for three fixed-share semantics; the 36-path research replay is separate evidence at core SHA 4aa0e18 and neither proves real-world skill."
+  },
+  {
+    "id": "MM-CEN-077",
+    "guide": "docs/engineering/CENSUS_JOINT_TRAJECTORY.md",
+    "test": "tests/unit/test_census_joint_trajectory.py",
+    "function": "test_trajectory_rejects_before_fitting",
+    "limitation": "Malformed inputs fail before local fitting; this does not enforce service-wide resource quotas or isolate hostile callers."
+  },
+  {
+    "id": "MM-CEN-078",
+    "guide": "docs/engineering/CENSUS_JOINT_TRAJECTORY.md",
+    "test": "tests/unit/test_census_trajectory_lab.py",
+    "function": "test_trajectory_lab_matches_core_without_future",
+    "limitation": "The opt-in CLI report is generated from a fictional history and omits future observations/scores; it does not provide API execution, source authentication or empirical evidence."
   }
 ]

@@ -45,9 +45,13 @@ Brier and observed path log loss to P4-B report SHA256
 within absolute 1e-12. The three 32768-path laws are exercised, with true
 generator paths independently enumerated. This checks one issuance,
 not the entire P4-B experiment. The original P3 locked six-axis expert
-reference is also retained. Full exact-head gate and independent review
-pending. No default recommendation; full persistence only narrowly
-improved mean H5 path error relative to expert persistence in P4-B.
+reference is also retained. The exact candidate head
+`6cd8ea80066ffd5113381b579a858d88a06a5eec` passed the temporary local
+quality gate: 1,633 tests, zero skips, and all six local verifiers. This
+receipt is local evidence; it does not represent a GitHub Actions run. No
+default recommendation follows from the research: full persistence only
+narrowly improved mean H5 path error relative to expert persistence in
+P4-B, and no method dominated across scenarios, horizons, and scores.
 
 ## P4-D.3 candidate: offline World Laboratory
 The existing [World Laboratory](../../../examples/m1_census_world_lab.py)
@@ -73,8 +77,19 @@ Example: save the following JSON in a local file and explicitly run
 
 The [tests](../../../tests/unit/test_census_trajectory_lab.py) compare the
 complete report with the core prediction and exercise input rejection.
-The candidate is separate from the clean exact-head native P4-B replay.
-Publication remains conditional on replay disposition and review.
+The native P4-D replay completed on core commit
+`4aa0e1813b06fac52c719d19af629b68e9780ce2`: 36 paths, 108 issuances, 432
+horizon queries, 4,320 method/query rows, and 3,024 predictor calls. Seven
+scores and four path total-variation comparisons matched the frozen P4-B
+archive within `1e-12`; maximum absolute error was `1.27675647831893e-14`.
+The full replay was not repeated after the final descendant added the
+malformed-history guard. The exact candidate head separately passed the
+local gate stated above. Its replay archive is
+`results/p4-native-replay-evidence-4aa0e18.zip`, SHA256
+`4AF2AEBE0131031C503D459E66F3738E24E820C15F8B9613CDD7533002AABDED`.
+PR #120 remains a draft pending independent review and the owner's
+integration decision; no hosted CI result is claimed for this stacked
+candidate.
 
 ## P4-D.3 review correction: malformed history compatibility
 The hypothetical-query refactor initially accessed history[-1] before
@@ -84,5 +99,9 @@ expert_marginals entrypoint rejected these with ValueError. Restore the
 tuple/length guard before indexing, preserving all valid-input formulas.
 Seven parameterized regression cases cover malformed containers. No
 changes to trajectory enumeration, posterior fitting, laboratory schema,
-authority or default behavior. The native replay remains on its exact
-original head; the correction is in a separate descendant worktree.
+authority or default behavior. The correction is included in candidate
+head `6cd8ea80066ffd5113381b579a858d88a06a5eec`; the gate above covers that
+exact head. The full native replay remains bound to core commit
+`4aa0e1813b06fac52c719d19af629b68e9780ce2`, before this guard, and was not
+rerun on the descendant. Review that limitation together with the focused
+regressions when evaluating the candidate.

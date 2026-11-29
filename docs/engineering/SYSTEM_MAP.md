@@ -1,6 +1,6 @@
 # MirrorMind — system map
 
-Updated against current `main` `00e6cf11ac05a94055242573fd3cfc18086bad10` on 2026-11-28. PR #88's exact main commit has 11 successful official check-runs. The M2-03 branch is ancestry-synced with that baseline through merge `66b591317b375a270b5d0ed682c94e161d52a956` and remains open as PR #87. Previous published candidate `b931bbe2279dd0865f535e0f56e5165ed402ef96` passed 1,014 local tests, zero skips and six checks; its exact official result was 12 successes and two conditional skips. Independent review reproduced Pydantic `model_copy(update=...)` bypasses in nested provider turns. The current PR candidate adds plain-data reconstruction and strict validation before dispatch or draft handling, with five regression cases; exact current gate evidence and official check state are in the live PR. Local container smoke remains unavailable because this host has no Docker engine; evidence is always SHA-scoped. The approved UCI source call stopped above the unchanged 250,000 product-day-group ceiling without a projection or metric. No authenticated RBAC, public agent route, live provider, production data permission, deployment or empirical forecast is claimed.
+Updated against GitHub `main` baseline `f94296fdbc6128037fc11591c97bc5d5793369cc` on 2026-11-29. PR #99 merged normally at this SHA. PR #119 remains open at `2de3b73ed75d3f973ddd7b7cdfde7272cdafbcb2`, based on this main; PR #120 remains an open draft at `6cd8ea80066ffd5113381b579a858d88a06a5eec`, stacked on #119. PR #119 has exact local and hosted evidence; PR #120 has exact local gate and P4-D replay evidence, each linked in [PROJECT_STATUS](PROJECT_STATUS.md) and [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). Both await independent review/integration decisions. Census option B awaits a release-specific archived artifact; no source acquisition or UCI reread is authorized. The integrated synthetic M1 path does not establish real-source performance or production readiness.
 
 
 
@@ -572,14 +572,14 @@ configuration paths are unchanged; no API or deployment.
 
 ### Experimental frozen joint trajectories
 The [frozen trajectory predictor](../../src/mirrormind/domains/retail/census_joint_trajectory.py)
-is a separate opt-in library path. It consumes a bounded observed sequence,
-freezes P3 weights and partition/intensity posteriors, evaluates the four
-marginal experts at hypothetical input states, and enumerates all paths
-for up to five transitions on two or three axes. It returns terminal and
-projected cumulative laws along with the complete path law. Explicit
-semantics distinguish redrawn, expert-persistent and full-persistent
-identity. No simulated outcome is training evidence. See the
-[change request](changes/M1C_04_CENSUS_JOINT_TRAJECTORY.md).
+is an experimental opt-in library path in PR #120. It freezes observed P3
+pool weights and partition/intensity posteriors, evaluates the four marginal
+experts at hypothetical input states, and enumerates complete paths for up
+to five transitions on two or three axes. It returns float64 path, terminal
+and projected cumulative laws. Explicit semantics distinguish redrawn,
+expert-persistent and full-persistent identity. No simulated outcome is
+training evidence. See the [technical and learning walkthrough](CENSUS_JOINT_TRAJECTORY.md)
+and [change request](changes/M1C_04_CENSUS_JOINT_TRAJECTORY.md).
 
 A separate offline World Laboratory trajectory mode accepts a bounded
 synthetic configuration and reports the complete frozen future law and

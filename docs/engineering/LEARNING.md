@@ -1289,6 +1289,7 @@ then run with zero updates and confirm uniform initialization.
 The last PMF is a one-step issuance, not a simulated future trajectory.
 
 ### Frozen joint trajectory exercise
+Start with the [P4 source walkthrough](CENSUS_JOINT_TRAJECTORY.md), then
 In [test_census_joint_trajectory.py](../../tests/unit/test_census_joint_trajectory.py)
 compare the three H1 laws, then the H3 path laws. Sum complete path
 probabilities to recover terminal and cumulative projections. Explain why
