@@ -1151,7 +1151,8 @@ Static imports (including inside functions): `__future__`, `collections.abc`, `c
 | `_NoRedirect` | class | `class _NoRedirect` | — | [L164](../../../src/mirrormind/modules/evidence/remote_fence_head_client.py#L164) |
 | `_NoRedirect.redirect_request` | method | `def redirect_request(self, request: object, file: object, code: object, message: object, headers: object, new_url: object) -> None` | — | [L165](../../../src/mirrormind/modules/evidence/remote_fence_head_client.py#L165) |
 | `_https_read` | function | `def _https_read(endpoint: str, nonce_hex: str, packet_sha256: str) -> bytes` | Strict HTTPS GET, system CA chain, no redirects/proxies, bounded body. | [L172](../../../src/mirrormind/modules/evidence/remote_fence_head_client.py#L172) |
-| `fetch_and_compare_remote_head` | function | `def fetch_and_compare_remote_head(registry: LocalIntegratedFenceRegistry, *, endpoint: str, service_id: str, trusted_service_keys: Mapping[str, bytes]) -> RemoteHeadComparison` | Opt-in network query. A response signature does not prove true latest state. | [L199](../../../src/mirrormind/modules/evidence/remote_fence_head_client.py#L199) |
+| `_local_utc_now` | function | `def _local_utc_now() -> datetime` | Return local wall-clock UTC; this is not an independent trusted time. | [L199](../../../src/mirrormind/modules/evidence/remote_fence_head_client.py#L199) |
+| `fetch_and_compare_remote_head` | function | `def fetch_and_compare_remote_head(registry: LocalIntegratedFenceRegistry, *, endpoint: str, service_id: str, trusted_service_keys: Mapping[str, bytes]) -> RemoteHeadComparison` | Opt-in network query. A response signature does not prove true latest state. | [L204](../../../src/mirrormind/modules/evidence/remote_fence_head_client.py#L204) |
 
 ## `mirrormind.modules.evidence.remote_fence_head_protocol`
 

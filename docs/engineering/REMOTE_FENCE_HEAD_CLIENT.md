@@ -95,6 +95,14 @@ checked_at=...)` accepts a **caller-supplied clock only for offline
 verification/test use**. The network helper chooses its own local
 UTC clock. Neither is a secure independent timestamp.
 
+The fake-transport regression replaces the private `_local_utc_now` clock
+provider and signs its in-memory reply at the same synthetic instant. In
+production, that helper returns `datetime.now(UTC)`; it is a deterministic test
+seam, not an independent or secure time source. The local integrated fence has
+its own issue and expiry dates: a fresh remote response does not refresh an
+expired local fence. Freezing both instants verifies both checks without
+depending on the host date or weakening production expiry.
+
 The experimental [G-01 in-process responder](REMOTE_FENCE_HEAD_SERVICE.md)
 uses the same canonical protocol helpers and a read-only storage `Protocol`.
 It is not wired to this client's HTTPS transport, and no route, listener,

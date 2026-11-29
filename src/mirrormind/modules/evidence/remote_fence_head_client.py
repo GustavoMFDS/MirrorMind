@@ -196,6 +196,11 @@ def _https_read(endpoint: str, nonce_hex: str, packet_sha256: str) -> bytes:
     return raw
 
 
+def _local_utc_now() -> datetime:
+    """Return local wall-clock UTC; this is not an independent trusted time."""
+    return datetime.now(UTC)
+
+
 def fetch_and_compare_remote_head(
     registry: LocalIntegratedFenceRegistry,
     *,
@@ -211,7 +216,7 @@ def fetch_and_compare_remote_head(
     nonce = secrets.token_hex(32)
     raw = _https_read(endpoint, nonce, registry._packet.declaration_sha256)
     # Use the local system UTC clock; independent secure time is not asserted.
-    checked_at = datetime.now(UTC)
+    checked_at = _local_utc_now()
     return verify_challenged_remote_head(
         registry, raw, requested_nonce_hex=nonce,
         service_id=service_id, endpoint=endpoint,
