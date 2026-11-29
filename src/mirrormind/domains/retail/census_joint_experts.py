@@ -7,7 +7,7 @@ from fractions import Fraction as F
 from itertools import combinations, pairwise, product
 from math import prod
 
-from mirrormind.domains.retail.census_innovation_intensity import fit_predictions
+from mirrormind.domains.retail.census_joint_exact import fit_exact_joint_pmf
 from mirrormind.domains.retail.census_joint_pool import JointLaw
 from mirrormind.domains.retail.census_modular import History, State, _validate
 from mirrormind.domains.retail.census_port_learning import learn_modular_ports
@@ -101,6 +101,6 @@ def fit_joint_experts(history: History) -> tuple[JointLaw, ...]:
     windows = tuple(expert_marginals(history[t - 24 : t]) for t in range(24, 49))
     laws = []
     for column in zip(*windows, strict=True):
-        fit = fit_predictions(column[:-1], history[24:], column[-1])
-        laws.append(tuple((s, float(v)) for s, v in fit.pmf))
+        pmf = fit_exact_joint_pmf(column[:-1], history[24:], column[-1])
+        laws.append(tuple((s, float(v)) for s, v in pmf))
     return tuple(laws)

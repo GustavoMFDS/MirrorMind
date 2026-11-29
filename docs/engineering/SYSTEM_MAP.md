@@ -558,3 +558,8 @@ fits the four experts once per observed cutoff and shares their laws among
 the three pool strategies. It records each issuance before updating on
 that index's target, ending with an unscored next-state prediction.
 No actual timestamp provenance, persistent state or multi-step simulation.
+
+The [exact PMF-only fit](../../src/mirrormind/domains/retail/census_joint_exact.py)
+serves the four experimental experts using integer-scaled likelihoods.
+It preserves rational posterior predictive probabilities and omits unused
+diagnostic fields. The full intensity diagnostic remains available unchanged.

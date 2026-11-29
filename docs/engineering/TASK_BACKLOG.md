@@ -603,3 +603,6 @@ full P3-F parity/replay and World Laboratory wiring remain separate.
 INT-03 adds the bounded chronological three-strategy runner to the same
 experimental PR. The full prototype replay and laboratory integration
 remain outstanding; no default promotion.
+
+INT-04A adds the exact PMF-only optimization and a single-path locked
+maximum-history replay. Full 72-path score reproduction remains open.

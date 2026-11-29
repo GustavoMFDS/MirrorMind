@@ -1276,3 +1276,9 @@ compare an issuance with a manual fit/issue/observe loop. Change the
 target at index 48 and check that the issued PMFs at 48 are unchanged
 while the next adaptive weights may differ. Distinguish a next-step
 rolling forecast from a rollout of unobserved future states.
+
+Compare the PMF-only implementation with the full rational fit in
+[test_census_joint_exact.py](../../tests/unit/test_census_joint_exact.py).
+Prove that multiplying each hypothesis likelihood by the same positive
+constant cancels in the normalized posterior. The optimization exploits
+that identity rather than relaxing accuracy.

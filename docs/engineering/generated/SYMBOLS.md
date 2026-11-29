@@ -282,11 +282,22 @@ Static imports (including inside functions): `__future__`, `dataclasses`, `fract
 | `PartitionPosterior` | class | `class PartitionPosterior` | — | [L88](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L88) |
 | `learn_innovation_partitions` | function | `def learn_innovation_partitions(history: History, modules: Modules, ports: Ports) -> PartitionPosterior` | — | [L101](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L101) |
 
+## `mirrormind.domains.retail.census_joint_exact`
+
+Source: [`src/mirrormind/domains/retail/census_joint_exact.py`](../../../src/mirrormind/domains/retail/census_joint_exact.py)
+
+Static imports (including inside functions): `fractions`, `math`, `mirrormind.domains.retail.census_innovation_intensity`, `mirrormind.domains.retail.census_innovation_partitions`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_shared_innovations`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_scaled` | function | `def _scaled(value: F, scale: int) -> int` | — | [L20](../../../src/mirrormind/domains/retail/census_joint_exact.py#L20) |
+| `fit_exact_joint_pmf` | function | `def fit_exact_joint_pmf(predictions: tuple[Positive, ...], actual: History, positive: Positive) -> PMF` | Same adaptive posterior predictive law, without constructing diagnostics. | [L27](../../../src/mirrormind/domains/retail/census_joint_exact.py#L27) |
+
 ## `mirrormind.domains.retail.census_joint_experts`
 
 Source: [`src/mirrormind/domains/retail/census_joint_experts.py`](../../../src/mirrormind/domains/retail/census_joint_experts.py)
 
-Static imports (including inside functions): `__future__`, `collections`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_innovation_intensity`, `mirrormind.domains.retail.census_joint_pool`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_port_learning`, `mirrormind.domains.retail.census_shared_innovations`, `mirrormind.domains.retail.census_structured_marginals`
+Static imports (including inside functions): `__future__`, `collections`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_joint_exact`, `mirrormind.domains.retail.census_joint_pool`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_port_learning`, `mirrormind.domains.retail.census_shared_innovations`, `mirrormind.domains.retail.census_structured_marginals`
 
 | Symbol | Kind | Signature | Docstring first line | Source |
 | --- | --- | --- | --- | --- |
