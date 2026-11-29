@@ -1413,3 +1413,20 @@ forecast claims or cross-repository changes.
 | [src/mirrormind/domains/retail/census_frozen_dynamics.py](../../src/mirrormind/domains/retail/census_frozen_dynamics.py) | Exact fixed-evidence finite-state predictive propagation |
 | [tests/unit/test_census_frozen_dynamics.py](../../tests/unit/test_census_frozen_dynamics.py) | One-step parity and explicit path enumeration |
 | [examples/m1_census_frozen_dynamics.py](../../examples/m1_census_frozen_dynamics.py) | Locked pilot and replay |
+
+### Experimental complete joint pool (Issue #118)
+- [Change request](changes/M1C_04_CENSUS_JOINT_POOL.md) - scope and acceptance.
+- [src/mirrormind/domains/retail/census_joint_pool.py](../../src/mirrormind/domains/retail/census_joint_pool.py) - bounded four-law pool and immutable update.
+- [tests/unit/test_census_joint_pool.py](../../tests/unit/test_census_joint_pool.py) - numerical oracles, parity and invalid-input regressions.
+
+- [src/mirrormind/domains/retail/census_joint_experts.py](../../src/mirrormind/domains/retail/census_joint_experts.py) - fixed four-expert historical composition.
+- [tests/unit/test_census_joint_experts.py](../../tests/unit/test_census_joint_experts.py) - analytical, scope and frozen six-axis reference tests.
+
+- [src/mirrormind/domains/retail/census_joint_sequence.py](../../src/mirrormind/domains/retail/census_joint_sequence.py) - bounded chronological three-strategy composition.
+- [tests/unit/test_census_joint_sequence.py](../../tests/unit/test_census_joint_sequence.py) - explicit reference, prefix and budget tests.
+
+- [src/mirrormind/domains/retail/census_joint_exact.py](../../src/mirrormind/domains/retail/census_joint_exact.py) - exact common-denominator PMF-only fit.
+- [tests/unit/test_census_joint_exact.py](../../tests/unit/test_census_joint_exact.py) - rational equality against the diagnostic learner.
+- [examples/m1_census_joint_pool_replay.py](../../examples/m1_census_joint_pool_replay.py) - explicit maximum-history frozen single-path replay.
+
+- [tests/unit/test_census_joint_lab.py](../../tests/unit/test_census_joint_lab.py) - offline joint-pool report, input bounds and core parity.

@@ -535,3 +535,37 @@ extends bounded joint family-partition inference with fixed-evidence
 finite-state propagation. Separate research API, no production
 or causal authority. The structured marginal helper evaluates
 a supplied current state without modifying the training window.
+
+### Experimental complete joint pool
+The [joint pool](../../src/mirrormind/domains/retail/census_joint_pool.py) accepts
+four already-issued complete binary joint PMFs, distinct from the existing
+[exact two-family predictor](../../src/mirrormind/domains/retail/census_joint_family.py).
+`issue_joint_pool` forms a convex pool using an immutable
+`JointPoolState`; `observe_joint_pool` validates that issuance and returns
+the next state using equal, cumulative or fixed-share weighting. It is not
+wired to an API, existing predictor, WorldKernel or decision workflow.
+See the [change request](changes/M1C_04_CENSUS_JOINT_POOL.md) for the
+48-update bound and caller-owned chronology.
+
+The [four-expert composition](../../src/mirrormind/domains/retail/census_joint_experts.py)
+now supplies four ordered joint laws from a bounded 48-state history using
+existing exact intensity fitting. Its 24 prequential updates exclude the
+next target. It has no persistent ensemble weights; use the separate joint
+pool for weighting and keep time binding in a future caller.
+
+The [chronological sequence runner](../../src/mirrormind/domains/retail/census_joint_sequence.py)
+fits the four experts once per observed cutoff and shares their laws among
+the three pool strategies. It records each issuance before updating on
+that index's target, ending with an unscored next-state prediction.
+No actual timestamp provenance, persistent state or multi-step simulation.
+
+The [exact PMF-only fit](../../src/mirrormind/domains/retail/census_joint_exact.py)
+serves the four experimental experts using integer-scaled likelihoods.
+It preserves rational posterior predictive probabilities and omits unused
+diagnostic fields. The full intensity diagnostic remains available unchanged.
+
+The existing World Laboratory has a separate offline joint-pool
+configuration mode. It uses a generated stable/shift sequence with
+0-8 observed updates and reports observed one-step Brier scores,
+weights and final unscored PMFs. The browser and original modular
+configuration paths are unchanged; no API or deployment.

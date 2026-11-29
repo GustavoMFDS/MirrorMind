@@ -710,3 +710,36 @@ Check one-step parity, fixed evidence, exact probability mass,
 and path enumeration. Persistent and redrawn semantics differ
 after one step; neither learns from simulated outcomes. Pilot
 scores are descriptive synthetic results, not independent evidence.
+
+### Complete joint pool: numerical rejection
+For the opt-in [joint pool](../../src/mirrormind/domains/retail/census_joint_pool.py),
+inspect each expert's canonical state order, positive finite float
+probabilities, normalization and update count. If multiplication loses support,
+the update raises rather than clipping probabilities. Preserve the original
+immutable state and investigate the upstream law; do not silently substitute
+a different prediction. This is a local research primitive, not a recovery
+or authenticated receipt service.
+
+For expert composition, check the exact 48-state binary history and the
+fixed 24-state cutoff. An all-axis context scope is intentional in this
+specific experiment. Compare the frozen six-axis regression before changing
+family priors, recency windows or intensity fitting. Exact rational fitting
+is potentially expensive; do not silently replace it with an approximation.
+
+For the sequence runner, check that target index 48 uses exactly the
+first 48 observations and uniform weights; compare prefixes when testing
+a suspected look-ahead. The final step has no observed target.
+The cap is 96 observed states, not 97; the 97th state can be used
+externally for scoring the final issuance. Do not mistake a valid binary
+tuple for authenticated chronology.
+
+If the integer-scaled fit rejects a probability scale, inspect marginal
+denominators, block partition support and intensity-grid assumptions.
+Compare against the existing full rational fit; do not add a numerical
+fallback. The explicit joint-pool replay checks a fixed six-axis path.
+
+For the offline joint laboratory mode, check the four required JSON
+string fields and the 0-8 update budget. Duplicate fields are rejected.
+A final step has no observed score. Compare report and history digests
+only on the same configuration and implementation; a digest is not
+authenticated provenance or empirical evidence.

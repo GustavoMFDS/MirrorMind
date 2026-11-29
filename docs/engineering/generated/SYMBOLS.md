@@ -282,6 +282,33 @@ Static imports (including inside functions): `__future__`, `dataclasses`, `fract
 | `PartitionPosterior` | class | `class PartitionPosterior` | — | [L88](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L88) |
 | `learn_innovation_partitions` | function | `def learn_innovation_partitions(history: History, modules: Modules, ports: Ports) -> PartitionPosterior` | — | [L101](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L101) |
 
+## `mirrormind.domains.retail.census_joint_exact`
+
+Source: [`src/mirrormind/domains/retail/census_joint_exact.py`](../../../src/mirrormind/domains/retail/census_joint_exact.py)
+
+Static imports (including inside functions): `fractions`, `math`, `mirrormind.domains.retail.census_innovation_intensity`, `mirrormind.domains.retail.census_innovation_partitions`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_shared_innovations`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_scaled` | function | `def _scaled(value: F, scale: int) -> int` | — | [L20](../../../src/mirrormind/domains/retail/census_joint_exact.py#L20) |
+| `fit_exact_joint_pmf` | function | `def fit_exact_joint_pmf(predictions: tuple[Positive, ...], actual: History, positive: Positive) -> PMF` | Same adaptive posterior predictive law, without constructing diagnostics. | [L27](../../../src/mirrormind/domains/retail/census_joint_exact.py#L27) |
+
+## `mirrormind.domains.retail.census_joint_experts`
+
+Source: [`src/mirrormind/domains/retail/census_joint_experts.py`](../../../src/mirrormind/domains/retail/census_joint_experts.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_joint_exact`, `mirrormind.domains.retail.census_joint_pool`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_port_learning`, `mirrormind.domains.retail.census_shared_innovations`, `mirrormind.domains.retail.census_structured_marginals`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_signed` | function | `def _signed(history: History, child: int, parents: State) -> tuple[F, F]` | — | [L20](../../../src/mirrormind/domains/retail/census_joint_experts.py#L20) |
+| `_context` | function | `def _context(history: History, child: int, parents: State) -> tuple[F, F]` | — | [L29](../../../src/mirrormind/domains/retail/census_joint_experts.py#L29) |
+| `_average` | function | `def _average(rows: tuple[tuple[F, F], ...]) -> F` | — | [L44](../../../src/mirrormind/domains/retail/census_joint_experts.py#L44) |
+| `_lag_copy` | function | `def _lag_copy(history: History) -> Positive` | — | [L48](../../../src/mirrormind/domains/retail/census_joint_experts.py#L48) |
+| `_family` | function | `def _family(history: History) -> Positive` | — | [L53](../../../src/mirrormind/domains/retail/census_joint_experts.py#L53) |
+| `expert_marginals` | function | `def expert_marginals(history: History) -> tuple[Positive, ...]` | Fixed expert order and 24-state window; all axes are candidate parents. | [L72](../../../src/mirrormind/domains/retail/census_joint_experts.py#L72) |
+| `fit_joint_experts` | function | `def fit_joint_experts(history: History) -> tuple[JointLaw, ...]` | Fit each expert from 48 observed states, with no next-target argument. | [L89](../../../src/mirrormind/domains/retail/census_joint_experts.py#L89) |
+
 ## `mirrormind.domains.retail.census_joint_family`
 
 Source: [`src/mirrormind/domains/retail/census_joint_family.py`](../../../src/mirrormind/domains/retail/census_joint_family.py)
@@ -307,6 +334,37 @@ Static imports (including inside functions): `__future__`, `collections`, `math`
 | --- | --- | --- | --- | --- |
 | `_validate` | function | `def _validate(start: State, schedule: tuple[TransitionMatrix, ...]) -> None` | — | [L18](../../../src/mirrormind/domains/retail/census_joint_markov.py#L18) |
 | `propagate_joint_markov` | function | `def propagate_joint_markov(start: State, schedule: tuple[TransitionMatrix, ...]) -> JointPMF` | Conditional sum of future paired states, excluding the start state. | [L41](../../../src/mirrormind/domains/retail/census_joint_markov.py#L41) |
+
+## `mirrormind.domains.retail.census_joint_pool`
+
+Source: [`src/mirrormind/domains/retail/census_joint_pool.py`](../../../src/mirrormind/domains/retail/census_joint_pool.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `itertools`, `math`, `mirrormind.domains.retail.census_modular`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_probability` | function | `def _probability(value: float) -> bool` | — | [L21](../../../src/mirrormind/domains/retail/census_joint_pool.py#L21) |
+| `_normalized` | function | `def _normalized(values: Weights) -> bool` | — | [L25](../../../src/mirrormind/domains/retail/census_joint_pool.py#L25) |
+| `_state_valid` | function | `def _state_valid(value: State, dimension: int) -> bool` | — | [L29](../../../src/mirrormind/domains/retail/census_joint_pool.py#L29) |
+| `JointPoolState` | class | `class JointPoolState` | — | [L38](../../../src/mirrormind/domains/retail/census_joint_pool.py#L38) |
+| `JointPoolState.__post_init__` | method | `def __post_init__(self) -> None` | — | [L43](../../../src/mirrormind/domains/retail/census_joint_pool.py#L43) |
+| `_validate_state` | function | `def _validate_state(state: JointPoolState) -> None` | — | [L47](../../../src/mirrormind/domains/retail/census_joint_pool.py#L47) |
+| `_validate_laws` | function | `def _validate_laws(laws: tuple[JointLaw, ...]) -> int` | — | [L61](../../../src/mirrormind/domains/retail/census_joint_pool.py#L61) |
+| `JointIssuance` | class | `class JointIssuance` | — | [L86](../../../src/mirrormind/domains/retail/census_joint_pool.py#L86) |
+| `issue_joint_pool` | function | `def issue_joint_pool(state: JointPoolState, laws: tuple[JointLaw, ...]) -> JointIssuance` | Pool complete expert laws before observing the next target. | [L96](../../../src/mirrormind/domains/retail/census_joint_pool.py#L96) |
+| `observe_joint_pool` | function | `def observe_joint_pool(issuance: JointIssuance, target: State) -> JointPoolState` | Return the next weights; the caller owns chronology and observation identity. | [L112](../../../src/mirrormind/domains/retail/census_joint_pool.py#L112) |
+
+## `mirrormind.domains.retail.census_joint_sequence`
+
+Source: [`src/mirrormind/domains/retail/census_joint_sequence.py`](../../../src/mirrormind/domains/retail/census_joint_sequence.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `mirrormind.domains.retail.census_joint_experts`, `mirrormind.domains.retail.census_joint_pool`, `mirrormind.domains.retail.census_modular`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `JointSequenceStep` | class | `class JointSequenceStep` | — | [L23](../../../src/mirrormind/domains/retail/census_joint_sequence.py#L23) |
+| `JointSequence` | class | `class JointSequence` | — | [L30](../../../src/mirrormind/domains/retail/census_joint_sequence.py#L30) |
+| `run_joint_sequence` | function | `def run_joint_sequence(history: History) -> JointSequence` | Issue once per cutoff, then update on the corresponding observed target. | [L38](../../../src/mirrormind/domains/retail/census_joint_sequence.py#L38) |
 
 ## `mirrormind.domains.retail.census_models`
 
