@@ -2091,5 +2091,12 @@
     "test": "tests/unit/test_census_trajectory_lab.py",
     "function": "test_trajectory_lab_matches_core_without_future",
     "limitation": "The opt-in CLI report is generated from a fictional history and omits future observations/scores; it does not provide API execution, source authentication or empirical evidence."
+  },
+  {
+    "id": "MM-CEN-079",
+    "guide": "docs/engineering/model_cards/ISSUE118_P4E_SYNTHETIC_RECOVERY.md",
+    "test": "tests/unit/test_issue118_p4e.py",
+    "function": "test_default_p4e_report_matches_frozen_protocol_digest",
+    "limitation": "The locked report replays six synthetic three-axis laws with oracle marginals and 24 training transitions; it does not establish empirical skill, causal identification, significance or model promotion."
   }
 ]

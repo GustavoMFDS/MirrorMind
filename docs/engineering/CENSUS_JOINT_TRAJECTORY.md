@@ -89,6 +89,7 @@ For a fixed kernel `K` and starting state index `i`, `_path_probabilities` repea
 | `MM-CEN-076` — `test_frozen_trajectory_locked_p4b_h5_reference` | Three fixed-share semantics reproduce the locked one-path H5 score reference within `1e-12`, with an independent enumeration of the true fictional path law. | The complete 36-path replay; that is separately archived against core SHA `4aa0e18`. |
 | `MM-CEN-077` — `test_trajectory_rejects_before_fitting` | Invalid history, axes, strategy, semantic, and horizon fail before chronological fitting. | Process-level resource isolation for hostile callers. |
 | `MM-CEN-078` — `test_trajectory_lab_matches_core_without_future` | The offline report matches the core law and does not populate future observations or scores. | Browser/API execution or external provenance. |
+| `MM-CEN-079` — `test_default_p4e_report_matches_frozen_protocol_digest` | Six synthetic three-axis generators, scores and posterior summaries replay to the frozen report digest. | Empirical skill, latent physical identification, significance or model promotion. |
 | Additional malformed-history regression: `test_expert_marginals_invalid_history_preserves_value_error` | The P4 query refactor retains the prior `ValueError` contract for malformed outer histories. | Compatibility with arbitrary future schema changes. |
 
 The guard source head `6cd8ea8` and documentation status-refresh head `36aedb6` have separate exact local six-check gate receipts; the latter passed 1,633 tests, zero skips, and all six verifiers. The gate is local evidence, not an official Actions run. The full P4-B comparison remains bound to the earlier core replay SHA stated above; no full replay rerun is claimed for any descendant.
@@ -128,3 +129,47 @@ If a parity assertion fails, inspect state ordering before changing probability 
 The main computational cost is `O(m * n^H)` path mass work, where `m` is the number of positive weighted kernels, `n` is `2^dimension`, and `H` is the horizon. The hard limits bound this at three axes and H5; the H5 path array can still contain 32,768 rows per call. This is a library/CLI bound, not a process sandbox or service quota. Do not raise bounds without a scoped request and measured resource evidence.
 
 Keep every strategy/semantic combination explicit and unranked. Any new persistence rule, model family, scoring protocol, or larger origin/path budget needs a separate frozen design, independent replay, and review. Real-source use still needs the project's dataset-rights, publication-time, retention, and model-evaluation gates; this synthetic feature does not satisfy them.
+
+## P4-E: joint structure/intensity recovery diagnostic
+
+P4-D's native replay established that frozen trajectories reproduce the
+previous P4-B evaluation. It did not establish that a fitted partition and
+intensity posterior can recover known generating parameters. The separate
+[P4-E change request](changes/M1C_04_ISSUE_118_P4E_RECOVERY.md) freezes that
+question and the [P4-E diagnostic card](model_cards/ISSUE118_P4E_SYNTHETIC_RECOVERY.md)
+records exact results and limits.
+
+The runner
+[`scripts/research/issue118_p4e.py`](../../scripts/research/issue118_p4e.py)
+uses the existing `fit_predictions` estimator with three axes and oracle
+`1/2` marginals. It compares the joint partition/intensity posterior, fixed
+`3/4` non-singleton intensity, independence, and the known synthetic law.
+Each of six scenarios has 96 deterministic 24-transition training samples and
+a separate 24-transition score block. The generator defines common
+Bernoulli(1/2) draws within each partition block, independent across blocks,
+then mixes that law with the independent state law at the scenario's intensity.
+The out-of-grid and per-transition switching scenarios are declared
+misspecified; parameter recovery is deliberately not reported for them.
+
+The main negative findings are substantive: the matched moderate pair law has
+only `0.197040` average posterior mass on the exact pair/intensity and only
+`14.58%` exact MAP recovery despite a modest expected-score gain over fixed
+intensity. A matched global `3/4` law loses to the fixed-strength comparator
+on expected Brier in all 96 replicates. Under independence, the learned joint
+law is slightly worse than the independent baseline. The full-strength pair
+is recovered cleanly, but it is only one easy case. None of these small,
+deterministic synthetic comparisons supplies a significance claim or model
+promotion; full metrics appear in the model card.
+
+The generated report
+[`evidence/issue118_p4e_synthetic_recovery.json`](evidence/issue118_p4e_synthetic_recovery.json)
+has SHA-256
+`87f86c74c4a5aedcde1b06e0c180fd08e7d7ec3e84b9420d3a5b1c0bf7287fe9`. Its 576
+per-replicate rows are in the adjacent
+[`JSONL`](evidence/issue118_p4e_synthetic_recovery.replicates.jsonl), SHA-256
+`196cb674683eb671dcda641ab12de85a9107d39d74f3bfa94a3ba589eebaa5d3`. Both
+the summary and row digests are regression-locked by
+`test_default_p4e_report_matches_frozen_protocol_digest`. This establishes
+replay of a controlled synthetic diagnostic, not real-source skill, causal
+identification, parameter validity in a physical system, or a production
+forecast.

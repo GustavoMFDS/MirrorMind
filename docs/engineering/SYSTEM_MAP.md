@@ -585,3 +585,17 @@ A separate offline World Laboratory trajectory mode accepts a bounded
 synthetic configuration and reports the complete frozen future law and
 projections. It generates only the observed prefix and leaves future
 observations and scores null. No browser or API wiring.
+
+### Joint structure/intensity recovery study
+The offline [P4-E study runner](../../scripts/research/issue118_p4e.py)
+generates six exact three-axis synthetic laws, then calls the existing
+`fit_predictions` estimator on fixed 24-transition windows with oracle
+marginals. It scores a separate synthetic 24-transition block against exact
+generator expectations and compares joint fitting with fixed-strength,
+independent and known-law references. The data flow ends in a compact JSON
+summary and per-replicate JSONL report under
+[`engineering evidence`](evidence/issue118_p4e_synthetic_recovery.json);
+it is not imported by the product package and creates no API capability,
+default selection or data-source access. See the
+[diagnostic card](model_cards/ISSUE118_P4E_SYNTHETIC_RECOVERY.md) for results,
+negative findings, reproduction and limitations.

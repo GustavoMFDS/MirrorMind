@@ -757,3 +757,31 @@ For the offline trajectory configuration, verify exactly eight string fields,
 the 2-3 axis and 1-5 horizon bounds, and distinct ordered projection indices.
 A large H5 report is expected (32768 paths at three axes). The report is
 unscored; do not substitute simulated future states for actual evidence.
+
+### Joint structure/intensity recovery study
+Reproduce the frozen [P4-E study](changes/M1C_04_ISSUE_118_P4E_RECOVERY.md)
+from the repository root with:
+
+```powershell
+$env:PYTHONPATH = "src"
+uv run --no-sync --extra dev python scripts/research/issue118_p4e.py `
+  --output docs/engineering/evidence/issue118_p4e_synthetic_recovery.json
+uv run --no-sync --extra dev python -m pytest -q `
+  tests/unit/test_issue118_p4e.py
+```
+
+Compare both summary and replicate JSONL SHA-256 values and scenario IDs
+with the [diagnostic card](model_cards/ISSUE118_P4E_SYNTHETIC_RECOVERY.md).
+If the digest differs, first verify Python source revision, the protocol ID,
+canonical state order, seed labels and report newline/encoding. Do not update
+the expected digest to make a failure disappear; inspect changed laws and
+metrics, create a new protocol version, and preserve the old output.
+
+For a probability mismatch, verify the generator separately: one
+Bernoulli(1/2) value per partition block, independent values across blocks,
+then the declared mixture with independent axes. Check every law sums exactly
+to one and each axis remains at marginal `1/2`. For parameter recovery,
+separate posterior mass on the partition, intensity and joint pair. A good
+held-out score does not prove the latent pair was identified. Out-of-grid and
+switching scenarios have no parameter recovery claim. All six results remain
+synthetic; none authorizes empirical evaluation or model promotion.
