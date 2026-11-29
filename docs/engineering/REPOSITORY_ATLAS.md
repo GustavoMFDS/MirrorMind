@@ -1024,6 +1024,7 @@ source permission or retrieval route is provided.
 | [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md) | Work-item and milestone acceptance, verification and owner review requirements |
 | [`BLOCKERS.md`](BLOCKERS.md) | External dependency, approval evidence, decision owner and safe independent work |
 | [`CODEX_HANDOFF.md`](CODEX_HANDOFF.md) | Safe parallel work, source walkthrough and learning standard, resume instructions |
+| [`changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md`](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md) | Owner-decision proposal for the identity trust boundary, tenant scope, compatibility and security acceptance |
 
 These are engineering planning and navigation documents. They do not
 add a runtime capability or authorize real ingestion, deployment,

@@ -2,22 +2,9 @@
 
 ## Current integration checkpoint — 2026-11-29
 
-Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
-PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.
-Both exact PR heads (2de3b73 and 160c52d) passed 12 official checks with
-two expected conditional skips. See [integration evidence](https://github.com/GustavoMFDS/MirrorMind/issues/118#issuecomment-7262049546).
-The #120 final tree equals the tested PR tree. The owner-side technical
-review exception was scoped to those integrations; no independent formal
-approval is asserted. Main post-merge CI is separate.
+`main` is `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85`, the normal PR #121 merge. Exact PR #121 head `281e4937281cd0c37d0006fa75e0f65d3a9e90ea` passed 1,656 tests, zero skips and all six documented checks with reviewed WorldKernel `0.0.1` at `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt: `results/local-quality-gate-281e4937281cd0c37d0006fa75e0f65d3a9e90ea-p3c-final.json`, SHA-256 `A299FEF5CD87A8EF11E9F87EF9B82AEF4830E96023E16DE7BC1F59AB962038D`. The JSON says `official_github_actions_status: not_checked_by_this_script`; this is local evidence.
 
-This isolated P3-C reconciliation preserves the committed ancestry at
-`d31405a3f3915b211edd9118eeab58a186af2c67` and the integrated main; the original Codex worktree is untouched.
-P3-C is an offline synthetic diagnostic, not a promoted estimator. Its
-36-path/144-origin replays and prior receipts are recorded in the
-[P3-C change request](changes/M1C_04_ISSUE_118_P3C.md) and
-[model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md). Earlier receipts
-do not attest to this combined descendant. No new full gate is claimed
-until a receipt exists for the exact candidate.
+The PR timeline reports 12 successful official checks and two expected conditional skips. The four post-merge workflow runs `46308050793`, `46308050820`, `46308050807` and `46308050815` completed successfully; their job details were queried independently. Do not transfer local or hosted evidence to later commits. PR #121 integrates six-axis synthetic Issue #118 P3-C research without model promotion or a new P3-F/P4 replay.
 
 Keep the no-acquisition/no-UCI-reread boundary, existing retention and caps,
 zero paid Actions spend, required checks and branch protections. Census
@@ -29,6 +16,12 @@ quality job initially failed three type diagnostics, corrected at
 160c52d; whole-package typing, strict retrieval, coverage and all official
 checks subsequently passed. Run both pinned mypy commands on new code
 before publication. Do not label local receipts hosted CI.
+
+For PR #121, the exact receipt above contains passing entries for `pytest`,
+`ruff`, `catalog`, `atlas`, `evidence` and `capabilities`. The local gate
+reported 1,656 tests and zero skips in the PR timeline. Its count and six
+check statuses are scoped to candidate `281e493`; the successful post-merge
+workflows are separate GitHub evidence for merge `e1d8d2a`.
 
 The P4-E corrected head 1ee07b5 passed 1,639 tests and six checks;
 receipt SHA-256 BC98397E1D2FF8D4F2914C809214D4FA05AB1481C9585D3D27A70F3A90761950.

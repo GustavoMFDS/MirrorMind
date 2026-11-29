@@ -2,34 +2,19 @@
 
 ## Current integration checkpoint — 2026-11-29
 
-Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
-PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.
-Both exact PR heads (2de3b73 and 160c52d) passed 12 official checks with
-two expected conditional skips. See [integration evidence](https://github.com/GustavoMFDS/MirrorMind/issues/118#issuecomment-7262049546).
-The #120 final tree equals the tested PR tree. The owner-side technical
-review exception was scoped to those integrations; no independent formal
-approval is asserted. Main post-merge CI is separate.
+`main` is `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85`, the normal merge of PR #121. It has first parent `ed21a16a06704f894caa7b241dc698ec0eb32591` (PR #120) and second parent `281e4937281cd0c37d0006fa75e0f65d3a9e90ea` (the reconciled P3-C candidate). PR #119, #120 and #121 are incorporated; PR #99 is also in main at merge `f94296f`. The earlier #52–#117 integration queue is already represented in this baseline. Do not replay or duplicate those merges.
 
-This isolated P3-C reconciliation preserves the committed ancestry at
-`d31405a3f3915b211edd9118eeab58a186af2c67` and the integrated main; the original Codex worktree is untouched.
-P3-C is an offline synthetic diagnostic, not a promoted estimator. Its
-36-path/144-origin replays and prior receipts are recorded in the
-[P3-C change request](changes/M1C_04_ISSUE_118_P3C.md) and
-[model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md). Earlier receipts
-do not attest to this combined descendant. No new full gate is claimed
-until a receipt exists for the exact candidate.
+PR #121's exact head passed the documented local gate: 1,656 tests, zero skips and all six checks, with reviewed WorldKernel `0.0.1` at `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. The receipt is `results/local-quality-gate-281e4937281cd0c37d0006fa75e0f65d3a9e90ea-p3c-final.json` (SHA-256 `A299FEF5CD87A8EF11E9F87EF9B82AEF4830E96023E16DE7BC1F59AB962038D`). The PR record reports 12 official checks successful and two expected conditional skips. The four post-merge workflow runs `46308050793`, `46308050820`, `46308050807` and `46308050815` have also completed successfully. These hosted results are separate from the local receipt.
 
-Keep the no-acquisition/no-UCI-reread boundary, existing retention and caps,
-zero paid Actions spend, required checks and branch protections. Census
-release identity, rights and temporal evaluation remain separate gates.
-No production readiness, forecast promotion, causal or action authorization.
+The owner authorized the #121 integration under a scoped exception after author-side technical review. The formal independent-review list was empty; do not describe that exception as an independent approval.
 
-Next: gate the exact reconciled P3-C candidate, including both hosted
-mypy commands, and publish one separate PR only if validated. Do not
-repeat completed P3-F/P4 replays or modify the parallel Codex checkout.
-The stale P3-F replay-pending change note is corrected by this merge.
+P3-C is integrated six-axis synthetic research only. Its comparative result is negative against the adaptive comparator; it is not a promoted estimator or empirical validation. The review also records that the frozen prior cannot represent a two-axis call and that opposite signed polarity is not separately identifiable under symmetric `Beta(1,1)` evidence. See the [P3-C protocol](changes/M1C_04_ISSUE_118_P3C.md) and [model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md). No P3-F/P4 replay was repeated for #121.
 
-Historical checkpoint text is preserved in parent commits ed21a16a06704f894caa7b241dc698ec0eb32591 and d31405a3f3915b211edd9118eeab58a186af2c67.
+Keep Census option B (wait for an artifact archived under a named release), do not acquire data or reread UCI #352, preserve the approved UCI caps/retention, and keep paid Actions spend at zero. Preserve main protections. B-01/B-02 block real-source and empirical acceptance; B-04 limits broader WorldKernel service isolation; B-05 gates live-provider work; B-08 does not justify attributing old failures to billing. No production readiness, forecast promotion, causal claim or business-action authorization follows from these integrations.
+
+The immediate PR queue is consolidated. Keep M1 synthetic behavior experimental; M2-04 remains gated by B-05 and M2-06 by its M1F-03/M2-04 dependencies. The next independent foundation is M3-01: review the [identity/tenant proposal](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md) and wait for the owner's trust-boundary and compatibility decision before implementing auth. Continue other dependency-ready work meanwhile. Do not start a new Issue #118 experiment without its own frozen question/protocol or duplicate integrated P3-C/P4 work.
+
+Historical checkpoint text is preserved in parent commits `ed21a16a06704f894caa7b241dc698ec0eb32591`, `d31405a3f3915b211edd9118eeab58a186af2c67` and the PR #121 candidate.
 
 All older checkpoint sections below are historical, including their then-current queue and review instructions; they do not override this record or live GitHub state.
 

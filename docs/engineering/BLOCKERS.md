@@ -2,22 +2,9 @@
 
 ## Current integration checkpoint — 2026-11-29
 
-Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
-PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.
-Both exact PR heads (2de3b73 and 160c52d) passed 12 official checks with
-two expected conditional skips. See [integration evidence](https://github.com/GustavoMFDS/MirrorMind/issues/118#issuecomment-7262049546).
-The #120 final tree equals the tested PR tree. The owner-side technical
-review exception was scoped to those integrations; no independent formal
-approval is asserted. Main post-merge CI is separate.
+`main` is `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85`, the normal merge of PR #121; its second parent is exact candidate `281e4937281cd0c37d0006fa75e0f65d3a9e90ea`. PR #119–#121 and PR #99 are integrated. PR #121 passed 1,656 local tests, zero skips and six checks; its PR record reports 12 successful official checks and two expected conditional skips. The four post-merge workflow runs subsequently completed successfully. See [the gate receipt](LOCAL_QUALITY_GATE.md) for exact hashes and evidence boundaries.
 
-This isolated P3-C reconciliation preserves the committed ancestry at
-`d31405a3f3915b211edd9118eeab58a186af2c67` and the integrated main; the original Codex worktree is untouched.
-P3-C is an offline synthetic diagnostic, not a promoted estimator. Its
-36-path/144-origin replays and prior receipts are recorded in the
-[P3-C change request](changes/M1C_04_ISSUE_118_P3C.md) and
-[model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md). Earlier receipts
-do not attest to this combined descendant. No new full gate is claimed
-until a receipt exists for the exact candidate.
+P3-C is integrated as six-axis synthetic research only. Its negative comparison and review limitations remain documented; this does not resolve source, empirical, service-isolation, live-provider or deployment blockers.
 
 Keep the no-acquisition/no-UCI-reread boundary, existing retention and caps,
 zero paid Actions spend, required checks and branch protections. Census
@@ -25,10 +12,10 @@ release identity, rights and temporal evaluation remain separate gates.
 No production readiness, forecast promotion, causal or action authorization.
 
 B-01/B-02 remain external evidence gates; B-04 remains limited to
-the reviewed local fixed handler, not hostile-code isolation. B-08 is
-not proof of restored allowance or a historical billing diagnosis.
-No need to reopen integrated PRs. The independent overlapping P4
-worktree must not be modified or published as a duplicate.
+the reviewed local fixed handler, not hostile-code isolation. B-05
+still gates live-provider evaluation. B-08 keeps zero paid spend and
+all repository protections. Do not acquire Census data, reread UCI,
+reopen integrated PRs, or publish duplicate P3-C/P4 work.
 
 Historical checkpoint text is preserved in parent commits ed21a16a06704f894caa7b241dc698ec0eb32591 and d31405a3f3915b211edd9118eeab58a186af2c67.
 
@@ -331,7 +318,8 @@ that has not actually been granted.
 | B-05 | Live LLM/provider use and spend | Explicit credentials, permitted provider/data transfer, price/budget approval, evaluation and safe tool access; keep secrets out of Git | Project owner | Local M2-03 scripted provider, fixed synthetic retrieval/decision tools, strict contracts, refusal and prompt-injection regressions; no live provider or provider-data transfer |
 | B-06 | Production environment and release | Approved hosting, identities/tenancy, security and privacy review, budget, operational targets, measured load/failure/backup/restore evidence and license/release decision | Project owner / deployment operator | Local integration, reproducibility, auth/isolation, job/monitoring/recovery tests |
 | B-07 | The historical timeout on `8f906b8` remains unexplained. On integrated candidate `e3e55d4635a2ee0dd355de995ff704cca4afe0e3`, the sandboxed gate timed out in `pytest` at its 900-second limit (receipt `results/local-quality-gate-e3e55d4635a2ee0dd355de995ff704cca4afe0e3.json`). A diagnostic faulthandler trace on `tests/integration/test_api.py::test_health` stopped in Starlette TestClient -> AnyIO -> Windows asyncio Proactor self-pipe initialization at `socket.accept`; an isolated `socketpair()` probe also failed to return within five seconds in the sandbox. Without source or test changes, that exact test passed outside the sandbox (one existing Starlette deprecation warning), and the complete exact-head gate passed 989 tests, zero skips and all six checks (receipt `results/local-quality-gate-e3e55d4635a2ee0dd355de995ff704cca4afe0e3-workspace.json`). This reproduces a sandbox loopback-socket restriction for this run; it does not explain the earlier `8f906b8` incident or establish an application defect. | If the symptom recurs, capture the exact SHA, interpreter/dependency paths and a bounded faulthandler/thread dump. Run the unchanged gate with local loopback access only after confirming tests do not use external services; do not raise its 900-second check timeout or skip the health test. | Codex execution sandbox / project maintainer | Preserve both receipts, use the documented six-check gate, and distinguish this environment-specific timeout from a code failure; do not weaken checks or infer the old timeout's cause. |
-| B-08 | The owner reports exhausted included Actions allowance and authorizes zero paid spend. PR #119's exact head had 12 successful hosted jobs and two workflow-conditional skips; the current PR #120 stacked base reports no hosted checks. These differing exact-SHA observations do not explain earlier no-run incidents or establish a billing cause. No shared-workstation runner is authorized or safe for untrusted PR code; no isolated ephemeral runner is selected. | Preserve exact-head hosted/local receipts and query new heads independently. If a failure recurs, retain the run annotations and job steps as evidence. | GitHub account owner / repository administrator | Use the authorized exact-clean-head local gate for stacked branches. Keep zero spend, all verifiers, required checks and protections. Do not change workflow filters or register a workstation runner. |
+| B-08 | The owner reports exhausted included Actions allowance and authorizes zero paid spend. PR #121 head `281e493` had 12 successful official checks and two expected conditional skips; post-merge runs `46308050793`, `46308050820`, `46308050807` and `46308050815` later completed successfully. These exact results do not establish that allowance was restored and do not explain historical pre-start failures. No shared-workstation runner is authorized or safe for untrusted PR code; no isolated ephemeral runner is selected. | Preserve exact-SHA hosted/local receipts and query each new head independently. If a failure recurs, retain the run annotations and job steps as evidence. | GitHub account owner / repository administrator | Use the documented local gate where needed. Keep zero spend, all verifiers, required checks and protections. Do not change workflow filters or register a workstation runner. |
+| B-09 | No identity/tenant model is approved for M3-01. The FastAPI app has no authentication dependency, and M2 retrieval/tool scopes are caller-declared. Enforcing identity changes current HTTP behavior and requires an explicit trusted principal and tenant-membership source. | Owner selects the identity trust boundary (OIDC bearer verification or a trusted gateway assertion), the tenant/role claim mapping, and whether existing sensitive routes become authenticated-only. See the [M3-01 proposal](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md). | Project owner | Restrict use to local synthetic workflows; do not deploy or expose the unauthenticated API. Prepare generated-key tests and docs only; do not add credentials, trust headers or authentication behavior before the decision. |
 
 ## PR #65 parser-review reconciliation - 2026-11-27
 

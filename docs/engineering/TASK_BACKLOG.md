@@ -2,22 +2,11 @@
 
 ## Current integration checkpoint — 2026-11-29
 
-Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
-PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.
-Both exact PR heads (2de3b73 and 160c52d) passed 12 official checks with
-two expected conditional skips. See [integration evidence](https://github.com/GustavoMFDS/MirrorMind/issues/118#issuecomment-7262049546).
-The #120 final tree equals the tested PR tree. The owner-side technical
-review exception was scoped to those integrations; no independent formal
-approval is asserted. Main post-merge CI is separate.
+`main` is `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85`, the normal PR #121 merge. Its first parent is PR #120 merge `ed21a16a06704f894caa7b241dc698ec0eb32591`; its second parent is exact PR #121 head `281e4937281cd0c37d0006fa75e0f65d3a9e90ea`. PR #119, #120 and #121 are integrated. PR #99 is integrated at `f94296f`; PR #116 and #117 are in the supplied main ancestry. Do not replay or duplicate the previously consolidated #52–#121 work.
 
-This isolated P3-C reconciliation preserves the committed ancestry at
-`d31405a3f3915b211edd9118eeab58a186af2c67` and the integrated main; the original Codex worktree is untouched.
-P3-C is an offline synthetic diagnostic, not a promoted estimator. Its
-36-path/144-origin replays and prior receipts are recorded in the
-[P3-C change request](changes/M1C_04_ISSUE_118_P3C.md) and
-[model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md). Earlier receipts
-do not attest to this combined descendant. No new full gate is claimed
-until a receipt exists for the exact candidate.
+PR #121's exact local gate passed 1,656 tests, zero skips and six checks with reviewed WorldKernel `0.0.1` at `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt: `results/local-quality-gate-281e4937281cd0c37d0006fa75e0f65d3a9e90ea-p3c-final.json` (SHA-256 `A299FEF5CD87A8EF11E9F87EF9B82AEF4830E96023E16DE7BC1F59AB962038D`). The PR timeline records 12 successful official checks and two expected conditional skips; post-merge runs `46308050793`, `46308050820`, `46308050807` and `46308050815` completed successfully. The receipt and hosted checks are separate evidence.
+
+P3-C is an integrated six-axis synthetic study, not a product forecast or promoted model. It reports worse macro joint error than its adaptive comparator. Keep the unsupported two-axis call and symmetric-prior polarity non-identifiability limitations visible; no P3-F/P4 replay was repeated for #121.
 
 Keep the no-acquisition/no-UCI-reread boundary, existing retention and caps,
 zero paid Actions spend, required checks and branch protections. Census
@@ -28,11 +17,15 @@ No production readiness, forecast promotion, causal or action authorization.
 | --- | --- | --- |
 | P3-F / #119 | Integrated | Preserve archive evidence and corrected replay note; no duplicate merge |
 | P4-D/E / #120 | Integrated | No duplicate implementation, no promotion |
-| P3-C | Isolated reconciliation | Exact candidate gate, review and separate PR |
+| Issue #118 P3-C | Integrated by #121 | Keep six-axis synthetic-only, preserve negative result and review limitations; no promotion or duplicate replay |
+| PR #99 / M2-05 | Integrated by #99 merge `f94296f` from exact head `f267d1e` | The owner-authorized exception covered six documentation files and five approved workflows; do not transfer its local receipt from an older SHA |
 | UCI #352 | Stopped at approved group cap | No reread, retry, sampling, chunking or cap increase |
 | Census | Archived release prerequisite | No acquisition or processing absent separate approval |
 | WorldKernel | Optional local handler | No hostile-code isolation claim; B-04 open |
 | M1 synthetic / M2-05 | Integrated experimental | Preserve offline and human-review boundaries |
+| M2-04 live provider | Blocked by B-05 | No provider credentials, paid service or external transfer; retain scripted provider tests |
+| M2-06 applied-AI acceptance | Blocked by dependencies | Requires M1F-03 approved evidence/forecast/simulation and M2-04 provider acceptance |
+| M3-01 identity/tenant model | Proposal ready; owner decision required | Review [M3-01 change request](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md); no authentication behavior until the trust boundary, membership claims and route compatibility are approved |
 | Parallel P4 variant | Preserved | No duplicate publication |
 
 Further experiments require a distinct frozen protocol and concrete question.
@@ -540,7 +533,7 @@ coverage/selection diagnostic modules merely because they are local.
 | M2-02 | P1 | integrated (experimental) | M2-01 | PR #82 merged at `c31ecd6`: bounded synthetic evaluation with citation support, abstention, lineage and scope regressions; no real-corpus quality claim. |
 | M2-03 | P1 | integrated (experimental) | M1F-02, M2-01 | PR #87 merged normally at `45a84d2`. Typed local orchestration uses fixed fictional retrieval and decision tools. Nested provider turns are rebuilt from plain data and strictly revalidated before use; regression coverage is in `tests/unit/test_bounded_tool_orchestration.py`. No live provider, route, persistence or action authority. |
 | M2-04 | P1 | planned | M2-02, M2-03 | Real provider evaluation only with B-05 approval; trace tool calls, model/call budgets, evidence refs, limitations and human confirmation; no unsupported numeric claims. |
-| M2-05 | P1 | in progress | M1F-02, M2-03 | Optional offline report composes the existing M1 output and scripted M2-03 report with identical bounded inputs, digest linkage, receipts, mandatory review and abstention rendering. API remains unchanged. Complete docs/gates on exact head; then independent review. |
+| M2-05 | P1 | integrated (experimental) | M1F-02, M2-03 | PR #99 merged normally at `f94296f` from exact head `f267d1e660369a9d79d9cf576ba714d7479d6b02` under the owner's scoped exception. It adds six documentation files; the five official workflows were approved. Keep the offline preview, review and abstention limits; do not claim that an unrun local gate was run on `f267d1e`. |
 | M2-06 | P1 | planned | M1F-03, M2-04, M2-05 | Reviewed applied-AI acceptance with approved data, grounded comparison and explicit human approval. |
 
 Security and budget controls cannot be postponed until after an
@@ -551,7 +544,7 @@ with each executable slice; M3 consolidates operational enforcement.
 
 | ID | Priority | Initial status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
-| M3-01 | P1 | planned | M1F-01 | Reviewed identity/tenant model, authenticated authorization at data/tool/job boundaries and cross-tenant deny tests. |
+| M3-01 | P1 | proposal pending owner decision | M1F-01 | Review [change request](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md), choose OIDC verification versus a trusted gateway, define tenant-membership claims and route compatibility, then implement authenticated authorization at data/tool boundaries with cross-tenant deny tests. Jobs remain M3-02. |
 | M3-02 | P1 | planned | M1F-02, M3-01 | Durable bounded job execution, idempotency, cancellation, timeout, crash recovery and versioned persisted outcomes. |
 | M3-03 | P1 | planned | M2-03, M3-02 | Enforced server budgets for model calls/tokens and separate compute/simulation work; concurrency, overspend and denial tests. |
 | M3-04 | P1 | planned | M3-01, M3-02 | Redacted logs/tracing, secret handling, health, operational metrics, recovery runbook and backup validation. |

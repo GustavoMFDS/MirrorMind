@@ -2,22 +2,15 @@
 
 ## Current integration checkpoint — 2026-11-29
 
-Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
-PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.
-Both exact PR heads (2de3b73 and 160c52d) passed 12 official checks with
-two expected conditional skips. See [integration evidence](https://github.com/GustavoMFDS/MirrorMind/issues/118#issuecomment-7262049546).
-The #120 final tree equals the tested PR tree. The owner-side technical
-review exception was scoped to those integrations; no independent formal
-approval is asserted. Main post-merge CI is separate.
+`main` is `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85`, a normal merge of PR #121. The merge has first parent PR #120 merge `ed21a16a06704f894caa7b241dc698ec0eb32591` and second parent PR #121 head `281e4937281cd0c37d0006fa75e0f65d3a9e90ea`. PR #119 and #120 are incorporated; PR #99 was integrated at `f94296f`. The previously consolidated #52–#117 work is already represented in main.
 
-This isolated P3-C reconciliation preserves the committed ancestry at
-`d31405a3f3915b211edd9118eeab58a186af2c67` and the integrated main; the original Codex worktree is untouched.
-P3-C is an offline synthetic diagnostic, not a promoted estimator. Its
-36-path/144-origin replays and prior receipts are recorded in the
-[P3-C change request](changes/M1C_04_ISSUE_118_P3C.md) and
-[model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md). Earlier receipts
-do not attest to this combined descendant. No new full gate is claimed
-until a receipt exists for the exact candidate.
+PR #121 reconciles the Issue #118 P3-C study with integrated P3/P4 evidence. Its exact head passed 1,656 local tests, zero skips and all six documented checks with reviewed WorldKernel `0.0.1` at `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt: `results/local-quality-gate-281e4937281cd0c37d0006fa75e0f65d3a9e90ea-p3c-final.json`, SHA-256 `A299FEF5CD87A8EF11E9F87EF9B82AEF4830E96023E16DE7BC1F59AB962038D`. The PR record reports 12 official checks successful and two expected conditional skips. Post-merge runs `46308050793`, `46308050820`, `46308050807` and `46308050815` each completed successfully. Local and hosted evidence remain separate.
+
+The owner authorized this integration under a scoped exception after author-side technical review; no formal independent review was recorded. This governance fact does not change the evidence scope or scientific limits.
+
+The P3-C result is a six-axis synthetic diagnostic and remains unpromoted. Its macro joint error exceeded the adaptive comparator. Review limitations: two-axis calls are outside the frozen prior's support, and opposite signed polarity is not separately identifiable under the symmetric prior. See the [P3-C protocol](changes/M1C_04_ISSUE_118_P3C.md) and [model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md); no P3-F/P4 replay was repeated for this documentation/reconciliation increment.
+
+PR #99 / M2-05 is integrated experimentally from exact head `f267d1e` at merge `f94296f`; the owner-authorized exception covered six documentation files and five approved official workflows, without a new local gate on that exact head. M2-04 remains gated by B-05, and M2-06 depends on approved M1F-03 evidence plus M2-04. M3-01 has a concrete [identity/tenant change request](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md); implementation awaits the owner's choice of trust boundary, claim mapping and compatibility behavior.
 
 Keep the no-acquisition/no-UCI-reread boundary, existing retention and caps,
 zero paid Actions spend, required checks and branch protections. Census
@@ -32,7 +25,7 @@ passed the relevant checks. No universal winner or empirical validation.
 P3-C has worse macro joint error than its adaptive comparator and
 remains research-only.
 
-Historical checkpoint text is preserved in parent commits ed21a16a06704f894caa7b241dc698ec0eb32591 and d31405a3f3915b211edd9118eeab58a186af2c67.
+Historical checkpoint text is preserved in parent commits `ed21a16a06704f894caa7b241dc698ec0eb32591` and `d31405a3f3915b211edd9118eeab58a186af2c67`.
 
 Census is option B: wait for a release-specific archived artifact. Do not acquire Census data, revisit the current-named workbook URL, reread the UCI snapshot, or widen the UCI group cap. B-02 temporal availability and empirical evaluation remain open. B-08 retains the zero-paid-spend and protections constraints; local receipts are not CI evidence, and no shared-workstation runner or verifier change is authorized.
 
