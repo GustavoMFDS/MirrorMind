@@ -8,7 +8,7 @@ histories, arbitrary code, external binding, automatic approximation,
 external data, persistence, deployment or authority.
 
 | Layer | Path | Impact |
-|---|---|
+|---|---|---|
 | Example | m1_census_world_lab.py | Bounded configuration, report and optional local browser form |
 | Tests | test_census_world_lab.py | Determinism, sampled scope, rejected inputs and escaping |
 | Core/API/storage | None | Existing contracts unchanged; separate example only |
