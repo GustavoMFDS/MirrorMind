@@ -449,6 +449,17 @@ head with the new nonce and explain why a malicious remote signer
 still passes. Identify what a genuinely independent deployed
 authority and trusted key-custody process must add.
 
+### Exercise: keep fake response time inside local fence validity
+
+Inspect `NOW`, `REMOTE_TIME`, and `signed_integrated_fence` in the test module.
+The local fence expires seven days after its synthetic issue date, while the
+client normally reads the host UTC clock after a response. Freeze the client's
+clock and sign the fake response at `REMOTE_TIME`, then run
+`test_remote_https_fetch_uses_fresh_nonce_and_never_calls_real_network`.
+Explain why a valid 70-second remote response cannot renew the local fence,
+and why `test_separate_registry_rejects_missing_recreate_alias_and_expiry`
+must still reject a later `checked_on` date.
+
 ## Guided exercise — compose local retail evidence without granting permission (35 minutes)
 
 Read [`evidence_flow.py`](../../src/mirrormind/domains/retail/evidence_flow.py),

@@ -140,6 +140,15 @@ Never log signer private keys or source rows, retry with stale
 pins, bypass on outage or use read receipt to authorize publishing.
 No live authority is deployed in the project.
 
+If the fake HTTPS regression reports that the **local integrated fence** is
+expired while its signed response is fresh, compare the fixture's
+`issued_on`/`expires_on` range with the client's `checked_on`. The local fence
+and remote response have independent validity windows. Freeze both the
+client-side test clock and fake response to the same `REMOTE_TIME`; do not
+extend the production check or relax expiration handling. The separate expiry
+regression `test_separate_registry_rejects_missing_recreate_alias_and_expiry`
+must continue to reject an expired local fence.
+
 ## Local retail evidence-flow failures
 
 For a failed M1 composite preflight, reproduce with
