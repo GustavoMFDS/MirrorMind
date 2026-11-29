@@ -743,3 +743,11 @@ string fields and the 0-8 update budget. Duplicate fields are rejected.
 A final step has no observed score. Compare report and history digests
 only on the same configuration and implementation; a digest is not
 authenticated provenance or empirical evidence.
+
+### Frozen joint trajectory diagnostics
+For [predict_frozen_joint](../../src/mirrormind/domains/retail/census_joint_trajectory.py),
+check history, ordered projection axes, explicit strategy and semantics.
+A one-step parity or probability audit failure is an error, not a reason
+to substitute a different prediction. Zero individual component masses
+are valid; the pooled complete law must have positive support. Compare the
+locked H5 test against the frozen P4-B report before changing semantics.

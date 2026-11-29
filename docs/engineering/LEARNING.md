@@ -1287,3 +1287,11 @@ Use the offline joint-pool laboratory mode with two axes and two
 updates. Compare the three weight strategies and observed Brier scores;
 then run with zero updates and confirm uniform initialization.
 The last PMF is a one-step issuance, not a simulated future trajectory.
+
+### Frozen joint trajectory exercise
+In [test_census_joint_trajectory.py](../../tests/unit/test_census_joint_trajectory.py)
+compare the three H1 laws, then the H3 path laws. Sum complete path
+probabilities to recover terminal and cumulative projections. Explain why
+mixing transition kernels before multiplication differs from mixing whole
+path laws after multiplication. No hypothetical state changes the learned
+posterior. The H5 reference is synthetic and does not establish real skill.

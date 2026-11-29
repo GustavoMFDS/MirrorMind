@@ -9,24 +9,23 @@ from math import prod
 
 from mirrormind.domains.retail.census_joint_exact import fit_exact_joint_pmf
 from mirrormind.domains.retail.census_joint_pool import JointLaw
-from mirrormind.domains.retail.census_modular import History, State, _validate
-from mirrormind.domains.retail.census_port_learning import learn_modular_ports
+from mirrormind.domains.retail.census_modular import History, State, _positive, _prepare, _validate
 from mirrormind.domains.retail.census_shared_innovations import Positive
 from mirrormind.domains.retail.census_structured_marginals import _beta_evidence
 
 EXPERT_NAMES = ("original", "lag_copy", "family24", "family_recency")
 
 
-def _signed(history: History, child: int, parents: State) -> tuple[F, F]:
+def _signed(history: History, child: int, parents: State, query: State) -> tuple[F, F]:
     n = len(history) - 1
     matches = sum(prod(prev[p] for p in parents) == nxt[child] for prev, nxt in pairwise(history))
     probability = F(matches + 1, n + 2)
-    if prod(history[-1][p] for p in parents) == -1:
+    if prod(query[p] for p in parents) == -1:
         probability = 1 - probability
     return _beta_evidence(n - matches, matches), probability
 
 
-def _context(history: History, child: int, parents: State) -> tuple[F, F]:
+def _context(history: History, child: int, parents: State, query: State) -> tuple[F, F]:
     counts = Counter(
         (tuple(prev[p] for p in parents), nxt[child]) for prev, nxt in pairwise(history)
     )
@@ -37,7 +36,7 @@ def _context(history: History, child: int, parents: State) -> tuple[F, F]:
         ),
         start=F(1),
     )
-    current = tuple(history[-1][p] for p in parents)
+    current = tuple(query[p] for p in parents)
     return weight, F(counts[current, 1] + 1, counts[current, -1] + counts[current, 1] + 2)
 
 
@@ -45,12 +44,12 @@ def _average(rows: tuple[tuple[F, F], ...]) -> F:
     return sum((w * q for w, q in rows), F()) / sum((w for w, _ in rows), F())
 
 
-def _lag_copy(history: History) -> Positive:
+def _lag_copy(history: History, query: State) -> Positive:
     axes = range(len(history[0]))
-    return tuple(_average(tuple(_signed(history, a, (p,)) for p in axes)) for a in axes)
+    return tuple(_average(tuple(_signed(history, a, (p,), query) for p in axes)) for a in axes)
 
 
-def _family(history: History) -> Positive:
+def _family(history: History, query: State) -> Positive:
     axes = range(len(history[0]))
     contexts = tuple(ps for n in (1, 2) for ps in combinations(axes, n))
     parity = tuple(ps for n in (1, 2, 3) for ps in combinations(axes, n))
@@ -58,12 +57,12 @@ def _family(history: History) -> Positive:
     for a in axes:
         # Intercept, context and signed parity each receive one third prior mass.
         # A common factor of 1/3 cancels in the posterior ratio.
-        rows = [_context(history, a, ())]
+        rows = [_context(history, a, (), query)]
         for ps in contexts:
-            w, q = _context(history, a, ps)
+            w, q = _context(history, a, ps, query)
             rows.append((w / len(contexts), q))
         for ps in parity:
-            w, q = _signed(history, a, ps)
+            w, q = _signed(history, a, ps, query)
             rows.append((w / len(parity), q))
         positives.append(_average(tuple(rows)))
     return tuple(positives)
@@ -71,6 +70,11 @@ def _family(history: History) -> Positive:
 
 def expert_marginals(history: History) -> tuple[Positive, ...]:
     """Fixed expert order and 24-state window; all axes are candidate parents."""
+    return expert_marginals_at(history, history[-1] if history else ())
+
+
+def expert_marginals_at(history: History, query: State) -> tuple[Positive, ...]:
+    """Evaluate at a hypothetical state without changing observed training evidence."""
     if type(history) is not tuple or len(history) != 24 or type(history[0]) is not tuple:
         raise ValueError("24 observed states required")
     d = len(history[0])
@@ -78,10 +82,16 @@ def expert_marginals(history: History) -> tuple[Positive, ...]:
         raise ValueError("two to six axes required")
     modules = (tuple(range(d)),)
     _validate(history, modules, (), (0,), 1, False)
-    original = learn_modular_ports(history, modules, ()).positive
-    family = _family(history)
-    recent = _family(history[-12:])
-    return original, _lag_copy(history), family, tuple(
+    if type(query) is not tuple or len(query) != d or any(
+        type(x) is not int or x not in (-1, 1) for x in query
+    ):
+        raise ValueError("matching binary query state required")
+    scope = (tuple(range(d)),) * d
+    rows = _prepare(history, scope, tuple(range(d)), False)
+    original = tuple(_positive(rows[a], query) for a in range(d))
+    family = _family(history, query)
+    recent = _family(history[-12:], query)
+    return original, _lag_copy(history, query), family, tuple(
         (a + b) / 2 for a, b in zip(family, recent, strict=True)
     )
 

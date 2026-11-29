@@ -297,17 +297,18 @@ Static imports (including inside functions): `fractions`, `math`, `mirrormind.do
 
 Source: [`src/mirrormind/domains/retail/census_joint_experts.py`](../../../src/mirrormind/domains/retail/census_joint_experts.py)
 
-Static imports (including inside functions): `__future__`, `collections`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_joint_exact`, `mirrormind.domains.retail.census_joint_pool`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_port_learning`, `mirrormind.domains.retail.census_shared_innovations`, `mirrormind.domains.retail.census_structured_marginals`
+Static imports (including inside functions): `__future__`, `collections`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_joint_exact`, `mirrormind.domains.retail.census_joint_pool`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_shared_innovations`, `mirrormind.domains.retail.census_structured_marginals`
 
 | Symbol | Kind | Signature | Docstring first line | Source |
 | --- | --- | --- | --- | --- |
-| `_signed` | function | `def _signed(history: History, child: int, parents: State) -> tuple[F, F]` | — | [L20](../../../src/mirrormind/domains/retail/census_joint_experts.py#L20) |
-| `_context` | function | `def _context(history: History, child: int, parents: State) -> tuple[F, F]` | — | [L29](../../../src/mirrormind/domains/retail/census_joint_experts.py#L29) |
-| `_average` | function | `def _average(rows: tuple[tuple[F, F], ...]) -> F` | — | [L44](../../../src/mirrormind/domains/retail/census_joint_experts.py#L44) |
-| `_lag_copy` | function | `def _lag_copy(history: History) -> Positive` | — | [L48](../../../src/mirrormind/domains/retail/census_joint_experts.py#L48) |
-| `_family` | function | `def _family(history: History) -> Positive` | — | [L53](../../../src/mirrormind/domains/retail/census_joint_experts.py#L53) |
-| `expert_marginals` | function | `def expert_marginals(history: History) -> tuple[Positive, ...]` | Fixed expert order and 24-state window; all axes are candidate parents. | [L72](../../../src/mirrormind/domains/retail/census_joint_experts.py#L72) |
-| `fit_joint_experts` | function | `def fit_joint_experts(history: History) -> tuple[JointLaw, ...]` | Fit each expert from 48 observed states, with no next-target argument. | [L89](../../../src/mirrormind/domains/retail/census_joint_experts.py#L89) |
+| `_signed` | function | `def _signed(history: History, child: int, parents: State, query: State) -> tuple[F, F]` | — | [L19](../../../src/mirrormind/domains/retail/census_joint_experts.py#L19) |
+| `_context` | function | `def _context(history: History, child: int, parents: State, query: State) -> tuple[F, F]` | — | [L28](../../../src/mirrormind/domains/retail/census_joint_experts.py#L28) |
+| `_average` | function | `def _average(rows: tuple[tuple[F, F], ...]) -> F` | — | [L43](../../../src/mirrormind/domains/retail/census_joint_experts.py#L43) |
+| `_lag_copy` | function | `def _lag_copy(history: History, query: State) -> Positive` | — | [L47](../../../src/mirrormind/domains/retail/census_joint_experts.py#L47) |
+| `_family` | function | `def _family(history: History, query: State) -> Positive` | — | [L52](../../../src/mirrormind/domains/retail/census_joint_experts.py#L52) |
+| `expert_marginals` | function | `def expert_marginals(history: History) -> tuple[Positive, ...]` | Fixed expert order and 24-state window; all axes are candidate parents. | [L71](../../../src/mirrormind/domains/retail/census_joint_experts.py#L71) |
+| `expert_marginals_at` | function | `def expert_marginals_at(history: History, query: State) -> tuple[Positive, ...]` | Evaluate at a hypothetical state without changing observed training evidence. | [L76](../../../src/mirrormind/domains/retail/census_joint_experts.py#L76) |
+| `fit_joint_experts` | function | `def fit_joint_experts(history: History) -> tuple[JointLaw, ...]` | Fit each expert from 48 observed states, with no next-target argument. | [L99](../../../src/mirrormind/domains/retail/census_joint_experts.py#L99) |
 
 ## `mirrormind.domains.retail.census_joint_family`
 
@@ -365,6 +366,21 @@ Static imports (including inside functions): `__future__`, `dataclasses`, `mirro
 | `JointSequenceStep` | class | `class JointSequenceStep` | — | [L23](../../../src/mirrormind/domains/retail/census_joint_sequence.py#L23) |
 | `JointSequence` | class | `class JointSequence` | — | [L30](../../../src/mirrormind/domains/retail/census_joint_sequence.py#L30) |
 | `run_joint_sequence` | function | `def run_joint_sequence(history: History) -> JointSequence` | Issue once per cutoff, then update on the corresponding observed target. | [L38](../../../src/mirrormind/domains/retail/census_joint_sequence.py#L38) |
+
+## `mirrormind.domains.retail.census_joint_trajectory`
+
+Source: [`src/mirrormind/domains/retail/census_joint_trajectory.py`](../../../src/mirrormind/domains/retail/census_joint_trajectory.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_innovation_intensity`, `mirrormind.domains.retail.census_innovation_partitions`, `mirrormind.domains.retail.census_joint_experts`, `mirrormind.domains.retail.census_joint_pool`, `mirrormind.domains.retail.census_joint_sequence`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_shared_innovations`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `FrozenJointTrajectory` | class | `class FrozenJointTrajectory` | — | [L29](../../../src/mirrormind/domains/retail/census_joint_trajectory.py#L29) |
+| `_audit` | function | `def _audit(values: tuple[float, ...], *, strict: bool=False) -> None` | — | [L45](../../../src/mirrormind/domains/retail/census_joint_trajectory.py#L45) |
+| `_components` | function | `def _components(history: History, states: tuple[State, ...]) -> tuple[WeightedKernels, ...]` | — | [L51](../../../src/mirrormind/domains/retail/census_joint_trajectory.py#L51) |
+| `_mix` | function | `def _mix(rows: WeightedKernels, n: int) -> Kernel` | — | [L78](../../../src/mirrormind/domains/retail/census_joint_trajectory.py#L78) |
+| `_path_probabilities` | function | `def _path_probabilities(kernel: Kernel, start: int, horizon: int) -> tuple[float, ...]` | — | [L85](../../../src/mirrormind/domains/retail/census_joint_trajectory.py#L85) |
+| `predict_frozen_joint` | function | `def predict_frozen_joint(history: History, axes: State, horizon: int, *, strategy: Strategy, semantics: Semantics) -> FrozenJointTrajectory` | Fit only observed evidence; propagate without refitting hypothetical states. | [L93](../../../src/mirrormind/domains/retail/census_joint_trajectory.py#L93) |
 
 ## `mirrormind.domains.retail.census_models`
 

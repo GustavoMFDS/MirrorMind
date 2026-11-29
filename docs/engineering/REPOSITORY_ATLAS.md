@@ -1430,3 +1430,8 @@ forecast claims or cross-repository changes.
 - [examples/m1_census_joint_pool_replay.py](../../examples/m1_census_joint_pool_replay.py) - explicit maximum-history frozen single-path replay.
 
 - [tests/unit/test_census_joint_lab.py](../../tests/unit/test_census_joint_lab.py) - offline joint-pool report, input bounds and core parity.
+
+### Experimental frozen joint trajectories (Issue #118 P4)
+- [Change request](changes/M1C_04_CENSUS_JOINT_TRAJECTORY.md) - frozen evidence and bounded semantics.
+- [src/mirrormind/domains/retail/census_joint_trajectory.py](../../src/mirrormind/domains/retail/census_joint_trajectory.py) - complete path law and projections.
+- [tests/unit/test_census_joint_trajectory.py](../../tests/unit/test_census_joint_trajectory.py) - P3 parity, projections and frozen P4-B reference.

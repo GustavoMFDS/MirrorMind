@@ -569,3 +569,14 @@ configuration mode. It uses a generated stable/shift sequence with
 0-8 observed updates and reports observed one-step Brier scores,
 weights and final unscored PMFs. The browser and original modular
 configuration paths are unchanged; no API or deployment.
+
+### Experimental frozen joint trajectories
+The [frozen trajectory predictor](../../src/mirrormind/domains/retail/census_joint_trajectory.py)
+is a separate opt-in library path. It consumes a bounded observed sequence,
+freezes P3 weights and partition/intensity posteriors, evaluates the four
+marginal experts at hypothetical input states, and enumerates all paths
+for up to five transitions on two or three axes. It returns terminal and
+projected cumulative laws along with the complete path law. Explicit
+semantics distinguish redrawn, expert-persistent and full-persistent
+identity. No simulated outcome is training evidence. See the
+[change request](changes/M1C_04_CENSUS_JOINT_TRAJECTORY.md).
