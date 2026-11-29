@@ -536,6 +536,29 @@ finite-state propagation. Separate research API, no production
 or causal authority. The structured marginal helper evaluates
 a supplied current state without modifying the training window.
 
+### Issue #118 P3-C joint lag-structure and intensity research
+The frozen experiment at
+[`scripts/research/issue118_p3c.py`](../../scripts/research/issue118_p3c.py)
+is outside `src/` and has no runtime, API, capability-ledger or default-model
+consumer. It imports existing estimators from `census_port_learning`,
+`census_innovation_partitions`, `census_innovation_intensity` and
+`census_shared_innovations` only as matched comparison baselines. Its local
+candidate enumerates at most three lagged parents per output axis, compares
+context-table and signed-copy/parity families, updates exact Beta-Bernoulli
+evidence, then multiplies six conditional marginals into a 64-state one-step
+law. That factorization assumes independent same-step residuals.
+
+`generate_path` and `oracle_joint_law` define deterministic synthetic truth;
+`forecast_at_origin` exposes only the prefix before each target; `fit_node`
+and `fit_joint_family` produce the candidate posterior and PMF; metric helpers
+compare each law with the exact conditional oracle; `run_experiment` and
+`canonical_json` emit aggregate-only output. Tests pin prior normalization,
+exact evidence, temporal cutoffs, PMF invariants, sparse oracle handling and
+canonical cyclic parent identity. The [protocol](changes/M1C_04_ISSUE_118_P3C.md)
+and [model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md) preserve the complete
+scenario tables, invalid runs and failure boundary. This synthetic result is
+not a real forecast, causal graph, production capability or promotion.
+
 ### Experimental complete joint pool
 The [joint pool](../../src/mirrormind/domains/retail/census_joint_pool.py) accepts
 four already-issued complete binary joint PMFs, distinct from the existing

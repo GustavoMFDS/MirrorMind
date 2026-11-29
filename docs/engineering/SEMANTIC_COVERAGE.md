@@ -474,3 +474,13 @@ The [frozen dynamics engine](../../src/mirrormind/domains/retail/census_frozen_d
 has exact bounded one-step parity and path enumeration checks
 in [Census evaluation](CENSUS_VINTAGE_EVALUATION.md), not empirical
 multi-step calibration, intervention semantics or causal authority.
+
+The isolated [Issue #118 P3-C experiment](../../scripts/research/issue118_p3c.py)
+and its [regression tests](../../tests/unit/test_issue118_p3c.py) compare a
+synthetic Bayesian mixture over lag structure and relation intensity with
+existing retail predictors. They are research tooling only, are not imported
+by `src/`, and do not add or promote an API capability. Two exact deterministic
+replays match, but the candidate has worse macro joint error than the existing
+adaptive baseline and severe error when same-step residuals are shared. See
+the [model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md); no production,
+empirical or causal claim follows from these tests or scores.

@@ -1414,6 +1414,16 @@ forecast claims or cross-repository changes.
 | [tests/unit/test_census_frozen_dynamics.py](../../tests/unit/test_census_frozen_dynamics.py) | One-step parity and explicit path enumeration |
 | [examples/m1_census_frozen_dynamics.py](../../examples/m1_census_frozen_dynamics.py) | Locked pilot and replay |
 
+### Issue #118 P3-C joint lag-structure and intensity research
+| Path | Responsibility |
+| --- | --- |
+| [scripts/__init__.py](../../scripts/__init__.py) | Makes research scripts importable by focused unit tests |
+| [scripts/research/__init__.py](../../scripts/research/__init__.py) | Research package boundary; no production import |
+| [scripts/research/issue118_p3c.py](../../scripts/research/issue118_p3c.py) | Deterministic synthetic generator, exact candidate-family posterior, one-step PMF and aggregate replay |
+| [tests/unit/test_issue118_p3c.py](../../tests/unit/test_issue118_p3c.py) | Prior/evidence, sparse oracle, chronology, canonical structure and PMF regressions |
+| [docs/engineering/changes/M1C_04_ISSUE_118_P3C.md](changes/M1C_04_ISSUE_118_P3C.md) | Frozen protocol, implementation walkthrough, failure history and execution evidence |
+| [docs/engineering/model_cards/ISSUE_118_P3C_SYNTHETIC.md](model_cards/ISSUE_118_P3C_SYNTHETIC.md) | Complete synthetic metrics, paired comparisons, uncertainty limits and no-promotion decision |
+
 ### Experimental complete joint pool (Issue #118)
 - [Change request](changes/M1C_04_CENSUS_JOINT_POOL.md) - scope and acceptance.
 - [src/mirrormind/domains/retail/census_joint_pool.py](../../src/mirrormind/domains/retail/census_joint_pool.py) - bounded four-law pool and immutable update.

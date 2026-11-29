@@ -2,11 +2,35 @@
 
 ## Current integration checkpoint — 2026-11-29
 
-Baseline `main` is `f94296fdbc6128037fc11591c97bc5d5793369cc`. PR #52–#59 are incorporated through #62; #60/#61, #116 and #117 are integrated. The synthetic M1 flow is present, while source rights, empirical evaluation, production operations and Actions evidence remain separate gates.
+Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
+PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.
+Both exact PR heads (2de3b73 and 160c52d) passed 12 official checks with
+two expected conditional skips. See [integration evidence](https://github.com/GustavoMFDS/MirrorMind/issues/118#issuecomment-7262049546).
+The #120 final tree equals the tested PR tree. The owner-side technical
+review exception was scoped to those integrations; no independent formal
+approval is asserted. Main post-merge CI is separate.
 
-PR #119 is open at exact head `2de3b73ed75d3f973ddd7b7cdfde7272cdafbcb2`; the latest query found no independent review/thread. Its exact local gate and hosted evidence are recorded in the project status. PR #120 is open/draft at the P4-E descendant on #119; the live PR body records its current published head and receipt. Published head `8878793` passed the complete local gate (1,638 tests, zero skips, six checks); this local result does not satisfy independent review or create hosted CI evidence. P4-D replay remains bound to core `4aa0e18`. The sandbox-local pytest block from Windows socket-pair initialization was reproduced and the unchanged gate passed outside that restriction. This environment limitation does not prevent independent work or justify changing checks. Neither PR is a project-wide blocker: proceed on independent work that does not duplicate their scope or bypass review.
+This isolated P3-C reconciliation preserves the committed ancestry at
+`d31405a3f3915b211edd9118eeab58a186af2c67` and the integrated main; the original Codex worktree is untouched.
+P3-C is an offline synthetic diagnostic, not a promoted estimator. Its
+36-path/144-origin replays and prior receipts are recorded in the
+[P3-C change request](changes/M1C_04_ISSUE_118_P3C.md) and
+[model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md). Earlier receipts
+do not attest to this combined descendant. No new full gate is claimed
+until a receipt exists for the exact candidate.
 
-Census is option B: wait for a release-specific archived artifact. Do not acquire Census data or reread the private UCI snapshot. Preserve the approved UCI caps and deletion date. GitHub Actions remains under zero-paid-spend and existing-protection constraints; local validation is not hosted CI. No evidence here attributes historical pre-start failures to billing or authorizes a shared-workstation runner.
+Keep the no-acquisition/no-UCI-reread boundary, existing retention and caps,
+zero paid Actions spend, required checks and branch protections. Census
+release identity, rights and temporal evaluation remain separate gates.
+No production readiness, forecast promotion, causal or action authorization.
+
+B-01/B-02 remain external evidence gates; B-04 remains limited to
+the reviewed local fixed handler, not hostile-code isolation. B-08 is
+not proof of restored allowance or a historical billing diagnosis.
+No need to reopen integrated PRs. The independent overlapping P4
+worktree must not be modified or published as a duplicate.
+
+Historical checkpoint text is preserved in parent commits ed21a16a06704f894caa7b241dc698ec0eb32591 and d31405a3f3915b211edd9118eeab58a186af2c67.
 
 All older checkpoint sections below are historical, including their then-current queue and review instructions; they do not override this record or live GitHub state.
 

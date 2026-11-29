@@ -2,13 +2,37 @@
 
 ## Current integration checkpoint — 2026-11-29
 
-Direct `git fetch origin main` confirms `main` at `f94296fdbc6128037fc11591c97bc5d5793369cc`, the normal merge commit for PR #99; the local main checkout was not changed. PR #99's exact head `f267d1e660369a9d79d9cf576ba714d7479d6b02` is already merged; the five exact-head workflows all completed successfully: [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218644047), [Repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218644013), [Engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218644065), [Research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218644020), and [Public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218644021). The merge commit has parents `f72deb5` and `f267d1e`. PR #52–#59 work is already incorporated through #62, #60/#61 are integrated, #110–#113 were consolidated by #116, and #117 is integrated. Do not replay those feature commits. The synthetic end-to-end M1 slice is integrated; it is not empirical or production readiness.
+Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
+PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.
+Both exact PR heads (2de3b73 and 160c52d) passed 12 official checks with
+two expected conditional skips. See [integration evidence](https://github.com/GustavoMFDS/MirrorMind/issues/118#issuecomment-7262049546).
+The #120 final tree equals the tested PR tree. The owner-side technical
+review exception was scoped to those integrations; no independent formal
+approval is asserted. Main post-merge CI is separate.
 
-PR #119 is open and non-draft at exact head `2de3b73ed75d3f973ddd7b7cdfde7272cdafbcb2`, based on `main` `f94296f`. Its exact-head local gate passed 1,597 tests, zero skips and all six checks. The recorded hosted query reported 12 successful jobs and two conditional skips. Current review and inline-thread queries were empty; no integration is authorized by those validation results.
+This isolated P3-C reconciliation preserves the committed ancestry at
+`d31405a3f3915b211edd9118eeab58a186af2c67` and the integrated main; the original Codex worktree is untouched.
+P3-C is an offline synthetic diagnostic, not a promoted estimator. Its
+36-path/144-origin replays and prior receipts are recorded in the
+[P3-C change request](changes/M1C_04_ISSUE_118_P3C.md) and
+[model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md). Earlier receipts
+do not attest to this combined descendant. No new full gate is claimed
+until a receipt exists for the exact candidate.
 
-PR #120 remains open, draft and stacked on #119. After the P4-E fast-forward, GitHub reports head `88787935b6f6cc135ba6c5c1a906c9b79d3da100`, base #119 head `2de3b73`, mergeable true, with no review or inline thread. This exact head has zero workflow runs, zero check-runs and zero commit statuses; do not call that CI success. The PR body has exact local receipt and scope. Historical P4 guard/docs heads passed the six-check local gate. The full P4-D native replay remains bound to core `4aa0e18`; it matched the frozen P4-B rows within `1e-12`, with archive SHA-256 `4AF2AEBE0131031C503D459E66F3738E24E820C15F8B9613CDD7533002AABDED`. The malformed-history guard is separately covered by regression tests; no full replay rerun is claimed on that descendant. Keep the PR draft pending independent review and the separate topological integration decision. No method is promoted or automatically selected.
+Keep the no-acquisition/no-UCI-reread boundary, existing retention and caps,
+zero paid Actions spend, required checks and branch protections. Census
+release identity, rights and temporal evaluation remain separate gates.
+No production readiness, forecast promotion, causal or action authorization.
 
-P4-E adds a preregistered synthetic diagnostic of joint partition/intensity recovery, without new runtime or API capability. The exact candidate `e88e2d8b76daac7d30c2baf7aac60d3e174513dd` passed the temporary local gate: 1,638 tests, zero skips, six checks, pytest 194.45 seconds and one existing Starlette/httpx deprecation warning. Receipt `results/local-quality-gate-e88e2d8b76daac7d30c2baf7aac60d3e174513dd-workspace.json`, SHA-256 `A03DCB2A5D65F0B98FA538F23EF99C6BBFEB8A40EB7C8EF8A080D4C7C0516A40`. A first invocation omitted `PYTHONPATH=src` and failed collection; it was preserved and excluded from passing evidence. The corrected run changed no tests, timeout or verifier. The six synthetic generators × 96 replicates have report digests `87f86c7` and `196cb67`; moderate dependence showed weak exact pair recovery, the matched global `3/4` case lost expected Brier to fixed intensity in 96/96 runs, and independence slightly beat the learned joint law on expected Brier. No model is promoted. These outputs are synthetic and not empirical acceptance.
+P3-F native replay matched 72 paths, 288 origins and 2,592 scores;
+P4-D native replay matched 36 paths, 432 horizon queries and 4,320 scores
+at the recorded core revisions. P4-E has 576 replicates and negative
+recovery evidence; its custom-output linkage and typing corrections
+passed the relevant checks. No universal winner or empirical validation.
+P3-C has worse macro joint error than its adaptive comparator and
+remains research-only.
+
+Historical checkpoint text is preserved in parent commits ed21a16a06704f894caa7b241dc698ec0eb32591 and d31405a3f3915b211edd9118eeab58a186af2c67.
 
 Census is option B: wait for a release-specific archived artifact. Do not acquire Census data, revisit the current-named workbook URL, reread the UCI snapshot, or widen the UCI group cap. B-02 temporal availability and empirical evaluation remain open. B-08 retains the zero-paid-spend and protections constraints; local receipts are not CI evidence, and no shared-workstation runner or verifier change is authorized.
 
