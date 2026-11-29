@@ -629,3 +629,15 @@ before serializing the summary. No runtime capability or model changes.
 
 Frozen trajectory internals explicitly type the nested kernel rows and
 alternative weighted-kernel mixtures; the public contract is unchanged.
+
+## P5-INT-01 isolated experimental component
+
+[Structural residual posterior](CENSUS_STRUCTURAL_RESIDUAL.md): observed binary history -> map/residual counts -> exact family likelihoods -> eight-state PMF and diagnostic masses. No inbound API or existing workflow caller; separate from P3/P4. P5-INT-02/03 compose this component below.
+
+## P5-INT-02 experimental sequence
+
+[Multiscale learner](CENSUS_STRUCTURAL_MULTISCALE.md): validated observed prefix -> four exact suffix fits -> complete joint pool -> actual issued target likelihood -> next weights. Final issuance unscored; no existing caller, API, default or persistence changes.
+
+## P5-INT-03 dictionary pool
+
+[Dictionary sequence](CENSUS_DICTIONARY_POOL.md): observed prefix -> parity/expanded/generic multiscale laws -> four complete-law pools -> issued target likelihood -> next family/hazard weights. Final row unscored. No API/default/persistence changes.
