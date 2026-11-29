@@ -269,3 +269,13 @@ results are synthetic, small-sample, one-step diagnostics only. The candidate
 is not promoted, does not alter runtime behavior or capabilities, and does
 not identify a causal graph or estimate retail demand. In particular, the
 factorized model cannot represent a shared same-step shock.
+
+After reconciling origin's draft PR #119 and documenting the overlapping
+file boundary, exact head `a1a57eba8bd1a3bde20a6f2106fd7205aedea724` also
+passed the full gate: 1,565 tests, zero skips, six successful checks and one
+existing TestClient deprecation warning in 183.04 seconds. Receipt SHA-256 is
+`55FDF74BEF759ADF9E5F4ABE8AD114079B755BDE65326F0892BD107CCFA0CF81`; the
+local receipt marks official Actions as not checked. P3-C remains local and
+unpublished because draft #119 changes five of the same human-written docs.
+Reconcile the branch only after that PR's separate review/integration
+decision, then gate the exact final descendant before publication.
