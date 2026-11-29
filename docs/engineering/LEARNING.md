@@ -1282,3 +1282,8 @@ Compare the PMF-only implementation with the full rational fit in
 Prove that multiplying each hypothesis likelihood by the same positive
 constant cancels in the normalized posterior. The optimization exploits
 that identity rather than relaxing accuracy.
+
+Use the offline joint-pool laboratory mode with two axes and two
+updates. Compare the three weight strategies and observed Brier scores;
+then run with zero updates and confirm uniform initialization.
+The last PMF is a one-step issuance, not a simulated future trajectory.

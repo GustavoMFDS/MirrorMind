@@ -737,3 +737,9 @@ If the integer-scaled fit rejects a probability scale, inspect marginal
 denominators, block partition support and intensity-grid assumptions.
 Compare against the existing full rational fit; do not add a numerical
 fallback. The explicit joint-pool replay checks a fixed six-axis path.
+
+For the offline joint laboratory mode, check the four required JSON
+string fields and the 0-8 update budget. Duplicate fields are rejected.
+A final step has no observed score. Compare report and history digests
+only on the same configuration and implementation; a digest is not
+authenticated provenance or empirical evidence.

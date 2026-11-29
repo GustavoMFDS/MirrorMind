@@ -1428,3 +1428,5 @@ forecast claims or cross-repository changes.
 - [src/mirrormind/domains/retail/census_joint_exact.py](../../src/mirrormind/domains/retail/census_joint_exact.py) - exact common-denominator PMF-only fit.
 - [tests/unit/test_census_joint_exact.py](../../tests/unit/test_census_joint_exact.py) - rational equality against the diagnostic learner.
 - [examples/m1_census_joint_pool_replay.py](../../examples/m1_census_joint_pool_replay.py) - explicit maximum-history frozen single-path replay.
+
+- [tests/unit/test_census_joint_lab.py](../../tests/unit/test_census_joint_lab.py) - offline joint-pool report, input bounds and core parity.

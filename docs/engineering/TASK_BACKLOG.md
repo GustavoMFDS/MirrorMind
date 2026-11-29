@@ -606,3 +606,6 @@ remain outstanding; no default promotion.
 
 INT-04A adds the exact PMF-only optimization and a single-path locked
 maximum-history replay. Full 72-path score reproduction remains open.
+
+INT-05 candidate adds an offline-only World Laboratory joint report.
+Publish only after disposition of full P3-F replay; no default promotion.

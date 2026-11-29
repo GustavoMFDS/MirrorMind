@@ -563,3 +563,9 @@ The [exact PMF-only fit](../../src/mirrormind/domains/retail/census_joint_exact.
 serves the four experimental experts using integer-scaled likelihoods.
 It preserves rational posterior predictive probabilities and omits unused
 diagnostic fields. The full intensity diagnostic remains available unchanged.
+
+The existing World Laboratory has a separate offline joint-pool
+configuration mode. It uses a generated stable/shift sequence with
+0-8 observed updates and reports observed one-step Brier scores,
+weights and final unscored PMFs. The browser and original modular
+configuration paths are unchanged; no API or deployment.
