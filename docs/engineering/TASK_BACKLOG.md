@@ -1,6 +1,18 @@
 # Task backlog — prioritized execution register
 
-## Current queue checkpoint — 2026-11-29
+## Current integration checkpoint — 2026-11-29
+
+Main advanced through [PR #116](https://github.com/GustavoMFDS/MirrorMind/pull/116) (`f59996613d285b0da4925f17f3932d1f1975f1ae`) and [PR #117](https://github.com/GustavoMFDS/MirrorMind/pull/117) (`f72deb57e6e6ae5132f0861483ab4387752a1d89`). The synthetic research stack and M2-05 preview are integrated, not promoted to empirical or production readiness. PR #93 is recorded as merged; #110–#113 are closed following consolidation, not outstanding review candidates. Do not replay their feature commits.
+
+PR #99's prior published head `103092797203209059dfff5f60381200bc00bc4a` has no independent review. The remaining candidate reconciles documentation and preserves both histories; no new research feature or code change is intended relative to integrated main. Gate the exact candidate and obtain the separate integration decision. Local execution became unavailable due to the Desktop Commander usage limit; no local receipt for this candidate is claimed.
+
+B-01/B-02 remain unresolved: the prior PDF proposal and the newer current-workbook metadata proposal are unapproved alternatives, not permission to fetch either artifact. No new source bytes or values were acquired during this reconciliation. Keep FRED/ALFRED NO-GO, the UCI group cap and deletion deadline, and the existing provider, WorldKernel, security and no-paid-spend boundaries.
+
+M2-05 is an integrated experimental offline preview; further usable workflow improvements must retain abstention and human review, while M2-04/live-provider work remains subject to existing approval gates. Scientific synthetic results do not unblock M1 empirical acceptance.
+
+All older checkpoint sections below are historical, including their then-current queue and review instructions; they do not override this record or live GitHub state.
+
+## Historical Current queue checkpoint — 2026-11-29
 
 Main is `843fc5f4ea8310947f2626f486561de56401f3e2`. The synthetic M1C-04
 stack is #110 `ce9eb9f` → #111 `0837d80` → #112 `d51378d` → #113 `f93f41e`.

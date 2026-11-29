@@ -1,6 +1,16 @@
 # Local quality gate and historical Actions fallback
 
-## PR #99 documentation correction candidate - exact SHA 47bacc6 - 2026-11-29
+## Current integration checkpoint — 2026-11-29
+
+PR #117's exact head `3ac84b19fe84c6c43a02c8883974ff0305011222` passed 1,548 tests, zero skips, six local checks and one existing Starlette/httpx deprecation warning (pytest 179.78s). Receipt SHA-256: `FEC69732C64E8CF2F4AE364D2962F365D8E71C5D0FBD32BC3A3358C053FC4880`. Its five queried hosted workflows succeeded, including [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218088523) and [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218088429). The fix preserves production expiry enforcement. The prior local and hosted results apply to that head, not automatically to the merge commit or this reconciliation.
+
+The receipt is stored locally as `results/local-quality-gate-3ac84b19fe84c6c43a02c8883974ff0305011222-pr117.json`. PR #117 was normally merged at `f72deb57e6e6ae5132f0861483ab4387752a1d89`. The catalog, atlas, evidence and capability checks are structural guards, not scientific or production validation.
+
+PR #99's prior published head `103092797203209059dfff5f60381200bc00bc4a` has no independent review. The remaining candidate reconciles documentation and preserves both histories; no new research feature or code change is intended relative to integrated main. Gate the exact candidate and obtain the separate integration decision. Local execution became unavailable due to the Desktop Commander usage limit; no local receipt for this candidate is claimed.
+
+All older checkpoint sections below are historical, including their then-current queue and review instructions; they do not override this record or live GitHub state.
+
+## Historical PR #99 documentation correction candidate - exact SHA 47bacc6 - 2026-11-29
 
 The documentation-only candidate reconciles the Census link metadata and the exact-head GitHub Actions evidence. Its full local gate passed 1,032 tests, zero skips and all six checks (pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger) with WorldKernel 0.0.1 from reviewed commit 9b133ef873f2b6a7206c9c5742d40df4fccdb04a. Pytest took 43.58 seconds; one existing Starlette/httpx deprecation warning appeared.
 

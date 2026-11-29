@@ -291,3 +291,247 @@ The compact local retrieval index retains total token counts and sorted
 term frequency/first code-point offset triples, not every token occurrence.
 The original excerpt selection is equivalent to the minimum first offset
 among matching terms. See [M2 retrieval](M2_EVIDENCE_RETRIEVAL.md).
+
+### Census descriptive companion (M1C-04 experimental)
+
+`evaluate_census_vintage_descriptive` shares the existing scoring pass
+and adds matched absolute loss rows plus a complete report fingerprint.
+The original v2 entrypoint does not expose those rows. No API, persistence,
+inference or authority changes. See [evaluation](CENSUS_VINTAGE_EVALUATION.md).
+
+### Experimental predeclared Census split
+The local [schedule wrapper](../../src/mirrormind/domains/retail/census_split.py)
+checks a caller-retained fingerprint and target/publication embargo before
+calling the descriptive evaluator. No trusted registration or holdout lock
+is asserted. See [evaluation guide](CENSUS_VINTAGE_EVALUATION.md).
+
+### Experimental Census experiment commitment
+The [pure contract](../../src/mirrormind/domains/retail/census_experiment.py)
+binds normalized manifest, schedule, protocol and declared code revision,
+executes the split wrapper and compares complete canonical receipt bytes
+on explicit replay. It neither persists nor attests execution.
+
+### Experimental Census experiment journal
+The [SQLite adapter](../../src/mirrormind/domains/retail/census_experiment_journal.py)
+calls the pure commitment and replay contract, writes only identity metadata
+and result digests, and rechecks the registered spec in a transaction after
+replay. No API or independent trust authority. See
+[Census evaluation guide](CENSUS_VINTAGE_EVALUATION.md).
+
+### Fictional Census research runner
+The [local CLI](../../examples/m1_census_research_runner.py) connects
+a generated fixture, commitment, split evaluation and journal replay.
+It emits deterministic summary JSON, not an external service or authority.
+See [evaluation guide](CENSUS_VINTAGE_EVALUATION.md).
+
+### Fictional research observatory
+The [static HTML generator](../../examples/m1_census_research_observatory.py)
+renders the runner's freshly replayed synthetic summary. No external
+report input, service, new storage or authority.
+
+### Closed fictional scenario catalog
+The [runner](../../examples/m1_census_research_runner.py) generates four
+fixed value sequences with the same temporal schedule. Each normalized
+manifest binds its scenario to a distinct experiment commitment. The
+[observatory](../../examples/m1_census_research_observatory.py) displays
+the selected scenario. No new core models or authority.
+
+### Comparative fictional observatory
+The [observatory](../../examples/m1_census_research_observatory.py) also
+supports an explicit all-catalog mode with independent scenario receipts,
+per-split comparison tables and separate provenance. Temporary journal,
+no persistent history or new core contracts.
+
+### Fictional experiment history
+The [history example](../../examples/m1_census_research_history.py)
+renders a bounded read-only snapshot from
+[census_experiment_journal.py](../../src/mirrormind/domains/retail/census_experiment_journal.py).
+An explicit selected receipt may be reproduced by the current evaluator;
+no default scoring, admission, historical runtime attestation or new schema.
+
+### Fictional sensitivity grid
+The [sensitivity example](../../examples/m1_census_research_sensitivity.py)
+prepares a fixed one-factor grid, deduplicates the shared zero baseline,
+executes and replays the existing experiment contract and emits separate
+per-horizon summaries. Temporary journal; no model or API change.
+
+### Experimental five-model comparison
+The [pure model library](../../src/mirrormind/domains/retail/census_models.py)
+adds persistence, seasonal drift and linear trend to the original methods
+in a separate validation-only comparison and canonical replay contract.
+The [example catalog](../../examples/m1_census_model_comparison.py)
+includes a fixed validation break. No changes to legacy receipts or journal.
+
+### Experimental discrete probability core
+The [pure probability module](../../src/mirrormind/domains/retail/census_probability.py)
+provides bounded canonical mass functions, integer convolution and
+Markov propagation, exact quantiles and scores. No connection to
+provider dispatch, source ingestion, legacy evaluation or persistence.
+
+### Fixed fictional probabilistic study
+The [study example](../../examples/m1_census_probability_study.py)
+uses the discrete probability core with a committed fixed design,
+exact aggregate scores and streaming event transcript digests.
+Explicit complete receipt replay; no journal, API or new authority.
+
+### Fictional probabilistic observatory
+The [offline report](../../examples/m1_census_probability_observatory.py)
+renders freshly replayed fixed probability study summaries and fixed
+example distributions. No new core contracts, API, storage or authority.
+
+### Experimental bivariate probability core
+The [pure joint module](../../src/mirrormind/domains/retail/census_bivariate.py)
+adds bounded exact two-axis PMFs, convolution, marginal projections and
+joint scoring without modifying the univariate protocol. No connection
+to data ingestion, provider dispatch, learned models or persistence.
+
+### Fictional bivariate study
+The [bivariate study](../../examples/m1_census_bivariate_study.py)
+uses the exact joint core, fixed counter-hash scenarios, matched
+marginals, exact joint scores and full local receipt replay. No new
+API, persistence, source or authority.
+
+### Multivariate research observatory
+The [offline bivariate report](../../examples/m1_census_bivariate_observatory.py)
+renders fixed-study metrics after full replay and regenerates fixed
+joint and marginal examples. No new API, storage or authority.
+
+### Experimental paired-state Markov engine
+The [joint Markov module](../../src/mirrormind/domains/retail/census_joint_markov.py)
+computes bounded conditional cumulative joint distributions from caller
+supplied transition schedules. It reuses the bivariate PMF contract,
+without changing existing independent-in-time convolution, API,
+persistence or authority.
+
+### Fixed temporal estimators
+The [temporal model module](../../src/mirrormind/domains/retail/census_temporal_models.py)
+fits four bounded candidate matrices from observed paired states and
+passes each to exact joint Markov propagation. It neither selects
+a model nor changes source ingestion, API, persistence or authority.
+
+### Fictional temporal study
+The [temporal study](../../examples/m1_census_temporal_study.py)
+combines fixed paired-state estimation, exact Markov propagation and
+replayed fictional joint scoring. No ingestion, API, journal or authority.
+
+### Dynamic network observatory
+The [offline temporal report](../../examples/m1_census_temporal_observatory.py)
+renders a replayed fixed temporal study and conditional transition,
+joint and marginal examples. No new API, persistence or authority.
+
+### Experimental three-axis engine
+The [network3 module](../../src/mirrormind/domains/retail/census_network3.py)
+provides exact bounded joint and bijective-lineage propagation with
+a common immutable integer PMF contract. It does not change existing
+bivariate modules, API, persistence, ingestion or authority.
+
+### Experimental local parent estimators
+The [network structure module](../../src/mirrormind/domains/retail/census_network_structure.py)
+estimates local parent posteriors, fixed graph candidates and
+one-step predictive averages, reusing the three-axis matrix/PMF
+contracts without changing ingestion, API, storage or authority.
+
+### Persistent Bayesian prediction
+The [bounded engine](../../src/mirrormind/domains/retail/census_network_bayes.py)
+integrates hypothetical paths under persistent uncertain graph/parameter
+assumptions. The [fixed study](../../examples/m1_census_network_bayes_study.py)
+compares frozen means, MAP and oracle with local replay.
+No ingestion, storage, API or authority.
+
+### Modular exact posterior queries
+The [modular engine](../../src/mirrormind/domains/retail/census_modular.py)
+consolidates bounded exact subset prediction across explicitly
+partitioned binary axes and candidate ports. No new API or storage.
+
+### Modular posterior sampling
+The [sampling engine](../../src/mirrormind/domains/retail/census_modular_sampling.py)
+uses the exact modular query's priors and declared scopes for bounded
+empirical subset distributions and finite-look event precision.
+No automatic fallback, external API, storage or action authority.
+
+### Modular mechanism replacements
+The [intervention engine](../../src/mirrormind/domains/retail/census_modular_interventions.py)
+adds explicit model-implied schedules and paired event contrasts to
+the bounded modular posterior engines. No API, storage or authority.
+
+### Supplied structural counterfactuals
+The [counterfactual engine](../../src/mirrormind/domains/retail/census_counterfactual.py)
+computes exact retrospective conditional alternatives and bounded
+response-type sensitivity for supplied synthetic graphs. No API,
+storage, learned causal mechanism or operational authority.
+
+### Modular candidate port evidence
+The [port learning engine](../../src/mirrormind/domains/retail/census_port_learning.py)
+shares the exact modular scope and local priors to estimate
+candidate dependency inclusion probabilities. No admission or API.
+
+### Experimental modular reset mixture
+The [adaptive engine](../../src/mirrormind/domains/retail/census_modular_adaptive.py)
+shares the modular candidate scope and local evidence, mixing fixed
+reset hypotheses independently per child. Separate experimental
+entry point, no default replacement, API, storage or authority.
+
+### Offline synthetic world observatory
+The [World Observatory](../../examples/m1_census_world_observatory.py)
+is a fixed local example combining the modular engines and a separate
+supplied structural SCM into canonical JSON and static HTML. No
+new API, storage schema, external data or action authority.
+
+### Configurable synthetic world laboratory
+The [World Laboratory](../../examples/m1_census_world_lab.py)
+is a separate bounded example with a local JSON mode and optional
+loopback-only browser form. It reuses existing exact and sampled
+engines, with no core service API or storage schema changes.
+
+### Synthetic temporal observatory
+The [temporal example](../../examples/m1_census_world_timeline.py)
+combines existing engines across seven fixed origins per path.
+Separate prospective issuance and retrospective target scoring.
+No core service, persistence or authority changes.
+
+### Matched synthetic hypotheses
+The [hypothesis example](../../examples/m1_census_world_hypotheses.py)
+combines fixed, sparse, balanced and experimental adaptive hypotheses
+in matched one-step synthetic evaluation. Separate privileged oracle,
+no production model selection, API or storage change.
+
+### Locked synthetic stress evaluation
+The [stress example](../../examples/m1_census_world_validation.py)
+evaluates unchanged hypotheses under fresh synthetic independent,
+cross, double-shift and common-shock fixtures. No core API or storage.
+
+### Shared-innovation predictive research
+The [shared-innovation engine](../../src/mirrormind/domains/retail/census_shared_innovations.py)
+mixes one-step joint error laws with exactly preserved marginals.
+Separate exploratory entry point; no dynamic SCM or action authority.
+
+### Disjoint innovation partition research
+The [partition engine](../../src/mirrormind/domains/retail/census_innovation_partitions.py)
+adds a separate one-step joint predictive law with exact
+marginal invariance, canonical partitions and pair evidence.
+No dynamic SCM, causal or operational authority.
+
+### Joint predictive partition and intensity research
+The [intensity engine](../../src/mirrormind/domains/retail/census_innovation_intensity.py)
+extends the disjoint partition posterior with one common mixing
+intensity. Separate bounded one-step predictive law; no core API,
+dynamic SCM or operational authority.
+
+### Structured marginal research
+The [structured marginal engine](../../src/mirrormind/domains/retail/census_structured_marginals.py)
+is an exploratory exact one-step mixture of context-table and
+compact response families. No default model, API, dynamic SCM
+or authority changes.
+
+### Joint predictive family and partition
+The [joint family engine](../../src/mirrormind/domains/retail/census_joint_family.py)
+combines two existing marginal predictors with fixed partition
+laws using exact conditional prequential evidence. Separate
+one-step exploratory API, no dynamic SCM or authority changes.
+
+### Frozen predictive dynamics
+The [frozen engine](../../src/mirrormind/domains/retail/census_frozen_dynamics.py)
+extends bounded joint family-partition inference with fixed-evidence
+finite-state propagation. Separate research API, no production
+or causal authority. The structured marginal helper evaluates
+a supplied current state without modifying the training window.

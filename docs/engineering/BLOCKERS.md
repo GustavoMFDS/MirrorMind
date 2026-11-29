@@ -1,6 +1,18 @@
 # Blocker and decision register
 
-## B-08 last exact-head query - PR #99 head b074410 - 2026-11-29
+## Current integration checkpoint — 2026-11-29
+
+Main advanced through [PR #116](https://github.com/GustavoMFDS/MirrorMind/pull/116) (`f59996613d285b0da4925f17f3932d1f1975f1ae`) and [PR #117](https://github.com/GustavoMFDS/MirrorMind/pull/117) (`f72deb57e6e6ae5132f0861483ab4387752a1d89`). The synthetic research stack and M2-05 preview are integrated, not promoted to empirical or production readiness. PR #93 is recorded as merged; #110–#113 are closed following consolidation, not outstanding review candidates. Do not replay their feature commits.
+
+PR #117's exact head `3ac84b19fe84c6c43a02c8883974ff0305011222` passed 1,548 tests, zero skips, six local checks and one existing Starlette/httpx deprecation warning (pytest 179.78s). Receipt SHA-256: `FEC69732C64E8CF2F4AE364D2962F365D8E71C5D0FBD32BC3A3358C053FC4880`. Its five queried hosted workflows succeeded, including [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218088523) and [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218088429). The fix preserves production expiry enforcement. The prior local and hosted results apply to that head, not automatically to the merge commit or this reconciliation.
+
+B-01/B-02 remain unresolved: the prior PDF proposal and the newer current-workbook metadata proposal are unapproved alternatives, not permission to fetch either artifact. No new source bytes or values were acquired during this reconciliation. Keep FRED/ALFRED NO-GO, the UCI group cap and deletion deadline, and the existing provider, WorldKernel, security and no-paid-spend boundaries.
+
+PR #99's prior published head `103092797203209059dfff5f60381200bc00bc4a` has no independent review. The remaining candidate reconciles documentation and preserves both histories; no new research feature or code change is intended relative to integrated main. Gate the exact candidate and obtain the separate integration decision. Local execution became unavailable due to the Desktop Commander usage limit; no local receipt for this candidate is claimed.
+
+All older checkpoint sections below are historical, including their then-current queue and review instructions; they do not override this record or live GitHub state.
+
+## Historical B-08 last exact-head query - PR #99 head b074410 - 2026-11-29
 
 At the recorded query, PR #99 was open, non-draft and based on main 843fc5f4ea8310947f2626f486561de56401f3e2, at exact head b07441057a890be078fbf63e7681f9ad911f7ffa. Its local gate passed 1,032 tests, zero skips and all six checks with reviewed WorldKernel 0.0.1; receipt SHA-256 is 932F53F2DF9645C8B62802E18570CD4C7D3A42085BADF0CFDE1B5A2BC25F887D. Five PR-triggered GitHub Actions runs were observed for this exact head: [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515869) (test and Python 3.12/3.13 compatibility succeeded), [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515892) (package, quality and container-smoke succeeded), [engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515893) (symbol-catalog succeeded), [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515867) (benchmark succeeded; release-rehearsal skipped), and [public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515894) (build-site succeeded; deploy and artifact-upload step skipped). The combined-status query returned no entries, and review/thread queries were empty. The owner reports zero paid spend and exhausted included Actions allowance; these observed runs do not establish current quota or explain earlier no-run incidents. This is not a statement about a later head; consult the live PR for current status.
 

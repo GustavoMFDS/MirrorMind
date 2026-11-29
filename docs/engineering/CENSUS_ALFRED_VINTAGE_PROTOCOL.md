@@ -1,13 +1,17 @@
 # Aggregate Census/ALFRED vintage research protocol
 
 **Status:** owner-approved second research lane; the synthetic evaluator is
-published separately in open PR #63. Protocol and regression fixtures use no
+integrated through PR #63; it remains synthetic and experimental. Protocol and regression fixtures use no
 Census/FRED data or API key. This study follows the UCI event-time pilot and
 is independent of product-level claims. Direct Census acquisition remains
 pending artifact-specific review and owner approval. FRED/ALFRED retrieval is
 NO-GO under the currently posted service terms unless the Federal Reserve
 Bank of St. Louis authorizes the intended use in writing or revised terms
 expressly resolve the restrictions below; source-owner permission is separate.
+
+## Current reconciliation — 2026-11-29
+
+The previously documented PDF candidate `marts_current.pdf?release=20261117` and the later workbook candidate `marts_current.xlsx` are distinct, unapproved inspection proposals. Neither supersedes owner authorization. The workbook HEAD metadata below is historical evidence, not a fresh endpoint check or assurance of immutable bytes. Before any acquisition, select one exact artifact by explicit owner decision, recheck its provenance and stated preconditions, and limit any separately authorized capture to quarantined notice/provenance/schema inspection. No numeric parsing, evaluation, redistribution, or other-vintage acquisition is authorized. No new source bytes or values were acquired during this reconciliation.
 
 ## Research question and boundary
 

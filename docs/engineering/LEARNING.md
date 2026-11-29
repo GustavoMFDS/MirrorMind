@@ -982,6 +982,266 @@ than distinct term count, and why the earliest source occurrence among
 matched terms suffices for the unchanged excerpt window. Compare a
 reversed query and a casefold-expanding word with the citation regression.
 
+### Exercise: exact paired Census errors
+
+Read [the descriptive walkthrough](CENSUS_VINTAGE_EVALUATION.md) and
+`test_descriptive_receipt_exact_pairs_and_v2_compatibility`. Recompute
+the 20 - 115/6 difference with Fraction, then remove the target label
+and observe a missing row, not a zero error. Explain why a holdout label
+and a report digest do not establish independent observations, locked
+selection or calibrated confidence.
+
+### Exercise: predeclared split boundaries
+Use `test_frozen_split_binds_schedule_and_preserves_abstention` to
+inspect the 6/2/2 partition. Move an earlier target publication to the
+next split's issue date and observe rejection. Explain why a digest
+comparison is not independent registration or a one-use holdout lock.
+
+### Exercise: reproduce an experiment receipt
+Read [the experiment walkthrough](CENSUS_VINTAGE_EVALUATION.md) and
+`test_experiment_rejects_rehashed_forgery`. Modify one paired loss and
+rehash the payload; compare its bytes to the actual replay. Explain why
+a declared revision and caller-retained digest are not code attestation
+or independent preregistration.
+
+### Exercise: local replay and persistent metadata
+Run `test_journal_external_digest_edit_requires_replay` and
+`test_journal_abrupt_exit_and_recovery`. Explain why atomic persistence
+and exact local replay do not establish independent custody or execution
+attestation. See [Census evaluation guide](CENSUS_VINTAGE_EVALUATION.md).
+
+### Exercise: complete fictional experiment
+Use prepare then run with a caller-owned journal twice. Compare summary
+and receipt hashes. Explain why a self-generated demo commitment is
+not independent preregistration and lower descriptive MAE is not a
+statistical winner.
+
+### Exercise: inspect a fictional experiment
+Generate the [local observatory](../../examples/m1_census_research_observatory.py)
+twice to new paths. Compare file hashes, inspect horizon metrics and
+receipt provenance. Explain why a reproducible report cannot establish
+independent registration or statistical superiority.
+
+### Exercise: descriptive comparison across fictional scenarios
+Compare both baselines on the four fixed fixtures using the same horizon.
+Explain the difference between zero error, unavailable metrics, scored-origin
+coverage and inferential coverage. These designed scenarios are not
+independent stochastic samples; no pooled statistical conclusion follows.
+
+### Exercise: compare designed scenarios
+Generate the all-scenarios observatory with both splits. Inspect metrics
+by horizon, then each scenario's manifest and receipt. Explain why
+identical schedules do not make these independent samples.
+
+### Exercise: stored metadata versus replay
+Run two fictional experiments in the same caller-owned journal. Generate
+the [history report](../../examples/m1_census_research_history.py) before
+and after explicitly replaying a stored split. Explain why a unique
+commitment is not a count of executions or a timestamp.
+
+### Exercise: one-factor sensitivity
+Compare exact paired mean differences across the fixed trend, volatility
+and shift grids. Explain why a sign change is descriptive, why levels
+across axes are not comparable physical scales, and why this grid cannot
+establish calibration or a universal model winner.
+
+### Exercise: common-sample model comparison
+Run the [five-model catalog](../../examples/m1_census_model_comparison.py).
+Compare the two regime fixtures: only the added break occurs inside
+validation. Explain why shared history and exact paired losses matter
+and why deterministic comparisons do not establish statistical superiority.
+
+### Exercise: exact discrete probability
+Run the [probability tests](../../tests/unit/test_census_probability.py).
+Compare CRPS computed by pairwise absolute differences and squared
+CDF differences. Explain why inverse discrete quantiles can give
+coverage above the nominal interval level, and why wide intervals
+alone do not establish useful predictive uncertainty.
+
+### Exercise: reproduce a probabilistic study
+Use prepare and run in the [probability study](../../examples/m1_census_probability_study.py).
+Compare coverage, width and CRPS for each group. Explain why oracle
+knowledge is privileged and why exact replay is not statistical calibration.
+
+### Exercise: inspect predictive distributions
+Generate the [probabilistic observatory](../../examples/m1_census_probability_observatory.py).
+Compare the fixed example PMFs, quantiles and realized displacement with
+aggregate CRPS, coverage and width. Explain why a single example cannot
+establish calibration and why the oracle is a privileged reference.
+
+### Exercise: evaluate dependence
+Run the [bivariate tests](../../tests/unit/test_census_bivariate.py).
+Compare the independent projection with positive and negative joint
+laws sharing both marginals. Explain why marginal scoring alone cannot
+distinguish them and why joint Brier excess depends on the reference.
+
+### Exercise: reproduce dependence estimates
+Run the [bivariate study](../../examples/m1_census_bivariate_study.py).
+Compare matched marginal CRPS, joint Brier and reference excess under
+stable association, independence and a change in dependence. Discuss
+why the oracle is privileged and why association is not causal effect.
+
+### Exercise: inspect joint versus marginal predictions
+Generate the [bivariate observatory](../../examples/m1_census_bivariate_observatory.py).
+Compare joint matrices and the exact marginal tables of the matched
+independent and joint methods. Equal marginals need not imply equal
+joint events or covariance. No causal conclusion follows.
+
+### Exercise: conditional paired-state propagation
+Run the [joint Markov tests](../../tests/unit/test_census_joint_markov.py).
+Compare direct path enumeration with integer mass propagation. Change
+the schedule mid-horizon and explain how the output differs from
+independent-in-time convolution. A supplied transition structure
+does not establish real-world causal effects.
+
+### Exercise: learn paired transition laws
+Run the [temporal estimator tests](../../tests/unit/test_census_temporal_models.py).
+Compare independently smoothed own-axis and cross-axis binary
+conditionals with the full previous-pair estimator. Explain the effect
+of missing contexts and why predictive dependence is not causal identification.
+
+### Exercise: compare temporal structure
+Run the [temporal study](../../examples/m1_census_temporal_study.py)
+and compare joint scores for iid, own, cross and full conditional
+laws. Discuss missing contexts, structural changes and why predictive
+association alone does not establish causality.
+
+### Exercise: inspect temporal transition laws
+Generate the [temporal observatory](../../examples/m1_census_temporal_observatory.py).
+Compare own and cross rows and the resulting conditional cumulative
+joint PMFs. Inspect the six oracle steps and explain the limitations
+of fitting a stationary law across a structural change.
+
+### Exercise: exact lineage decomposition
+Run the [network3 tests](../../tests/unit/test_census_network3.py).
+Trace each initial axis through a bijective changing parent map and
+compare convolved cumulative-vector laws with full joint propagation.
+Explain why shared parents break conditional lineage independence.
+Compare exact distributions before measuring performance.
+
+### Exercise: uncertain predictive structures
+Run the [structure tests](../../tests/unit/test_census_network_structure.py).
+Compare sequential Beta-Bernoulli evidence and closed-form
+likelihood, then compare the factored one-step mixture to enumeration
+of all 64 parent graphs. Explain why the one-step identity does not
+justify repeated posterior-averaged transitions as exact multistep
+Bayesian prediction.
+
+### Exercise: persistent versus frozen uncertainty
+Run the [persistent study](../../examples/m1_census_network_bayes_study.py).
+Compare hypothetical posterior updates with repeated mean rows.
+Explain the independent priors and why overlapping synthetic
+targets do not establish statistical superiority.
+
+### Exercise: modular posterior projection
+Use the [modular engine](../../src/mirrormind/domains/retail/census_modular.py)
+to compare a disconnected module product with a joint query.
+Explain why first-step ancestor pruning is exact under independent
+local priors and why a candidate port is not a proven causal edge.
+
+### Exercise: sampled and exact modular queries
+Compare [sampling](../../src/mirrormind/domains/retail/census_modular_sampling.py)
+with exact subset PMFs at horizons one and two. Explain the difference
+between Monte Carlo error and model misspecification. Compare
+streamed event looks with deterministic prefix replays.
+
+### Exercise: modular interventions
+Use the [intervention engine](../../src/mirrormind/domains/retail/census_modular_interventions.py)
+to compare a forced first transition with an observed first transition.
+Explain why shared simulation randomness does not identify an
+individual counterfactual. Compare paired and independent variances.
+
+### Exercise: structural nonidentification
+Use the [counterfactual engine](../../src/mirrormind/domains/retail/census_counterfactual.py)
+to compare the flip and threshold laws on the same factual trajectory.
+Explain why equal transition likelihoods do not identify the
+response-type coupling, and why extrema over independent occurrence
+parameters occur at vertices of the bounded box.
+
+### Exercise: modular candidate port evidence
+Use [port learning](../../src/mirrormind/domains/retail/census_port_learning.py)
+to compare inclusion probabilities with and without an external-parent
+penalty. Explain why a restricted candidate scope cannot disprove
+an unlisted edge and why a high posterior is not causal evidence.
+
+### Exercise: finite reset mixture
+Use the [adaptive engine](../../src/mirrormind/domains/retail/census_modular_adaptive.py)
+to compare candidate inclusion with the fixed-history engine.
+Explain why prefix and suffix share a boundary but no transitions,
+and why a mixture need not outperform the best fixed window.
+
+### Exercise: integrated synthetic observatory
+Run the [World Observatory](../../examples/m1_census_world_observatory.py)
+and compare stable and shifted histories. Identify which outcomes are
+exact, sampled, experimental or conditional on a supplied SCM.
+Explain why candidate inclusion does not prove causality and why
+conditional sampling precision does not establish model adequacy.
+
+Compare the observatory's joint heatmaps with their tables. Explain
+why equal intensity scales matter, and why no sampled occurrence
+does not establish a structurally impossible outcome.
+
+### Exercise: configurable world laboratory
+Use the [World Laboratory](../../examples/m1_census_world_lab.py)
+to vary candidate scopes while preserving generator and seed.
+Distinguish predictive assumptions from generator truth, sampling
+error from model uncertainty, and contrasts from causal claims.
+
+### Exercise: temporal exploration
+Run the [temporal example](../../examples/m1_census_world_timeline.py)
+and compare the fixed and adaptive candidate probabilities around
+the annotated generator shift. Explain why a retrospective score
+cannot be used to select the model before its target is observed.
+
+### Exercise: matched model hypotheses
+Use the [hypothesis example](../../examples/m1_census_world_hypotheses.py)
+to distinguish predictive Brier scores from structural recovery.
+Explain why a privileged generator reference is not a fitted candidate
+and why one exploratory comparison does not justify model promotion.
+
+### Exercise: stress evaluation
+Compare the [stress example](../../examples/m1_census_world_validation.py)
+across independent and common-shock worlds. Explain why accurate
+marginal probabilities need not imply accurate joint probabilities,
+and why paired path means do not establish independent-origin tests.
+
+### Exercise: shared errors
+Use the [shared-innovation engine](../../src/mirrormind/domains/retail/census_shared_innovations.py)
+to compare joint distributions with identical marginal probabilities.
+Explain why a nested common-error law cannot generally represent
+two independently shocked groups.
+
+### Exercise: multiple predictive shock groups
+Compare the [partition engine](../../src/mirrormind/domains/retail/census_innovation_partitions.py)
+with the single-factor mixture. Explain why posterior pair
+co-membership need not identify a physical cause and why the
+number of partitions grows rapidly.
+
+### Exercise: separate dependence and marginal errors
+Compare the [intensity diagnostic](../../examples/m1_census_innovation_intensity.py)
+under learned and known marginals. Explain why a better joint
+score with privileged marginals does not by itself establish
+a better deployable model or physical latent identification.
+
+### Exercise: compact response hypotheses
+Compare the [structured marginal diagnostic](../../examples/m1_census_structured_marginals.py)
+across signed-product and asymmetric context generators. Explain
+why compact inductive bias and family posterior probability
+do not establish general predictive or causal superiority.
+
+### Exercise: joint predictive evidence
+Compare the [joint family diagnostic](../../examples/m1_census_joint_family.py)
+under equal, marginal-evidence and joint-evidence weights.
+Explain why exact conditional Bayes updating does not establish
+empirical calibration, physical mechanism identification or
+guaranteed improvement in finite realized samples.
+
+### Exercise: temporal hypothesis semantics
+Use the [frozen dynamics pilot](../../examples/m1_census_frozen_dynamics.py)
+to compare persistent and redrawn predictive mixtures. Explain
+why equality of one-step laws does not imply equal trajectory
+laws and why a frozen predictive kernel is not a causal SCM.
+
 ## Guided exercise — render a decision run and abstention (35 minutes)
 
 Read the [offline report walkthrough](PORTFOLIO_DEMO.md) and run its success
