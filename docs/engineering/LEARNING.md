@@ -1325,3 +1325,11 @@ then trace the [study runner](../../scripts/research/issue118_p4e.py) into
 These exercises demonstrate finite synthetic behavior. They do not identify
 physical dependencies, support model promotion or replace a temporal holdout
 on authorized real observations.
+
+### P4-E report packaging
+
+The scientific payload is independent of its chosen output filename.
+The CLI binds the evidence basename before serializing the summary; the
+default protocol digests remain stable. A custom summary digest may differ
+because the file reference differs, while identical replicate bytes retain
+their digest. Verify the referenced file, not merely the printed digest.

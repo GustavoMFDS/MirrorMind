@@ -130,3 +130,8 @@ Before any forecast or default-model claim, require a separately approved real
 snapshot, a predeclared temporal holdout, baselines, coverage/abstention
 reporting, uncertainty evidence and independent review. Census option B remains
 wait-for-release-archive; this synthetic report does not unblock that gate.
+
+Custom output basenames are supported: resolve replicate_results_file
+relative to the summary directory and check replicate_results_sha256.
+The default frozen report digests remain unchanged. The custom-output
+regression validates this association without altering scientific results.

@@ -73,3 +73,19 @@ def test_default_p4e_report_matches_frozen_protocol_digest():
     assert hashlib.sha256(payload.encode("utf-8")).hexdigest() == (
         "87f86c74c4a5aedcde1b06e0c180fd08e7d7ec3e84b9420d3a5b1c0bf7287fe9"
     )
+
+def test_p4e_custom_output_links_actual_replicate_file(tmp_path, monkeypatch):
+    import sys
+
+    from scripts.research.issue118_p4e import main
+
+    output = tmp_path / "custom.report.json"
+    monkeypatch.setattr(
+        sys, "argv", ["issue118_p4e.py", "--replicates", "1", "--output", str(output)]
+    )
+    assert main() == 0
+    report = json.loads(output.read_bytes())
+    sibling = output.with_suffix(".replicates.jsonl")
+    assert report["replicate_results_file"] == sibling.name
+    assert report["replicate_results_sha256"] == hashlib.sha256(sibling.read_bytes()).hexdigest()
+    assert len(sibling.read_bytes().splitlines()) == 6

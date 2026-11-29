@@ -785,3 +785,11 @@ separate posterior mass on the partition, intensity and joint pair. A good
 held-out score does not prove the latent pair was identified. Out-of-grid and
 switching scenarios have no parameter recovery claim. All six results remain
 synthetic; none authorizes empirical evaluation or model promotion.
+
+### P4-E custom output evidence link
+
+For a custom --output path, the P4-E summary's replicate_results_file must
+equal the basename of the actual sibling JSONL. Resolve it relative to the
+summary directory and compare its bytes against replicate_results_sha256.
+The focused regression test_p4e_custom_output_links_actual_replicate_file
+exercises a custom multi-suffix basename in a fresh directory.

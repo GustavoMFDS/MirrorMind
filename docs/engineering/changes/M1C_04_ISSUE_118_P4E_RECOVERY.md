@@ -73,3 +73,18 @@ causal identification and production behavior. Its generated score block is
 not an empirical or Census holdout. Finite samples can leave posterior mass
 diffuse or favor a wrong hypothesis; such outcomes remain findings, not a
 reason to alter the frozen protocol or select a winner.
+
+## Review correction: custom evidence output linkage
+
+The CLI accepts a custom summary path but previously recorded the default
+replicate filename, even when it wrote a differently named JSONL sibling.
+The correction is limited to the output metadata: derive the reported
+basename from the actual sibling path before serializing the summary.
+The generator, scores, posterior, default output names and locked scientific
+digests must remain unchanged.
+
+Acceptance: a custom output in a fresh directory must reference the actual
+JSONL sibling by basename and its SHA-256 must match the file bytes; the
+default report and JSONL digests must still match the frozen protocol.
+Impact: research CLI and its focused regression only; no domain, API,
+capability, data-access or model-promotion change.

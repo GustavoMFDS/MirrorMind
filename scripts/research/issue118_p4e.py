@@ -278,8 +278,9 @@ def main() -> int:
     )
     args = parser.parse_args()
     report, replicate_payload = render_report(run_study(args.replicates))
-    payload = json.dumps(report, sort_keys=True, indent=2, ensure_ascii=True) + "\n"
     replicate_path = args.output.with_suffix(".replicates.jsonl")
+    report["replicate_results_file"] = replicate_path.name
+    payload = json.dumps(report, sort_keys=True, indent=2, ensure_ascii=True) + "\n"
     args.output.parent.mkdir(parents=True, exist_ok=True)
     replicate_path.write_text(replicate_payload, encoding="utf-8", newline="\n")
     args.output.write_text(payload, encoding="utf-8", newline="\n")

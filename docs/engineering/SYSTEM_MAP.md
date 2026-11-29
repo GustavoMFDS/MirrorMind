@@ -599,3 +599,7 @@ it is not imported by the product package and creates no API capability,
 default selection or data-source access. See the
 [diagnostic card](model_cards/ISSUE118_P4E_SYNTHETIC_RECOVERY.md) for results,
 negative findings, reproduction and limitations.
+
+P4-E offline report linkage: the research CLI derives the JSONL sibling
+from the selected summary output path and records that sibling's basename
+before serializing the summary. No runtime capability or model changes.
