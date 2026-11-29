@@ -8,6 +8,8 @@ The temporary zero-paid-spend procedure below remains the local fallback when ex
 
 All older checkpoint sections below are historical, including their then-current queue and review instructions; they do not override this record or live GitHub state.
 
+The origin-reconciliation documentation commit `0d6df6464692f0b08b81ed0953136f4f634c91b6` passed the complete gate with 1,565 tests, zero skips, and all six checks: pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger. Pytest took 184.64 seconds and emitted one existing Starlette/httpx TestClient deprecation warning. The exact-head receipt is `results/local-quality-gate-0d6df64-authorized.json` (SHA-256 `3F2F7564B2996B436CC0A79B032A5E92F39DF03B067E26FF8B25FC42F8C26964`); official GitHub Actions were not checked by the local script.
+
 ## Historical PR #99 documentation correction candidate - exact SHA 47bacc6 - 2026-11-29
 
 The documentation-only candidate reconciles the Census link metadata and the exact-head GitHub Actions evidence. Its full local gate passed 1,032 tests, zero skips and all six checks (pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger) with WorldKernel 0.0.1 from reviewed commit 9b133ef873f2b6a7206c9c5742d40df4fccdb04a. Pytest took 43.58 seconds; one existing Starlette/httpx deprecation warning appeared.
