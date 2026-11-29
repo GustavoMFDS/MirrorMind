@@ -21,6 +21,21 @@ This is local validation, not official CI. After publication, exact GitHub
 queries found no workflow run, combined status, review submission or inline
 thread for this head.
 
+## PR #99 documentation-state checkpoint — exact head `73f99e4` — 2026-11-29
+
+The documentation-only descendant
+`73f99e4e35245b89e2f360ccaa86bfbdf1ea471e` updated the handoff, project
+status, backlog and validation history after the code fix. Its complete local
+six-check gate passed 1,032 tests with zero skips, using WorldKernel
+`0.0.1` from reviewed source commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Pytest took 45.64 seconds and
+emitted one existing Starlette/httpx deprecation warning. Receipt:
+`results/local-quality-gate-73f99e4e35245b89e2f360ccaa86bfbdf1ea471e-loopback.json`
+(SHA-256 `B19FB580C89C037A43C8914E5386CBF39347C0F04CCD658DF71845C318B9E5F1`).
+This validates the local documentation-inclusive candidate only, not official
+CI. The GitHub status query noted above was made for code head `e8a9fd5` before
+this later documentation checkpoint was published.
+
 ## Integrated review candidate diagnosis — exact head `2b192da` — 2026-11-29
 
 An ancestry-preserving local merge candidate combined PR #99 head `2d3756e`

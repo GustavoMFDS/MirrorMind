@@ -24,16 +24,18 @@ branches. Missing runs are expected from the filter, not successful CI or
 billing evidence. Independent review and the topological integration decision
 remain pending.
 
-M2-05 PR #99 now points to published head
-`e8a9fd56fbe557058c58bb2d726dea1c6d5987d8`, still based on main
+M2-05 PR #99 received code-fix commit
+`e8a9fd56fbe557058c58bb2d726dea1c6d5987d8`, based on main
 `843fc5f4ea8310947f2626f486561de56401f3e2`. The focused correction makes the
 existing remote-head test clock deterministic while leaving local-fence
-expiry enforcement unchanged. The exact local six-check gate passed 1,032
-tests with zero skips and reviewed WorldKernel `0.0.1`; receipt SHA-256 is
-`F2550778A7F6F884CBD61F0F28B5EB5F8EF515D576148D9C3E7358AC7AC2A6AF`.
-GitHub currently reports the PR open, non-draft and mergeable, with no review,
-inline thread, workflow run or combined status for this new head. Treat this
-as local validation only; keep the PR open pending independent review.
+expiry enforcement unchanged. This exact code head passed the local six-check
+gate with 1,032 tests, zero skips and reviewed WorldKernel `0.0.1`; receipt
+SHA-256 is `F2550778A7F6F884CBD61F0F28B5EB5F8EF515D576148D9C3E7358AC7AC2A6AF`.
+At the immediate post-push query, GitHub reported the PR open, non-draft and
+mergeable, with no review, inline thread, workflow run or combined status for
+that head. A later documentation-only checkpoint is separately gated in
+[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). This is local evidence only; keep
+the PR open pending independent review.
 
 At the pre-refresh checkpoint, PR #99 was open, non-draft and mergeable at
 exact head `eb6b7aa490a0a1ed63d5bf481659a1402a0d6238` against main
