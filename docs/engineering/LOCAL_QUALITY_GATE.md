@@ -1,5 +1,12 @@
 # Local quality gate and historical Actions fallback
 
+## PR #99 documentation correction candidate - exact SHA 47bacc6 - 2026-11-29
+
+The documentation-only candidate reconciles the Census link metadata and the exact-head GitHub Actions evidence. Its full local gate passed 1,032 tests, zero skips and all six checks (pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger) with WorldKernel 0.0.1 from reviewed commit 9b133ef873f2b6a7206c9c5742d40df4fccdb04a. Pytest took 43.58 seconds; one existing Starlette/httpx deprecation warning appeared.
+
+Receipt: D:\MirrorMind\results\local-quality-gate-47bacc6c062649e1b8666be78dd3f86738757a69.json (SHA-256 0B959FAB577AA4BF203913E5B15970CDF1FDB789D481A1976C32EE31BFD58B36). The receipt records official Actions as not checked by the local gate. This exact candidate had not yet been published when the local gate ran; query hosted workflows separately after publication. Local validation is not merge approval.
+
+
 ## PR #99 previous published checkpoint - exact SHA b074410 - 2026-11-29
 
 At the recorded query, PR #99 was open, non-draft and based on main 843fc5f4ea8310947f2626f486561de56401f3e2, at exact published head b07441057a890be078fbf63e7681f9ad911f7ffa. The docs-only commit reconciled the Census proposal and current engineering baseline. Its full local gate passed 1,032 tests, zero skips and all six checks (pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger) with reviewed WorldKernel 0.0.1. Pytest took 45.66 seconds; one existing Starlette/httpx deprecation warning appeared. Receipt: D:\MirrorMind\results\local-quality-gate-b07441057a890be078fbf63e7681f9ad911f7ffa.json (SHA-256 932F53F2DF9645C8B62802E18570CD4C7D3A42085BADF0CFDE1B5A2BC25F887D).

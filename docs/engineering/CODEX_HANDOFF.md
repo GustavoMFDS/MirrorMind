@@ -20,6 +20,8 @@ The recorded M2-05 PR #99 gate checkpoint was exact published head b07441057a890
 
 Five PR-triggered GitHub Actions runs were observed for this exact head: [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515869) (test and Python 3.12/3.13 compatibility succeeded), [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515892) (package, quality and container-smoke succeeded), [engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515893) (symbol-catalog succeeded), [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515867) (benchmark succeeded; release-rehearsal skipped), and [public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515894) (build-site succeeded; deploy and artifact-upload step skipped). Combined-status query returned no entries; reviews and inline threads were empty. This evidence applies only to b074410. Query each later head independently, preserve the open review state, and do not equate local validation with merge approval.
 
+Docs-only descendant 47bacc6c062649e1b8666be78dd3f86738757a69 was independently gated before publication: 1,032 tests, zero skips and all six checks, with reviewed WorldKernel 0.0.1. Pytest took 43.58 seconds; one existing Starlette/httpx warning remains. Receipt SHA-256 0B959FAB577AA4BF203913E5B15970CDF1FDB789D481A1976C32EE31BFD58B36. Verify current PR head and hosted runs live; this local receipt is not official CI.
+
 At the pre-refresh checkpoint, PR #99 was open, non-draft and mergeable at
 exact published head `eb6b7aa490a0a1ed63d5bf481659a1402a0d6238` against main
 `843fc5f4ea8310947f2626f486561de56401f3e2`. Its exact local gate passed

@@ -24,6 +24,8 @@ The last reconciled checkpoint was exact published head b07441057a890be078fbf63e
 
 Five PR-triggered GitHub Actions runs were observed for this exact head: [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515869) (test and Python 3.12/3.13 compatibility succeeded), [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515892) (package, quality and container-smoke succeeded), [engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515893) (symbol-catalog succeeded), [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515867) (benchmark succeeded; release-rehearsal skipped), and [public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46213515894) (build-site succeeded; deploy and artifact-upload step skipped). Combined-status query returned no entries; review and thread queries were empty. The current source-metadata documentation follow-up requires its own exact-head gate and GitHub query. Keep #99 review-pending; do not report merge approval.
 
+Docs-only candidate 47bacc6c062649e1b8666be78dd3f86738757a69 reconciles Census source metadata and corrects exact-head Actions evidence. It passed the full local gate with 1,032 tests, zero skips and six checks using the reviewed WorldKernel pin; receipt SHA-256 0B959FAB577AA4BF203913E5B15970CDF1FDB789D481A1976C32EE31BFD58B36. Treat this as a historical local checkpoint and verify the live PR head before acting.
+
 Before this documentation-only refresh, PR #99 was open/non-draft and
 mergeable at published head `eb6b7aa490a0a1ed63d5bf481659a1402a0d6238`.
 Its exact local
