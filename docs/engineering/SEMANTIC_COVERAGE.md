@@ -494,3 +494,8 @@ empirical or causal claim follows from these tests or scores.
 | Source module | Level | Current behavior and learning guide |
 | --- | :---: | --- |
 | [Structural multiscale](../../src/mirrormind/domains/retail/census_structural_multiscale.py) | G | [Chronological complete-law pooling](CENSUS_STRUCTURAL_MULTISCALE.md); opt-in experimental only. |
+
+
+| Source module | Level | Current behavior and learning guide |
+| --- | :---: | --- |
+| [Dictionary pool](../../src/mirrormind/domains/retail/census_dictionary_pool.py) | G | [Adaptive complete-law mixture](CENSUS_DICTIONARY_POOL.md); experimental opt-in only. |

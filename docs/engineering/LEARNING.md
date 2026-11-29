@@ -1369,3 +1369,7 @@ Derive the two evidence denominators for n=2 transitions and verify that the exp
 ## P5-INT-02 exercise
 
 Use an invented short prefix and calculate one fixed-share update by hand. Explain why the final row is unscored, and why pooling PMFs differs from pooling marginal probabilities. See [multiscale walkthrough](CENSUS_STRUCTURAL_MULTISCALE.md).
+
+## P5-INT-03 exercise
+
+Use three invented normalized eight-state PMFs and calculate a hazard-conditioned mixture with h=1/4; update family weights and hazard weights only after a target is observed. Explain why adaptation is not causal identification and why lag2 is still missing. See [walkthrough](CENSUS_DICTIONARY_POOL.md).

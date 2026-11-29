@@ -1468,3 +1468,10 @@ forecast claims or cross-repository changes.
 - [Tests](../../tests/unit/test_census_structural_multiscale.py) - frozen fixtures and reference.
 - [Change request](changes/M1C_04_P5_MULTISCALE.md) - acceptance and impact.
 - [Walkthrough](CENSUS_STRUCTURAL_MULTISCALE.md) - data flow and limits.
+
+## P5-INT-03 experimental additions
+
+- [Dictionary pool source](../../src/mirrormind/domains/retail/census_dictionary_pool.py) - local bounded composition.
+- [Tests](../../tests/unit/test_census_dictionary_pool.py) - rational recurrence and frozen fixtures.
+- [Change request](changes/M1C_04_P5_DICTIONARY_POOL.md) - acceptance and impact.
+- [Walkthrough](CENSUS_DICTIONARY_POOL.md) - execution and limits.

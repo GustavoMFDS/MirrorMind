@@ -178,6 +178,23 @@ Static imports (including inside functions): `__future__`, `collections`, `datac
 | `StructuralBounds` | class | `class StructuralBounds` | — | [L155](../../../src/mirrormind/domains/retail/census_counterfactual.py#L155) |
 | `counterfactual_bounds` | function | `def counterfactual_bounds(factual: History, graph: Graph, axes: State, event: State, schedule_a: Schedule, schedule_b: Schedule) -> StructuralBounds` | Sharp contrast bounds over independent occurrence-specific response laws. | [L170](../../../src/mirrormind/domains/retail/census_counterfactual.py#L170) |
 
+## `mirrormind.domains.retail.census_dictionary_pool`
+
+Source: [`src/mirrormind/domains/retail/census_dictionary_pool.py`](../../../src/mirrormind/domains/retail/census_dictionary_pool.py)
+
+Static imports (including inside functions): `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_joint_pool`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_structural_multiscale`, `mirrormind.domains.retail.census_structural_residual`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `DictionaryIssuance` | class | `class DictionaryIssuance` | — | [L24](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L24) |
+| `DictionarySequence` | class | `class DictionarySequence` | — | [L36](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L36) |
+| `_uniform` | function | `def _uniform(n: int) -> Weights` | — | [L47](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L47) |
+| `_check` | function | `def _check(values: Weights) -> None` | — | [L51](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L51) |
+| `_mix` | function | `def _mix(weights: Weights, laws: tuple[Weights, ...]) -> Weights` | — | [L58](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L58) |
+| `_update` | function | `def _update(weights: Weights, likelihoods: Weights, share: float=0.0) -> Weights` | — | [L72](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L72) |
+| `_generic_laws` | function | `def _generic_laws(history: History) -> tuple[Weights, ...]` | — | [L82](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L82) |
+| `run_dictionary_pool` | function | `def run_dictionary_pool(history: History) -> DictionarySequence` | Recompute a bounded sequence, including a final unscored prediction. | [L99](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L99) |
+
 ## `mirrormind.domains.retail.census_evaluation`
 
 Source: [`src/mirrormind/domains/retail/census_evaluation.py`](../../../src/mirrormind/domains/retail/census_evaluation.py)

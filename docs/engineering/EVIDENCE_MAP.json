@@ -2119,5 +2119,19 @@
     "test": "tests/unit/test_census_structural_multiscale.py",
     "function": "test_frozen_p5e_issuances",
     "limitation": "Two locked synthetic issuance fixtures reproduce P5-E to 1e-12; not a full native replay or production claim."
+  },
+  {
+    "id": "MM-DICTPL-001",
+    "guide": "docs/engineering/CENSUS_DICTIONARY_POOL.md",
+    "test": "tests/unit/test_census_dictionary_pool.py",
+    "function": "test_independent_rational_pool",
+    "limitation": "Checks synthetic generic and pooling recurrence given structural input PMFs; not independent refitting, real-source validation or causal identification."
+  },
+  {
+    "id": "MM-DICTPL-002",
+    "guide": "docs/engineering/CENSUS_DICTIONARY_POOL.md",
+    "test": "tests/unit/test_census_dictionary_pool.py",
+    "function": "test_frozen_p5f_issuances",
+    "limitation": "Frozen P5-F fixture checks bounded predictions and hazard weights at selected origins, not full native replay or empirical skill."
   }
 ]

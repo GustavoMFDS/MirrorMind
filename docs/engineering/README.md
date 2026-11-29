@@ -151,3 +151,5 @@ These conventions are shared across WorldKernel, MirrorMind and NeuroShift, but 
 - [Experimental P5 structural residual posterior](CENSUS_STRUCTURAL_RESIDUAL.md) - isolated exact three-axis research estimator; no default or API change.
 
 - [Experimental P5 multiscale learning](CENSUS_STRUCTURAL_MULTISCALE.md) - bounded chronological complete-law pooling, local only.
+
+- [Experimental P5 dictionary pooling](CENSUS_DICTIONARY_POOL.md) - bounded chronological adaptive complete-law combination, local only.

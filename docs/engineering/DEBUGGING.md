@@ -833,3 +833,7 @@ For mismatched mass, inspect residual XOR, bit order and common likelihood/predi
 ## P5-INT-02 multiscale
 
 For weight mismatches check transition versus state counts, target index, and update AFTER issuing. Compare fixed-share 1/16 (not P3's 1/8) and all four full PMFs. Run `python -m pytest -q tests/unit/test_census_structural_multiscale.py`; see [walkthrough](CENSUS_STRUCTURAL_MULTISCALE.md). Initial Ruff import sorting and mypy tuple inference diagnostics corrected without changing predictive behavior.
+
+## P5-INT-03 dictionary pooling
+
+For mismatches check expert order, generic joint-before-factorized ordering, hazard prior before issuance, and hazard likelihood from the actually issued conditional law. Run `python -m pytest -q tests/unit/test_census_dictionary_pool.py`; compare frozen P5-F fixture and [walkthrough](CENSUS_DICTIONARY_POOL.md). Never renormalize away a failed support check.
