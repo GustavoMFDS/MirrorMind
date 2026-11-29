@@ -1418,3 +1418,6 @@ forecast claims or cross-repository changes.
 - [Change request](changes/M1C_04_CENSUS_JOINT_POOL.md) - scope and acceptance.
 - [src/mirrormind/domains/retail/census_joint_pool.py](../../src/mirrormind/domains/retail/census_joint_pool.py) - bounded four-law pool and immutable update.
 - [tests/unit/test_census_joint_pool.py](../../tests/unit/test_census_joint_pool.py) - numerical oracles, parity and invalid-input regressions.
+
+- [src/mirrormind/domains/retail/census_joint_experts.py](../../src/mirrormind/domains/retail/census_joint_experts.py) - fixed four-expert historical composition.
+- [tests/unit/test_census_joint_experts.py](../../tests/unit/test_census_joint_experts.py) - analytical, scope and frozen six-axis reference tests.

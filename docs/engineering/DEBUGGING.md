@@ -719,3 +719,9 @@ the update raises rather than clipping probabilities. Preserve the original
 immutable state and investigate the upstream law; do not silently substitute
 a different prediction. This is a local research primitive, not a recovery
 or authenticated receipt service.
+
+For expert composition, check the exact 48-state binary history and the
+fixed 24-state cutoff. An all-axis context scope is intentional in this
+specific experiment. Compare the frozen six-axis regression before changing
+family priors, recency windows or intensity fitting. Exact rational fitting
+is potentially expensive; do not silently replace it with an approximation.

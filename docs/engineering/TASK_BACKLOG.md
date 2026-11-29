@@ -595,3 +595,7 @@ the default. The [bounded first implementation slice](changes/M1C_04_CENSUS_JOIN
 contains the four-law numerical kernel only. Expert composition, locked
 prototype parity and multi-step evaluation are separate outstanding work.
 No empirical data or production capability approval.
+
+INT-02 in the same experimental PR adds the four frozen marginal experts
+and exact partition-intensity composition. A bounded chronological runner,
+full P3-F parity/replay and World Laboratory wiring remain separate.

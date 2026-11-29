@@ -1264,3 +1264,9 @@ back in. Compare the pool's marginal with the weighted sum of expert
 marginals. Contrast pooling complete distributions with reconstructing a
 joint law from averaged marginals. The latter need not preserve dependence.
 The exercise establishes numerical mechanics, not improved real forecasts.
+
+In [test_census_joint_experts.py](../../tests/unit/test_census_joint_experts.py),
+derive the Beta(1,1) predictive probability for a constant-positive
+24-state history, then compare the 12-state recency component. Explore
+why joint distributions with matched marginals can disagree. The locked
+six-axis reference checks all issued masses, but only at one origin.

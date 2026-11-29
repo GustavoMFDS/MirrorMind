@@ -546,3 +546,9 @@ the next state using equal, cumulative or fixed-share weighting. It is not
 wired to an API, existing predictor, WorldKernel or decision workflow.
 See the [change request](changes/M1C_04_CENSUS_JOINT_POOL.md) for the
 48-update bound and caller-owned chronology.
+
+The [four-expert composition](../../src/mirrormind/domains/retail/census_joint_experts.py)
+now supplies four ordered joint laws from a bounded 48-state history using
+existing exact intensity fitting. Its 24 prequential updates exclude the
+next target. It has no persistent ensemble weights; use the separate joint
+pool for weighting and keep time binding in a future caller.

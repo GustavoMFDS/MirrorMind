@@ -50,3 +50,29 @@ Focused tests: `tests/unit/test_census_joint_pool.py`, particularly
 `test_joint_pool_prequential_modes_and_immutability` and
 `test_joint_pool_update_bound_and_underflow`. Evidence-map claim IDs
 and promotion remain pending independent review; no live capability changed.
+
+## INT-02: opt-in expert construction
+The [expert composition](../../../src/mirrormind/domains/retail/census_joint_experts.py)
+accepts 48 binary observations with two to six axes. At each historical
+cutoff it fits four 24-state marginal experts: original all-parent-context
+mixture, signed lag-copy, equal-prior intercept/context/parity family
+mixture (up to three parity parents), and equal 24/12-state family mixture.
+The latter three are the frozen P3-C formulas, not aliases for the older
+two-family structured predictor. All axes are candidate parents, with no
+causal admission. Reuse the existing exact `fit_predictions` intensity
+learner for each expert's 24 historical predictions and next issuance.
+Convert only the resulting rational PMFs to float, in fixed expert order.
+No caller-supplied future target or externally supplied model is accepted.
+
+The [expert tests](../../../tests/unit/test_census_joint_experts.py) cover
+constant-history analytical marginals, composition, invalid histories,
+future exclusion, and a frozen P3-F shared-parity fixture
+(seed 450111, first issuance). All 256 probability masses match the
+isolated P3-F reference when rounded to nine decimal places. The reference
+was extracted from the original script (SHA256
+207a562dcee1c63acf9e65504b1ae25a868d494553d761397b612a7280fc557f).
+This is one six-axis reference, not full P3-F replay. The exact learner
+cost about 4.95 seconds for that fixture in the local Windows test; full
+trajectory cost needs measurement before integration. No new dependencies.
+A future bounded chronological runner must compose the expert issuance
+with the pool state; no default/API/WorldKernel changes.

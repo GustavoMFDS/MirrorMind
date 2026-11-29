@@ -282,6 +282,22 @@ Static imports (including inside functions): `__future__`, `dataclasses`, `fract
 | `PartitionPosterior` | class | `class PartitionPosterior` | — | [L88](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L88) |
 | `learn_innovation_partitions` | function | `def learn_innovation_partitions(history: History, modules: Modules, ports: Ports) -> PartitionPosterior` | — | [L101](../../../src/mirrormind/domains/retail/census_innovation_partitions.py#L101) |
 
+## `mirrormind.domains.retail.census_joint_experts`
+
+Source: [`src/mirrormind/domains/retail/census_joint_experts.py`](../../../src/mirrormind/domains/retail/census_joint_experts.py)
+
+Static imports (including inside functions): `__future__`, `collections`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_innovation_intensity`, `mirrormind.domains.retail.census_joint_pool`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_port_learning`, `mirrormind.domains.retail.census_shared_innovations`, `mirrormind.domains.retail.census_structured_marginals`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_signed` | function | `def _signed(history: History, child: int, parents: State) -> tuple[F, F]` | — | [L20](../../../src/mirrormind/domains/retail/census_joint_experts.py#L20) |
+| `_context` | function | `def _context(history: History, child: int, parents: State) -> tuple[F, F]` | — | [L29](../../../src/mirrormind/domains/retail/census_joint_experts.py#L29) |
+| `_average` | function | `def _average(rows: tuple[tuple[F, F], ...]) -> F` | — | [L44](../../../src/mirrormind/domains/retail/census_joint_experts.py#L44) |
+| `_lag_copy` | function | `def _lag_copy(history: History) -> Positive` | — | [L48](../../../src/mirrormind/domains/retail/census_joint_experts.py#L48) |
+| `_family` | function | `def _family(history: History) -> Positive` | — | [L53](../../../src/mirrormind/domains/retail/census_joint_experts.py#L53) |
+| `expert_marginals` | function | `def expert_marginals(history: History) -> tuple[Positive, ...]` | Fixed expert order and 24-state window; all axes are candidate parents. | [L72](../../../src/mirrormind/domains/retail/census_joint_experts.py#L72) |
+| `fit_joint_experts` | function | `def fit_joint_experts(history: History) -> tuple[JointLaw, ...]` | Fit each expert from 48 observed states, with no next-target argument. | [L89](../../../src/mirrormind/domains/retail/census_joint_experts.py#L89) |
+
 ## `mirrormind.domains.retail.census_joint_family`
 
 Source: [`src/mirrormind/domains/retail/census_joint_family.py`](../../../src/mirrormind/domains/retail/census_joint_family.py)
