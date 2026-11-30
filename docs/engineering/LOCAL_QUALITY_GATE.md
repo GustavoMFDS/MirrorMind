@@ -21,9 +21,14 @@ and two conditional skips. Repository quality on that old merge ref reported
 1,776 hosted passes, three optional WorldKernel skips, 88.83% coverage and
 both typing jobs successful. Its receipt and run links are preserved in the
 live PR. These results validate the old base only. The current-base merge
-had one content conflict in this file; its worktree resolution is recorded
-here alongside both histories. The merge commit, full ten-check gate and
-fresh exact-head diagnostics remain pending for the combined candidate.
+had one content conflict in this file; its resolution is in the ancestry-
+preserving candidate `b2485f16a2842794afbb37c72b53a4dbb4f7a855`.
+The full ten-check schema-2 gate on that candidate passed **1,809 tests,
+zero skips and all ten checks**, with checkout integrity preserved. Receipt
+SHA-256 is `6349B90B10367567920492ADCF3BD9F166608DD79D58C7D516B4B2D23550254F`.
+This local validation does not constitute official CI, independent review or
+merge approval. Query the live PR for current
+publication, exact-head checks, review and thread state.
 
 PR #125 is open and non-draft at head `8a892bb422404f65fac36a86cea96b3017b10353`,
 based on current main. Its five exact-head PR workflows succeeded; see
@@ -32,6 +37,33 @@ candidate distinction. PR #127 is the separate documentation-only M4-01
 maintenance proposal at `598a9d5466464423b3030ed7afd2538d7dcfa94e`, ready
 for independent review with no review submission recorded. Do not begin
 M4-02 implementation before M4-01 is independently accepted.
+
+### PR #122 ancestry-preserving #126 merge — exact local candidate `b2485f1`
+
+The manual resolution preserves both parents: PR #122 head
+`19c220cdd95e77d36c69b80db6eeed3090cc1219` and current main
+`df2f157cc03f1bf6527caa4aed364da334ecde02`. The candidate's ten-check
+schema-2 local gate passed **1,809 tests, zero skips, and all ten checks**:
+public lock input, dependency integrity, pytest, Ruff, symbol catalog, atlas,
+evidence map, capability ledger, whole-package mypy, and strict retrieval
+mypy. Pytest took 264.30 seconds; total gate time was 286.31 seconds. Python
+was 3.13.5. Ruff and all four documentation guards passed. Mypy passed 107
+source files and strict retrieval typing passed five. One existing
+Starlette/httpx deprecation warning remains.
+
+WorldKernel `0.0.1` was independently inspected in the gate environment; its
+`direct_url.json` identifies reviewed source commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. The receipt records installation
+provenance as `not_verified`; package inventory is informational. Receipt:
+`results/local-quality-gate-b2485f16a2842794afbb37c72b53a4dbb4f7a855-pr122-main126.json`,
+SHA-256 `6349B90B10367567920492ADCF3BD9F166608DD79D58C7D516B4B2D23550254F`.
+It records `local_gate_passed_not_official_ci`, `integrity_preserved: true`
+and `official_github_actions_status: not_checked_by_this_script`.
+
+This receipt applies only to `b2485f1`. Subsequent documentation edits need
+their own exact-head gate. GitHub workflow results for published `19c220c`
+remain scoped to that older base. The receipt itself did not query hosted
+status; query the live PR for any later checks on a published descendant.
 
 Main is `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal merge of PR #124. Published PR #122 head `87434e1363a447ec9554d7119687741e9fc500a8` includes sync commit `d5f75d2d164a48f12b9b2eac33f2145a5b3066d5`, which preserves previous PR head `a77a9b16135a5004285d2bf76f26e503d82d4f25` as its first parent and integrated main as its second parent.
 

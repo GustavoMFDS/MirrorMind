@@ -2,7 +2,7 @@
 
 ## Current integration checkpoint - main #126 and review queue - 2026-11-30
 
-`main` is `df2f157cc03f1bf6527caa4aed364da334ecde02`. PR #122 remains an open draft at `19c220c`, based on main before #126; the old-base local and hosted checks do not validate the combined tree. Reviews and inline-thread queries are empty. Its ancestry-preserving private reconciliation has a worktree resolution for its sole `LOCAL_QUALITY_GATE.md` conflict; remaining changes auto-merged and require semantic inspection. Commit and run the full ten-check local gate on the combined state before publication. Do not merge, mark ready, or change protections.
+`main` is `df2f157cc03f1bf6527caa4aed364da334ecde02`. At this checkpoint PR #122's remote draft was `19c220c`, based on main before #126; old-base checks do not validate the combined tree. Reviews and inline-thread queries were empty. Private merge candidate `b2485f1` preserves both parents and passed the full ten-check schema-2 gate (1,809 tests, zero skips); receipt SHA-256 `6349B90B10367567920492ADCF3BD9F166608DD79D58C7D516B4B2D23550254F`. This is local evidence only. Keep the PR draft pending independent review; query the live PR for publication and exact-head checks. Do not merge or change protections.
 
 PR #125 is open at `8a892bb` with five successful exact-head workflows; a separate integrated candidate `8c4fcab` passed all ten local checks (1,796 tests, zero skips). PR #127 is open at `598a9d5`, documentation-only M4-01 maintenance proposal; its ten-check local gate passed 1,795 tests with zero skips. Both PRs have no submitted reviews or inline threads. Keep them separate and review-pending; M4-02 source implementation awaits independent review and acceptance of #127.
 
