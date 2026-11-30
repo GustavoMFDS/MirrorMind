@@ -2133,5 +2133,26 @@
     "test": "tests/unit/test_census_dictionary_pool.py",
     "function": "test_frozen_p5f_issuances",
     "limitation": "Frozen P5-F fixture checks bounded predictions and hazard weights at selected origins, not full native replay or empirical skill."
+  },
+  {
+    "id": "MM-TCTX-001",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_CONTEXT.md",
+    "test": "tests/unit/test_census_temporal_context.py",
+    "function": "test_exact_sequential_reference",
+    "limitation": "Independent rational short-prefix reference for bounded synthetic factorized predictions; no empirical skill or causal identification."
+  },
+  {
+    "id": "MM-TCTX-002",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_CONTEXT.md",
+    "test": "tests/unit/test_census_temporal_context.py",
+    "function": "test_frozen_p6c_context_fixtures",
+    "limitation": "Four frozen synthetic origin/dictionary fixtures check PMFs and one posterior mass; not a full native replay."
+  },
+  {
+    "id": "MM-TCTX-003",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_CONTEXT.md",
+    "test": "tests/unit/test_census_temporal_context.py",
+    "function": "test_invalid_history_rejected_before_fit",
+    "limitation": "Malformed input is rejected before fitting; does not certify chronology or source rights."
   }
 ]

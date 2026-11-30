@@ -153,3 +153,5 @@ These conventions are shared across WorldKernel, MirrorMind and NeuroShift, but 
 - [Experimental P5 multiscale learning](CENSUS_STRUCTURAL_MULTISCALE.md) - bounded chronological complete-law pooling, local only.
 
 - [Experimental P5 dictionary pooling](CENSUS_DICTIONARY_POOL.md) - bounded chronological adaptive complete-law combination, local only.
+
+- [Experimental P6 temporal context posterior](CENSUS_TEMPORAL_CONTEXT.md) - exact bounded synthetic lag-context learning, no API/default change.

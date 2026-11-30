@@ -641,3 +641,7 @@ alternative weighted-kernel mixtures; the public contract is unchanged.
 ## P5-INT-03 dictionary pool
 
 [Dictionary sequence](CENSUS_DICTIONARY_POOL.md): observed prefix -> parity/expanded/generic multiscale laws -> four complete-law pools -> issued target likelihood -> next family/hazard weights. Final row unscored. No API/default/persistence changes.
+
+## P6-INT-01 experimental temporal context
+
+[Temporal context posterior](CENSUS_TEMPORAL_CONTEXT.md) is an isolated caller-invoked pure fit: observed prefix -> lag contexts -> exact per-axis posterior -> factorized joint law. No existing runtime consumer or capability promotion.

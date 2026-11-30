@@ -626,6 +626,22 @@ Static imports (including inside functions): `__future__`, `collections`, `datac
 | `learn_structured_marginals` | function | `def learn_structured_marginals(history: History, modules: Modules, ports: Ports) -> StructuredMarginals` | Mix context-table and signed-product likelihoods with equal family prior. | [L31](../../../src/mirrormind/domains/retail/census_structured_marginals.py#L31) |
 | `_structured_at` | function | `def _structured_at(history: History, scope: tuple[State, ...], state: State) -> StructuredMarginals` | Evaluate fixed training evidence at a supplied binary input state. | [L39](../../../src/mirrormind/domains/retail/census_structured_marginals.py#L39) |
 
+## `mirrormind.domains.retail.census_temporal_context`
+
+Source: [`src/mirrormind/domains/retail/census_temporal_context.py`](../../../src/mirrormind/domains/retail/census_temporal_context.py)
+
+Static imports (including inside functions): `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_structural_residual`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `TemporalContext` | class | `class TemporalContext` | Exact predictive law and parent posterior for an observed synthetic prefix. | [L21](../../../src/mirrormind/domains/retail/census_temporal_context.py#L21) |
+| `_validate` | function | `def _validate(history: History, dictionary: str) -> None` | — | [L35](../../../src/mirrormind/domains/retail/census_temporal_context.py#L35) |
+| `_features` | function | `def _features(history: History, t: int) -> tuple[int, ...]` | — | [L46](../../../src/mirrormind/domains/retail/census_temporal_context.py#L46) |
+| `_context` | function | `def _context(features: tuple[int, ...], parents: ParentSet) -> int` | — | [L50](../../../src/mirrormind/domains/retail/census_temporal_context.py#L50) |
+| `_prior_denominator` | function | `def _prior_denominator(k: int, dictionary: str) -> int` | — | [L54](../../../src/mirrormind/domains/retail/census_temporal_context.py#L54) |
+| `_fit_axis` | function | `def _fit_axis(rows: tuple[tuple[tuple[int, ...], State], ...], current: tuple[int, ...], parents: tuple[ParentSet, ...], dictionary: str, axis: int) -> tuple[Fraction, Posterior]` | — | [L58](../../../src/mirrormind/domains/retail/census_temporal_context.py#L58) |
+| `fit_temporal_context` | function | `def fit_temporal_context(history: History, *, dictionary: str) -> TemporalContext` | Fit on targets 5..len(history)-1; issue only the next unobserved law. | [L88](../../../src/mirrormind/domains/retail/census_temporal_context.py#L88) |
+
 ## `mirrormind.domains.retail.census_temporal_models`
 
 Source: [`src/mirrormind/domains/retail/census_temporal_models.py`](../../../src/mirrormind/domains/retail/census_temporal_models.py)

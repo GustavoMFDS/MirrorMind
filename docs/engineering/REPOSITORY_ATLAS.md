@@ -1475,3 +1475,10 @@ forecast claims or cross-repository changes.
 - [Tests](../../tests/unit/test_census_dictionary_pool.py) - rational recurrence and frozen fixtures.
 - [Change request](changes/M1C_04_P5_DICTIONARY_POOL.md) - acceptance and impact.
 - [Walkthrough](CENSUS_DICTIONARY_POOL.md) - execution and limits.
+
+## P6-INT-01 experimental additions
+
+- [Temporal context source](../../src/mirrormind/domains/retail/census_temporal_context.py) - exact bounded synthetic fit.
+- [Tests](../../tests/unit/test_census_temporal_context.py) - independent rational reference and frozen fixtures.
+- [Walkthrough](CENSUS_TEMPORAL_CONTEXT.md) - mathematics and limits.
+- [Change request](changes/M1C_04_P6_TEMPORAL_CONTEXT.md) - scope and acceptance.
