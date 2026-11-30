@@ -8,7 +8,28 @@ To test the exact ancestry-preserving combination rather than two isolated branc
 
 PR #99 is integrated normally at merge `f94296fdbc6128037fc11591c97bc5d5793369cc` from exact final head `f267d1e660369a9d79d9cf576ba714d7479d6b02`. The final PR diff against base `f72deb57e6e6ae5132f0861483ab4387752a1d89` is six documentation files and five official workflows succeeded. The owner authorized integration without a new local gate or independent review for that docs-only head. The code-bearing implementation head `62912e1174c84cefe3f17009c695600b315072d3` separately passed 1,032 tests, zero skips and six local checks. Do not transfer its gate to `f267d1e`.
 
-These exact-head PR receipts and the combined-tree receipt are separate evidence. No Actions rerun, paid service, timeout change, workflow/protection change or runner registration was made. Keep billing cause unresolved. The M4 documentation branch must also pass its exact local gate after edits are committed; the combined PR analysis gate does not transfer to it.
+These exact-head PR receipts and the combined-tree receipt are separate evidence. No Actions rerun, paid service, timeout change, workflow/protection change or runner registration was made. Keep billing cause unresolved.
+
+The separate M4-01 documentation candidate at exact SHA
+`e9db32278421a9c811dcb1aaef05d390ae4834b2` passed the complete local
+six-check gate: **1,765 pytest tests, zero skips, and all six checks**.
+Pytest took 242.36 seconds and emitted the existing Starlette/httpx
+deprecation warning. WorldKernel `0.0.1` was installed from reviewed source
+commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt:
+`results/local-quality-gate-e9db32278421a9c811dcb1aaef05d390ae4834b2-m4-docs-unrestricted.json`,
+SHA-256 `620BA4D8853A5346AAC40AFEFCB6721E046FB0451F705FBC29F5A8E52110D200`.
+It records `local_gate_passed_not_official_ci`; this script did not query
+GitHub.
+
+On that same SHA, the restricted-sandbox invocation reached the gate's
+unchanged 900-second pytest timeout and ended with exit 124 before a test
+summary. Its separate receipt is
+`results/local-quality-gate-e9db32278421a9c811dcb1aaef05d390ae4834b2-m4-docs.json`,
+SHA-256 `495DA94D93790B0DA81D3E961F432B39015B6958154BA8CED56CBB955F0B1A0A`.
+This is an incomplete restricted attempt, not a completed failing test
+suite. The unchanged gate passed outside that restriction on the same SHA;
+the difference does not identify the underlying platform cause. Any later
+documentation commit requires its own exact-head gate.
 
 ## Historical integration checkpoint — PR #120 baseline — 2026-11-29
 

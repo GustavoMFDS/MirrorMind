@@ -282,8 +282,10 @@ identify the candidate as planned, not implemented.
   and integration remain pending.
 - M4-02 status: planned; no maintenance code, test, model card or dataset
   card exists.
-- No tests, data acquisition, runtime capability changes, engine edits,
-  branch protections or GitHub Actions runs are claimed by this document.
+- No M4-specific behavioral tests, data acquisition, runtime capability
+  changes, engine edits, branch protections or GitHub Actions runs are claimed
+  by this proposal. The separate repository local-quality gate is recorded in
+  [LOCAL_QUALITY_GATE](../LOCAL_QUALITY_GATE.md).
 - Next action: finish reconciling this documentation branch with active PR
   documentation changes and run the exact local gate. Offer M4-01 for
   independent review; begin M4-02 only after M4-01 is accepted and integrated.

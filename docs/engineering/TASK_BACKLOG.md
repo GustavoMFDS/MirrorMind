@@ -595,9 +595,10 @@ with each executable slice; M3 consolidates operational enforcement.
 - Status: local documentation candidate is committed on this branch; no PR is open.
 - Evidence: owner selection in this conversation and source/test walkthrough
   in [the M4 proposal](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md).
-- Next action: finish baseline reconciliation and exact local gate; offer the
-  documentation-only candidate for independent review when active PR document
-  overlap is reconciled. Do not start M4-02 until M4-01 review/integration.
+- Next action: reconcile active PR document overlap and offer the
+  documentation-only candidate for independent review. The prior exact-head
+  gate is recorded in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md); re-gate
+  every later commit. Do not start M4-02 until M4-01 review/integration.
 - Blocker IDs: none for M4-01 analysis. M2-05 is integrated experimental and
   satisfies the local offline-report dependency; review is the remaining gate.
 
