@@ -1,6 +1,25 @@
 # Task backlog - prioritized execution register
 
-## Current integration checkpoint - post-PR #124 - 2026-11-30
+## Current integration checkpoint - main #126 and review queue - 2026-11-30
+
+`main` is `df2f157cc03f1bf6527caa4aed364da334ecde02`. PRs #119–#126, #99 and earlier #52–#117 work are integrated; do not replay them. PR #66 remains the normal consolidation of #60, #61 and #64. The active queue is limited to reviewing existing work and closing acceptance gaps; do not add disconnected features.
+
+| Work item | Status | Next action / boundary |
+| --- | --- | --- |
+| PR #122 / M3-01 OIDC | Open draft at `19c220c`, based on old main `201e0c`; no reviews or inline threads. Old-base local and hosted results do not validate #126. Private ancestry-preserving sync has a worktree resolution for its only `LOCAL_QUALITY_GATE.md` conflict; all other paths auto-merged. | Review all auto-merges, stage and commit the resolved merge, run the complete ten-check schema-2 gate on the integrated state, then publish the updated draft for independent review. Do not mark ready or merge without review and satisfied repository checks. |
+| PR #125 / G-02 fence regression | Open, non-draft, mergeable at remote `8a892bb` on #126; five official PR workflows succeeded. Separate sibling candidate `8c4fcab` passed 1,796 tests, zero skips and all ten local checks; source/tests match remote, five docs differ. Reviews and threads are empty. | Preserve as a separate review candidate. Local result and hosted checks apply to different exact heads; no merge or approval claimed. |
+| PR #127 / M4-01 synthetic maintenance proposal | Open, non-draft, mergeable at `598a9d5`; documentation-only, 1,795 tests/zero skips/all ten local checks; no reviews or threads. | Request independent review through normal repository process. Keep M4-02 implementation blocked until acceptance; no runtime claims. |
+| M1 synthetic end-to-end | Integrated experimental path; fictional data only. CLI/API composes evidence, forecast diagnostics, policy comparison, optional WorldKernel parity and DecisionTrace. | Prioritize completion criteria and regression evidence for the existing flow; do not duplicate components or promote models. Real-source and evaluation work stays gated. |
+| UCI #352 | Processing stopped at approved 250,000 product-day group ceiling. | No reread, retry, sampling, chunking, reacquisition, or cap increase. |
+| Census | Owner selected option B. | Wait for a release-specific archived artifact; no acquisition or processing. |
+| WorldKernel / B-04 | Exact-pinned, local synthetic handler only; separate-repository boundary intact. | Use versioned contracts and reject unrepresentable fields. No edits to WorldKernel repository; M4-02 remains behind #127 acceptance. |
+| M2-04 live provider / B-05 | Blocked by credentials, spending and external-evaluation approval. | No credentials or paid service; continue independent local work. |
+| M2-06 applied-AI acceptance | Dependency-blocked. | Requires approved M1F-03 evidence and M2-04 acceptance. |
+| B-08 Actions | Owner reports included allowance exhausted; zero paid spend. #122 and #125 have successful exact-head hosted workflows, which do not reveal current quota or explain older cancellations. | Preserve protections; use temporary local gate. No manual reruns or billing inference. Any ephemeral self-hosted runner requires separate isolated design and authorization. |
+
+Historical checkpoint details and receipts remain below, scoped to their exact revisions.
+
+## Historical integration checkpoint - post-PR #124 - 2026-11-30
 
 `main` is `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal merge of PR #124. PRs #119-#124, #99 and earlier #52-#117 work are integrated; do not replay them. PR #66 consolidated PRs #60, #61 and #64 at merge `4efba1e830f2836b6d4f9c9b4f5ed776126e55cc`, preserving their reviewed heads and ancestry.
 
@@ -185,7 +204,7 @@ decision boundary.
 This exact-head snapshot is superseded by any later push; the live PR body is
 the current record for a newer head.
 
-## Current checkpoint after PR #92 - 2026-11-28
+## Historical checkpoint after PR #92 - 2026-11-28
 
 Remote `main` is `843fc5f4ea8310947f2626f486561de56401f3e2`, merge commit for
 PR #92. PRs #87–#92 are integrated; PR #87's corrected

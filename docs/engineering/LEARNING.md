@@ -1409,3 +1409,23 @@ Follow [structured temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md); derive int
 ## P6 temporal pool exercise
 
 Follow [temporal pool](CENSUS_TEMPORAL_POOL.md); derive the fixed-share recurrence and explain why mixing complete joint laws differs from multiplying pooled marginals.
+
+## Exercise: local versus hosted quality evidence
+
+Read the ordered ten-check manifest in
+[local_quality_gate.py](../../scripts/local_quality_gate.py). Use the
+mocked regression tests to examine a changed tree, timeout or dirty
+checkout. Explain why installed distribution metadata and a public
+lock hash do not prove installed wheel provenance. Trace the coverage
+artifact from the required Python 3.11 CI job. See
+[local quality gate](LOCAL_QUALITY_GATE.md).
+
+## Exercise: exact shared temporal statistics
+
+Manually encode three binary training rows as bit masks, intersect
+a parent mask with a target mask and count matches. Derive grouped
+normalization from individual rational weights, and compare against
+the public fit. Shift the oldest bit out and append a new observation
+only after issuing its predictive law. Check the warmup and final
+unscored issuance. See [temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md)
+and [temporal pool](CENSUS_TEMPORAL_POOL.md).

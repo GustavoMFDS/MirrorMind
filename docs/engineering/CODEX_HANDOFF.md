@@ -1,6 +1,28 @@
 # Agent handoff - continuous engineering and documentation standard
 
-## Current integration checkpoint - post-PR #124 - 2026-11-30
+## Current handoff checkpoint - main #126 and review queue - 2026-11-30
+
+Current `main` is `df2f157cc03f1bf6527caa4aed364da334ecde02` (PR #126). Preserve the private PR #122 reconciliation in `results/pr122-integration-gate-df2f157`; its HEAD remains the published `19c220c` while the no-commit merge of #126 is in progress. The sole conflict in `docs/engineering/LOCAL_QUALITY_GATE.md` now has a manual worktree resolution but is not yet staged. Inspect all auto-merged code and tests too, because the incoming main carries Census temporal and API/workflow changes. Preserve both parents and all PR #122 history. Do not reset, rebase destructively, cherry-pick duplicate feature commits, publish before the exact combined gate, mark ready before independent review, or merge.
+
+## Resume sequence
+
+1. Verify and stage the single documentation conflict resolution. Review `git diff --cached` plus the full merge result, especially Census changes, generated symbol catalog, evidence/capability maps, workflows and tests. Confirm no unrelated/untracked files entered the candidate.
+2. Update human-written baseline records in this same PR: project status, task backlog, blockers and this handoff. Keep historical receipts tied to their named heads. The temporary schema-2 local gate is ten checks, not the older six-check procedure.
+3. Regenerate the source symbol catalog with `python scripts/docs/catalog.py --write`; do not hand-edit it. Ensure atlas Markdown links cover every tracked path; run catalog, atlas/coverage, evidence and capability guards through the full gate.
+4. Commit a normal ancestry-preserving merge of #126 into #122. Run the full schema-2 gate on the exact integrated head with reviewed WorldKernel `0.0.1` at `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Keep the receipt local/non-CI. If any documentation or code changes follow, rerun the complete gate on the new exact head.
+5. Query the live PR head, checks, reviews and threads; keep draft until independent review. Publish a branch update only after local integration gate passes. Do not manually rerun GitHub workflows or change repository protections.
+6. Keep #125 G-02 separate (remote `8a892bb`; its distinct integrated candidate `8c4fcab` passed 1,796/0/10) and #127 M4-01 separate (head `598a9d5`, 1,795/0/10); both await independent review. Do not start M4-02 source work before #127 is accepted.
+7. Continue only unlocked tasks: preserve the experimental synthetic M1 flow, do not reacquire/re-read UCI #352, wait for the owner-approved Census archive option B, and keep WorldKernel changes within the versioned local gateway boundary.
+
+## Current boundaries
+
+PR #122 (`19c220c`) is based on pre-#126 main and is currently unmergeable; its prior 1,779-test local pass and hosted checks do not transfer to the new base. Review/thread queries were empty. PR #125's five workflows and PR #127's local gate apply only to their cited heads. No review/merge/approval is implied.
+
+B-01/B-02 require rights, privacy, availability-time and temporal-evaluation evidence before real-source claims. Census remains option B; do not acquire it or reread UCI #352. B-04 limits WorldKernel to a trusted pinned local handler and requires contract-versioned reject-on-loss behavior; never edit its separate repository. B-05 forbids live-provider credentials and paid spend. B-08 preserves zero paid Actions spending and all protections; successful runs on #122/#125 do not establish current allowance or explain older cancellation causes. Do not infer billing. Use the full temporary local gate and report it as local validation only. Do not register a shared persistent runner; an isolated ephemeral runner needs a separate design and authorization.
+
+M1's synthetic retail CLI/API remains experimental and non-authorizing. Prioritize its real acceptance gaps and evidence boundaries after resolving the existing review queue; do not create disconnected features or promote models. Report all tests/results exactly and retain the technical/educational walkthrough standard below.
+
+## Historical integration checkpoint - post-PR #124 - 2026-11-30
 
 `main` is `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal merge of PR #124. Its parents preserve pre-merge main `7b159bbbfcf605e02194e603f6f7f97608bfc87e` and exact candidate `d0af790aeb1109a035330539411cf2312b7df86b`. The candidate contains code-bearing P6 revision `707bcd6cb437f2ea1ae251e25a3c934399f2dcfb`.
 

@@ -1,6 +1,20 @@
 # Project status - current baseline, 2026-11-30
 
-## Current integration checkpoint - post-PR #124 - 2026-11-30
+## Current integration checkpoint - main #126 and review queue - 2026-11-30
+
+`main` is `df2f157cc03f1bf6527caa4aed364da334ecde02`, the normal merge of PR #126. This is the current baseline; historical receipts and hosted checks remain scoped to their named heads.
+
+PR #122 is still an open draft at published head `19c220cdd95e77d36c69b80db6eeed3090cc1219`, based on older main `201e0c89c24d0712afb7e0faaeea67218442a683`. GitHub reports it unmergeable against current main. Review and inline-thread queries returned no submissions. Its old-base head passed 1,779 tests, zero skips and six local checks; GitHub recorded 12 successful checks and two conditional skips on its old merge ref. None validates the combined #126 tree. The private reconciliation preserves both histories. Its sole `LOCAL_QUALITY_GATE.md` conflict now has a worktree resolution; merge commit, full ten-check gate and live exact-head refresh remain pending. The other paths auto-merged and are being reviewed, including Census, OIDC, workflow and documentation changes.
+
+PR #125 is open, non-draft and mergeable at exact head `8a892bb422404f65fac36a86cea96b3017b10353`, based on #126 main. Its five PR workflows succeeded. A distinct local candidate `8c4fcab96d06c6224789169a7ac6024b70ea73b6` preserves the PR ancestry and matches the remote head in source and tests; its five-document difference passed the full ten-check gate with 1,796 tests, zero skips, and all checks. Review and inline-thread queries are empty. This is candidate-specific local evidence, not an approval or merge.
+
+PR #127 is an open, non-draft M4-01 documentation proposal at `598a9d5466464423b3030ed7afd2538d7dcfa94e`, based on #126. It selects synthetic maintenance as the reference domain, adds no runtime behavior, and passed its ten-check local gate (1,795 tests, zero skips). Review and inline-thread queries are empty. Keep M4-02 source work gated on independent review and acceptance of this proposal.
+
+M1's synthetic retail CLI/API remains an experimental vertical path using fictional evidence, forecasts, policy comparison, optional pinned WorldKernel parity and DecisionTrace. It does not establish empirical accuracy, production readiness or action authorization. Keep the approved source and evaluation gates visible; do not acquire Census data or reread UCI #352.
+
+B-01/B-02 remain data-rights, privacy and temporal-evaluation gates. Census is option B: wait for a release-specific archived artifact. B-04 keeps WorldKernel integration local, versioned and contract-bounded; do not edit the separate repository. B-05 blocks credentials, paid providers and external evaluation. B-08 preserves zero paid Actions spend and all repository protections. Successful exact-head workflows on #122 and #125 do not establish the current allowance or explain prior cancellations; no billing cause is inferred.
+
+## Historical integration checkpoint - post-PR #124 - 2026-11-30
 
 `main` is `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal merge of PR #124, with parents `7b159bbbfcf605e02194e603f6f7f97608bfc87e` and `d0af790aeb1109a035330539411cf2312b7df86b`. It integrates isolated P6-INT-01 through INT-05 synthetic temporal-context, function and pooling estimators; code-bearing revision `707bcd6cb437f2ea1ae251e25a3c934399f2dcfb`.
 
@@ -218,7 +232,7 @@ review. These check results do not constitute approval or merge authorization.
 This SHA-specific snapshot is superseded by any later PR head; the live PR body
 records the latest publication and validation state.
 
-## Current baseline after PR #92 - 2026-11-28
+## Historical baseline after PR #92 - 2026-11-28
 
 Remote `main` is `843fc5f4ea8310947f2626f486561de56401f3e2`, the normal merge
 of PR #92. PRs #87–#92 are integrated; #87 delivers the

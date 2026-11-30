@@ -1,6 +1,22 @@
 # Blocker and decision register
 
-## Current integration checkpoint - post-PR #124 - 2026-11-30
+## Current integration checkpoint - main #126 and review queue - 2026-11-30
+
+`main` is `df2f157cc03f1bf6527caa4aed364da334ecde02`. PR #122 remains an open draft at `19c220c`, based on main before #126; the old-base local and hosted checks do not validate the combined tree. Reviews and inline-thread queries are empty. Its ancestry-preserving private reconciliation has a worktree resolution for its sole `LOCAL_QUALITY_GATE.md` conflict; remaining changes auto-merged and require semantic inspection. Commit and run the full ten-check local gate on the combined state before publication. Do not merge, mark ready, or change protections.
+
+PR #125 is open at `8a892bb` with five successful exact-head workflows; a separate integrated candidate `8c4fcab` passed all ten local checks (1,796 tests, zero skips). PR #127 is open at `598a9d5`, documentation-only M4-01 maintenance proposal; its ten-check local gate passed 1,795 tests with zero skips. Both PRs have no submitted reviews or inline threads. Keep them separate and review-pending; M4-02 source implementation awaits independent review and acceptance of #127.
+
+**B-01/B-02 — approved-source and temporal-evaluation evidence.** Census option B is approved: wait for a release-specific archived artifact. Do not acquire Census data or reread UCI #352. The UCI attempt stopped at the authorized 250,000 product-day cap; no retry, sampling, chunking, reacquisition or limit increase. Rights, privacy, retention and availability-time criteria remain required before any real-source result can be claimed.
+
+**B-04 — WorldKernel boundary.** Current support is a trusted, exact-pinned local handler. Any broader adapter must use the versioned gateway contract, reject unrepresentable fields and remain testable without changing the separate WorldKernel repository. M4-01 proposes synthetic maintenance only; M4-02 source work is gated on independent review and acceptance of #127.
+
+**B-05 — live-provider evaluation.** Credentials, paid-provider spend and external evaluation remain unauthorized. Continue independent offline and synthetic work only.
+
+**B-08 — GitHub Actions allowance and local fallback.** The owner reports exhausted included allowance and prohibits paid spend. Exact PR #122 and #125 candidates nevertheless have successful hosted workflows; those observations show execution only for those runs and do not establish the current allowance or explain prior cancellations. No inspected cancellation log supports a billing attribution. Continue the temporary local gate and label it non-CI evidence. Do not manually rerun workflows, weaken checks, alter protections, register a shared persistent runner or spend money. A dedicated ephemeral self-hosted runner remains a separate security design/authorization decision, not a current project-wide blocker.
+
+These blockers do not halt synthetic M1 work, documentation, review preparation or other independent local tasks. No production readiness, empirical forecast claim, model promotion, causal claim or business-action authorization follows from the current integrations.
+
+## Historical integration checkpoint - post-PR #124 - 2026-11-30
 
 `main` is `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal merge of PR #124 with first parent `7b159bbbfcf605e02194e603f6f7f97608bfc87e` and second parent `d0af790aeb1109a035330539411cf2312b7df86b`. PR #124 integrated the isolated P6-INT-01 through INT-05 synthetic temporal estimators and pooling. The owner explicitly authorized the PR-specific exception to independent review; no independent review is claimed. The exact final candidate passed 1,765 tests, zero skips and all six local checks. Its receipt SHA-256 is `028FEBFACA9350DF1B55701DB3A793F489533FCCF1A755248CAAC3789C0A4967`. The PR reports 12 successful official checks and two conditional skips on that candidate. These are candidate-scoped results, not a separate post-merge gate or empirical evidence.
 

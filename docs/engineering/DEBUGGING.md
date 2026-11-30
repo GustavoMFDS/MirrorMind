@@ -870,3 +870,23 @@ See [structured temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md). Check canonic
 ## P6 temporal pool
 
 See [temporal pool](CENSUS_TEMPORAL_POOL.md). Inspect issuance-time weights and suffix target counts; never update before observation or score the final target.
+
+## Revision-bound quality receipt
+
+Inspect the first failed check, tree SHA, integrity status and durations
+in [the local gate](LOCAL_QUALITY_GATE.md). A failed dependency check
+does not authorize an installation; inspect the reviewed environment.
+A dirty checkout or changed inventory invalidates the receipt. Compare
+hosted jobs separately; coverage moved to the required Python 3.11 test
+job, not removed. Do not relax the coverage floor or required checks.
+
+## Temporal mask or grouped-law mismatch
+
+For an issuance at t, compare the rolling preparation with
+`_prepare_history(history[max(0,t-w-5):t], TRIPLE)`. Inspect the
+oldest-bit shift at 96 targets and the canonical parent order.
+Compare the grouped exact PMF with the full public function fit before
+float conversion or weight mixing. On a mismatch stop the regression
+run, preserve the receipt and input identity, and do not relax the
+comparison tolerance or reuse old gate evidence. See
+[temporal pool](CENSUS_TEMPORAL_POOL.md).

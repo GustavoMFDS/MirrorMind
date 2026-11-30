@@ -1,6 +1,37 @@
 # Local quality gate and historical Actions fallback
 
-## Current integration checkpoint - PR #122 published head - 2026-11-30
+## Receipt schema 2 — current procedure
+
+The ten-check gate below supersedes the six-check procedure. All earlier
+receipts and checkpoint descriptions are historical and remain tied to
+their original exact revisions. The local gate is not official CI.
+
+## Current integration checkpoint — main #126 / review queue — 2026-11-30
+
+Current `main` is `df2f157cc03f1bf6527caa4aed364da334ecde02`, the normal
+merge of PR #126. Its hosted and local results apply only to their exact
+heads and do not transfer to descendants.
+
+PR #122 remains a draft at exact head
+`19c220cdd95e77d36c69b80db6eeed3090cc1219`, based on older main
+`201e0c89c24d0712afb7e0faaeea67218442a683`; GitHub currently marks it
+unmergeable. That head's earlier six-check local gate passed 1,779 tests,
+zero skips and all six checks; the PR reports 12 successful hosted checks
+and two conditional skips. Repository quality on that old merge ref reported
+1,776 hosted passes, three optional WorldKernel skips, 88.83% coverage and
+both typing jobs successful. Its receipt and run links are preserved in the
+live PR. These results validate the old base only. The current-base merge
+had one content conflict in this file; its worktree resolution is recorded
+here alongside both histories. The merge commit, full ten-check gate and
+fresh exact-head diagnostics remain pending for the combined candidate.
+
+PR #125 is open and non-draft at head `8a892bb422404f65fac36a86cea96b3017b10353`,
+based on current main. Its five exact-head PR workflows succeeded; see
+[project status](PROJECT_STATUS.md) for links and the local integrated
+candidate distinction. PR #127 is the separate documentation-only M4-01
+maintenance proposal at `598a9d5466464423b3030ed7afd2538d7dcfa94e`, ready
+for independent review with no review submission recorded. Do not begin
+M4-02 implementation before M4-01 is independently accepted.
 
 Main is `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal merge of PR #124. Published PR #122 head `87434e1363a447ec9554d7119687741e9fc500a8` includes sync commit `d5f75d2d164a48f12b9b2eac33f2145a5b3066d5`, which preserves previous PR head `a77a9b16135a5004285d2bf76f26e503d82d4f25` as its first parent and integrated main as its second parent.
 
@@ -596,7 +627,7 @@ status endpoint returned no records, which does not negate these workflow
 runs. Current review and thread queries found none for #99. No paid spend,
 runner, workflow, verifier or protection changed.
 
-## Current continuation after PR #92 - 2026-11-28
+## Historical continuation after PR #92 - 2026-11-28
 
 Current remote `main` is `843fc5f4ea8310947f2626f486561de56401f3e2`, merged
 through PR #92. PRs #87–#92 are integrated. Feature commit
@@ -1224,21 +1255,40 @@ Optionally add `--receipt results/local-quality-gate.json` after creating
 the ignored `results/` directory. The receipt includes the full
 revision, UTC execution time, ordered check names, exit codes and an
 explicit `official_github_actions_status=not_checked_by_this_script`.
-The tool refuses a dirty tracked checkout, a changed or truncated SHA,
-and check failures; it stops on first failure. It does not copy raw logs,
-source rows, invoices, customer IDs, credentials or environment variables
-to the receipt. Untracked files are not included in the dirty-check
-because local virtualenvs may be present; for provenance-sensitive reviews
-use a fresh isolated checkout and avoid injecting files that shadow imports.
+Use the reviewed Python environment with public development and quality
+dependencies already installed; do not install dependencies implicitly.
+The tool refuses a dirty tracked checkout or visible untracked files,
+a changed or truncated SHA, optimized Python and existing receipt targets.
+It stops on the first failed check. Receipts retain legacy fields and add
+schema 2, tree SHA, per-check duration, total duration, installed metadata
+inventory hash and count, lock hash and integrity status. The inventory
+does not prove installation provenance. Before and after each child,
+verify the visible checkout and exact revision; compare environment
+inventory before and after the gate. Ignore inherited PYTHONPATH,
+PYTHONHOME, PYTHONOPTIMIZE, PYTEST_ADDOPTS and PYTEST_PLUGINS in children;
+set PYTHONPATH to this checkout's src. Receipt publication refuses
+overwrite. This is not a hostile-environment sandbox: ignored files,
+transient edits, plugins and unverified package contents remain possible.
 
-The fixed checks are:
+The fixed ordered checks are:
 
-1. Full `python -m pytest -q`.
-2. `python -m ruff check src tests`.
-3. AST source catalog `--check`.
-4. Linked repository atlas `--check`.
-5. Curated evidence reference `--check`.
-6. Capability ledger `--check`.
+1. Public lock input consistency.
+2. Installed dependency consistency (`pip check`).
+3. Full `python -m pytest -q -rs`.
+4. `python -m ruff check src tests examples`.
+5. AST source catalog `--check`.
+6. Linked repository atlas `--check`.
+7. Curated evidence reference `--check`.
+8. Capability ledger `--check`.
+9. Whole-package mypy.
+10. Strict retrieval mypy.
+
+Coverage remains a separate check; no local receipt implies coverage or
+official runner success. The hosted Python 3.11 required test job now
+runs the full suite under coverage, retains the 85% floor and publishes
+the same coverage artifact. The 3.12/3.13 compatibility matrix, typing,
+wheel and container jobs remain. Hosted quality typing uses the same
+hash-locked public development install as the test job.
 
 ### Restricted Windows sandbox note
 
@@ -1316,7 +1366,7 @@ stacked or topologically integrated candidate:
    branch/worktree without force-pushing or discarding branch history.
 3. Check conflicts, contracts, generated references, API capability parity
    and the final diff on the combined tree.
-4. Run the six-check gate again on the exact clean integrated SHA and record a
+4. Run the current ten-check gate again on the exact clean integrated SHA and record a
    new receipt. Never reuse a child branch's receipt as evidence for the
    combined commit.
 5. Obtain the required independent code/review evidence. If an official

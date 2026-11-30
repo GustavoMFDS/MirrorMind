@@ -56,3 +56,18 @@ Inspect posterior masses without interpreting them as causal links.
 Rare conjunctions, weak relations, lag5, parity4, shared residuals and
 unrepresented functions remain limitations. Rollback is isolated module
 removal with tests/docs; no data migration.
+
+## Private law-only path
+
+The pool groups hypotheses by equal evidence denominator d. If group
+count is c and summed prediction numerator is a, its contributions to
+normalization and prediction are c/d and a/d. Divide the sum of a/d
+by (n+2) times the sum of c/d. Integer LCM scaling makes this exactly
+the same rational predictive mean; the full public fit still returns
+ordered individual posterior probabilities. The private path checks
+hypothesis count, positive denominators, numerator bounds and PMF mass.
+MM-TFUN-005 (`test_grouped_law_matches_full_exact_posterior`): both
+dictionaries, five history lengths; exact predictive law equality.
+MM-TFUN-006 (`test_grouped_mean_exact_and_invalid_inputs`): rational
+reference and malformed inputs. Neither test establishes empirical
+accuracy or universal performance.
