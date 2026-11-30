@@ -1,6 +1,16 @@
 # Local quality gate and historical Actions fallback
 
-## Current integration checkpoint — PR #122 synchronized with PR #123 — 2026-11-30
+## Current integration checkpoint - PR #122 sync with PR #124 main - 2026-11-30
+
+Main is 201e0c89c24d0712afb7e0faaeea67218442a683, the normal merge of PR #124. Sync commit d5f75d2d164a48f12b9b2eac33f2145a5b3066d5 preserves the previous PR #122 head a77a9b16135a5004285d2bf76f26e503d82d4f25 as its first parent and integrated main as its second parent.
+
+The complete local gate on exact head d5f75d2 passed **1,779 tests, zero skips and all six checks**: pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger. Pytest took 224.89 seconds and emitted one existing Starlette/httpx deprecation warning. WorldKernel 0.0.1 was installed from exact source commit 9b133ef873f2b6a7206c9c5742d40df4fccdb04a. Receipt: results/local-quality-gate-d5f75d2d164a48f12b9b2eac33f2145a5b3066d5-p122-p124-sync.json; SHA-256 5ACD6CAE5E44595D953DC9D3B890E00CE0E08FA9376F430463D14F723383B7D2. It records local_gate_passed_not_official_ci and official_github_actions_status not_checked_by_this_script.
+
+A sandbox-restricted attempt was interrupted after the documented Windows TestClient/AnyIO socketpair hang pattern; it emitted no receipt and is not counted. The unchanged complete gate above ran in the authorized local context. This record applies only to d5f75d2. The documentation commit containing this record is a distinct head and requires its own exact-head gate; publish no descendant until that gate passes. Query hosted statuses separately after publication.
+
+The previous b6cff70 checkpoint below is preserved as historical evidence. The latest live PR description remains the source for published head, receipt, hosted checks and independent review. Keep PR #122 draft; this gate is not CI, review approval or merge authorization.
+
+## Historical checkpoint - PR #122 sync with PR #123 - 2026-11-30
 
 Main is `7b159bbbfcf605e02194e603f6f7f97608bfc87e`, the normal PR #123 merge. Sync commit `b6cff703281265c2d91aa78507deac3058cfda04` preserves PR #122 head `79ef167354c3a82d913db9ab79fb7a002fce4414` as first parent and the updated main as second parent.
 
