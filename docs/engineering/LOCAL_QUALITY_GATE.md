@@ -12,6 +12,26 @@ Current `main` is `df2f157cc03f1bf6527caa4aed364da334ecde02`, the normal
 merge of PR #126. Its hosted and local results apply only to their exact
 heads and do not transfer to descendants.
 
+### Current PR #122 head — `58dc13c`
+
+Published as a draft at exact head
+`58dc13ce33da05997b5e1c31a0c8f75a2b7322d2`, based on #126 main
+`df2f157cc03f1bf6527caa4aed364da334ecde02`. The full schema-2 local gate
+passed **1,809 tests, zero skips, and all ten checks** with integrity
+preserved. Receipt SHA-256:
+`2FD12F2987726FED6C83D93FA98B4665D36B0D069681D1C59839350135C44B53`.
+GitHub diagnostics currently show CodeQL and workflow-analysis success only;
+no API, quality, compatibility or documentation-catalog results appeared.
+Review and inline-thread queries are empty.
+
+The GitHub PR API reports `mergeable_state=dirty`, while commit comparison
+reports current main as the merge base (14 commits ahead, zero behind) and
+local `git merge-tree --write-tree` exits successfully with the same tree SHA
+as the candidate. This discrepancy is unresolved. Keep draft; do not bypass
+checks or protections.
+
+### Historical PR #122 head — `19c220c`
+
 PR #122 remains a draft at exact head
 `19c220cdd95e77d36c69b80db6eeed3090cc1219`, based on older main
 `201e0c89c24d0712afb7e0faaeea67218442a683`; GitHub currently marks it
@@ -64,6 +84,8 @@ This receipt applies only to `b2485f1`. Subsequent documentation edits need
 their own exact-head gate. GitHub workflow results for published `19c220c`
 remain scoped to that older base. The receipt itself did not query hosted
 status; query the live PR for any later checks on a published descendant.
+
+### Historical PR #122 base before #126
 
 Main is `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal merge of PR #124. Published PR #122 head `87434e1363a447ec9554d7119687741e9fc500a8` includes sync commit `d5f75d2d164a48f12b9b2eac33f2145a5b3066d5`, which preserves previous PR head `a77a9b16135a5004285d2bf76f26e503d82d4f25` as its first parent and integrated main as its second parent.
 

@@ -2,7 +2,7 @@
 
 ## Current handoff checkpoint - main #126 and review queue - 2026-11-30
 
-Current `main` is `df2f157cc03f1bf6527caa4aed364da334ecde02` (PR #126). PR #122 reconciliation candidate `b2485f16a2842794afbb37c72b53a4dbb4f7a855` preserves parents `19c220c` and `df2f157`. Its only conflict was resolved in `LOCAL_QUALITY_GATE.md`; all auto-merged Census, OIDC, workflow and documentation paths were reviewed. The full schema-2 gate passed 1,809 tests, zero skips and all ten checks; receipt SHA-256 `6349B90B10367567920492ADCF3BD9F166608DD79D58C7D516B4B2D23550254F`. This receipt is local, not CI. Keep PR #122 draft pending independent review; consult the live PR for current published head and checks. Do not reset, rebase destructively, cherry-pick duplicate feature commits, mark ready before independent review, or merge.
+Current `main` is `df2f157cc03f1bf6527caa4aed364da334ecde02` (PR #126). PR #122 update is published at `58dc13ce33da05997b5e1c31a0c8f75a2b7322d2`, with merge commit `b2485f1` preserving prior PR head `19c220c` and main #126 as parents. The full schema-2 local gate passed 1,809 tests, zero skips and all ten checks; receipt SHA-256 `2FD12F2987726FED6C83D93FA98B4665D36B0D069681D1C59839350135C44B53`. Hosted diagnostics currently show CodeQL and workflow-analysis success only. GitHub reports the PR `dirty`, despite commit comparison and local `merge-tree` showing #126 as ancestor and no tree conflict. Keep draft; do not bypass or alter protections. No reviews or inline threads are recorded.
 
 ## Resume sequence
 
@@ -10,7 +10,7 @@ Current `main` is `df2f157cc03f1bf6527caa4aed364da334ecde02` (PR #126). PR #122 
 2. Update human-written baseline records in this same PR: project status, task backlog, blockers, this handoff and local-gate evidence. Keep receipts tied to exact heads. The temporary schema-2 local gate is ten checks, not the older six-check procedure.
 3. Regenerate source symbols with `python scripts/docs/catalog.py --write`; do not hand-edit. Atlas links, evidence and capability guards passed before merge; rerun them in the final exact-head gate.
 4. The merge candidate `b2485f1` passed the complete ten-check gate with reviewed WorldKernel `0.0.1` at `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt is local/non-CI. After the docs-only follow-up, rerun the full gate on that new exact head.
-5. Query the live PR head, checks, reviews and threads; keep draft until independent review. Publish the branch update only after the final docs-only gate passes. Do not manually rerun GitHub workflows or change repository protections.
+5. Current exact head `58dc13c` is published. Refresh status/reviews normally without rerunning workflows; resolve the GitHub `dirty` discrepancy through normal GitHub state or owner follow-up. Keep draft and do not bypass required checks or change protections.
 6. Keep #125 G-02 separate (remote `8a892bb`; integrated sibling `8c4fcab` passed 1,796/0/10) and #127 M4-01 separate (head `598a9d5`, 1,795/0/10); both await independent review. Do not start M4-02 source work before #127 is accepted.
 7. Continue only unlocked tasks: preserve experimental synthetic M1, do not reacquire/re-read UCI #352, wait for owner-approved Census archive option B, and keep WorldKernel changes inside the versioned local gateway boundary.
 
