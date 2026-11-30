@@ -1,19 +1,20 @@
 # Task backlog — prioritized execution register
 
-## Current integration checkpoint — main #123 / active drafts — 2026-11-30
+## Current integration checkpoint — main #124 / active draft #122 — 2026-11-30
 
-`main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e` after the normal PR #123 merge. PRs #119–#123 and #99, plus earlier #52–#117 work, are integrated; do not duplicate their merges.
+`main` is `201e0c89c24d0712afb7e0faaeea67218442a683` after the normal PR #124 merge. PRs #119–#124 and #99, plus earlier #52–#117 work, are integrated; do not duplicate their merges.
 
 | Work item | Status | Next action / boundary |
 | --- | --- | --- |
-| PR #124 / Issue #118 P6-INT-01–05 | Open draft; code-bearing revision `707bcd6` passed 1,765 tests, zero skips, six local checks and five official workflows; no independent review | Keep separate from #122; await independent review; no promotion or merge before review |
-| PR #122 / M3-01 OIDC | Open draft at `a77a9b1`; owner-selected in-service OIDC slice; current review/thread queries empty | Await independent review; keep resource ACL, retrieval/tool authorization and deployment acceptance open |
+| PR #124 / Issue #118 P6-INT-01–05 | Integrated at `201e0c8`; exact PR head `d0af790` passed 1,765 tests, zero skips, six local checks and five official workflows | Preserve experimental status; do not treat integration as model promotion |
+| PR #122 / M3-01 OIDC | Open draft at `87434e1363a447ec9554d7119687741e9fc500a8`; owner-selected in-service OIDC slice; latest review/thread queries empty | Await independent review; keep resource ACL, retrieval/tool authorization and deployment acceptance open |
 | M1 synthetic end-to-end | Integrated experimental; CLI smoke reproduced test-double, WorldKernel parity and late-publication abstention paths on #124 code | Preserve synthetic-only status; proceed only on already-approved evidence and authorization boundaries |
 | UCI #352 | Stopped at approved group cap | No reread, retry, sampling, chunking, reacquisition or cap increase |
 | Census | Archived release prerequisite | Option B: wait for a release-specific archived artifact; no acquisition or processing |
 | WorldKernel | Exact-pinned local synthetic handler works; selected result and parity source are separately recorded | B-04 remains open for broader hostile-code/service isolation |
 | M2-04 live provider | Blocked by B-05 | No credentials, paid service or external transfer; retain local scripted tests |
 | M2-06 applied-AI acceptance | Blocked by dependencies | Requires approved M1F-03 evidence/forecast/simulation and M2-04 provider acceptance |
+| G-02 signed-fence append | Local candidate in progress on `codex/g02-fence-cas`; adds commit-denial rollback regression and documentation for existing writer | Finish exact local gate and review; do not claim process-crash durability or external trust |
 
 The code-bearing revision's local receipt is `results/local-quality-gate-707bcd6cb437f2ea1ae251e25a3c934399f2dcfb-p6-int04-verified.json`, SHA-256 `5e0b8eccb4a2180810f3688d2f93444582c79e99a2dceb0cbb89da76744f3a01`. Its five observed PR workflows are linked in [project status](PROJECT_STATUS.md). Those hosted runs and the local gate are separate, exact-head evidence. Paid Actions spend remains zero; do not infer current quota or prior failure cause from the observed runs. Preserve all protections and checks.
 
@@ -505,7 +506,7 @@ coordination.
 | --- | --- | --- | --- | --- |
 | DOC-01 | P0 | ready | None | Reconcile stale introductory status, semantic map and current source/ledger; preserve dated evidence, resolve conflicting instructions, verify linked atlas. |
 | G-01 | P0 | ready | PR #50 | Review existing protocol and implement a minimal testable service-side signed current-head response and independent storage contract; no live deployment. Use existing verifier and canonical signing domain; negative wire/nonce/scope/key tests. |
-| G-02 | P0 | planned | G-01 | Authenticated, replay-resistant signed head advance, persistent transactional CAS and exact predecessor checks; reject stale/conflicting/unauthorized writes and test two concurrent writers, interrupted commit and reopen. |
+| G-02 | P0 | in progress | G-01 | Existing local writer already enforces signed replay-resistant CAS, exact predecessor checks, stale/conflicting/forged rejection, concurrent single-winner behavior and reopen persistence. Current candidate adds deterministic denial of `COMMIT` after `INSERT` and verifies rollback/reopen; full exact-head gate and review remain the next criterion. No remote service identity, process-crash or hardware-durability claim. |
 | G-03 | P0 | planned | G-01, G-02 | Actual client/server integration with fictional data, isolated test trust, outages, expiry and failure cases; verify signed remote head mismatch and no permission grants; audit recovery and supplied forks. |
 | G-04 | P1 | blocked | G-03, B-03 | Operational trust review: separately administered storage, key custody, identities, monitoring, authenticated access and restore evidence. Do not deploy or claim independence without approval. |
 | ENG-01 | P1 | ready | None | Keep canonical checkout clean; record exact gates, check remote CI and improve reproducibility without lowering protections. Review dependency and warning changes separately. |

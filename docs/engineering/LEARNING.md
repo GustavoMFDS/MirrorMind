@@ -339,6 +339,26 @@ copy of the database and compare reads with and without the independently
 retained later head. Explain why valid older signatures cannot themselves
 prove freshness, reviewer rights, source permission or real ingestion.
 
+## Guided exercise — failed commit in the signed-fence registry (20 minutes)
+
+Read [`LocalIntegratedFenceRegistry.append`](../../src/mirrormind/modules/evidence/local_integrated_fence_registry.py),
+the [registry operation guide](LOCAL_INTEGRATED_FENCE_REGISTRY.md), and
+[`test_registry_commit_denial_rolls_back_insert_and_reopens`](../../tests/unit/test_atomic_governed_publisher.py).
+Reproduce the injected failure with:
+
+```bash
+python -m pytest -q tests/unit/test_atomic_governed_publisher.py::test_registry_commit_denial_rolls_back_insert_and_reopens
+```
+
+Trace the sequence `BEGIN IMMEDIATE` → history replay and signature checks →
+`INSERT` → denied `COMMIT` → fixed refusal → rollback in `finally` → close →
+reopen. Explain why `db.in_transaction` controls rollback and why checking
+the reopened head plus the persisted row count is stronger than checking only
+the raised exception. Then identify what this test does **not** establish:
+OS-process crash recovery, power-loss behavior, filesystem/hardware durability,
+two-file atomicity or a separately operated authority. Do not turn an
+injected SQLite authorization decision into a claim of physical crash testing.
+
 ## Guided exercise — signed history is not the latest history (35 minutes)
 
 Review [the signed checkpoint verifier](../../src/mirrormind/modules/evidence/head_checkpoints.py),

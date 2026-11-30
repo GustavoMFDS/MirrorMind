@@ -1141,6 +1141,13 @@
     "limitation": "Registry-vs-publisher drift after a local revocation mismatches until a next doubly signed state is appended. Publication/registry update race is not eliminated by two separate SQLite transactions."
   },
   {
+    "id": "MM-FREG-008",
+    "guide": "docs/engineering/LOCAL_INTEGRATED_FENCE_REGISTRY.md",
+    "test": "tests/unit/test_atomic_governed_publisher.py",
+    "function": "test_registry_commit_denial_rolls_back_insert_and_reopens",
+    "limitation": "A synthetic SQLite authorizer denies COMMIT after INSERT; the test verifies rollback and an empty reopened journal. It does not simulate process termination, power loss, filesystem corruption, physical-storage durability, a two-file transaction or an external authority."
+  },
+  {
     "id": "MM-GOV-001",
     "guide": "docs/engineering/OPERATOR_GOVERNANCE.md",
     "test": "tests/unit/test_operator_governance.py",

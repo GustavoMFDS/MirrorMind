@@ -58,6 +58,15 @@ as local conventions, not a signed global genesis.
   a registry head, untrusted signature, expired terminal fence, damaged
   history, unavailable file and head mismatch fail closed.
 
+The insert and `COMMIT` run on the same SQLite connection and transaction.
+If SQLite rejects `COMMIT` after the insert, `append` converts the database
+failure to the fixed `signed registry append aborted without commit` error.
+Its `finally` block rolls back while `db.in_transaction` remains true, then
+closes the connection. The injected-authorization regression below verifies
+the row is absent after reopening. This proves that deterministic
+failure-after-insert path; it does not simulate process termination, power
+loss, filesystem corruption or hardware durability.
+
 The two SQLite transactions **do not form one transaction**. If a
 publisher commits between the comparison and the registry commit,
 `append` can commit a valid but now-behind snapshot; a later
@@ -102,6 +111,7 @@ Synthetic generated-key cases live in
 | MM-FREG-005 | `test_separate_registry_replay_catches_corruption_missing_link_and_bad_roster` | Old valid prefix still possible |
 | MM-FREG-006 | `test_separate_registry_rejects_missing_recreate_alias_and_expiry` | No remote high availability or protected clock |
 | MM-FREG-007 | `test_separate_registry_rejects_missed_publisher_update_until_refenced` | A later publish can race a registry comparison |
+| MM-FREG-008 | `test_registry_commit_denial_rolls_back_insert_and_reopens` | Injected SQLite `COMMIT` denial is not a process crash or hardware durability test |
 
 The module is `experimental` in `GET /v1/capabilities`.
 No UCI/M5 rows, real provenance/license approvals, user identities,
