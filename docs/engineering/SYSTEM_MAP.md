@@ -653,3 +653,22 @@ alternative weighted-kernel mixtures; the public contract is unchanged.
 ## P6-INT-03 experimental temporal pool
 
 [Temporal pool](CENSUS_TEMPORAL_POOL.md) composes exact context and structured fits over observed suffixes, then convex window and expert mixtures. No API or existing runtime caller.
+
+## Engineering validation path
+
+The [local quality gate](LOCAL_QUALITY_GATE.md) runs ten checks on a
+visible clean revision, including two typing checks and lock-input and
+installed dependency consistency. Hosted CI retains full public tests
+and coverage; repository quality retains typing and packaging/container
+checks. Neither path changes runtime capabilities or authority.
+
+## Exact temporal performance internals
+
+[Temporal pool](CENSUS_TEMPORAL_POOL.md) prepares bounded rolling row
+masks once per distinct window and shares them across its three experts.
+The structured expert uses an exact grouped law-only calculation.
+Standalone [context](CENSUS_TEMPORAL_CONTEXT.md) and
+[function](CENSUS_TEMPORAL_FUNCTIONS.md) fits retain complete posteriors.
+Shared [binary aliases](../../src/mirrormind/core/binary_types.py)
+have no runtime validation or authority. No API, persisted schema,
+model promotion or domain behavior changes.

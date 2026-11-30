@@ -3,11 +3,19 @@
 from dataclasses import dataclass
 from math import fsum, isfinite
 
+from mirrormind.core.binary_types import History, State
 from mirrormind.domains.retail.census_joint_pool import JointLaw, Weights
-from mirrormind.domains.retail.census_modular import History, State
 from mirrormind.domains.retail.census_structural_residual import STATES
-from mirrormind.domains.retail.census_temporal_context import WARMUP, fit_temporal_context
-from mirrormind.domains.retail.census_temporal_functions import fit_temporal_functions
+from mirrormind.domains.retail.census_temporal_context import (
+    TRIPLE,
+    WARMUP,
+    _context,
+    _context_masks,
+    _features,
+    _fit_prepared_context,
+    _Prepared,
+)
+from mirrormind.domains.retail.census_temporal_functions import _predict_prepared_functions
 
 WINDOWS = (24, 48, 96)
 MAX_STATES = 144
@@ -67,19 +75,53 @@ def _share(weights: Weights, likelihoods: Weights) -> Weights:
     return result
 
 
-def _window_laws(prefix: History) -> tuple[tuple[Weights, ...], ...]:
+@dataclass(frozen=True, slots=True)
+class _RollingRows:
+    # Low bit is oldest retained training row; never retain more than 96.
+    n: int = 0
+    masks: tuple[int, ...] = (0,) * 12
+    targets: tuple[int, ...] = (0,) * 3
+
+    def observe(self, current: tuple[int, ...], observed: State) -> "_RollingRows":
+        cap = WINDOWS[-1]
+        drop = int(self.n == cap)
+        index = self.n - drop
+        return _RollingRows(
+            min(self.n + 1, cap),
+            tuple((m >> drop) | (v << index)
+                  for m, v in zip(self.masks, current, strict=True)),
+            tuple((m >> drop) | (int(v == 1) << index)
+                  for m, v in zip(self.targets, observed, strict=True)),
+        )
+
+
+def _prepare_window(rows: _RollingRows, n: int, here: tuple[int, ...]) -> _Prepared:
+    if not 0 <= n <= rows.n:
+        raise ArithmeticError("invalid rolling window size")
+    drop = rows.n - n
+    masks = tuple(m >> drop for m in rows.masks)
+    return _Prepared(
+        n,
+        tuple(_context_masks(masks, n, h) for h in TRIPLE),
+        here,
+        tuple(m >> drop for m in rows.targets),
+    )
+
+
+def _window_laws(rows: _RollingRows, current: tuple[int, ...]) -> tuple[tuple[Weights, ...], ...]:
     cache: dict[int, tuple[Weights, ...]] = {}
     windows = []
+    here = tuple(_context(current, h) for h in TRIPLE)
     for w in WINDOWS:
-        n = min(len(prefix), w + WARMUP)
+        n = min(rows.n, w)
         if n not in cache:
-            suffix = prefix[-n:]
-            fits = (
-                fit_temporal_context(suffix, dictionary="pair"),
-                fit_temporal_functions(suffix, dictionary="triple"),
-                fit_temporal_context(suffix, dictionary="triple"),
+            prepared = _prepare_window(rows, n, here)
+            laws = (
+                _fit_prepared_context(prepared, dictionary="pair").pmf,
+                _predict_prepared_functions(prepared, dictionary="triple"),
+                _fit_prepared_context(prepared, dictionary="triple").pmf,
             )
-            cache[n] = tuple(tuple(float(v) for _, v in fit.pmf) for fit in fits)
+            cache[n] = tuple(tuple(float(v) for _, v in law) for law in laws)
         windows.append(cache[n])
     return tuple(zip(*windows, strict=True))
 
@@ -95,8 +137,10 @@ def run_temporal_pool(history: History) -> TemporalSequence:
     weights: tuple[Weights, ...] = (UNIFORM,) * 3
     pool: Weights = UNIFORM
     steps = []
+    rows = _RollingRows()
     for t in range(WARMUP, len(history) + 1):
-        windows = _window_laws(history[:t])
+        current = _features(history, t)
+        windows = _window_laws(rows, current)
         experts = tuple(_mix(w, laws) for w, laws in zip(weights, windows, strict=True))
         laws = experts + (_mix(pool, experts),)
         observed = history[t] if t < len(history) else None
@@ -113,4 +157,5 @@ def run_temporal_pool(history: History) -> TemporalSequence:
             weights = tuple(_share(w, tuple(law[y] for law in group))
                             for w, group in zip(weights, windows, strict=True))
             pool = _share(pool, tuple(law[y] for law in experts))
+            rows = rows.observe(current, observed)
     return TemporalSequence(tuple(steps))

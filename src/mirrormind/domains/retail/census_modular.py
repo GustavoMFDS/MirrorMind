@@ -7,11 +7,14 @@ from fractions import Fraction
 from itertools import combinations, pairwise, product
 from math import factorial, prod
 
-State = tuple[int, ...]
-History = tuple[State, ...]
+from mirrormind.core import binary_types as _binary_types
+
+State = _binary_types.State
+History = _binary_types.History
+PMF = _binary_types.PMF
+
 Modules = tuple[tuple[int, ...], ...]
 Ports = tuple[tuple[int, int], ...]
-PMF = tuple[tuple[State, Fraction], ...]
 Scope = tuple[tuple[int, ...], ...]
 LocalRow = tuple[tuple[tuple[int, ...], Counter[tuple[State, int]], Fraction], ...]
 MAX_DIMENSION = 12

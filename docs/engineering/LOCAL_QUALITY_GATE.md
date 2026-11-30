@@ -1,5 +1,11 @@
 # Local quality gate and historical Actions fallback
 
+## Receipt schema 2 ? current procedure in this candidate
+
+The ten-check gate below supersedes the six-check procedure. All earlier
+receipts and checkpoint descriptions are historical and remain tied to
+their original exact revisions. The local gate is not official CI.
+
 ## Current integration checkpoint — 2026-11-29
 
 Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
@@ -1135,21 +1141,40 @@ Optionally add `--receipt results/local-quality-gate.json` after creating
 the ignored `results/` directory. The receipt includes the full
 revision, UTC execution time, ordered check names, exit codes and an
 explicit `official_github_actions_status=not_checked_by_this_script`.
-The tool refuses a dirty tracked checkout, a changed or truncated SHA,
-and check failures; it stops on first failure. It does not copy raw logs,
-source rows, invoices, customer IDs, credentials or environment variables
-to the receipt. Untracked files are not included in the dirty-check
-because local virtualenvs may be present; for provenance-sensitive reviews
-use a fresh isolated checkout and avoid injecting files that shadow imports.
+Use the reviewed Python environment with public development and quality
+dependencies already installed; do not install dependencies implicitly.
+The tool refuses a dirty tracked checkout or visible untracked files,
+a changed or truncated SHA, optimized Python and existing receipt targets.
+It stops on the first failed check. Receipts retain legacy fields and add
+schema 2, tree SHA, per-check duration, total duration, installed metadata
+inventory hash and count, lock hash and integrity status. The inventory
+does not prove installation provenance. Before and after each child,
+verify the visible checkout and exact revision; compare environment
+inventory before and after the gate. Ignore inherited PYTHONPATH,
+PYTHONHOME, PYTHONOPTIMIZE, PYTEST_ADDOPTS and PYTEST_PLUGINS in children;
+set PYTHONPATH to this checkout's src. Receipt publication refuses
+overwrite. This is not a hostile-environment sandbox: ignored files,
+transient edits, plugins and unverified package contents remain possible.
 
-The fixed checks are:
+The fixed ordered checks are:
 
-1. Full `python -m pytest -q`.
-2. `python -m ruff check src tests`.
-3. AST source catalog `--check`.
-4. Linked repository atlas `--check`.
-5. Curated evidence reference `--check`.
-6. Capability ledger `--check`.
+1. Public lock input consistency.
+2. Installed dependency consistency (`pip check`).
+3. Full `python -m pytest -q -rs`.
+4. `python -m ruff check src tests examples`.
+5. AST source catalog `--check`.
+6. Linked repository atlas `--check`.
+7. Curated evidence reference `--check`.
+8. Capability ledger `--check`.
+9. Whole-package mypy.
+10. Strict retrieval mypy.
+
+Coverage remains a separate check; no local receipt implies coverage or
+official runner success. The hosted Python 3.11 required test job now
+runs the full suite under coverage, retains the 85% floor and publishes
+the same coverage artifact. The 3.12/3.13 compatibility matrix, typing,
+wheel and container jobs remain. Hosted quality typing uses the same
+hash-locked public development install as the test job.
 
 ### Restricted Windows sandbox note
 
@@ -1227,7 +1252,7 @@ stacked or topologically integrated candidate:
    branch/worktree without force-pushing or discarding branch history.
 3. Check conflicts, contracts, generated references, API capability parity
    and the final diff on the combined tree.
-4. Run the six-check gate again on the exact clean integrated SHA and record a
+4. Run the current ten-check gate again on the exact clean integrated SHA and record a
    new receipt. Never reuse a child branch's receipt as evidence for the
    combined commit.
 5. Obtain the required independent code/review evidence. If an official
