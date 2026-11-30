@@ -1501,3 +1501,8 @@ forecast claims or cross-repository changes.
 ## Quality consolidation
 
 - [Change request](changes/MM_OPT_02_03.md) - hosted coverage migration and revision-bound local gate, with review limits.
+
+## Exact temporal performance consolidation
+
+- [Binary type aliases](../../src/mirrormind/core/binary_types.py) - shared structural annotations with legacy aliases.
+- [Change request](changes/MM_OPT_05_06.md) - scoped implementation, benchmark and historical regression provenance.

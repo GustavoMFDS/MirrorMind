@@ -5,7 +5,7 @@ from fractions import Fraction
 from itertools import product
 from math import comb, lcm, prod
 
-from mirrormind.domains.retail.census_modular import PMF, History
+from mirrormind.core.binary_types import PMF, History
 from mirrormind.domains.retail.census_structural_residual import STATES
 from mirrormind.domains.retail.census_temporal_context import (
     PAIR,
@@ -13,8 +13,9 @@ from mirrormind.domains.retail.census_temporal_context import (
     WARMUP,
     ParentSet,
     Posterior,
-    _context,
     _features,
+    _prepare_masks,
+    _Prepared,
     _prior_denominator,
     _validate,
 )
@@ -81,22 +82,55 @@ def fit_temporal_functions(history: History, *, dictionary: str) -> StructuredTe
     """Fit canonical Boolean hypotheses on observed targets, issue next law."""
     _validate(history, dictionary)
     parents = PAIR if dictionary == "pair" else TRIPLE
+    prepared = _prepare_masks(
+        tuple(_features(history, t) for t in range(WARMUP, len(history))),
+        _features(history, len(history)), history[WARMUP:], parents,
+    )
+    return _fit_prepared_functions(prepared, dictionary)
+
+
+def _fit_prepared_functions(prepared: _Prepared, dictionary: str) -> StructuredTemporal:
     hypotheses = PAIR_HYPOTHESES if dictionary == "pair" else HYPOTHESES
-    n = len(history) - WARMUP
-    rows = tuple(_features(history, t) for t in range(WARMUP, len(history)))
-    current = _features(history, len(history))
-    target_masks = tuple(sum(int(s[a] == 1) << j
-                             for j, s in enumerate(history[WARMUP:])) for a in range(3))
+    pmf, posterior = _function_law(prepared, dictionary, materialize=True)
+    return StructuredTemporal(pmf, hypotheses, posterior, prepared.n, dictionary)
+
+
+def _predict_prepared_functions(prepared: _Prepared, dictionary: str) -> PMF:
+    """Private exact law-only path; no public posterior object is discarded."""
+    pmf, _ = _function_law(prepared, dictionary, materialize=False)
+    return pmf
+
+
+def _grouped_mean(ds: list[int], ns: list[int], n: int) -> Fraction:
+    # Each hypothesis has mass proportional to 1/d; its conditional
+    # predictive numerator is m, with common denominator n + 2.
+    groups: dict[int, tuple[int, int]] = {}
+    for d, m in zip(ds, ns, strict=True):
+        if d <= 0 or not 0 < m < n + 2:
+            raise ArithmeticError("invalid temporal function mass or prediction")
+        count, numerator = groups.get(d, (0, 0))
+        groups[d] = (count + 1, numerator + m)
+    if not groups:
+        raise ArithmeticError("empty temporal function posterior")
+    common = lcm(*groups)
+    total = sum((common // d) * count for d, (count, _) in groups.items())
+    weighted = sum((common // d) * numerator for d, (_, numerator) in groups.items())
+    return Fraction(weighted, total * (n + 2))
+
+
+def _function_law(
+    prepared: _Prepared, dictionary: str, *, materialize: bool
+) -> tuple[PMF, tuple[Posterior, ...]]:
+    parents = PAIR if dictionary == "pair" else TRIPLE
+    hypotheses = PAIR_HYPOTHESES if dictionary == "pair" else HYPOTHESES
+    n = prepared.n
+    target_masks = prepared.targets
     evidence = tuple((n + 1) * comb(n, m) for m in range(n + 1))
     denominators: list[list[int]] = [[], [], []]
     numerators: list[list[int]] = [[], [], []]
-    for h in parents:
+    for h, contexts, here in zip(parents, prepared.contexts[:len(parents)],
+                                 prepared.here[:len(parents)], strict=True):
         k = len(h)
-        context_masks = [0] * (1 << k)
-        for j, row in enumerate(rows):
-            context_masks[_context(row, h)] |= 1 << j
-        contexts = tuple(context_masks)
-        here = _context(current, h)
         prior_den = _prior_denominator(k, dictionary) * len(FUNCTIONS[k])
         for table, _ in FUNCTIONS[k]:
             prediction = _mask(table, contexts)
@@ -107,17 +141,24 @@ def fit_temporal_functions(history: History, *, dictionary: str) -> StructuredTe
     means: list[Fraction] = []
     posterior: list[Posterior] = []
     for ds, ns in zip(denominators, numerators, strict=True):
-        common = lcm(*ds)
-        weights = tuple(common // d for d in ds)
-        total = sum(weights)
-        post = tuple(Fraction(w, total) for w in weights)
-        p = Fraction(sum(w * m for w, m in zip(weights, ns, strict=True)), total * (n + 2))
-        if not 0 < p < 1 or sum(post) != 1 or len(post) != len(hypotheses):
-            raise ArithmeticError("invalid exact temporal function posterior")
+        if len(ds) != len(ns) or len(ds) != len(hypotheses):
+            raise ArithmeticError("invalid exact temporal function posterior size")
+        if materialize:
+            common = lcm(*ds)
+            weights = tuple(common // d for d in ds)
+            total = sum(weights)
+            post = tuple(Fraction(w, total) for w in weights)
+            p = Fraction(sum(w * m for w, m in zip(weights, ns, strict=True)), total * (n + 2))
+            if sum(post) != 1 or len(post) != len(hypotheses):
+                raise ArithmeticError("invalid exact temporal function posterior")
+            posterior.append(post)
+        else:
+            p = _grouped_mean(ds, ns, n)
+        if not 0 < p < 1:
+            raise ArithmeticError("invalid exact temporal function posterior mean")
         means.append(p)
-        posterior.append(post)
     pmf = tuple((s, prod((p if v == 1 else 1 - p
                          for v, p in zip(s, means, strict=True)), start=Fraction(1))) for s in STATES)
     if sum(p for _, p in pmf) != 1 or min(p for _, p in pmf) <= 0:
         raise ArithmeticError("invalid exact temporal function predictive law")
-    return StructuredTemporal(pmf, hypotheses, tuple(posterior), n, dictionary)
+    return pmf, tuple(posterior)
