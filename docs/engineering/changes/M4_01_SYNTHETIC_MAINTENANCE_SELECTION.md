@@ -56,10 +56,11 @@ not reread.
 
 ### M4-02 remains planned
 
-M4-02 should not start until its listed dependencies are reconciled in the
-backlog. The current detailed backlog still labels M2-05 “in progress” even
-though its offline report implementation is present in the main ancestry; its
-acceptance state must be reconciled before treating the dependency as closed.
+M4-02 should not start until M4-01 receives independent review and integrates.
+M2-05 is integrated experimentally through PR #99 at merge
+`f94296fdbc6128037fc11591c97bc5d5793369cc`; this satisfies only the local
+offline-report composition dependency. It does not approve M4-01, M4-02 or
+any live-provider, durable workflow or production capability.
 
 ## 3. Source walkthrough and impact map
 
@@ -71,7 +72,7 @@ acceptance state must be reconciled before treating the dependency as closed.
 | Current WorldKernel mapping | [simulation/worldkernel_mapping.py](../../../src/mirrormind/modules/simulation/worldkernel_mapping.py): build_worldkernel_exchange_request | The allowlisted exchange maps the supported inventory scenario and rejects unknown units or unrepresentable fields. It is not a maintenance adapter. | Do not route maintenance through it or relax its allowlist. |
 | Retail policy reference | [retail/policy_simulation.py](../../../src/mirrormind/domains/retail/policy_simulation.py): RetailPolicyAssumptions, RetailPolicyComparisonRequest, advance_retail_policy_day, compare_synthetic_retail_policies | Provides a useful pattern: frozen strict Pydantic inputs, explicit units, bounded work, deterministic seeds, paired comparisons, integer metrics and clear non-forecast limits. Its state transition is inventory-specific. | No reuse of retail state or policies. |
 | Retail workflow and route | [retail/synthetic_decision_workflow.py](../../../src/mirrormind/domains/retail/synthetic_decision_workflow.py); [api/routes/decisions.py](../../../src/mirrormind/api/routes/decisions.py) | Composes retail evidence, forecasts, policy outputs and DecisionTrace. The route is explicitly retail-specific. | No new public route or extension of the retail request. |
-| Offline M2-05 report | [examples/m2_portfolio_demo.py](../../../examples/m2_portfolio_demo.py); [PORTFOLIO_DEMO.md](../PORTFOLIO_DEMO.md) | Reuses the existing retail workflow and optional scripted M2-03 path. It is a rendering and bounded-composition example, not a domain-neutral maintenance workflow. | Use only as a local-report usability pattern after M2-05 acceptance is reconciled. |
+| Offline M2-05 report | [examples/m2_portfolio_demo.py](../../../examples/m2_portfolio_demo.py); [PORTFOLIO_DEMO.md](../PORTFOLIO_DEMO.md) | Reuses the existing retail workflow and optional scripted M2-03 path. It is a rendering and bounded-composition example, not a domain-neutral maintenance workflow. | Reuse only as a local-report usability pattern; do not treat it as maintenance semantics or a live agent. |
 | Current regressions | [test_contracts.py](../../../tests/unit/test_contracts.py), [test_decision_trace.py](../../../tests/unit/test_decision_trace.py), [test_worldkernel_mapping.py](../../../tests/unit/test_worldkernel_mapping.py), [test_portfolio_demo.py](../../../tests/integration/test_portfolio_demo.py) | Existing tests cover generic validation, trace consistency, inventory mapping rejection, optional-engine imports and the retail report. They do not demonstrate a second domain. | No current tests changed or claimed as M4 evidence. |
 
 The confirmed dependency boundary is narrower than “all modules are domain
@@ -173,8 +174,9 @@ deterministic local report → human review only, with no actuation.
 
 ## 6. Proposed M4-02 acceptance criteria
 
-- [ ] A complete change request is approved before source implementation;
-  this proposal is reviewed and M2-05 dependency status is reconciled.
+- [ ] This proposal receives independent documentation review and integration
+  before source implementation. M2-05's local report dependency is integrated
+  experimentally through PR #99; this does not approve M4-01 or M4-02.
 - [ ] Synthetic dataset and forecast model cards freeze generator version,
   rights (generated only), temporal cutoffs, split, baseline, metrics,
   uncertainty limits, retention and non-promotion claims.
@@ -282,6 +284,6 @@ identify the candidate as planned, not implemented.
   card exists.
 - No tests, data acquisition, runtime capability changes, engine edits,
   branch protections or GitHub Actions runs are claimed by this document.
-- Next action: reconcile this documentation draft with the active PR #122
-  documentation changes after that review; then close M4-01 by review and
-  begin M4-02 only after its backlog dependencies are accepted.
+- Next action: finish reconciling this documentation branch with active PR
+  documentation changes and run the exact local gate. Offer M4-01 for
+  independent review; begin M4-02 only after M4-01 is accepted and integrated.

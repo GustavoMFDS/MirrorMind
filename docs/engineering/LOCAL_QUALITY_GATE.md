@@ -1,6 +1,16 @@
 # Local quality gate and historical Actions fallback
 
-## Current integration checkpoint — 2026-11-29
+## Current integration checkpoint — main #124 / PRs #122 and #125 — 2026-11-30
+
+GitHub confirms `main` at `201e0c89c24d0712afb7e0faaeea67218442a683`. PR #122 exact head `19c220cdd95e77d36c69b80db6eeed3090cc1219` passed the six-check local gate with 1,779 tests and zero skips (receipt SHA-256 `66183226505F1BDE321A56AF6B99D4865148F191182528051BDCBB0D1775DEDA`); official checks reported 12 successes and two conditional skips. PR #125 exact head `aa09ab290b738fed99bcb3a5a258866c9444a9d9` passed the local gate with 1,766 tests and zero skips (receipt SHA-256 `110AEEFE781AC295404AD1F3E5AC6548BC75F42CF61170AB5554E7A72058EC16`). Its hosted repository-quality job was cancelled during coverage at 61% after 9m59s under a 10-minute timeout. The log contains no billing message; cancellation origin remains unproven and the required check is unsatisfied.
+
+To test the exact ancestry-preserving combination rather than two isolated branches, a disposable ignored tree merged #122 first and #125 second. The exact tree `6fc94b9a5eeb4c1d0c249f7654c79168e29c9615` passed **1,780 tests, zero skips and all six checks** with WorldKernel `0.0.1` from reviewed source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`; whole-package mypy passed 106 files and strict retrieval mypy passed five. Receipt: `results/integration-review-122-125-20261130-localrepo/results/local-quality-gate-6fc94b9a5eeb4c1d0c249f7654c79168e29c9615-integrated-122-125.json`, SHA-256 `2F0DD80DE80E42AB5D5463B60550FFEC382BDFD08220E3F9D18B12D5A7EE1584`. This ignored-tree evidence is local-only and may not exist in another checkout; it is not CI, a PR, or a merge.
+
+PR #99 is integrated normally at merge `f94296fdbc6128037fc11591c97bc5d5793369cc` from exact final head `f267d1e660369a9d79d9cf576ba714d7479d6b02`. The final PR diff against base `f72deb57e6e6ae5132f0861483ab4387752a1d89` is six documentation files and five official workflows succeeded. The owner authorized integration without a new local gate or independent review for that docs-only head. The code-bearing implementation head `62912e1174c84cefe3f17009c695600b315072d3` separately passed 1,032 tests, zero skips and six local checks. Do not transfer its gate to `f267d1e`.
+
+These exact-head PR receipts and the combined-tree receipt are separate evidence. No Actions rerun, paid service, timeout change, workflow/protection change or runner registration was made. Keep billing cause unresolved. The M4 documentation branch must also pass its exact local gate after edits are committed; the combined PR analysis gate does not transfer to it.
+
+## Historical integration checkpoint — PR #120 baseline — 2026-11-29
 
 Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
 PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.
@@ -507,7 +517,7 @@ status endpoint returned no records, which does not negate these workflow
 runs. Current review and thread queries found none for #99. No paid spend,
 runner, workflow, verifier or protection changed.
 
-## Current continuation after PR #92 - 2026-11-28
+## Historical continuation after PR #92 - 2026-11-28
 
 Current remote `main` is `843fc5f4ea8310947f2626f486561de56401f3e2`, merged
 through PR #92. PRs #87–#92 are integrated. Feature commit

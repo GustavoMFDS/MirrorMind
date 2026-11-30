@@ -1,14 +1,20 @@
 # Agent handoff — continuous engineering and documentation standard
 
-## Current integration checkpoint — main #123 / active drafts — 2026-11-30
+## Current integration checkpoint — main #124 / PRs #122 and #125 — 2026-11-30
 
-`main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e`, the normal merge of PR #123. PRs #119–#123 and #99, plus earlier #52–#117 work, are integrated. Do not replay their commits.
+GitHub confirms `main` at `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal PR #124 merge. PR #99 is also integrated normally at `f94296fdbc6128037fc11591c97bc5d5793369cc` from exact head `f267d1e660369a9d79d9cf576ba714d7479d6b02`. Its six-file PR diff was documentation-only relative to base `f72deb57e6e6ae5132f0861483ab4387752a1d89`; five official workflows succeeded. The owner authorized the docs-only integration without a new local gate or independent review. The prior code-bearing head `62912e1174c84cefe3f17009c695600b315072d3` separately passed 1,032 tests, zero skips and six checks. M2-05 is integrated experimental offline report composition only.
 
-The active review queue contains two separate drafts. PR #124's Issue #118 P6-INT-01–05 code-bearing candidate is `707bcd6cb437f2ea1ae251e25a3c934399f2dcfb`, based directly on main. That exact-head local gate passed 1,765 tests, zero skips and all six checks using the pinned WorldKernel version; receipt SHA-256 is `5e0b8eccb4a2180810f3688d2f93444582c79e99a2dceb0cbb89da76744f3a01`. Five PR workflows completed successfully on that exact head (see [project status](PROJECT_STATUS.md)); no independent review or inline thread is present. Keep the draft open. Any docs-only descendant still needs its own exact-head local gate before publication; hosted results do not transfer.
+PR #122 remains a draft at exact head `19c220cdd95e77d36c69b80db6eeed3090cc1219`. Its local gate passed 1,779 tests, zero skips and all six checks; exact-head GitHub diagnostics reported 12 successes and two conditional skips. Hosted quality passed 1,776 tests, three optional WorldKernel skips, 88.83% coverage and both mypy steps (106 package files, five strict retrieval files). Reviews and inline threads are empty. Keep it draft until independent review.
 
-PR #122 is the separate owner-selected OIDC validation candidate at `a77a9b16135a5004285d2bf76f26e503d82d4f25`, also based on main. Its current queries show no review submission or inline thread. Do not merge its code into #124 or describe either draft as approved.
+PR #125 remains open, non-draft at exact head `aa09ab290b738fed99bcb3a5a258866c9444a9d9`. The local gate passed 1,766 tests, zero skips and all six checks. Four hosted workflows succeeded; the repository quality job's package/container steps passed, but quality was cancelled during coverage at 61% after 9m59s under a 10-minute timeout. No billing message appears, the cause is unproven, and the required check remains unsatisfied. Reviews and threads are empty; do not treat cancellation as success or merge around it.
 
-The synthetic M1 workflow was reproduced from #124 code with the repository's Python 3.13.5 environment. Reproduce from that worktree with `PYTHONPATH=src` using:
+An isolated local tree merged exact #122 then #125 heads without source conflicts; integrated tree `6fc94b9a5eeb4c1d0c249f7654c79168e29c9615` passed 1,780 tests, zero skips, all six checks and both mypy commands (106 + five files). Receipt SHA-256 is `2F0DD80DE80E42AB5D5463B60550FFEC382BDFD08220E3F9D18B12D5A7EE1584`. It is ignored local evidence only, not CI, a PR, or a merge.
+
+The M1 synthetic workflow is experimental and non-authorizing. B-01/B-02 block real-source claims; Census remains option B and UCI #352 must not be reread. B-04 limits WorldKernel to the pinned trusted local handler; B-05 blocks live providers. M4-01 selects synthetic maintenance and is a documentation-only candidate on `codex/m4-02-synthetic-maintenance`; prior checkpoint `456c63f` is an ancestor of the active documentation reconciliation. Independent review/integration remains pending. M2-05 now satisfies the local offline-report dependency only. Do not implement M4-02 until M4-01 is accepted.
+
+## Reproduce the M1 synthetic workflow
+
+Use the exact #124 code-bearing worktree, Python 3.13.5 environment and `PYTHONPATH=src`:
 
 ```powershell
 $env:PYTHONPATH = (Resolve-Path src).Path
@@ -17,13 +23,9 @@ $env:PYTHONPATH = (Resolve-Path src).Path
 & D:\MirrorMind\.venv\Scripts\python.exe -m examples.m1_retail_decision_workflow --as-of 2011-01-27 --replications 12 --seed 317
 ```
 
-The default path selects the policy test double; explicit WorldKernel mode selects the pinned local handler and matches its reference simulator exactly; the late-publication case abstains before forecast/simulation. Results contain nine conditional outcomes only for complete history and always remain non-authorizing. Digests and the observed field summary are in [project status](PROJECT_STATUS.md). This smoke check uses fictional in-memory fixtures and is not an empirical validation or an additional full-gate result.
+The default path selects the policy test double; explicit WorldKernel mode selects the pinned local handler and matches its reference simulator exactly; the late-publication case abstains before forecast/simulation. These fictional in-memory smoke results are not empirical evidence or an additional gate.
 
-The owner reports Actions allowance exhaustion and zero paid spend. Five PR workflows nevertheless completed successfully for the exact #124 head. Do not infer quota or prior failure cause from that observation. Keep branch protections and verifiers intact; use the documented temporary local gate and state its limits. B-01/B-02 still gate real-source acceptance, B-04 broader service isolation, and B-05 live-provider work. Census remains option B; do not acquire data or reread UCI #352.
-
-Continue by awaiting independent reviews of #122 and #124, answering findings with exact-head changes and local evidence, and avoiding unrelated Issue #118 experiments or duplicate merges.
-
-## Historical integration checkpoint — pre-PR #121 main — 2026-11-29
+## Historical integration checkpoint — main #123 / PR #124 base — 2026-11-30
 
 Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
 PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.
@@ -92,14 +94,16 @@ exact-head status query.
 
 ## Next actions
 
-1. Keep #99 open for independent review; keep #110–#113 open and draft
-   pending review and topological integration.
-2. Continue only independent backlog work that respects B-01/B-02; acquire no
-   real data and add no unrelated feature.
-3. Gate each later code or docs commit on its exact clean SHA; reproduce
-   applicable CLI output and update the live PR with scoped evidence.
-4. Keep local results, official CI, data rights, model quality and action
-   authority distinct.
+1. Keep #122 a draft pending independent review. Keep #125 open until its
+   cancelled required quality check is resolved through the normal workflow.
+2. Finish and gate this M4-01 documentation reconciliation; publish it as a
+   separate review candidate after resolving overlap with active PR docs.
+3. Do not start M4-02 until M4-01 review/integration is accepted. M2-05 is
+   integrated experimental and satisfies only the local report dependency.
+4. Continue independent work that respects B-01/B-02; do not reread UCI,
+   acquire Census data, spend on Actions, or weaken checks/protections.
+5. Keep local integrated-tree analysis, exact PR gates, official CI,
+   permissions, empirical evidence and action authority distinct.
 
 ## Historical pre-reconciliation checkpoint — PR #113 — 2026-11-28
 

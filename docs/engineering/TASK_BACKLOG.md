@@ -1,23 +1,26 @@
 # Task backlog — prioritized execution register
 
-## Current integration checkpoint — main #123 / active drafts — 2026-11-30
+## Current integration checkpoint — main #124 / PRs #122 and #125 — 2026-11-30
 
-`main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e` after the normal PR #123 merge. PRs #119–#123 and #99, plus earlier #52–#117 work, are integrated; do not duplicate their merges.
+GitHub confirms `main` at `201e0c89c24d0712afb7e0faaeea67218442a683`. PR #99 is normally integrated at `f94296f` from final documentation-only head `f267d1e`; this satisfies M2-05 as an integrated experimental offline report. PR #122 remains draft at exact head `19c220cdd95e77d36c69b80db6eeed3090cc1219` (1,779 tests, zero skips, six local checks; 12 official successes and two conditional skips; no review/thread). PR #125 remains open, non-draft at `aa09ab290b738fed99bcb3a5a258866c9444a9d9` (1,766 tests, zero skips, six local checks); its hosted quality check was cancelled at 61%, leaving the required check unsatisfied. Neither PR is integrated.
 
 | Work item | Status | Next action / boundary |
 | --- | --- | --- |
-| PR #124 / Issue #118 P6-INT-01–05 | Open draft; code-bearing revision `707bcd6` passed 1,765 tests, zero skips, six local checks and five official workflows; no independent review | Keep separate from #122; await independent review; no promotion or merge before review |
-| PR #122 / M3-01 OIDC | Open draft at `a77a9b1`; owner-selected in-service OIDC slice; current review/thread queries empty | Await independent review; keep resource ACL, retrieval/tool authorization and deployment acceptance open |
-| M1 synthetic end-to-end | Integrated experimental; CLI smoke reproduced test-double, WorldKernel parity and late-publication abstention paths on #124 code | Preserve synthetic-only status; proceed only on already-approved evidence and authorization boundaries |
+| PR #122 / M3-01 OIDC | Open draft; exact-head local and official checks passed, no independent review | Keep draft; await review; resource ACL, retrieval/tool authorization and deployment acceptance remain open |
+| PR #125 / G-02 fence-abort regression | Open, non-draft; exact-head local gate passed; hosted quality was cancelled and remains required | Keep open; do not treat cancellation as success or bypass it; preserve current review state |
+| M2-05 local decision report / PR #99 | Integrated experimentally at merge `f94296f`; final head `f267d1e` changed six docs files relative to base, with five official workflows successful | Reuse for bounded offline report composition; no live provider, route, persistence, reviewer identity or action authority |
+| M1 synthetic end-to-end | Integrated experimental; default test-double, explicit local WorldKernel parity provenance and late-publication abstention demonstrated | Preserve synthetic-only status; no empirical or production claim |
+| M4-01 synthetic maintenance | Owner-selected documentation proposal on `codex/m4-02-synthetic-maintenance`; prior checkpoint `456c63f` is an ancestor; independent review pending | Reconcile active documentation branches, run exact local gate, then offer a separate review candidate |
+| M4-02 maintenance workflow | Planned; no source, test, model card or dataset card | M2-05 local-report dependency is satisfied; wait for M4-01 review/integration before implementation |
 | UCI #352 | Stopped at approved group cap | No reread, retry, sampling, chunking, reacquisition or cap increase |
 | Census | Archived release prerequisite | Option B: wait for a release-specific archived artifact; no acquisition or processing |
 | WorldKernel | Exact-pinned local synthetic handler works; selected result and parity source are separately recorded | B-04 remains open for broader hostile-code/service isolation |
 | M2-04 live provider | Blocked by B-05 | No credentials, paid service or external transfer; retain local scripted tests |
 | M2-06 applied-AI acceptance | Blocked by dependencies | Requires approved M1F-03 evidence/forecast/simulation and M2-04 provider acceptance |
 
-The code-bearing revision's local receipt is `results/local-quality-gate-707bcd6cb437f2ea1ae251e25a3c934399f2dcfb-p6-int04-verified.json`, SHA-256 `5e0b8eccb4a2180810f3688d2f93444582c79e99a2dceb0cbb89da76744f3a01`. Its five observed PR workflows are linked in [project status](PROJECT_STATUS.md). Those hosted runs and the local gate are separate, exact-head evidence. Paid Actions spend remains zero; do not infer current quota or prior failure cause from the observed runs. Preserve all protections and checks.
+The exact #122/#125 ancestry-preserving local analysis merge `6fc94b9a5eeb4c1d0c249f7654c79168e29c9615` passed 1,780 tests, zero skips, all six checks and whole-package/strict-retrieval mypy. Its receipt is local and ignored, not a CI or merge result. See [project status](PROJECT_STATUS.md) and [local gate evidence](LOCAL_QUALITY_GATE.md). Preserve zero paid Actions spend and all protections.
 
-## Historical integration checkpoint — pre-PR #121 main — 2026-11-29
+## Historical integration checkpoint — main #123 / PR #124 base — 2026-11-30
 
 Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
 PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.
@@ -190,7 +193,7 @@ decision boundary.
 This exact-head snapshot is superseded by any later push; the live PR body is
 the current record for a newer head.
 
-## Current checkpoint after PR #92 - 2026-11-28
+## Historical checkpoint after PR #92 - 2026-11-28
 
 Remote `main` is `843fc5f4ea8310947f2626f486561de56401f3e2`, merge commit for
 PR #92. PRs #87–#92 are integrated; PR #87's corrected
@@ -557,7 +560,7 @@ coverage/selection diagnostic modules merely because they are local.
 | M2-02 | P1 | integrated (experimental) | M2-01 | PR #82 merged at `c31ecd6`: bounded synthetic evaluation with citation support, abstention, lineage and scope regressions; no real-corpus quality claim. |
 | M2-03 | P1 | integrated (experimental) | M1F-02, M2-01 | PR #87 merged normally at `45a84d2`. Typed local orchestration uses fixed fictional retrieval and decision tools. Nested provider turns are rebuilt from plain data and strictly revalidated before use; regression coverage is in `tests/unit/test_bounded_tool_orchestration.py`. No live provider, route, persistence or action authority. |
 | M2-04 | P1 | planned | M2-02, M2-03 | Real provider evaluation only with B-05 approval; trace tool calls, model/call budgets, evidence refs, limitations and human confirmation; no unsupported numeric claims. |
-| M2-05 | P1 | in progress | M1F-02, M2-03 | Optional offline report composes the existing M1 output and scripted M2-03 report with identical bounded inputs, digest linkage, receipts, mandatory review and abstention rendering. API remains unchanged. Complete docs/gates on exact head; then independent review. |
+| M2-05 | P1 | integrated (experimental) | M1F-02, M2-03 | PR #99 merged normally at `f94296f` from exact final head `f267d1e`; the PR diff against `f72deb5` contains six documentation files and five official workflows succeeded. The owner authorized the final docs-only integration without a new local gate or independent review. The code-bearing implementation head `62912e1` separately passed 1,032 tests, zero skips and all six local checks. Reuse only as bounded offline report composition; no live provider/API route/persistence/approval authority. |
 | M2-06 | P1 | planned | M1F-03, M2-04, M2-05 | Reviewed applied-AI acceptance with approved data, grounded comparison and explicit human approval. |
 
 Security and budget controls cannot be postponed until after an
@@ -579,7 +582,7 @@ with each executable slice; M3 consolidates operational enforcement.
 | ID | Priority | Initial status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
 | M4-01 | P2 | proposal prepared; owner selected synthetic maintenance; independent documentation review pending | M1F-02 | Source-based contract comparison and owner-selected domain proposal are recorded in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). No runtime behavior or M4 capability is delivered. |
-| M4-02 | P2 | planned; proposal only, implementation not started | M4-01, M2-05 | Add a strict synthetic maintenance adapter, temporal risk evaluation, paired policy test double and reproducible trace/report only after M4-01 review and M2-05 acceptance are reconciled. Proposed scope and tests are in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). |
+| M4-02 | P2 | planned; proposal only, implementation not started | M4-01, M2-05 | Add a strict synthetic maintenance adapter, temporal risk evaluation, paired policy test double and reproducible trace/report only after M4-01 independent review/integration. M2-05 is integrated experimental and satisfies the offline-report dependency only. Proposed scope and tests are in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). |
 | M4-03 | P2 | planned | M4-02, M3-05 | Verify version compatibility, optional-engine separation, regression across domains and reproducible release acceptance; owner release decision remains separate. |
 
 ### M4-01 current claim — 2026-11-30
@@ -592,10 +595,11 @@ with each executable slice; M3 consolidates operational enforcement.
 - Status: local documentation candidate is committed on this branch; no PR is open.
 - Evidence: owner selection in this conversation and source/test walkthrough
   in [the M4 proposal](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md).
-- Next action: reconcile documentation after PR #122 review; then close
-  M4-01 by review. Do not start M4-02 until M2-05 status is accepted.
-- Blocker IDs: none for the M4-01 analysis; M2-05 is an explicit M4-02
-  dependency, not an external permission blocker.
+- Next action: finish baseline reconciliation and exact local gate; offer the
+  documentation-only candidate for independent review when active PR document
+  overlap is reconciled. Do not start M4-02 until M4-01 review/integration.
+- Blocker IDs: none for M4-01 analysis. M2-05 is integrated experimental and
+  satisfies the local offline-report dependency; review is the remaining gate.
 
 ## Task claim and update format
 
