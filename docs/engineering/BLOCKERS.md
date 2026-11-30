@@ -1,6 +1,16 @@
 # Blocker and decision register
 
-## Current integration checkpoint — 2026-11-29
+## Current integration checkpoint — main #123 / active drafts — 2026-11-30
+
+`main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e` after the normal PR #123 merge. PR #124 (P6 synthetic temporal research) and PR #122 (owner-selected OIDC slice) are separate open drafts. Both remain unmerged and have no independent review submissions or inline threads in the latest queries. Their exact heads and acceptance limits are recorded in [project status](PROJECT_STATUS.md) and their live PRs.
+
+B-01/B-02 still gate source rights, privacy, retained vintages and empirical temporal evaluation. Census remains option B; UCI #352 is not to be reread, reacquired, sampled, chunked or processed with a higher group cap. B-04 still limits WorldKernel to the trusted, exact-pinned local handler and does not establish hostile-code/service isolation. B-05 still blocks live-provider credentials, costs and external evaluation. These blockers do not invalidate the synthetic M1 execution or block unrelated approved local work.
+
+B-08 owner-reported included Actions allowance exhaustion and the zero-paid-spend decision remain recorded. For exact PR #124 head `707bcd6cb437f2ea1ae251e25a3c934399f2dcfb`, five PR-triggered workflows completed successfully: [documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46345317259), [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46345317286), [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46345317227), [public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46345317344) and [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46345317314). This observation does not establish current quota, cost, or the cause of earlier missing runs. Keep repository protections and required checks intact; do not purchase usage, change limits or install a runner without a separate owner decision. The temporary local gate remains non-CI evidence.
+
+No production readiness, empirical forecast claim, model promotion, causal claim or business-action authorization follows from these integrations.
+
+## Historical integration checkpoint — pre-PR #121 main — 2026-11-29
 
 Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
 PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.

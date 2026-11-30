@@ -1,6 +1,29 @@
 # Agent handoff — continuous engineering and documentation standard
 
-## Current integration checkpoint — 2026-11-29
+## Current integration checkpoint — main #123 / active drafts — 2026-11-30
+
+`main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e`, the normal merge of PR #123. PRs #119–#123 and #99, plus earlier #52–#117 work, are integrated. Do not replay their commits.
+
+The active review queue contains two separate drafts. PR #124's Issue #118 P6-INT-01–05 code-bearing candidate is `707bcd6cb437f2ea1ae251e25a3c934399f2dcfb`, based directly on main. That exact-head local gate passed 1,765 tests, zero skips and all six checks using the pinned WorldKernel version; receipt SHA-256 is `5e0b8eccb4a2180810f3688d2f93444582c79e99a2dceb0cbb89da76744f3a01`. Five PR workflows completed successfully on that exact head (see [project status](PROJECT_STATUS.md)); no independent review or inline thread is present. Keep the draft open. Any docs-only descendant still needs its own exact-head local gate before publication; hosted results do not transfer.
+
+PR #122 is the separate owner-selected OIDC validation candidate at `a77a9b16135a5004285d2bf76f26e503d82d4f25`, also based on main. Its current queries show no review submission or inline thread. Do not merge its code into #124 or describe either draft as approved.
+
+The synthetic M1 workflow was reproduced from #124 code with the repository's Python 3.13.5 environment. Reproduce from that worktree with `PYTHONPATH=src` using:
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path src).Path
+& D:\MirrorMind\.venv\Scripts\python.exe -m examples.m1_retail_decision_workflow --as-of 2011-01-26 --replications 12 --seed 317
+& D:\MirrorMind\.venv\Scripts\python.exe -m examples.m1_retail_decision_workflow --as-of 2011-01-26 --replications 12 --seed 317 --engine worldkernel
+& D:\MirrorMind\.venv\Scripts\python.exe -m examples.m1_retail_decision_workflow --as-of 2011-01-27 --replications 12 --seed 317
+```
+
+The default path selects the policy test double; explicit WorldKernel mode selects the pinned local handler and matches its reference simulator exactly; the late-publication case abstains before forecast/simulation. Results contain nine conditional outcomes only for complete history and always remain non-authorizing. Digests and the observed field summary are in [project status](PROJECT_STATUS.md). This smoke check uses fictional in-memory fixtures and is not an empirical validation or an additional full-gate result.
+
+The owner reports Actions allowance exhaustion and zero paid spend. Five PR workflows nevertheless completed successfully for the exact #124 head. Do not infer quota or prior failure cause from that observation. Keep branch protections and verifiers intact; use the documented temporary local gate and state its limits. B-01/B-02 still gate real-source acceptance, B-04 broader service isolation, and B-05 live-provider work. Census remains option B; do not acquire data or reread UCI #352.
+
+Continue by awaiting independent reviews of #122 and #124, answering findings with exact-head changes and local evidence, and avoiding unrelated Issue #118 experiments or duplicate merges.
+
+## Historical integration checkpoint — pre-PR #121 main — 2026-11-29
 
 Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
 PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.

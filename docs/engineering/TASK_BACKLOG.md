@@ -1,6 +1,23 @@
 # Task backlog — prioritized execution register
 
-## Current integration checkpoint — 2026-11-29
+## Current integration checkpoint — main #123 / active drafts — 2026-11-30
+
+`main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e` after the normal PR #123 merge. PRs #119–#123 and #99, plus earlier #52–#117 work, are integrated; do not duplicate their merges.
+
+| Work item | Status | Next action / boundary |
+| --- | --- | --- |
+| PR #124 / Issue #118 P6-INT-01–05 | Open draft; code-bearing revision `707bcd6` passed 1,765 tests, zero skips, six local checks and five official workflows; no independent review | Keep separate from #122; await independent review; no promotion or merge before review |
+| PR #122 / M3-01 OIDC | Open draft at `a77a9b1`; owner-selected in-service OIDC slice; current review/thread queries empty | Await independent review; keep resource ACL, retrieval/tool authorization and deployment acceptance open |
+| M1 synthetic end-to-end | Integrated experimental; CLI smoke reproduced test-double, WorldKernel parity and late-publication abstention paths on #124 code | Preserve synthetic-only status; proceed only on already-approved evidence and authorization boundaries |
+| UCI #352 | Stopped at approved group cap | No reread, retry, sampling, chunking, reacquisition or cap increase |
+| Census | Archived release prerequisite | Option B: wait for a release-specific archived artifact; no acquisition or processing |
+| WorldKernel | Exact-pinned local synthetic handler works; selected result and parity source are separately recorded | B-04 remains open for broader hostile-code/service isolation |
+| M2-04 live provider | Blocked by B-05 | No credentials, paid service or external transfer; retain local scripted tests |
+| M2-06 applied-AI acceptance | Blocked by dependencies | Requires approved M1F-03 evidence/forecast/simulation and M2-04 provider acceptance |
+
+The code-bearing revision's local receipt is `results/local-quality-gate-707bcd6cb437f2ea1ae251e25a3c934399f2dcfb-p6-int04-verified.json`, SHA-256 `5e0b8eccb4a2180810f3688d2f93444582c79e99a2dceb0cbb89da76744f3a01`. Its five observed PR workflows are linked in [project status](PROJECT_STATUS.md). Those hosted runs and the local gate are separate, exact-head evidence. Paid Actions spend remains zero; do not infer current quota or prior failure cause from the observed runs. Preserve all protections and checks.
+
+## Historical integration checkpoint — pre-PR #121 main — 2026-11-29
 
 Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
 PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.
