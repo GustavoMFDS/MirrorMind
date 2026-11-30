@@ -43,8 +43,9 @@ entries are positive and normalize exactly. Authority flags remain false.
 
 Run `python -m pytest tests/unit/test_census_temporal_functions.py -q`.
 See [change request](changes/M1C_04_P6_TEMPORAL_FUNCTIONS.md).
-These are targeted synthetic checks; full native sequence replay is
-pending. P6-E shows complementary structured/contextual strengths, not
+These are targeted synthetic checks; native replay of the four selected P6-E laws passed through
+[temporal pooling](CENSUS_TEMPORAL_POOL.md), not every ablation or
+recovery posterior. P6-E shows complementary structured/contextual strengths, not
 universal dominance or independent scientific replication.
 
 ## Debugging and learning

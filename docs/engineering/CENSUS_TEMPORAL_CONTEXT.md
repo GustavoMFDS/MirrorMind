@@ -39,8 +39,9 @@ the issued law concerns the next state. Sequence adaptation is a later slice.
 
 Run `python -m pytest tests/unit/test_census_temporal_context.py -q`.
 See [change request](changes/M1C_04_P6_TEMPORAL_CONTEXT.md).
-The frozen synthetic archive is retained locally; exact replay of all
-P6-E laws has not yet been performed natively. Shared residuals, rare
+The frozen synthetic archive is retained locally; native replay of the four selected
+P6-E laws passed through [temporal pooling](CENSUS_TEMPORAL_POOL.md),
+not every ablation or recovery posterior. Shared residuals, rare
 and weak dependencies, unrepresented lags and parent counts, and
 unidentified causal structures remain limitations.
 

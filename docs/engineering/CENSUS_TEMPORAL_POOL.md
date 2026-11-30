@@ -44,7 +44,9 @@ The sequence is experimental; all three authority flags remain false.
 
 Run `python -m pytest tests/unit/test_census_temporal_pool.py -q`.
 See [change request](changes/M1C_04_P6_TEMPORAL_POOL.md).
-Full P6-E native replay remains pending. Refitting is bounded but
+Full P6-E native replay of the four selected laws passed at core
+aaa51aea6310c726a1e6a8c470d757ec725c15cc; see the change request for
+exact receipts and limits. Refitting is bounded but
 potentially expensive; no performance SLA or empirical claim.
 
 ## Debugging and learning
