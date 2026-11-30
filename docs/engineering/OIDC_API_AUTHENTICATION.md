@@ -83,12 +83,19 @@ pass.
 
 The access token must include `iss`, `aud`, `sub`, `client_id`, `jti`, `iat`,
 `exp`, the configured tenant array and the configured scope string. `nbf`,
-when present, is validated for time by PyJWT and must also satisfy the
-same bounded, finite, nonnegative NumericDate shape as `iat` and `exp`.
-Booleans, strings, null and negative values are rejected even with a valid
-signature. Omission remains permitted. Route scope mapping is not operator
-configurable: scenario validation needs `scenarios:validate`; synthetic
-decision execution needs `decisions:execute`.
+when present, is checked for time by PyJWT and then validated against the
+same MirrorMind profile as `iat` and `exp`: a finite JSON number in the
+inclusive range `0` through `253402300799` (the Unix timestamp for the end of
+year 9999). [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html) defines
+NumericDate as seconds from the Unix epoch; MirrorMind deliberately narrows
+that representation to a bounded, nonnegative profile. Booleans, strings,
+null, negative values, values above the bound and non-finite values are
+rejected even with a valid signature.
+Omission remains permitted. `tests/integration/test_api.py::test_oidc_rejects_invalid_access_token_profile`
+exercises malformed and future optional `nbf` values; the valid past value is
+covered by `test_oidc_authorizes_signed_tenant_and_required_scope_only`.
+Route scope mapping is not operator configurable: scenario validation needs
+`scenarios:validate`; synthetic decision execution needs `decisions:execute`.
 
 Example operator configuration (placeholders only; no issuer is selected by
 this repository):

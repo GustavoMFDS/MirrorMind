@@ -6,29 +6,41 @@ The ten-check gate below supersedes the six-check procedure. All earlier
 receipts and checkpoint descriptions are historical and remain tied to
 their original exact revisions. The local gate is not official CI.
 
-## Current integration checkpoint — main #126 / review queue — 2026-11-30
+## Current integration checkpoint — main #125 and PR #122 — 2026-11-30
 
-Current `main` is `df2f157cc03f1bf6527caa4aed364da334ecde02`, the normal
-merge of PR #126. Its hosted and local results apply only to their exact
-heads and do not transfer to descendants.
+Current `main` is `00c201645f6529734556f97c51e902f2844e0383`, the normal
+integration of PR #125. Hosted and local results remain scoped to their
+recorded exact commits. PR #122 is open and remains a draft. Its validated
+code-bearing baseline is `e228d14cf33d03026f0e78e449285420b4b724bb`, based
+on this main revision. Sync merge `0aa81d2bb6abea730d228f7ae0ca262ab467d7e7`
+preserves the former PR head and integrated main as parents.
 
-### Current PR #122 head — `58dc13c`
+The exact-head PR evidence comment records 74 focused tests and a complete
+schema-2 local gate with **1,810 tests passed, zero skips, all ten checks
+passed, and checkout integrity preserved**. Its reported receipt SHA-256 is
+`e38c0c967dd1c75e13012ad7b8cdc923e39d3123313c43c4113b0ee11d96a3a8`; this
+was owner/author-posted evidence, not a receipt retained in this worktree.
+The gate is local evidence, not official CI, review or merge approval.
 
-Published as a draft at exact head
-`58dc13ce33da05997b5e1c31a0c8f75a2b7322d2`, based on #126 main
-`df2f157cc03f1bf6527caa4aed364da334ecde02`. The full schema-2 local gate
-passed **1,809 tests, zero skips, and all ten checks** with integrity
-preserved. Receipt SHA-256:
-`2FD12F2987726FED6C83D93FA98B4665D36B0D069681D1C59839350135C44B53`.
-GitHub diagnostics currently show CodeQL and workflow-analysis success only;
-no API, quality, compatibility or documentation-catalog results appeared.
-Review and inline-thread queries are empty.
+All five exact-head PR workflows subsequently completed successfully:
+[Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46535856608),
+[repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46535856587),
+[engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46535856453),
+[research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46535856573),
+and [public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46535856606).
+Deploy and release-rehearsal jobs were conditional skips. Review and inline
+thread queries are empty. The exact commit's results do not transfer to a
+descendant; every later commit requires its own exact-head gate. Keep the PR
+draft and preserve all checks and protections.
 
-The GitHub PR API reports `mergeable_state=dirty`, while commit comparison
-reports current main as the merge base (14 commits ahead, zero behind) and
-local `git merge-tree --write-tree` exits successfully with the same tree SHA
-as the candidate. This discrepancy is unresolved. Keep draft; do not bypass
-checks or protections.
+### Historical integration checkpoint — main #126 / PR #122 head `58dc13c`
+
+At the earlier checkpoint, `main` was `df2f157cc03f1bf6527caa4aed364da334ecde02`.
+The exact `58dc13ce33da05997b5e1c31a0c8f75a2b7322d2` gate passed 1,809 tests,
+zero skips and all ten checks (receipt SHA-256
+`2FD12F2987726FED6C83D93FA98B4665D36B0D069681D1C59839350135C44B53`). Its
+workflow and mergeability observations below are historical and apply only
+to those revisions.
 
 ### Historical PR #122 head — `19c220c`
 
@@ -50,13 +62,11 @@ This local validation does not constitute official CI, independent review or
 merge approval. Query the live PR for current
 publication, exact-head checks, review and thread state.
 
-PR #125 is open and non-draft at head `8a892bb422404f65fac36a86cea96b3017b10353`,
-based on current main. Its five exact-head PR workflows succeeded; see
-[project status](PROJECT_STATUS.md) for links and the local integrated
-candidate distinction. PR #127 is the separate documentation-only M4-01
-maintenance proposal at `598a9d5466464423b3030ed7afd2538d7dcfa94e`, ready
-for independent review with no review submission recorded. Do not begin
-M4-02 implementation before M4-01 is independently accepted.
+At that historical checkpoint, PR #125 was open and non-draft at
+`8a892bb422404f65fac36a86cea96b3017b10353`, and PR #127 was the M4-01
+proposal at `598a9d5466464423b3030ed7afd2538d7dcfa94e`. Those refs and their
+review states have since changed; use the current integration checkpoint
+above and [project status](PROJECT_STATUS.md) for the live baseline.
 
 ### PR #122 ancestry-preserving #126 merge — exact local candidate `b2485f1`
 

@@ -1,6 +1,6 @@
 # Change request — M3-01 authenticated identity and tenant authorization
 
-> **Status: owner selected OIDC; implementation in progress (2026-11-29).**
+> **Status: owner-selected OIDC profile implemented experimentally; independent review pending (2026-11-30).**
 > The MirrorMind API now has a strict, configurable token-verification design
 > and authenticated-only behavior for its two sensitive POST routes. This
 > change remains experimental until a real issuer, deployment and the future
@@ -224,10 +224,16 @@ and tenant scope. No provider/deployment acceptance is implied.
 ## 7. OIDC-F01 optional NumericDate follow-up
 
 The local audit reproduced HTTP 200 for signed tokens containing boolean,
-string or negative `nbf`. Reuse the existing NumericDate predicate after
-signature and temporal verification in `_identity_from_claims`. Acceptance:
-malformed or future `nbf` returns generic 401; a valid past `nbf` and
-omission remain accepted. The existing profile and authorization tests
-cover this path. No issuer, algorithm, tenant, scope, dependency or route
-change is permitted. Revert this isolated commit if a compatibility issue
-is found; do not relax the gate or claim production acceptance.
+string or negative `nbf` before the fix. `_identity_from_claims` now applies
+the existing `_numeric_date` predicate after signature verification and
+PyJWT's temporal check. That MirrorMind profile accepts finite JSON numbers
+from `0` through `253402300799`, inclusive; this application bound is
+narrower than the general NumericDate representation in
+[RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html). The
+generated-key regression `tests/integration/test_api.py::test_oidc_rejects_invalid_access_token_profile`
+proves that booleans, strings, negative values, null, infinity and future
+values return generic 401. `test_oidc_authorizes_signed_tenant_and_required_scope_only`
+proves that an in-range past value remains accepted; omission remains allowed.
+No issuer, algorithm, tenant, scope, dependency or route change was made.
+This isolated correction does not establish real-issuer compatibility or
+production acceptance.

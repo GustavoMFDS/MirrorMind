@@ -58,7 +58,7 @@ Static imports (including inside functions): `__future__`, `collections.abc`, `d
 | `_BoundedPyJWKClient.fetch_data` | method | `def fetch_data(self) -> dict[str, Any]` | Fetch at most 256 KiB and 32 keys without following redirects. | [L231](../../../src/mirrormind/api/auth.py#L231) |
 | `_identity_from_claims` | function | `def _identity_from_claims(claims: dict[str, Any], settings: OIDCSettings) -> _VerifiedIdentity` | Apply strict claim shape and resource-bound checks after signature validation. | [L272](../../../src/mirrormind/api/auth.py#L272) |
 | `_bounded_identifier` | function | `def _bounded_identifier(value: Any, maximum_length: int) -> TypeGuard[str]` | Accept non-empty printable claim identifiers without changing their case. | [L317](../../../src/mirrormind/api/auth.py#L317) |
-| `_numeric_date` | function | `def _numeric_date(value: Any) -> TypeGuard[int \| float]` | Reject booleans, non-numbers and non-finite JWT NumericDate values. | [L326](../../../src/mirrormind/api/auth.py#L326) |
+| `_numeric_date` | function | `def _numeric_date(value: Any) -> TypeGuard[int \| float]` | Accept finite numeric dates in the inclusive Unix range 0..253402300799. | [L326](../../../src/mirrormind/api/auth.py#L326) |
 | `require_tenant_scope` | function | `def require_tenant_scope(required_scope: str) -> Callable[..., AuthenticatedPrincipal]` | Create a route dependency that binds a tenant selector to signed claims. | [L337](../../../src/mirrormind/api/auth.py#L337) |
 
 ## `mirrormind.api.routes.__init__`

@@ -324,7 +324,7 @@ def _bounded_identifier(value: Any, maximum_length: int) -> TypeGuard[str]:
 
 
 def _numeric_date(value: Any) -> TypeGuard[int | float]:
-    """Reject booleans, non-numbers and non-finite JWT NumericDate values."""
+    """Accept finite numeric dates in the inclusive Unix range 0..253402300799."""
     if not isinstance(value, (int, float)) or isinstance(value, bool):
         return False
     try:
