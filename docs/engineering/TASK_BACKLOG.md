@@ -1,19 +1,32 @@
 # Task backlog — prioritized execution register
 
-## Current integration checkpoint — main #123 / active drafts — 2026-11-30
+## Current integration checkpoint - main #126 / G-02 reconciliation - 2026-11-30
 
-`main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e` after the normal PR #123 merge. PRs #119–#123 and #99, plus earlier #52–#117 work, are integrated; do not duplicate their merges.
+`main` is `df2f157cc03f1bf6527caa4aed364da334ecde02` after the normal merge of PR #126 (MM-OPT). Its tree `0eceec9cdf927477ac92871b2237fb0bdd68562e` matches the validated PR head. The [PR evidence](https://github.com/GustavoMFDS/MirrorMind/pull/126#issuecomment-7288625888) records 12 successful checks and 51/51 differential matches; the [post-merge Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46493047167) passed 1,792 tests with three optional WorldKernel skips and 88.88% combined coverage. All nine observed post-merge checks succeeded. The owner exception to independent review applied only to #126; it does not extend to other PRs.
+
+PR #125 (G-02) is reconciled locally with this main at merge commit `20f0d4c61c7d4f56521dd6c80d1e115fed09af3c`, preserving original PR head `aa09ab290b738fed99bcb3a5a258866c9444a9d9`. The focused `tests/unit/test_atomic_governed_publisher.py` suite passed 51 tests on that merge commit. This documentation descendant requires its own ten-check local gate before publication. No new hosted result is claimed for it; independent review and integration remain pending. The denied-COMMIT regression is test-only and does not establish crash or hardware durability or operational trust.
+
+PR #122 remains separate and draft at observed head `19c220cdd95e77d36c69b80db6eeed3090cc1219`; reconciliation with the new main is pending. Preserve the existing resource-authorization and deployment boundaries.
+
+Keep zero paid Actions spend and all protections, the B-01/B-02/B-04/B-05 restrictions, Census option B, and the no-reread/no-reacquisition boundary for UCI #352. No production readiness, empirical forecast, causal or action authority is implied.
+
+Next: finish exact-head local validation for #125, publish only after the gate passes, verify official checks and obtain scoped acceptance. Then reconcile #122 separately.
+
+## Historical integration checkpoint — main #124 / active draft #122 — 2026-11-30
+
+`main` is `201e0c89c24d0712afb7e0faaeea67218442a683` after the normal PR #124 merge. PRs #119–#124 and #99, plus earlier #52–#117 work, are integrated; do not duplicate their merges.
 
 | Work item | Status | Next action / boundary |
 | --- | --- | --- |
-| PR #124 / Issue #118 P6-INT-01–05 | Open draft; code-bearing revision `707bcd6` passed 1,765 tests, zero skips, six local checks and five official workflows; no independent review | Keep separate from #122; await independent review; no promotion or merge before review |
-| PR #122 / M3-01 OIDC | Open draft at `a77a9b1`; owner-selected in-service OIDC slice; current review/thread queries empty | Await independent review; keep resource ACL, retrieval/tool authorization and deployment acceptance open |
+| PR #124 / Issue #118 P6-INT-01–05 | Integrated at `201e0c8`; exact PR head `d0af790` passed 1,765 tests, zero skips, six local checks and five official workflows | Preserve experimental status; do not treat integration as model promotion |
+| PR #122 / M3-01 OIDC | Open draft at `87434e1363a447ec9554d7119687741e9fc500a8`; owner-selected in-service OIDC slice; latest review/thread queries empty | Await independent review; keep resource ACL, retrieval/tool authorization and deployment acceptance open |
 | M1 synthetic end-to-end | Integrated experimental; CLI smoke reproduced test-double, WorldKernel parity and late-publication abstention paths on #124 code | Preserve synthetic-only status; proceed only on already-approved evidence and authorization boundaries |
 | UCI #352 | Stopped at approved group cap | No reread, retry, sampling, chunking, reacquisition or cap increase |
 | Census | Archived release prerequisite | Option B: wait for a release-specific archived artifact; no acquisition or processing |
 | WorldKernel | Exact-pinned local synthetic handler works; selected result and parity source are separately recorded | B-04 remains open for broader hostile-code/service isolation |
 | M2-04 live provider | Blocked by B-05 | No credentials, paid service or external transfer; retain local scripted tests |
 | M2-06 applied-AI acceptance | Blocked by dependencies | Requires approved M1F-03 evidence/forecast/simulation and M2-04 provider acceptance |
+| G-02 signed-fence append | Review candidate on `codex/g02-fence-cas`; exact-head local gate passed 1,766 tests, zero skips and six checks with the reviewed WorldKernel pin | Obtain independent review; do not claim process-crash durability or external trust |
 
 The code-bearing revision's local receipt is `results/local-quality-gate-707bcd6cb437f2ea1ae251e25a3c934399f2dcfb-p6-int04-verified.json`, SHA-256 `5e0b8eccb4a2180810f3688d2f93444582c79e99a2dceb0cbb89da76744f3a01`. Its five observed PR workflows are linked in [project status](PROJECT_STATUS.md). Those hosted runs and the local gate are separate, exact-head evidence. Paid Actions spend remains zero; do not infer current quota or prior failure cause from the observed runs. Preserve all protections and checks.
 
@@ -505,7 +518,7 @@ coordination.
 | --- | --- | --- | --- | --- |
 | DOC-01 | P0 | ready | None | Reconcile stale introductory status, semantic map and current source/ledger; preserve dated evidence, resolve conflicting instructions, verify linked atlas. |
 | G-01 | P0 | ready | PR #50 | Review existing protocol and implement a minimal testable service-side signed current-head response and independent storage contract; no live deployment. Use existing verifier and canonical signing domain; negative wire/nonce/scope/key tests. |
-| G-02 | P0 | planned | G-01 | Authenticated, replay-resistant signed head advance, persistent transactional CAS and exact predecessor checks; reject stale/conflicting/unauthorized writes and test two concurrent writers, interrupted commit and reopen. |
+| G-02 | P0 | in progress | G-01 | Existing local writer already enforces signed replay-resistant CAS, exact predecessor checks, stale/conflicting/forged rejection, concurrent single-winner behavior and reopen persistence. Current candidate adds deterministic denial of `COMMIT` after `INSERT` and verifies rollback/reopen; its exact-head temporary local gate passed, and independent review remains the next criterion. No remote service identity, process-crash or hardware-durability claim. |
 | G-03 | P0 | planned | G-01, G-02 | Actual client/server integration with fictional data, isolated test trust, outages, expiry and failure cases; verify signed remote head mismatch and no permission grants; audit recovery and supplied forks. |
 | G-04 | P1 | blocked | G-03, B-03 | Operational trust review: separately administered storage, key custody, identities, monitoring, authenticated access and restore evidence. Do not deploy or claim independence without approval. |
 | ENG-01 | P1 | ready | None | Keep canonical checkout clean; record exact gates, check remote CI and improve reproducibility without lowering protections. Review dependency and warning changes separately. |

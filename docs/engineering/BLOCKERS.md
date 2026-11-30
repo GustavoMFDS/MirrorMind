@@ -1,14 +1,26 @@
 # Blocker and decision register
 
-## Current integration checkpoint — main #123 / active drafts — 2026-11-30
+## Current integration checkpoint - main #126 / G-02 reconciliation - 2026-11-30
 
-`main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e` after the normal PR #123 merge. PR #124 (P6 synthetic temporal research) and PR #122 (owner-selected OIDC slice) are separate open drafts. Both remain unmerged and have no independent review submissions or inline threads in the latest queries. Their exact heads and acceptance limits are recorded in [project status](PROJECT_STATUS.md) and their live PRs.
+`main` is `df2f157cc03f1bf6527caa4aed364da334ecde02` after the normal merge of PR #126 (MM-OPT). Its tree `0eceec9cdf927477ac92871b2237fb0bdd68562e` matches the validated PR head. The [PR evidence](https://github.com/GustavoMFDS/MirrorMind/pull/126#issuecomment-7288625888) records 12 successful checks and 51/51 differential matches; the [post-merge Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46493047167) passed 1,792 tests with three optional WorldKernel skips and 88.88% combined coverage. All nine observed post-merge checks succeeded. The owner exception to independent review applied only to #126; it does not extend to other PRs.
+
+PR #125 (G-02) is reconciled locally with this main at merge commit `20f0d4c61c7d4f56521dd6c80d1e115fed09af3c`, preserving original PR head `aa09ab290b738fed99bcb3a5a258866c9444a9d9`. The focused `tests/unit/test_atomic_governed_publisher.py` suite passed 51 tests on that merge commit. This documentation descendant requires its own ten-check local gate before publication. No new hosted result is claimed for it; independent review and integration remain pending. The denied-COMMIT regression is test-only and does not establish crash or hardware durability or operational trust.
+
+PR #122 remains separate and draft at observed head `19c220cdd95e77d36c69b80db6eeed3090cc1219`; reconciliation with the new main is pending. Preserve the existing resource-authorization and deployment boundaries.
+
+Keep zero paid Actions spend and all protections, the B-01/B-02/B-04/B-05 restrictions, Census option B, and the no-reread/no-reacquisition boundary for UCI #352. No production readiness, empirical forecast, causal or action authority is implied.
+
+## Historical integration checkpoint — main #124 / active draft #122 — 2026-11-30
+
+`main` is `201e0c89c24d0712afb7e0faaeea67218442a683` after the normal PR #124 merge. PR #124's exact final head `d0af790aeb1109a035330539411cf2312b7df86b` passed its local gate and five observed hosted workflows before merge. PR #122 remains an open draft at `87434e1363a447ec9554d7119687741e9fc500a8`; exact-head review and inline-thread queries returned none. See [project status](PROJECT_STATUS.md) for scoped evidence.
 
 B-01/B-02 still gate source rights, privacy, retained vintages and empirical temporal evaluation. Census remains option B; UCI #352 is not to be reread, reacquired, sampled, chunked or processed with a higher group cap. B-04 still limits WorldKernel to the trusted, exact-pinned local handler and does not establish hostile-code/service isolation. B-05 still blocks live-provider credentials, costs and external evaluation. These blockers do not invalidate the synthetic M1 execution or block unrelated approved local work.
 
-B-08 owner-reported included Actions allowance exhaustion and the zero-paid-spend decision remain recorded. For exact PR #124 head `707bcd6cb437f2ea1ae251e25a3c934399f2dcfb`, five PR-triggered workflows completed successfully: [documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46345317259), [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46345317286), [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46345317227), [public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46345317344) and [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46345317314). This observation does not establish current quota, cost, or the cause of earlier missing runs. Keep repository protections and required checks intact; do not purchase usage, change limits or install a runner without a separate owner decision. The temporary local gate remains non-CI evidence.
+B-08 owner-reported Actions allowance exhaustion and the zero-paid-spend decision remain recorded. Five PR-triggered workflows completed successfully on exact PR #124 final head `d0af790aeb1109a035330539411cf2312b7df86b`. Exact PR #122 head `87434e1363a447ec9554d7119687741e9fc500a8` has 11 successful checks, two conditional skips and one cancelled [quality job](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46356763413). Its log ends at the configured timeout and reports no billing message. These observations do not establish current quota, cost, or the cause of earlier missing runs. Keep repository protections and required checks intact; do not purchase usage, change limits or install a runner without a separate owner decision. The temporary local gate remains non-CI evidence.
 
 No production readiness, empirical forecast claim, model promotion, causal claim or business-action authorization follows from these integrations.
+
+G-02's deterministic denied-commit regression is prepared on a local branch based on this main; the existing writer is unchanged. Its exact-head temporary local gate passed 1,766 tests, zero skips and six checks with the reviewed WorldKernel pin. Independent review remains pending. This does not resolve the operational trust limitations in B-04 or create an external authority.
 
 ## Historical integration checkpoint — pre-PR #121 main — 2026-11-29
 

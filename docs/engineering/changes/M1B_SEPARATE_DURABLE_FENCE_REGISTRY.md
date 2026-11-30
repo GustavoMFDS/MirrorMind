@@ -49,7 +49,10 @@ intact. It does not magically provide operationally independent storage.
 - Synthetic tests: persistence/reopen, CAS/replay, concurrent same-head
   attempts, signature/payload tampering, corrupted schema/key roster,
   publisher-only restore and paired restores, no-source permissions,
-  deliberate separate-store offline/missing file failure, expiry.
+  deliberate separate-store offline/missing file failure, expiry, and an
+  injected SQLite `COMMIT` denial after the transition insert followed by
+  reopen to prove no partial journal entry remains. This does not simulate
+  process termination or physical-storage failure.
 
 ## Impact map
 | Layer | File | Planned change |

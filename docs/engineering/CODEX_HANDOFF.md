@@ -1,12 +1,24 @@
 # Agent handoff — continuous engineering and documentation standard
 
-## Current integration checkpoint — main #123 / active drafts — 2026-11-30
+## Current integration checkpoint - main #126 / G-02 reconciliation - 2026-11-30
 
-`main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e`, the normal merge of PR #123. PRs #119–#123 and #99, plus earlier #52–#117 work, are integrated. Do not replay their commits.
+`main` is `df2f157cc03f1bf6527caa4aed364da334ecde02` after the normal merge of PR #126 (MM-OPT). Its tree `0eceec9cdf927477ac92871b2237fb0bdd68562e` matches the validated PR head. The [PR evidence](https://github.com/GustavoMFDS/MirrorMind/pull/126#issuecomment-7288625888) records 12 successful checks and 51/51 differential matches; the [post-merge Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46493047167) passed 1,792 tests with three optional WorldKernel skips and 88.88% combined coverage. All nine observed post-merge checks succeeded. The owner exception to independent review applied only to #126; it does not extend to other PRs.
 
-The active review queue contains two separate drafts. PR #124's Issue #118 P6-INT-01–05 code-bearing candidate is `707bcd6cb437f2ea1ae251e25a3c934399f2dcfb`, based directly on main. That exact-head local gate passed 1,765 tests, zero skips and all six checks using the pinned WorldKernel version; receipt SHA-256 is `5e0b8eccb4a2180810f3688d2f93444582c79e99a2dceb0cbb89da76744f3a01`. Five PR workflows completed successfully on that exact head (see [project status](PROJECT_STATUS.md)); no independent review or inline thread is present. Keep the draft open. Any docs-only descendant still needs its own exact-head local gate before publication; hosted results do not transfer.
+PR #125 (G-02) is reconciled locally with this main at merge commit `20f0d4c61c7d4f56521dd6c80d1e115fed09af3c`, preserving original PR head `aa09ab290b738fed99bcb3a5a258866c9444a9d9`. The focused `tests/unit/test_atomic_governed_publisher.py` suite passed 51 tests on that merge commit. This documentation descendant requires its own ten-check local gate before publication. No new hosted result is claimed for it; independent review and integration remain pending. The denied-COMMIT regression is test-only and does not establish crash or hardware durability or operational trust.
 
-PR #122 is the separate owner-selected OIDC validation candidate at `a77a9b16135a5004285d2bf76f26e503d82d4f25`, also based on main. Its current queries show no review submission or inline thread. Do not merge its code into #124 or describe either draft as approved.
+PR #122 remains separate and draft at observed head `19c220cdd95e77d36c69b80db6eeed3090cc1219`; reconciliation with the new main is pending. Preserve the existing resource-authorization and deployment boundaries.
+
+Keep zero paid Actions spend and all protections, the B-01/B-02/B-04/B-05 restrictions, Census option B, and the no-reread/no-reacquisition boundary for UCI #352. No production readiness, empirical forecast, causal or action authority is implied.
+
+Use the ten-check schema-2 [local quality gate](LOCAL_QUALITY_GATE.md). Preserve earlier receipts as historical; current exact-head evidence belongs in the live PR.
+
+## Historical integration checkpoint — main #124 / active draft #122 — 2026-11-30
+
+`main` is `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal merge of PR #124. PR #124 integrated the isolated P6-INT-01–05 synthetic research increment; its exact final head `d0af790aeb1109a035330539411cf2312b7df86b` passed 1,765 tests, zero skips, six local checks and five observed PR workflows. PRs #52–#124 and #99 are represented in main ancestry. Do not replay their commits or treat the merge as model promotion.
+
+PR #122 remains the separate owner-selected OIDC draft at exact head `87434e1363a447ec9554d7119687741e9fc500a8`, based on this main. Its exact-head local gate passed 1,779 tests, zero skips and six checks; hosted diagnostics show 11 successful checks, two conditional skips and one cancelled quality check at the configured timeout, with no billing message. Latest review and inline-thread queries returned none. Keep it draft pending independent review; do not widen its authorization scope or infer deployment readiness.
+
+G-02's local signed-fence registry already has CAS, signature verification, concurrent-writer and reopen coverage. The isolated branch `codex/g02-fence-cas` adds a deterministic `COMMIT`-denial-after-`INSERT` regression and technical/learning documentation. Its exact-head local gate passed 1,766 tests, zero skips and all six checks with the reviewed WorldKernel pin. It does not change runtime source or prove process-crash, hardware durability, service identity or external authority. Keep the component experimental. Do not integrate the candidate until independent review is recorded.
 
 The synthetic M1 workflow was reproduced from #124 code with the repository's Python 3.13.5 environment. Reproduce from that worktree with `PYTHONPATH=src` using:
 
@@ -19,9 +31,9 @@ $env:PYTHONPATH = (Resolve-Path src).Path
 
 The default path selects the policy test double; explicit WorldKernel mode selects the pinned local handler and matches its reference simulator exactly; the late-publication case abstains before forecast/simulation. Results contain nine conditional outcomes only for complete history and always remain non-authorizing. Digests and the observed field summary are in [project status](PROJECT_STATUS.md). This smoke check uses fictional in-memory fixtures and is not an empirical validation or an additional full-gate result.
 
-The owner reports Actions allowance exhaustion and zero paid spend. Five PR workflows nevertheless completed successfully for the exact #124 head. Do not infer quota or prior failure cause from that observation. Keep branch protections and verifiers intact; use the documented temporary local gate and state its limits. B-01/B-02 still gate real-source acceptance, B-04 broader service isolation, and B-05 live-provider work. Census remains option B; do not acquire data or reread UCI #352.
+The owner reports Actions allowance exhaustion and zero paid spend. Observed workflows on #124 and #122 do not establish current quota or earlier failure causes. Preserve branch protections and verifiers; use the documented temporary local gate and state its limits. B-01/B-02 still gate real-source acceptance, B-04 broader service isolation, and B-05 live-provider work. Census remains option B; do not acquire data or reread UCI #352.
 
-Continue by awaiting independent reviews of #122 and #124, answering findings with exact-head changes and local evidence, and avoiding unrelated Issue #118 experiments or duplicate merges.
+Continue by awaiting independent review of #122, answering findings with exact-head evidence, and progressing only existing backlog items. Preserve synthetic M1 as experimental. Avoid duplicating merged work or expanding unrelated Issue #118 research.
 
 ## Historical integration checkpoint — pre-PR #121 main — 2026-11-29
 
