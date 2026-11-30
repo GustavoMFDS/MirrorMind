@@ -590,7 +590,7 @@ confidence interval, actual demand shift, or WorldKernel integration.
 
 | Tracked file | Purpose and limitation |
 | --- | --- |
-| [`scripts/local_quality_gate.py`](../../scripts/local_quality_gate.py) | Fail-closed clean checkout verification at a full commit SHA; run pytest, Ruff and four documentation checks, no official CI claim |
+| [`scripts/local_quality_gate.py`](../../scripts/local_quality_gate.py) | Fail-closed exact-revision gate; lock input, pip check, pytest, Ruff, four documentation checks and two mypy checks; schema 2, no official CI claim |
 | [`tests/unit/test_local_quality_gate.py`](../../tests/unit/test_local_quality_gate.py) | Mocked process/checkout controls and honest receipt tests |
 | [`docs/engineering/LOCAL_QUALITY_GATE.md`](LOCAL_QUALITY_GATE.md) | Temporary owner-authorized local QA policy, invocation and limitations |
 
@@ -1073,7 +1073,8 @@ forecast claims or cross-repository changes.
 
 ## Quality and packaging
 
-- [Repository quality workflow](../../.github/workflows/quality.yml): coverage, scoped strict typing and wheel smoke.
+- [Python API CI](../../.github/workflows/ci.yml): full Python 3.11 tests under coverage, 85% floor, coverage artifact, and 3.12/3.13 compatibility.
+- [Repository quality workflow](../../.github/workflows/quality.yml): hash-locked typing, wheel and container smoke checks.
 - [REX quality and packaging](REX_QUALITY_PACKAGING.md): measured baseline and reproduction limits.
 
 ## Public portal
@@ -1500,3 +1501,12 @@ forecast claims or cross-repository changes.
 ## M4-01 selected second-domain proposal
 
 - [M4-01 synthetic maintenance selection and M4-02 proposal](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md) - owner decision, current contract map, proposed temporal evaluation, policy simulation, safety limits and acceptance tests.
+
+## Quality consolidation
+
+- [Change request](changes/MM_OPT_02_03.md) - hosted coverage migration and revision-bound local gate, with review limits.
+
+## Exact temporal performance consolidation
+
+- [Binary type aliases](../../src/mirrormind/core/binary_types.py) - shared structural annotations with legacy aliases.
+- [Change request](changes/MM_OPT_05_06.md) - scoped implementation, benchmark and historical regression provenance.

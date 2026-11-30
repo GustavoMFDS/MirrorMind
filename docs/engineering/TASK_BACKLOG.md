@@ -1,28 +1,26 @@
 # Task backlog — prioritized execution register
 
-## Current integration checkpoint — main #124 / PRs #122, #125, and #126 — 2026-11-30
+## Current integration checkpoint — main #126 — 2026-11-30
 
-GitHub confirms `main` at `201e0c89c24d0712afb7e0faaeea67218442a683`. PR #61 is integrated at merge `eea114554615509d8a0286621b81c323c2779c7a`; its in-process G-01 responder and tests are in current `main`. PR #99 is normally integrated at `f94296f` from final documentation-only head `f267d1e`; this satisfies M2-05 as an integrated experimental offline report.
-
-PR #122 remains draft at exact head `19c220cdd95e77d36c69b80db6eeed3090cc1219` (1,779 local tests, zero skips, six local checks; 12 official successes and two conditional skips; no review/thread). PR #125 remains open, non-draft at `aa09ab290b738fed99bcb3a5a258866c9444a9d9` (1,766 local tests, zero skips, six local checks); its hosted quality check was cancelled at 61%, leaving the required check unsatisfied. PR #126 is open draft at exact head `2955a0429f4da16cd3237b62d92889fd24f91138`; all five PR-triggered workflows for that exact SHA completed successfully, with independent review pending and no review threads. All three active PRs target the unchanged main SHA above and remain unintegrated.
+GitHub confirms main `df2f157cc03f1bf6527caa4aed364da334ecde02`, normal merge of PR #126 from exact head `2955a0429f4da16cd3237b62d92889fd24f91138`. The exact head has 12 successful official checks and two conditional skips; its PR record reports 1,795 tests and ten local checks. This evidence does not transfer to later descendants.
 
 | Work item | Status | Next action / boundary |
 | --- | --- | --- |
-| PR #122 / M3-01 OIDC | Open draft; exact-head local and official checks passed, no independent review | Keep draft; await review; resource ACL, retrieval/tool authorization and deployment acceptance remain open |
-| PR #125 / G-02 fence-abort regression | Open, non-draft; exact-head local gate passed; hosted quality was cancelled and remains required | Keep open; do not treat cancellation as success or bypass it; preserve current review state |
-| PR #126 / exact temporal optimization | Open draft; official five-workflow set succeeded on exact head; independent review pending | Keep separate; review optimized estimator parity and schema-2 local receipts; reconcile the PR description's stale “CI pending” text before review |
-| M2-05 local decision report / PR #99 | Integrated experimentally at merge `f94296f`; final head `f267d1e` changed six docs files relative to base, with five official workflows successful | Reuse for bounded offline report composition; no live provider, route, persistence, reviewer identity or action authority |
-| G-01 current-head responder | Integrated experimental through PR #61 merge `eea1145`; source and focused tests are in `main` | Do not duplicate the in-process responder; no HTTP listener, persistence, ACL, or independently trusted current-head service is delivered |
+| PR #122 / M3-01 OIDC | Open draft at `19c220c`, based on prior main `201e0c8`; old six-check local and official receipts are tied to that base | Reconcile to current main; preserve OIDC lock and fail-closed tests; then obtain exact-head validation and independent review. Resource ACL, retrieval/tool authorization and deployment acceptance remain open |
+| PR #125 / G-02 fence-abort regression | Open at `aa09ab2`, based on prior main `201e0c8`; hosted quality was cancelled during coverage and remains unsatisfied | Reconcile to current main. Do not bypass or reclassify cancellation, infer billing, or request paid reruns; retain independent review |
+| PR #126 / exact temporal optimization | Integrated normally at merge `df2f157` | Reuse as current main baseline; do not duplicate its optimization commits |
+| M2-05 offline decision report / PR #99 | Integrated experimentally at `f94296f` from final docs-only head `f267d1e` | Reuse for bounded offline composition only; no live provider, route, persistence, reviewer identity or action authority |
+| G-01 current-head responder | Integrated experimentally through #61 merge `eea1145` | Do not duplicate; no HTTP listener, persistence, ACL or independent authority |
 | M1 synthetic end-to-end | Integrated experimental; default test-double, explicit local WorldKernel parity provenance and late-publication abstention demonstrated | Preserve synthetic-only status; no empirical or production claim |
-| M4-01 synthetic maintenance | Owner-selected documentation proposal on `codex/m4-02-synthetic-maintenance`; prior checkpoint `456c63f` is an ancestor; independent review pending | Reconcile active documentation branches, run exact local gate, then offer a separate review candidate |
-| M4-02 maintenance workflow | Planned; no source, test, model card or dataset card | M2-05 local-report dependency is satisfied; wait for M4-01 review/integration before implementation |
+| M4-01 synthetic maintenance | Owner-selected documentation proposal on `codex/m4-02-synthetic-maintenance`; still pending independent review/integration | Finish current-main documentation reconciliation, run the ten-check exact-tree local gate, then prepare a separate review candidate |
+| M4-02 maintenance workflow | Planned; no source, test, model card or dataset card | M2-05 report dependency is met; do not implement until M4-01 review/integration is accepted |
 | UCI #352 | Stopped at approved group cap | No reread, retry, sampling, chunking, reacquisition or cap increase |
 | Census | Archived release prerequisite | Option B: wait for a release-specific archived artifact; no acquisition or processing |
 | WorldKernel | Exact-pinned local synthetic handler works; selected result and parity source are separately recorded | B-04 remains open for broader hostile-code/service isolation |
 | M2-04 live provider | Blocked by B-05 | No credentials, paid service or external transfer; retain local scripted tests |
 | M2-06 applied-AI acceptance | Blocked by dependencies | Requires approved M1F-03 evidence/forecast/simulation and M2-04 provider acceptance |
 
-The exact #122/#125 ancestry-preserving local analysis merge `6fc94b9a5eeb4c1d0c249f7654c79168e29c9615` passed 1,780 tests, zero skips, all six checks and whole-package/strict-retrieval mypy. Its receipt is local and ignored, not a CI or merge result. See [project status](PROJECT_STATUS.md) and [local gate evidence](LOCAL_QUALITY_GATE.md). Preserve zero paid Actions spend and all protections.
+The prior #122→#125 isolated analysis tree `6fc94b9a5eeb4c1d0c249f7654c79168e29c9615` passed 1,780 tests, zero skips, six local checks and both mypy commands on base `201e0c8`. It is not the post-#126 integrated tree and is not CI or merge evidence. Revalidate the exact descendant before integration claims. Preserve zero paid Actions spend, required checks and branch protections.
 
 ## Historical integration checkpoint — main #123 / PR #124 base — 2026-11-30
 
@@ -592,17 +590,18 @@ with each executable slice; M3 consolidates operational enforcement.
 ### M4-01 current claim — 2026-11-30
 
 - Owner/agent: Codex; owner-selected domain: synthetic maintenance.
-- Branch/worktree: codex/m4-02-synthetic-maintenance, isolated from the
-  active OIDC branch and based on exact origin/main 201e0c89.
-- Surfaces: M4 proposal, accepted decision record, backlog and architecture /
-  learning navigation; no source or API changes.
-- Status: local documentation candidate is committed on this branch; no PR is open.
+- Branch/worktree: codex/m4-02-synthetic-maintenance, reconciling against
+  exact origin/main `df2f157cc03f1bf6527caa4aed364da334ecde02`; no runtime edits.
+- Surfaces: M4 proposal, decision record, backlog, status, handoff, debugging,
+  learning, system map, semantic coverage, atlas and local gate record.
+- Status: documentation-only current-main reconciliation is in progress; no
+  review PR is open and no maintenance runtime capability exists.
 - Evidence: owner selection in this conversation and source/test walkthrough
   in [the M4 proposal](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md).
-- Next action: reconcile active PR document overlap and offer the
-  documentation-only candidate for independent review. The prior exact-head
-  gate is recorded in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md); re-gate
-  every later commit. Do not start M4-02 until M4-01 review/integration.
+- Next action: complete the ten-check local gate on the exact reconciled tree,
+  then offer M4-01 as a separate documentation review candidate. Prior receipts
+  remain scoped to their exact SHAs. Do not start M4-02 until M4-01 review and
+  integration are complete.
 - Blocker IDs: none for M4-01 analysis. M2-05 is integrated experimental and
   satisfies the local offline-report dependency; review is the remaining gate.
 

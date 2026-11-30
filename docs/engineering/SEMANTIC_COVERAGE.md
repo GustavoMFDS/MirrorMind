@@ -513,3 +513,11 @@ source-based M4-02 proposal. This is a plan only: no maintenance source path,
 test, dataset/model card, API route or capability is implemented. Until
 M4-02 is separately reviewed and delivered, the source map above remains
 retail-focused; see [the M4 proposal](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md).
+
+## Shared binary types and temporal internals
+
+[Binary type aliases](../../src/mirrormind/core/binary_types.py) are
+structural annotations only. Shared masks, rolling preparation and
+grouped exact predictions are internal optimizations of the existing
+experimental [temporal pool](CENSUS_TEMPORAL_POOL.md); they add no
+capability, validation guarantee, or real-data authority.

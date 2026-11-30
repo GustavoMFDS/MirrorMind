@@ -131,3 +131,15 @@ def test_invalid_history_rejected_before_fit(history, monkeypatch):
 def test_invalid_dictionary(dictionary):
     with pytest.raises(ValueError):
         tc.fit_temporal_context(HISTORY[:5], dictionary=dictionary)
+
+
+def test_shared_binary_alias_identity():
+    from mirrormind.core import binary_types as b
+    from mirrormind.domains.retail import census_modular as m
+    from mirrormind.domains.retail import census_temporal_context as c
+    from mirrormind.domains.retail import census_temporal_functions as f
+    from mirrormind.domains.retail import census_temporal_pool as p
+
+    assert m.State is c.State is p.State is b.State
+    assert m.History is c.History is f.History is p.History is b.History
+    assert m.PMF is c.PMF is f.PMF is b.PMF

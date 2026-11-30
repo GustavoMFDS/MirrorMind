@@ -277,7 +277,7 @@ identify the candidate as planned, not implemented.
 ## 10. Current evidence and next action
 
 - Owner decision: synthetic maintenance selected on 2026-11-30.
-- Source baseline: origin/main commit 201e0c89c24d0712afb7e0faaeea67218442a683.
+- Source baseline: origin/main at `df2f157cc03f1bf6527caa4aed364da334ecde02`, normal merge of PR #126. The source paths reviewed for the simulator boundary remain in MirrorMind; #126 optimizes temporal learning internals and adds no maintenance adapter.
 - M4-01 status: decision/proposal prepared; independent documentation review
   and integration remain pending.
 - M4-02 status: planned; no maintenance code, test, model card or dataset
@@ -286,6 +286,6 @@ identify the candidate as planned, not implemented.
   changes, engine edits, branch protections or GitHub Actions runs are claimed
   by this proposal. The separate repository local-quality gate is recorded in
   [LOCAL_QUALITY_GATE](../LOCAL_QUALITY_GATE.md).
-- Next action: finish reconciling this documentation branch with active PR
-  documentation changes and run the exact local gate. Offer M4-01 for
-  independent review; begin M4-02 only after M4-01 is accepted and integrated.
+- Next action: complete the ten-check local gate on the exact reconciled tree,
+  then offer M4-01 as a separate documentation review candidate. Begin M4-02
+  source implementation only after M4-01 is accepted and integrated.

@@ -52,3 +52,16 @@ posterior equals the prior. Compare an observed prefix to a sequential
 Beta update; then mutate only unused initial state index zero. Do not
 treat a MAP parent set as a discovered causal graph. Rollback is isolated
 module removal with its tests/docs; no data migration.
+
+## Shared exact context representation
+
+The prepared representation stores disjoint context bitsets in the
+original canonical parent order and target-axis masks; intersection
+and bit_count recover the same negative and positive counts. Pair
+parents are the leading subset of triple parents. Public validation,
+exact Fraction posterior, and predictive normalization remain in place.
+State, History and PMF are shared structural aliases in
+[binary_types](../../src/mirrormind/core/binary_types.py); the original
+census_modular imports remain identity-preserving aliases, not validators.
+MM-TCTX-004 (`test_shared_binary_alias_identity`) checks these imports,
+not validation or domain transfer.

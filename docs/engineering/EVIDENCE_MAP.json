@@ -2217,5 +2217,33 @@
     "test": "tests/unit/test_census_temporal_pool.py",
     "function": "test_invalid_history_before_pool_fit",
     "limitation": "Malformed input rejected before fitting; no source or action authorization."
+  },
+  {
+    "id": "MM-TCTX-004",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_CONTEXT.md",
+    "test": "tests/unit/test_census_temporal_context.py",
+    "function": "test_shared_binary_alias_identity",
+    "limitation": "Structural alias identity only; no runtime validation or domain transfer."
+  },
+  {
+    "id": "MM-TFUN-005",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_FUNCTIONS.md",
+    "test": "tests/unit/test_census_temporal_functions.py",
+    "function": "test_grouped_law_matches_full_exact_posterior",
+    "limitation": "Bounded synthetic histories and two dictionaries; no universal equivalence or empirical claim."
+  },
+  {
+    "id": "MM-TFUN-006",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_FUNCTIONS.md",
+    "test": "tests/unit/test_census_temporal_functions.py",
+    "function": "test_grouped_mean_exact_and_invalid_inputs",
+    "limitation": "Small rational fixture and malformed inputs only."
+  },
+  {
+    "id": "MM-TPOOL-006",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_POOL.md",
+    "test": "tests/unit/test_census_temporal_pool.py",
+    "function": "test_rolling_preparation_matches_every_batch_window",
+    "limitation": "Three bounded histories; preparation equality, not a general proof or performance SLA."
   }
 ]
