@@ -12,6 +12,35 @@ Exact-head GitHub diagnostics recorded 11 successful checks, two conditional ski
 
 The previous `d5f75d2` gate and `b6cff70` checkpoint below are preserved as historical evidence. Keep PR #122 draft pending independent review; local checks are not CI, review approval or merge authorization.
 
+### Docs-only continuation gate — exact head `32af56e` — 2026-11-30
+
+The code-bearing OIDC tree is unchanged from published head `87434e1`; this
+continuation contains documentation only. The full local gate passed **1,779
+tests, zero skips and all six checks**: pytest, Ruff, symbol catalog, atlas,
+evidence and capabilities. Pytest took 261.99 seconds and emitted the
+existing Starlette/httpx `TestClient` deprecation warning. The receipt is
+`results/local-quality-gate-32af56eede7a60276fc868480f6af03e3904a85b-p122-local-loopback.json`
+(SHA-256 `3B0727BD6D70201368015B8583D6A9B69691EE7DB15D914C9474E6ADE33E6476`).
+It records `local_gate_passed_not_official_ci`; official Actions were not
+queried by the script.
+
+An initial restricted invocation was interrupted after the documented
+Windows `TestClient`/AnyIO socketpair stall and produced no receipt. The
+unchanged loopback-enabled retry then completed pytest with 1,778 passes and
+one failure: `test_live_repository_passes_linked_inventory` correctly rejected
+the untracked generated file
+`docs/engineering/changes/graphify-out/cache/stat-index.json` because it had
+no atlas link. The 13,341-byte Graphify stat index was moved intact to the
+Git-ignored path
+`results/graphify-docs-changes-cache-20261130/cache/stat-index.json`; no
+tracked source or documentation was changed. Repeating the same gate on the
+same SHA then passed all six checks. The initial failure was local generated
+artifact contamination, not an application or atlas rule defect.
+
+This receipt applies only to `32af56e`. Any later docs-only publication needs
+its own exact-head gate; consult the live PR body for the current published
+head and hosted diagnostics.
+
 ## PR #66 baseline documentation gate — exact head `892a46c` — 2026-11-30
 
 This docs-only commit reconciles the integrated PR #66 state in the handoff,
