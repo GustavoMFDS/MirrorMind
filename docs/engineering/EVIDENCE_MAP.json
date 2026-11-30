@@ -2154,5 +2154,33 @@
     "test": "tests/unit/test_census_temporal_context.py",
     "function": "test_invalid_history_rejected_before_fit",
     "limitation": "Malformed input is rejected before fitting; does not certify chronology or source rights."
+  },
+  {
+    "id": "MM-TFUN-001",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_FUNCTIONS.md",
+    "test": "tests/unit/test_census_temporal_functions.py",
+    "function": "test_exact_sequential_function_reference",
+    "limitation": "Independent rational short-prefix reference for synthetic factorized predictions; no empirical or causal identification."
+  },
+  {
+    "id": "MM-TFUN-002",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_FUNCTIONS.md",
+    "test": "tests/unit/test_census_temporal_functions.py",
+    "function": "test_frozen_dictionary_order_and_essential_inputs",
+    "limitation": "Frozen finite dictionary ordering and essential inputs only; not arbitrary function coverage."
+  },
+  {
+    "id": "MM-TFUN-003",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_FUNCTIONS.md",
+    "test": "tests/unit/test_census_temporal_functions.py",
+    "function": "test_frozen_p6c_function_fixtures",
+    "limitation": "Four frozen origin/dictionary fixtures check PMFs and two posterior entries; not full native replay."
+  },
+  {
+    "id": "MM-TFUN-004",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_FUNCTIONS.md",
+    "test": "tests/unit/test_census_temporal_functions.py",
+    "function": "test_invalid_function_history_before_fit",
+    "limitation": "Malformed histories rejected before feature extraction; not source or chronology certification."
   }
 ]

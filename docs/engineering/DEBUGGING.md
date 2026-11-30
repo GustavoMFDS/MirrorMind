@@ -841,3 +841,7 @@ For mismatches check expert order, generic joint-before-factorized ordering, haz
 ## P6 temporal context
 
 See [temporal context posterior](CENSUS_TEMPORAL_CONTEXT.md). Verify exact tuple bounds, five-state warmup, parent index ordering, size priors and count chronology before comparing predictive laws. No source or causal authority.
+
+## P6 structured functions
+
+See [structured temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md). Check canonical table order, complement semantics, bitsets and Beta evidence before comparing PMFs.

@@ -645,3 +645,7 @@ alternative weighted-kernel mixtures; the public contract is unchanged.
 ## P6-INT-01 experimental temporal context
 
 [Temporal context posterior](CENSUS_TEMPORAL_CONTEXT.md) is an isolated caller-invoked pure fit: observed prefix -> lag contexts -> exact per-axis posterior -> factorized joint law. No existing runtime consumer or capability promotion.
+
+## P6-INT-02 experimental structured temporal functions
+
+[Structured temporal fit](CENSUS_TEMPORAL_FUNCTIONS.md): observed prefix -> context bitsets -> canonical function match counts -> exact per-axis posterior -> factorized joint law. No existing runtime consumer.

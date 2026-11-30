@@ -642,6 +642,20 @@ Static imports (including inside functions): `dataclasses`, `fractions`, `iterto
 | `_fit_axis` | function | `def _fit_axis(rows: tuple[tuple[tuple[int, ...], State], ...], current: tuple[int, ...], parents: tuple[ParentSet, ...], dictionary: str, axis: int) -> tuple[Fraction, Posterior]` | — | [L58](../../../src/mirrormind/domains/retail/census_temporal_context.py#L58) |
 | `fit_temporal_context` | function | `def fit_temporal_context(history: History, *, dictionary: str) -> TemporalContext` | Fit on targets 5..len(history)-1; issue only the next unobserved law. | [L88](../../../src/mirrormind/domains/retail/census_temporal_context.py#L88) |
 
+## `mirrormind.domains.retail.census_temporal_functions`
+
+Source: [`src/mirrormind/domains/retail/census_temporal_functions.py`](../../../src/mirrormind/domains/retail/census_temporal_functions.py)
+
+Static imports (including inside functions): `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_structural_residual`, `mirrormind.domains.retail.census_temporal_context`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `TemporalFunction` | class | `class TemporalFunction` | — | [L24](../../../src/mirrormind/domains/retail/census_temporal_functions.py#L24) |
+| `_functions` | function | `def _functions(k: int) -> tuple[tuple[tuple[int, ...], str], ...]` | — | [L30](../../../src/mirrormind/domains/retail/census_temporal_functions.py#L30) |
+| `StructuredTemporal` | class | `class StructuredTemporal` | One-step law and complete function posterior, synthetic only. | [L62](../../../src/mirrormind/domains/retail/census_temporal_functions.py#L62) |
+| `_mask` | function | `def _mask(table: tuple[int, ...], contexts: tuple[int, ...]) -> int` | — | [L76](../../../src/mirrormind/domains/retail/census_temporal_functions.py#L76) |
+| `fit_temporal_functions` | function | `def fit_temporal_functions(history: History, *, dictionary: str) -> StructuredTemporal` | Fit canonical Boolean hypotheses on observed targets, issue next law. | [L80](../../../src/mirrormind/domains/retail/census_temporal_functions.py#L80) |
+
 ## `mirrormind.domains.retail.census_temporal_models`
 
 Source: [`src/mirrormind/domains/retail/census_temporal_models.py`](../../../src/mirrormind/domains/retail/census_temporal_models.py)

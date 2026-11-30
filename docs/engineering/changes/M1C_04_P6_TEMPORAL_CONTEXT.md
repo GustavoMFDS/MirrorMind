@@ -41,3 +41,6 @@ Frozen P6 archive SHA256
 
 ## Focused validation
 24 tests passed in 0.76s; focused Ruff passed. Exact-head full gate remains pending until receipt.
+
+## Exact-head checkpoint
+534e6e182d5b8398689d0d37051d69f04084149e: 1725 tests passed, no skips, one existing Starlette warning, 255.60s pytest, all six local checks. Receipt SHA256 fabb229aa5b9d9d25c5dd8455ea7804a34df990047616ea03af58f69db2a97fe. Not hosted CI.

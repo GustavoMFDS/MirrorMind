@@ -1377,3 +1377,7 @@ Use three invented normalized eight-state PMFs and calculate a hazard-conditione
 ## P6 temporal context exercise
 
 Follow [temporal context posterior](CENSUS_TEMPORAL_CONTEXT.md); derive the Beta(1,1) evidence and compare the independent sequential reference with the integer LCM implementation. Explain why independent output laws cannot identify shared residuals.
+
+## P6 structured function exercise
+
+Follow [structured temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md); derive integrated match evidence and compare explicit truth-table evaluation with XOR bit counts. Explain why complement-equivalent functions cannot identify residual polarity separately.
