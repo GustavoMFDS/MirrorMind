@@ -1,6 +1,28 @@
 # Task backlog — prioritized execution register
 
-## Current integration checkpoint — main #126 — 2026-11-30
+## Current integration checkpoint — main #125 merge / PRs #122 and #127 — 2026-11-30
+
+GitHub confirms main `00c201645f6529734556f97c51e902f2844e0383`, the normal merge of #125 from exact head `8a892bb422404f65fac36a86cea96b3017b10353`, preserving #126 main `df2f157cc03f1bf6527caa4aed364da334ecde02`. Five official PR workflows succeeded on the exact #125 head, and nine check runs succeeded on the merge commit. The merged G-02 regression covers controlled SQLite commit denial and reopen rollback only.
+
+| Work item | Status | Next action / boundary |
+| --- | --- | --- |
+| PR #122 / M3-01 OIDC | Open draft at exact head `a2731512854e8e70a6263254ee043c274328b08a`, based on #126; exact local schema-2 gate passed 1,809 tests, zero skips, ten checks. Current GitHub diagnostics show three successful check runs and no commit-status contexts; API/quality are not evidenced. It is 15 ahead / 5 behind current main, and GitHub reports `dirty` | Merge current `main` normally into the branch, preserve the OIDC lock and fail-closed tests, run the full exact-head gate, then seek independent review. Resource ACL, retrieval/tool authorization and deployment acceptance remain open |
+| PR #127 / M4-01 synthetic maintenance | Open documentation proposal; the published baseline head was `598a9d5466464423b3030ed7afd2538d7dcfa94e`. Current exact head, gate receipt, hosted state and review state are recorded in the live PR body | Complete independent review and normal integration of M4-01 before implementing M4-02; preserve the synthetic-only proposal boundaries |
+| PR #125 / G-02 denied-commit regression | Integrated normally at `00c2016`; five official PR workflows succeeded on exact head `8a892bb`; post-merge main has nine successful check runs. The separate local candidate `8c4fcab` passed 1,796 tests and ten checks but differs from the published PR head in five documents | Reuse integrated regression. Do not claim process-crash recovery, hardware durability or external authority |
+| PR #126 / exact temporal optimization | Integrated normally at `df2f157` | Reuse main baseline; do not duplicate optimization commits |
+| M2-05 offline decision report / PR #99 | Integrated experimentally at `f94296f` from final docs-only head `f267d1e` | Reuse for bounded offline composition only; no live provider, route, persistence, reviewer identity or action authority |
+| G-01 current-head responder | Integrated experimentally through PR #61 | Do not duplicate; no HTTP listener, persistence, ACL or independent authority |
+| M1 synthetic end-to-end | Integrated experimental; test-double, exact-pinned local WorldKernel provenance and late-publication abstention demonstrated | Preserve synthetic-only status; no empirical or production claim |
+| M4-02 maintenance workflow | Planned; no source, tests, model card or dataset card | M2-05 satisfies only the offline-report dependency; wait for M4-01 independent acceptance and integration |
+| UCI #352 | Stopped at the approved group cap | No reread, retry, sampling, chunking, reacquisition or cap increase |
+| Census | Archived release prerequisite | Option B: wait for a release-specific archived artifact; no acquisition or processing |
+| WorldKernel | Exact-pinned local synthetic handler works; selected result and parity source are separately recorded | B-04 remains open for broader hostile-code/service isolation |
+| M2-04 live provider | Blocked by B-05 | No credentials, paid service or external transfer; retain local scripted tests |
+| M2-06 applied-AI acceptance | Blocked by dependencies | Requires approved M1F-03 evidence/forecast/simulation and M2-04 provider acceptance |
+
+Use each live PR body for its exact candidate receipts and hosted status. Local validation is not CI. Keep zero paid Actions spend, existing protections and all verifiers; do not manually rerun workflows or infer a billing cause.
+
+## Historical checkpoint — main #126 before PR #125 merge — 2026-11-30
 
 GitHub confirms main `df2f157cc03f1bf6527caa4aed364da334ecde02`, normal merge of PR #126 from exact head `2955a0429f4da16cd3237b62d92889fd24f91138`. The exact head has 12 successful official checks and two conditional skips; its PR record reports 1,795 tests and ten local checks. This evidence does not transfer to later descendants.
 
@@ -510,7 +532,7 @@ coordination.
 | --- | --- | --- | --- | --- |
 | DOC-01 | P0 | ready | None | Reconcile stale introductory status, semantic map and current source/ledger; preserve dated evidence, resolve conflicting instructions, verify linked atlas. |
 | G-01 | P0 | integrated (experimental in-process responder) | PR #50 | PR #61 integrates the bounded in-process signed current-head responder and read-only store protocol. Existing tests cover wire/nonce/scope/key errors and a response verified by the client. No HTTP listener, persistence, ACL, or independently operated authority. |
-| G-02 | P0 | planned | G-01 | Authenticated, replay-resistant signed head advance, persistent transactional CAS and exact predecessor checks; reject stale/conflicting/unauthorized writes and test two concurrent writers, interrupted commit and reopen. |
+| G-02 | P0 | integrated regression; underlying local registry remains experimental | G-01 | PR #125 integrates a deterministic SQLite `COMMIT`-denial-after-`INSERT` regression and learning walkthrough. It proves rollback/reopen for the controlled failure only; no process-crash, hardware-durability or external-authority claim. The writer itself was unchanged. |
 | G-03 | P0 | planned | G-01, G-02 | Actual client/server integration with fictional data, isolated test trust, outages, expiry and failure cases; verify signed remote head mismatch and no permission grants; audit recovery and supplied forks. |
 | G-04 | P1 | blocked | G-03, B-03 | Operational trust review: separately administered storage, key custody, identities, monitoring, authenticated access and restore evidence. Do not deploy or claim independence without approval. |
 | ENG-01 | P1 | ready | None | Keep canonical checkout clean; record exact gates, check remote CI and improve reproducibility without lowering protections. Review dependency and warning changes separately. |
@@ -583,11 +605,11 @@ with each executable slice; M3 consolidates operational enforcement.
 
 | ID | Priority | Initial status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
-| M4-01 | P2 | proposal prepared; owner selected synthetic maintenance; independent documentation review pending | M1F-02 | Source-based contract comparison and owner-selected domain proposal are recorded in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). No runtime behavior or M4 capability is delivered. |
-| M4-02 | P2 | planned; proposal only, implementation not started | M4-01, M2-05 | Add a strict synthetic maintenance adapter, temporal risk evaluation, paired policy test double and reproducible trace/report only after M4-01 independent review/integration. M2-05 is integrated experimental and satisfies the offline-report dependency only. Proposed scope and tests are in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). |
+| M4-01 | P2 | open documentation proposal PR #127; owner selected synthetic maintenance; independent review pending | M1F-02 | Source-based contract comparison and owner-selected domain proposal are recorded in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). Initial published head `598a9d5` was based on #126; the current head and validation are in the live PR body. No runtime behavior or M4 capability is delivered. |
+| M4-02 | P2 | planned; implementation not started | M4-01, M2-05 | Add a strict synthetic maintenance adapter, temporal risk evaluation, paired policy test double and reproducible trace/report only after independent review and integration of M4-01. M2-05 is integrated experimental and satisfies the offline-report dependency only. Proposed scope and tests are in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). |
 | M4-03 | P2 | planned | M4-02, M3-05 | Verify version compatibility, optional-engine separation, regression across domains and reproducible release acceptance; owner release decision remains separate. |
 
-### M4-01 current claim — 2026-11-30
+### Historical M4-01 preparation checkpoint — pre-PR head `8a1a80d` — 2026-11-30
 
 - Owner/agent: Codex; owner-selected domain: synthetic maintenance.
 - Branch/worktree: codex/m4-02-synthetic-maintenance, reconciling against
@@ -605,6 +627,12 @@ with each executable slice; M3 consolidates operational enforcement.
   integration are complete.
 - Blocker IDs: none for M4-01 analysis. M2-05 is integrated experimental and
   satisfies the local offline-report dependency; review is the remaining gate.
+
+### M4-01 current status — PR #127
+
+- Owner-selected domain: synthetic maintenance; scope remains documentation-only until the proposal is independently reviewed and integrated.
+- The branch was reconciled from its #126 base with current main containing PR #125. The exact current head, local gate receipt, hosted check set and review state are maintained in the live [PR #127](https://github.com/GustavoMFDS/MirrorMind/pull/127) body; older receipts above apply only to their named commits.
+- No M4 runtime behavior, real maintenance data, equipment connection, model promotion or action authority is claimed. M4-02 remains blocked on M4-01 acceptance and integration.
 
 ## Task claim and update format
 

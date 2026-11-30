@@ -1390,6 +1390,48 @@ def test_registry_concurrent_same_head_only_one_signed_successor_commits(tmp_pat
         assert db.execute("SELECT COUNT(*) FROM signed_transitions").fetchone()[0] == 1
 
 
+def test_registry_commit_denial_rolls_back_insert_and_reopens(tmp_path, monkeypatch):
+    case = fixture(tmp_path)
+    enroll(case)
+    authority, roster, first, second, witnesses = dual_fence_keys()
+    registry = local_fence_registry(case, roster, witnesses, create=True)
+    empty = registry.head(checked_on=NOW)
+    signed = signed_integrated_fence(case, authority, authority_sequence=1)
+    link = dual_fence_link(signed, 0, "0" * 64, first, second)
+    original_connect = registry._connect
+    denied: list[str] = []
+
+    def connect_with_denied_commit():
+        connection = original_connect()
+
+        def authorize(action, first_arg, *_rest):
+            if action == sqlite3.SQLITE_INSERT and first_arg == "signed_transitions":
+                denied.append("insert-attempted")
+            if action == sqlite3.SQLITE_TRANSACTION and first_arg == "COMMIT":
+                denied.append("commit-denied")
+                return sqlite3.SQLITE_DENY
+            return sqlite3.SQLITE_OK
+
+        connection.set_authorizer(authorize)
+        return connection
+
+    with monkeypatch.context() as patch:
+        patch.setattr(registry, "_connect", connect_with_denied_commit)
+        with pytest.raises(ValueError, match="signed registry append aborted without commit"):
+            registry.append(
+                link,
+                expected_authority_sequence=0,
+                expected_fence_sha256="0" * 64,
+                checked_on=NOW,
+            )
+
+    assert denied == ["insert-attempted", "commit-denied"]
+    reopened = local_fence_registry(case, roster, witnesses)
+    assert reopened.head(checked_on=NOW) == empty
+    with sqlite3.connect(registry._path) as db:
+        assert db.execute("SELECT COUNT(*) FROM signed_transitions").fetchone()[0] == 0
+
+
 def test_separate_registry_replay_catches_corruption_missing_link_and_bad_roster(tmp_path):
     case = fixture(tmp_path)
     enrolled = enroll(case)

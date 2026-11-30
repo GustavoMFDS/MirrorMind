@@ -281,18 +281,16 @@ identify the candidate as planned, not implemented.
 ## 10. Current evidence and next action
 
 - Owner decision: synthetic maintenance selected on 2026-11-30.
-- Source baseline: origin/main at `df2f157cc03f1bf6527caa4aed364da334ecde02`, normal merge of PR #126. The source paths reviewed for the simulator boundary remain in MirrorMind; #126 optimizes temporal learning internals and adds no maintenance adapter.
-- M4-01 status: decision/proposal prepared; independent documentation review
-  and integration remain pending.
+- Source baseline: main contains PR #125 at `00c201645f6529734556f97c51e902f2844e0383`, a normal merge on top of PR #126 `df2f157cc03f1bf6527caa4aed364da334ecde02`. The source paths reviewed for the simulator boundary remain in MirrorMind; neither merge adds a maintenance adapter.
+- M4-01 status: documentation-only proposal is open as [PR #127](https://github.com/GustavoMFDS/MirrorMind/pull/127). Its branch was reconciled with the current main while preserving PR ancestry. The live PR body records the exact current head, local receipt, hosted checks and review state; earlier receipts apply only to their named candidates.
 - M4-02 status: planned; no maintenance code, test, model card or dataset
   card exists.
 - No M4-specific behavioral tests, data acquisition, runtime capability
   changes, engine edits, branch protections or GitHub Actions runs are claimed
-  by this proposal. The exact reconciliation candidate
+  by this proposal. The prior reconciliation candidate
   `8a1a80db5aa0d46552027ea26466f8f2d203b143` passed the ten-check local gate
-  with 1,795 tests and zero skips; its receipt and limitations are recorded in
-  [LOCAL_QUALITY_GATE](../LOCAL_QUALITY_GATE.md). This validates repository
-  quality, not maintenance behavior or scientific utility.
-- Next action: publish the reconciled M4-01 proposal as a separate documentation
-  review candidate. Re-run the exact gate for any descendant. Begin M4-02 source
-  implementation only after M4-01 is accepted and integrated.
+  with 1,795 tests and zero skips; its receipt remains in [LOCAL_QUALITY_GATE](../LOCAL_QUALITY_GATE.md).
+  This validates repository quality, not maintenance behavior or scientific
+  utility, and does not transfer to the PR #127 descendant.
+- Next action: obtain independent review and integrate M4-01 normally. Begin
+  M4-02 source implementation only after M4-01 is accepted and integrated.

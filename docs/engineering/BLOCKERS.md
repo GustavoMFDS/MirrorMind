@@ -1,6 +1,20 @@
 # Blocker and decision register
 
-## Current integration checkpoint — main #126 / open PRs #122 and #125 — 2026-11-30
+## Current integration checkpoint — main #125 merge / PRs #122 and #127 — 2026-11-30
+
+GitHub reports `main` at `00c201645f6529734556f97c51e902f2844e0383`, the normal merge of PR #125, with parents `df2f157cc03f1bf6527caa4aed364da334ecde02` and PR head `8a892bb422404f65fac36a86cea96b3017b10353`. The merged G-02 change adds a deterministic SQLite `COMMIT`-denial regression and learning material; it does not change the existing writer. Five PR workflows succeeded on the exact PR head, and nine check runs succeeded on the resulting main commit. This demonstrates rollback/reopen behavior for the tested path, not OS crash recovery, hardware durability, an external authority or production trust.
+
+PR #127 is the documentation-only M4-01 proposal for owner-selected synthetic maintenance. Its initial published head `598a9d5466464423b3030ed7afd2538d7dcfa94e` targeted prior main `df2f157` and had 12 hosted successes plus two conditional skips; review/thread queries were empty. The branch has since been reconciled with current main `00c2016`. The live PR body records the exact current head, gate receipt, hosted checks and review state. M4-02 implementation remains gated on independent review and integration of M4-01.
+
+PR #122 remains a separate draft at exact head `a2731512854e8e70a6263254ee043c274328b08a`, based on `df2f157`. Its exact-head local schema-2 gate passed 1,809 tests, zero skips and ten checks. Current GitHub diagnostics show three successful check runs (CodeQL and the two analysis jobs), with no commit-status contexts; API and quality workflows are not evidenced for this head. Compared with current main, it is 15 commits ahead and five behind; GitHub reports `mergeable_state=dirty`. Reconcile and validate against current main before independent review. Its local receipt is not hosted CI.
+
+PR #61 G-01 and PR #99 M2-05 remain integrated experimental implementations with documented limits. M1 remains synthetic and non-authorizing. Census stays option B; do not acquire data or reread UCI #352. B-01/B-02 gate source rights, privacy, release vintages and empirical temporal evaluation. B-04 limits WorldKernel to the trusted, exact-pinned local handler, not hostile-code/service isolation. B-05 blocks live-provider credentials, paid services and external evaluation.
+
+B-08 retains zero paid Actions spend, all required checks and repository protections. The successful #125 workflows and current main checks do not establish quota recovery or explain earlier missing/cancelled runs. Do not buy usage, increase limits, register a runner, manually rerun workflows, alter protections/verifiers, or attribute failures to billing without direct evidence. Use the documented local gate as local-only evidence. These restrictions do not prevent independent approved work.
+
+No production readiness, empirical forecast claim, model promotion, causal claim or business-action authorization follows. Lower records are historical and do not override this checkpoint.
+
+## Historical checkpoint — main #126 before PR #125 merge — 2026-11-30
 
 GitHub confirms `main` at `df2f157cc03f1bf6527caa4aed364da334ecde02`, normal merge of #126 from head `2955a0429f4da16cd3237b62d92889fd24f91138`. Exact-head diagnostics report 12 successes and two conditional skips. PR #122 remains draft at `19c220c` and PR #125 remains open at `aa09ab2`; both were based on prior main `201e0c8` and need reconciliation. Their earlier local receipts are not current-base evidence. PR #125's quality job cancellation at 61% near the configured ten-minute limit remains an unsatisfied required check; no billing message was found, so the trigger is unproven.
 

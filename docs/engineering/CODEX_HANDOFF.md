@@ -1,6 +1,18 @@
 # Agent handoff — continuous engineering and documentation standard
 
-## Current integration checkpoint — main #126 / open PRs #122 and #125 — 2026-11-30
+## Current integration checkpoint — main #125 merge / open PRs #122 and #127 — 2026-11-30
+
+GitHub reports `main` at `00c201645f6529734556f97c51e902f2844e0383`, the normal merge of PR #125 from exact PR head `8a892bb422404f65fac36a86cea96b3017b10353`, with prior main `df2f157cc03f1bf6527caa4aed364da334ecde02` as its other parent. Five PR workflows succeeded on #125's exact head; nine check runs succeeded on the merge commit. The regression proves rollback/reopen behavior after a controlled SQLite `COMMIT` denial; it does not prove OS crash recovery, hardware durability or an external authority.
+
+PR #127 carries the owner-selected synthetic-maintenance M4-01 proposal. Published head `598a9d5466464423b3030ed7afd2538d7dcfa94e` passed its ten-check local gate and has 12 official check successes plus two conditional skips; review and thread queries are empty. The proposal has now been reconciled with current main `00c2016` while preserving ancestry and the synthetic-only M4-01 scope. The new exact candidate gate and publication state are recorded in the live PR #127 body. M4-02 source implementation remains gated on independent review and integration of M4-01.
+
+PR #122 remains draft at `a2731512854e8e70a6263254ee043c274328b08a`, based on `df2f157`. Its exact-head local schema-2 gate passed 1,809 tests, zero skips and ten checks. GitHub reports three successful check runs (CodeQL, Analyze Python and Analyze Actions) and no commit-status contexts; official API/quality results are not established. It compares as 15 commits ahead and five behind current main, and the PR API reports `dirty`. It needs normal reconciliation and a new exact-head gate before independent review readiness.
+
+The M1 decision path remains fictional and experimental. PR #61's G-01 and PR #99's M2-05 are integrated but retain their local/offline and authority limits. Census stays option B; do not acquire Census data or reread UCI #352. B-01/B-02 gate source rights, privacy and temporal evaluation; B-04 limits WorldKernel to the reviewed exact-pinned local handler; B-05 blocks live providers and credentials. These blockers do not stop independent work already authorized by the backlog.
+
+B-08 preserves zero paid Actions spend, current protections and all verifiers. Do not manually rerun workflows or infer a billing cause. The temporary local gate is not CI and must be reported separately. The Graphify launcher targets unavailable Python 3.11 and Python 3.12 has no Graphify module; no package installation or network retrieval was performed. The owner-selected `docs/engineering/changes` mapping could not run in this environment; use source-linked documents and repository checks without treating Graphify as behavioral evidence.
+
+## Historical checkpoint — main #126 before PR #125 merge — 2026-11-30
 
 GitHub reports main at `df2f157cc03f1bf6527caa4aed364da334ecde02`, the normal #126 merge from exact candidate `2955a0429f4da16cd3237b62d92889fd24f91138` (prior main parent `201e0c89c24d0712afb7e0faaeea67218442a683`). Exact-head diagnostics report 12 successful official checks and two conditional skips (`deploy`, `release-rehearsal`). The #126 PR record separately reports 1,795 tests and ten local checks on that SHA. Neither status transfers to a later descendant.
 
@@ -8,7 +20,7 @@ PR #122 remains draft at `19c220c` and #125 remains open at `aa09ab2`; both rece
 
 PR #61 G-01 and PR #99 M2-05 are integrated experimental implementations with their documented limits. The M1 end-to-end path remains synthetic and non-authorizing. Census option B and no UCI reread remain in force; B-04/B-05/B-08 are not whole-project stops. M4-01 has owner-selected synthetic maintenance, remains a documentation-only proposal pending independent review/integration, and uses current base `df2f157`. M2-05 satisfies only the offline-report dependency; do not implement M4-02 before M4-01 acceptance.
 
-This worktree's merge of #126 with M4 documentation had five append-only conflicts; both sides' sections are retained. Exact candidate `8a1a80db5aa0d46552027ea26466f8f2d203b143` passed the full ten-check local gate with 1,795 tests and zero skips; the receipt is in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). A restricted attempt timed out at pytest and is retained as incomplete. Local validation is not official CI. Any descendant needs its own exact gate. The checked-out Graphify launcher targets unavailable Python 3.11 and Python 3.12 lacks the module; no package installation or network retrieval was performed. This tooling limitation does not block direct contract review or local product work.
+The earlier merge of #126 with M4 documentation had five append-only conflicts, with both sides retained. Exact candidate `8a1a80db5aa0d46552027ea26466f8f2d203b143` passed the full ten-check local gate with 1,795 tests and zero skips; its receipt is in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). A restricted attempt timed out at pytest and is retained as incomplete. The #125 reconciliation also had documentation conflicts; they were resolved while preserving both the M4 proposal and G-02 integration history. A full schema-2 gate is required for this reconciliation; its exact receipt and publication state are maintained in the live PR #127 body. Local validation is not official CI.
 
 ## Reproduce the M1 synthetic workflow
 

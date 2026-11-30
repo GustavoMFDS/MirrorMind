@@ -1,6 +1,20 @@
 # Project status — current baseline, 2026-11-30
 
-## Current integration checkpoint — main #126 — 2026-11-30
+## Current integration checkpoint — main #125 merge / PRs #122 and #127 — 2026-11-30
+
+GitHub confirms `main` at `00c201645f6529734556f97c51e902f2844e0383`, normal merge commit for PR #125, with prior main #126 (`df2f157cc03f1bf6527caa4aed364da334ecde02`) and exact PR head `8a892bb422404f65fac36a86cea96b3017b10353` as parents. PR #125's five exact-head workflows succeeded, and all nine observed post-merge check runs on `00c2016` succeeded. The merge adds the G-02 denied-commit regression and learning walkthrough without modifying the writer; evidence is limited to controlled rollback and reopen behavior.
+
+PR #127 is the owner-selected, documentation-only M4-01 proposal for synthetic maintenance. Published head `598a9d5466464423b3030ed7afd2538d7dcfa94e` was based on #126 and passed 1,795 tests, zero skips and ten local checks; its official checks reported 12 successes and two conditional skips, with no independent reviews or inline threads. The proposal has been reconciled with current main `00c2016`; current exact-candidate validation and publication state are recorded in the live PR body. No M4 runtime capability exists; M4-02 implementation remains gated on independent review and integration.
+
+PR #122 remains a separate draft at exact head `a2731512854e8e70a6263254ee043c274328b08a`, based on #126. Its exact local schema-2 gate passed 1,809 tests, zero skips and ten checks. GitHub currently reports only three successful check runs (CodeQL and the two analysis jobs), with no commit-status contexts; API and quality workflow results are not established. It compares as 15 commits ahead and five behind current main and the PR API reports `dirty`. Reconcile it normally with current main before seeking independent review. Local receipts do not replace hosted CI.
+
+The M1 end-to-end decision workflow remains synthetic and experimental: it demonstrates fictional CLI/API composition, exact-pinned local WorldKernel parity provenance and late-publication abstention, but no empirical forecast quality, source rights or production readiness. PR #61 G-01 and PR #99 M2-05 are integrated experimental implementations; neither provides live service identity, provider access, persistence, reviewer identity or action authority. Census remains option B; UCI #352 must not be reread or reacquired. B-01/B-02 gate real-source rights and temporal evaluation, B-04 limits WorldKernel to the trusted local handler, and B-05 blocks live-provider credentials and paid external evaluation.
+
+B-08 preserves zero paid Actions spend, existing protections and all verifiers. The observed checks do not establish restored quota or the cause of earlier missing/cancelled runs. Do not manually rerun workflows or infer billing. The local gate is separate from official CI. M4-01 documentation mapping was completed by source-linked review because Graphify's Python 3.11 launcher is unavailable and Python 3.12 lacks the module; no package/network installation was performed.
+
+Lower status sections are historical and do not override this checkpoint or live GitHub state.
+
+## Historical checkpoint — main #126 before PR #125 merge — 2026-11-30
 
 GitHub confirms `main` at `df2f157cc03f1bf6527caa4aed364da334ecde02`, the normal merge of PR #126. The merge parents are candidate `2955a0429f4da16cd3237b62d92889fd24f91138` and prior main `201e0c89c24d0712afb7e0faaeea67218442a683`. PRs #119–#121, #123–#124, #126, #61 and #99 are integrated; PRs #122 and #125 remain open and unintegrated. Earlier #52–#118 work is represented in main ancestry.
 

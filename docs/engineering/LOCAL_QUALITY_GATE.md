@@ -6,7 +6,11 @@ The ten-check gate below supersedes the six-check procedure. All earlier
 receipts and checkpoint descriptions are historical and remain tied to
 their original exact revisions. The local gate is not official CI.
 
-## Current integration checkpoint — main #126 — 2026-11-30
+## Current baseline reference — main #125 merge — 2026-11-30
+
+GitHub reports `main` at `00c201645f6529734556f97c51e902f2844e0383`, normal merge of PR #125 on top of #126. Current project status and backlog are in [PROJECT_STATUS](PROJECT_STATUS.md) and [TASK_BACKLOG](TASK_BACKLOG.md). For exact PR candidate validation receipts and live hosted-check diagnostics, use each current PR body; never transfer an earlier SHA's result to a descendant.
+
+## Historical integration checkpoint — main #126 — 2026-11-30
 
 GitHub reports `main` at `df2f157cc03f1bf6527caa4aed364da334ecde02`, the normal merge commit for PR #126. Its first parent is candidate head `2955a0429f4da16cd3237b62d92889fd24f91138`; its second parent is the prior main `201e0c89c24d0712afb7e0faaeea67218442a683`. Exact-head diagnostics for #126 report 12 successful checks and two conditional skips (`deploy`, `release-rehearsal`); no check is reported as failed or cancelled. This is official hosted evidence for the #126 head, not a gate result for later descendants.
 
