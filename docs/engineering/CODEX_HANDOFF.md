@@ -12,9 +12,7 @@ This worktree's merge of #126 with M4 documentation had five append-only conflic
 
 ## Reproduce the M1 synthetic workflow
 
-## Reproduce the M1 synthetic workflow
-
-Use the exact #124 code-bearing worktree, Python 3.13.5 environment and `PYTHONPATH=src`:
+These commands were first recorded against the #124 code-bearing workflow. To reproduce from any checkout, run them from that checkout root, use the reviewed Python 3.13.5 environment, and set `PYTHONPATH` to that checkout’s `src` directory. `D:\MirrorMind\.venv` below names the environment only; it does not identify the source branch currently checked out at `D:\MirrorMind`.
 
 ```powershell
 $env:PYTHONPATH = (Resolve-Path src).Path

@@ -116,9 +116,13 @@ deterministic local report → human review only, with no actuation.
   and exposure days in that band and 30 is a fixed prior exposure strength.
   Freeze bands and prior strength before opening test labels.
 - For an asset that crosses bands, the proposed seven-day point risk is
-  1 - product(1 - h_b(age + d)) for d = 1..7. This is a discrete-hazard
-  plug-in estimate under the stated daily transition assumptions, not a
-  posterior predictive interval. Report it as uncalibrated unless a separate
+  1 - product(1 - h_b(age + d)) for d = 1..7. Here each daily h is the
+  conditional probability of the first failure on that day given survival
+  through prior days and continued exposure; the product is the corresponding
+  no-failure survival probability. This is a discrete-hazard plug-in estimate,
+  not a posterior predictive interval. Competing events and repair during the
+  seven-day forecast window require explicit modeling rather than being folded
+  into this formula. Report it as uncalibrated unless a separate
   disjoint validation demonstrates uncertainty coverage; abstain when a
   predeclared minimum exposure requirement is not met.
 - Use non-overlapping per-asset evaluation origins at least seven days apart,
