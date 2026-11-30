@@ -849,3 +849,22 @@ See [structured temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md). Check canonic
 ## P6 temporal pool
 
 See [temporal pool](CENSUS_TEMPORAL_POOL.md). Inspect issuance-time weights and suffix target counts; never update before observation or score the final target.
+
+## M4 maintenance proposal diagnostics — planned only
+
+There is no maintenance runtime to debug yet. For future M4-02 work, first
+inspect core/contracts.py::ScenarioSpec,
+modules/simulation/gateway.py::SimulationGateway and
+modules/simulation/worldkernel_mapping.py::build_worldkernel_exchange_request.
+The current engine mapping is inventory-specific; an unsupported maintenance
+world should be rejected rather than coerced into retail fields.
+
+Use the [M4-01 proposal](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md)
+to design the adapter and tests. When implemented, debug temporal failures by
+printing only aggregate origin/availability counts, not asset payloads.
+Compare each forecast prefix against available_at <= origin, and each
+seven-day label against a fully elapsed future window. For simulator
+mismatches, replay the same seed and compare policy state copies, daily
+hazards, maintenance transitions and integer downtime accounting. A matching
+digest proves byte-stable replay only; it does not prove model validity,
+authenticity, safety or action authority.

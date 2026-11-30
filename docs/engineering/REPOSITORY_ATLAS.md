@@ -1496,3 +1496,7 @@ forecast claims or cross-repository changes.
 - [Tests](../../tests/unit/test_census_temporal_pool.py) - rational recurrence and frozen fixtures.
 - [Walkthrough](CENSUS_TEMPORAL_POOL.md) - architecture, chronology and limits.
 - [Change request](changes/M1C_04_P6_TEMPORAL_POOL.md) - acceptance and scope.
+
+## M4-01 selected second-domain proposal
+
+- [M4-01 synthetic maintenance selection and M4-02 proposal](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md) - owner decision, current contract map, proposed temporal evaluation, policy simulation, safety limits and acceptance tests.

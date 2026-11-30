@@ -578,9 +578,24 @@ with each executable slice; M3 consolidates operational enforcement.
 
 | ID | Priority | Initial status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
-| M4-01 | P2 | planned | M1F-02 | Compare core contracts against a distinct candidate domain, justify a reference workflow and choose with owner review if scope changes. |
-| M4-02 | P2 | planned | M4-01, M2-05 | Add a second domain adapter, appropriate data/model/decision contracts and actual reproducible reference workflow; core has no retail-specific dependencies. |
+| M4-01 | P2 | proposal prepared; owner selected synthetic maintenance; independent documentation review pending | M1F-02 | Source-based contract comparison and owner-selected domain proposal are recorded in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). No runtime behavior or M4 capability is delivered. |
+| M4-02 | P2 | planned; proposal only, implementation not started | M4-01, M2-05 | Add a strict synthetic maintenance adapter, temporal risk evaluation, paired policy test double and reproducible trace/report only after M4-01 review and M2-05 acceptance are reconciled. Proposed scope and tests are in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). |
 | M4-03 | P2 | planned | M4-02, M3-05 | Verify version compatibility, optional-engine separation, regression across domains and reproducible release acceptance; owner release decision remains separate. |
+
+### M4-01 current claim — 2026-11-30
+
+- Owner/agent: Codex; owner-selected domain: synthetic maintenance.
+- Branch/worktree: codex/m4-02-synthetic-maintenance, isolated from the
+  active OIDC branch and based on exact origin/main 201e0c89.
+- Surfaces: M4 proposal, accepted decision record, backlog and architecture /
+  learning navigation; no source or API changes.
+- Status: local documentation draft prepared; no commit or PR yet.
+- Evidence: owner selection in this conversation and source/test walkthrough
+  in [the M4 proposal](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md).
+- Next action: reconcile documentation after PR #122 review; then close
+  M4-01 by review. Do not start M4-02 until M2-05 status is accepted.
+- Blocker IDs: none for the M4-01 analysis; M2-05 is an explicit M4-02
+  dependency, not an external permission blocker.
 
 ## Task claim and update format
 
