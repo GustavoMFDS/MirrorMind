@@ -2,11 +2,12 @@
 
 ## Current integration checkpoint - post-PR #124 - 2026-11-30
 
-`main` is `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal merge of PR #124. PRs #119-#124, #99 and earlier #52-#117 work are integrated; do not replay them.
+`main` is `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal merge of PR #124. PRs #119-#124, #99 and earlier #52-#117 work are integrated; do not replay them. PR #66 consolidated PRs #60, #61 and #64 at merge `4efba1e830f2836b6d4f9c9b4f5ed776126e55cc`, preserving their reviewed heads and ancestry.
 
 | Work item | Status | Next action / boundary |
 | --- | --- | --- |
 | PR #124 / Issue #118 P6-INT-01-05 | Integrated under an owner-authorized exception specific to this PR. Final candidate `d0af790`: 1,765 tests, zero skips, six local checks; PR records 12 successful checks and two conditional skips | Preserve synthetic limitations and negative evidence; no promotion or duplicate merge |
+| PR #66 / M2-01, G-01, ENG-02 | Integrated by normal merge `4efba1e830f2836b6d4f9c9b4f5ed776126e55cc`; reviewed candidate `ed9dc38c3ffc900b1340f762c11c1ae4ecb56e9e` preserves PR #60 `fafdeda`, #61 `f30556e` and #64 `ca97ab6`. Independent post-merge local verification found an identical tree and passed 856 tests, zero skips, six checks plus `ruff check examples` ([PR #66 verification](https://github.com/GustavoMFDS/MirrorMind/pull/66#issuecomment-7225707213)) | Local-only evidence, not official CI. Retrieval scope remains caller-declared; the responder is read-only/in-process; ENG-02 is example lint maintenance. Do not replay or cherry-pick these commits |
 | PR #122 / M3-01 OIDC | Open draft at exact published head `87434e1363a447ec9554d7119687741e9fc500a8`, based on main `201e0c89c24d0712afb7e0faaeea67218442a683`; sync `d5f75d2` preserves the previous PR head and main ancestry. The exact local gate passed 1,779 tests, zero skips and six checks; supplemental coverage is 89.23%, and whole-package plus strict retrieval mypy passed. Receipt SHA-256 `9A5C110F5B490363BE9F18441E804C9CD1C2C7006951C60B0193ED605A0D6A54` | Await independent review; keep draft and do not merge or mark ready. Hosted repository quality was cancelled at its configured 10-minute timeout after 1,776 passed and 3 optional WorldKernel skips; no billing evidence was reported |
 | M1 synthetic end-to-end | Integrated experimental; CLI smoke showed test-double selection, exact WorldKernel parity and late-publication abstention | Keep fictional-only and non-authorizing; real-source work remains gated |
 | UCI #352 | Stopped at the approved 250,000 product-day group cap | No reread, retry, sampling, chunking, reacquisition or cap increase |
@@ -498,12 +499,12 @@ coordination.
 | ID | Priority | Current status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
 | DOC-01 | P0 | ready | None | Reconcile stale introductory status, semantic map and current source/ledger; preserve dated evidence, resolve conflicting instructions, verify linked atlas. |
-| G-01 | P0 | ready | PR #50 | Review existing protocol and implement a minimal testable service-side signed current-head response and independent storage contract; no live deployment. Use existing verifier and canonical signing domain; negative wire/nonce/scope/key tests. |
+| G-01 | P0 | integrated (experimental) | PR #50 | PR #61, consolidated by PR #66, implements the bounded read-only in-process signed current-head responder and typed store contract with clock/store failure regressions. No route, persistence, authentication, nonce ledger, deployed authority or live deployment is included; see the exact merged-state gate in the current checkpoint above. |
 | G-02 | P0 | planned | G-01 | Authenticated, replay-resistant signed head advance, persistent transactional CAS and exact predecessor checks; reject stale/conflicting/unauthorized writes and test two concurrent writers, interrupted commit and reopen. |
 | G-03 | P0 | planned | G-01, G-02 | Actual client/server integration with fictional data, isolated test trust, outages, expiry and failure cases; verify signed remote head mismatch and no permission grants; audit recovery and supplied forks. |
 | G-04 | P1 | blocked | G-03, B-03 | Operational trust review: separately administered storage, key custody, identities, monitoring, authenticated access and restore evidence. Do not deploy or claim independence without approval. |
 | ENG-01 | P1 | ready | None | Keep canonical checkout clean; record exact gates, check remote CI and improve reproducibility without lowering protections. Review dependency and warning changes separately. |
-| ENG-02 | P2 | review | None | Resolve five pre-existing Ruff findings in `examples/` as separate maintenance. Preserve behavior; review RUF007 semantics and add boundary regression coverage. PR #64 is open on `codex/eng-02-examples-ruff`; exact-head local gate passed on `ca97ab6` (840 tests, zero skips, six checks); independent review remains. |
+| ENG-02 | P2 | integrated (maintenance) | None | PR #64, consolidated by PR #66, resolves five pre-existing Ruff findings in `examples/` while preserving forecast behavior and missing-day failure semantics. Pairwise boundary/gap regressions and `ruff check examples` passed; the exact merged state passed the 856-test, zero-skip, six-check local gate. This is maintenance only, not a product capability or official CI result. |
 
 Use the existing [publisher](ATOMIC_GOVERNED_PUBLISHER.md),
 [dual-witness transcript](INTEGRATED_FENCE_TRANSCRIPT.md),
