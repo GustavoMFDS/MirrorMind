@@ -1373,3 +1373,15 @@ Use an invented short prefix and calculate one fixed-share update by hand. Expla
 ## P5-INT-03 exercise
 
 Use three invented normalized eight-state PMFs and calculate a hazard-conditioned mixture with h=1/4; update family weights and hazard weights only after a target is observed. Explain why adaptation is not causal identification and why lag2 is still missing. See [walkthrough](CENSUS_DICTIONARY_POOL.md).
+
+## P6 temporal context exercise
+
+Follow [temporal context posterior](CENSUS_TEMPORAL_CONTEXT.md); derive the Beta(1,1) evidence and compare the independent sequential reference with the integer LCM implementation. Explain why independent output laws cannot identify shared residuals.
+
+## P6 structured function exercise
+
+Follow [structured temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md); derive integrated match evidence and compare explicit truth-table evaluation with XOR bit counts. Explain why complement-equivalent functions cannot identify residual polarity separately.
+
+## P6 temporal pool exercise
+
+Follow [temporal pool](CENSUS_TEMPORAL_POOL.md); derive the fixed-share recurrence and explain why mixing complete joint laws differs from multiplying pooled marginals.

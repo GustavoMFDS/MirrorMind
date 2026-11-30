@@ -1,4 +1,18 @@
-# Project status — current baseline, 2026-11-29
+# Project status — current baseline, 2026-11-30
+
+## Current integration checkpoint — main #123 / active drafts — 2026-11-30
+
+`main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e`, the normal merge of PR #123. PRs #119–#123 and #99 are integrated; earlier #52–#117 work is already represented in the main ancestry. Do not replay those merges.
+
+PR #124 is an open draft based on that main. Its P6 code-bearing candidate is `707bcd6cb437f2ea1ae251e25a3c934399f2dcfb` and carries the isolated P6-INT-01 through INT-05 synthetic temporal-estimator and pooling increment. That exact-head local gate passed 1,765 tests, zero skips and all six checks with one pre-existing Starlette/httpx deprecation warning; receipt SHA-256 is `5e0b8eccb4a2180810f3688d2f93444582c79e99a2dceb0cbb89da76744f3a01`. The five PR-triggered workflows observed for that exact head completed successfully: [documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46345317259), [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46345317286), [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46345317227), [public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46345317344) and [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46345317314). Independent review and inline-thread queries are empty. These results apply only to `707bcd6`; any later documentation descendant requires its own exact local gate. Check the live PR for its current head and gate.
+
+The M1 synthetic retail CLI was smoke-run against code at `707bcd6` with Python 3.13.5, the repository development environment and `PYTHONPATH=src`. At `as_of=2011-01-26`, the default test-double path returned a 28-day `seasonal_naive_lag7` profile, nine DecisionTrace v2 outcomes and digest `a4a7f6b943c6dba79cc9e1c83b10ae51ea9faecf66180dab59a9b978c81615b4`. Explicit `--engine worldkernel` selected `mirrormind.worldkernel.retail_policy_comparison.v1`, invoked the reference simulator and reported exact parity; its workflow digest was `90521d81de822ae4207569b6798d340d5d3d2f2a3a2de051962af3507b9311bd`. At `as_of=2011-01-27`, the workflow abstained for the unpublished day, produced no forecast, simulation or trace, and returned digest `fc4a22d7c77593b74910cb10ad4680d3bf3f0e02a92c5edc2ccd810a1610bca7`. All three results recorded `action_authorized=false` and `writes_performed=false`. This is a local smoke check over fictional in-memory data, not a new test-gate result or real-data/model-quality evidence.
+
+PR #122 remains a separate open draft at `a77a9b16135a5004285d2bf76f26e503d82d4f25`, based on the same main. It implements the owner-selected experimental OIDC boundary; the exact-head local gate and additional typing checks are recorded in its live description. Current review and inline-thread queries returned none. Do not merge its code into #124 or describe it as accepted.
+
+M1 remains experimental and incomplete: approved-source evidence and empirical evaluation are blocked by B-01/B-02; broader WorldKernel isolation remains B-04; production identity/resource authorization and deployment acceptance remain open under M3-01. Census remains option B; do not acquire Census data or reread UCI #352. Preserve zero paid Actions spend, required checks and repository protections. The observed PR #124 workflows do not establish current quota, cost or the cause of earlier missing runs.
+
+## Historical integration checkpoint — pre-PR #121 main — 2026-11-29
 
 ## Current integration checkpoint — 2026-11-29
 
