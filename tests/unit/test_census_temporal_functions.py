@@ -140,3 +140,36 @@ def test_invalid_function_history_before_fit(history, monkeypatch):
 def test_invalid_function_dictionary(dictionary):
     with pytest.raises(ValueError):
         tf.fit_temporal_functions(HISTORY[:5], dictionary=dictionary)
+
+
+@pytest.mark.parametrize("dictionary", ("pair", "triple"))
+@pytest.mark.parametrize("n", (5, 6, 29, 53, 101))
+def test_grouped_law_matches_full_exact_posterior(dictionary, n):
+    from test_census_temporal_context import HISTORY
+
+    from mirrormind.domains.retail.census_temporal_context import (
+        PAIR,
+        TRIPLE,
+        _prepare_history,
+    )
+
+    h = HISTORY[:n]
+    prepared = _prepare_history(h, PAIR if dictionary == "pair" else TRIPLE)
+    full = tf.fit_temporal_functions(h, dictionary=dictionary)
+    assert tf._predict_prepared_functions(prepared, dictionary) == full.pmf
+    assert all(sum(p) == 1 for p in full.posterior)
+
+
+def test_grouped_mean_exact_and_invalid_inputs():
+    from fractions import Fraction
+
+    ds = [2, 3, 2, 7, 3]
+    ns = [1, 2, 3, 4, 5]
+    reference = sum(Fraction(m, d) for d, m in zip(ds, ns, strict=True))
+    reference /= 7 * sum(Fraction(1, d) for d in ds)
+    assert tf._grouped_mean(ds, ns, 5) == reference
+    for den, num in (([], []), ([0], [1]), ([1], [0]), ([1], [7])):
+        with pytest.raises(ArithmeticError):
+            tf._grouped_mean(den, num, 5)
+    with pytest.raises(ValueError):
+        tf._grouped_mean([1, 2], [1], 5)

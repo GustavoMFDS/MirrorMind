@@ -11,11 +11,16 @@ The entire input is validated before fitting.
 
 ## Architecture and chronology
 At target index t, use history[:t] only. For windows 24, 48, 96
-pass the last min(t,w+5) states to the exact
-[context estimator](CENSUS_TEMPORAL_CONTEXT.md) and
-[structured estimator](CENSUS_TEMPORAL_FUNCTIONS.md).
+the training rows correspond exactly to the last min(t,w+5) states.
 The first five states are warmup; at most 96 observed targets per fit.
-Identical suffix lengths within one issuance reuse their exact fits.
+The immutable rolling masks retain only observed training rows; append
+after issuance and shift out the oldest row at capacity. Each distinct
+window length shares one prepared context and target representation
+between the [context estimator](CENSUS_TEMPORAL_CONTEXT.md) and
+[structured estimator](CENSUS_TEMPORAL_FUNCTIONS.md). Identical suffix
+lengths within one issuance reuse their exact fits. The structured
+expert computes its exact predictive law without materializing an
+unused complete posterior; public standalone fits still return it.
 Each expert independently combines its three complete window laws;
 then the three expert laws are combined, never their marginals.
 All exact component PMFs are converted to floats for convex mixing.
@@ -58,3 +63,16 @@ recurrence independently from the actual issued likelihoods.
 Do not treat posterior weights as causal, regime, source or action
 authority. Weak or rare relations, lag5, parity4, and arbitrary shared
 residuals remain unsupported. Rollback is isolated removal, no migration.
+
+## Internal performance regression
+
+The optimized source candidate OPT-05D was selected by a rotated
+27-run engineering benchmark and matched all 96 historical native P6
+receipts (including final issuances, window laws and issuance weights).
+The later type-alias consolidation is a separate candidate and needs
+its own gate; these historical receipts do not attest to that tree.
+See [change request](changes/MM_OPT_05_06.md).
+MM-TPOOL-006 (`test_rolling_preparation_matches_every_batch_window`):
+three bounded histories, every window at every origin, exact prepared
+object equality against the batch implementation. This is not a
+universal proof of equivalence, new scientific validation or SLA.

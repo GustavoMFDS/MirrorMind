@@ -505,3 +505,11 @@ empirical or causal claim follows from these tests or scores.
 - [P6 structured temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md): experimental canonical Boolean dictionary, exact posterior, no causal or operational claim.
 
 - [P6 temporal pool](CENSUS_TEMPORAL_POOL.md): experimental bounded complete-law window and expert combination; no causal, empirical or operational claim.
+
+## Shared binary types and temporal internals
+
+[Binary type aliases](../../src/mirrormind/core/binary_types.py) are
+structural annotations only. Shared masks, rolling preparation and
+grouped exact predictions are internal optimizations of the existing
+experimental [temporal pool](CENSUS_TEMPORAL_POOL.md); they add no
+capability, validation guarantee, or real-data authority.

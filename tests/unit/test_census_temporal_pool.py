@@ -125,12 +125,23 @@ def test_window_cap_and_suffix_deduplication(monkeypatch):
         pmf = tuple((s,F(1,8)) for s in STATES)
 
     calls = []
-    def fit(history, *, dictionary):
-        calls.append((len(history),dictionary))
+    preparations = []
+    original = tp._prepare_window
+
+    def prepare(rows, n, here):
+        value = original(rows, n, here)
+        preparations.append((n + 5, value))
+        return value
+
+    def fit(prepared, *, dictionary):
+        assert prepared is preparations[-1][1]
+        calls.append((prepared.n + 5, dictionary))
         return Fit()
 
-    monkeypatch.setattr(tp,"fit_temporal_context",fit)
-    monkeypatch.setattr(tp,"fit_temporal_functions",fit)
+    monkeypatch.setattr(tp, "_prepare_window", prepare)
+    monkeypatch.setattr(tp, "_fit_prepared_context", fit)
+    monkeypatch.setattr(tp, "_predict_prepared_functions",
+                        lambda prepared, *, dictionary: fit(prepared, dictionary=dictionary).pmf)
     h = HISTORY+(STATES[0],)*43
     r = tp.run_temporal_pool(h)
     assert len(r.steps)==140 and r.steps[-1].target_index==144
@@ -138,3 +149,33 @@ def test_window_cap_and_suffix_deduplication(monkeypatch):
     assert len(calls) == sum(3*len({min(t,w+5) for w in tp.WINDOWS})
                              for t in range(5,145))
     assert max(n for n,_ in calls)==101
+    assert len(preparations) == 346
+
+
+@pytest.mark.parametrize("kind", ("mixed", "constant", "alternating"))
+def test_rolling_preparation_matches_every_batch_window(kind):
+    from mirrormind.domains.retail.census_temporal_context import (
+        TRIPLE,
+        _context,
+        _features,
+        _prepare_history,
+    )
+
+    if kind == "mixed":
+        h = (HISTORY * 2)[:144]
+    elif kind == "constant":
+        h = (STATES[7],) * 144
+    else:
+        h = (STATES[0], STATES[7]) * 72
+    rows = tp._RollingRows()
+    for t in range(tp.WARMUP, len(h) + 1):
+        current = _features(h, t)
+        here = tuple(_context(current, p) for p in TRIPLE)
+        assert rows.n == min(t - tp.WARMUP, 96)
+        assert all(0 <= m < (1 << rows.n) for m in rows.masks + rows.targets)
+        for window in tp.WINDOWS:
+            n = min(rows.n, window)
+            suffix = h[t - n - tp.WARMUP:t]
+            assert tp._prepare_window(rows, n, here) == _prepare_history(suffix, TRIPLE)
+        if t < len(h):
+            rows = rows.observe(current, h[t])
