@@ -653,3 +653,11 @@ alternative weighted-kernel mixtures; the public contract is unchanged.
 ## P6-INT-03 experimental temporal pool
 
 [Temporal pool](CENSUS_TEMPORAL_POOL.md) composes exact context and structured fits over observed suffixes, then convex window and expert mixtures. No API or existing runtime caller.
+
+## Engineering validation path
+
+The [local quality gate](LOCAL_QUALITY_GATE.md) runs ten checks on a
+visible clean revision, including two typing checks and lock-input and
+installed dependency consistency. Hosted CI retains full public tests
+and coverage; repository quality retains typing and packaging/container
+checks. Neither path changes runtime capabilities or authority.

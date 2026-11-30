@@ -849,3 +849,12 @@ See [structured temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md). Check canonic
 ## P6 temporal pool
 
 See [temporal pool](CENSUS_TEMPORAL_POOL.md). Inspect issuance-time weights and suffix target counts; never update before observation or score the final target.
+
+## Revision-bound quality receipt
+
+Inspect the first failed check, tree SHA, integrity status and durations
+in [the local gate](LOCAL_QUALITY_GATE.md). A failed dependency check
+does not authorize an installation; inspect the reviewed environment.
+A dirty checkout or changed inventory invalidates the receipt. Compare
+hosted jobs separately; coverage moved to the required Python 3.11 test
+job, not removed. Do not relax the coverage floor or required checks.
