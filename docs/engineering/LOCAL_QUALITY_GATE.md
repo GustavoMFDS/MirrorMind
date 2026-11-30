@@ -1,6 +1,16 @@
 # Local quality gate and historical Actions fallback
 
-## Current integration checkpoint — 2026-11-29
+## Current integration checkpoint — PR #122 synchronized with PR #123 — 2026-11-30
+
+Main is `7b159bbbfcf605e02194e603f6f7f97608bfc87e`, the normal PR #123 merge. Sync commit `b6cff703281265c2d91aa78507deac3058cfda04` preserves PR #122 head `79ef167354c3a82d913db9ab79fb7a002fce4414` as first parent and the updated main as second parent.
+
+The exact sync candidate passed the temporary full local gate: **1,715 tests, zero skips and all six checks** (pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger). Pytest took 248.16 seconds and emitted one existing Starlette/httpx deprecation warning. WorldKernel `0.0.1` was installed with PEP 610 source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt: `results/local-quality-gate-b6cff703281265c2d91aa78507deac3058cfda04-oidc-p5-sync-unsandboxed.json`, SHA-256 `D43249EA305EEBAF8EBF3E8B4615C620557ECA5A56A41A2CB278107EDD055618`. The receipt states `local_gate_passed_not_official_ci` and `official_github_actions_status: not_checked_by_this_script`.
+
+The same candidate passed `mypy --warn-unused-ignores src/mirrormind` (103 source files) and `mypy --strict src/mirrormind/modules/retrieval` (5 source files). A preceding restricted-sandbox invocation timed out in pytest with exit 124; its failed receipt is `results/local-quality-gate-b6cff703281265c2d91aa78507deac3058cfda04-oidc-p5-sync.json` (SHA-256 `7001F13B024263F8BC1D80A93B2727B1F53885D5270895475256BF28D5D3A8FA`). The documented Windows Starlette TestClient/AnyIO socketpair restriction explains the environment-specific hang. The exact gate then passed unchanged outside that restriction; no tests, timeouts, verifiers or acceptance criteria were changed.
+
+Exact-head GitHub queries for `b6cff70` returned no PR-triggered workflow runs or commit statuses. The owner confirms included Actions allowance exhaustion and prohibits paid spend; this local gate is not CI. PR #122 remains draft, and review/thread queries returned no independent review. Do not merge or transfer this receipt to a later SHA. The live PR body records subsequent candidates and exact-head evidence.
+
+## Historical checkpoint after PR #121 — 2026-11-29
 
 `main` is `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85`, the normal PR #121 merge. Exact PR #121 head `281e4937281cd0c37d0006fa75e0f65d3a9e90ea` passed 1,656 tests, zero skips and all six documented checks with reviewed WorldKernel `0.0.1` at `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt: `results/local-quality-gate-281e4937281cd0c37d0006fa75e0f65d3a9e90ea-p3c-final.json`, SHA-256 `A299FEF5CD87A8EF11E9F87EF9B82AEF4830E96023E16DE7BC1F59AB962038D`. The JSON says `official_github_actions_status: not_checked_by_this_script`; this is local evidence.
 

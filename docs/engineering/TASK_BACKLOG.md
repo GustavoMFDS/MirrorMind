@@ -9,7 +9,7 @@ PR #123's exact head passed 1,701 tests, zero skips and six local checks with th
 | Work item | Status | Next action / boundary |
 | --- | --- | --- |
 | Issue #118 P5-F / #123 | Integrated | Retain exact replay evidence and limitations; synthetic-only, no promotion |
-| PR #122 / M3-01 OIDC | Open draft; OIDC boundary selected | Sync to this main without duplicate commits; execute the full gate and query official checks for the exact descendant, then await independent review; do not merge |
+| PR #122 / M3-01 OIDC | Open draft; sync commit `b6cff70` preserves PR #122 and PR #123/main ancestry; 1,715 tests and all six local checks passed, plus mypy | Exact-head queries found no hosted runs/statuses or reviews. Await independent review; keep draft and do not merge. Any descendant needs its own gate; check live PR for current SHA |
 | M1 synthetic E2E | Integrated experimental | Keep generated-data workflow runnable; advance only toward approved evidence, temporal baselines, uncertainty and traceable human review |
 | UCI #352 | Stopped at approved group cap | No reread, retry, sampling, chunking or cap increase |
 | Census | Archived release prerequisite | Option B: wait for a release-specific archived artifact; no acquisition or processing |
