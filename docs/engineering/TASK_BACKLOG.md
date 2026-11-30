@@ -1,14 +1,18 @@
 # Task backlog — prioritized execution register
 
-## Current integration checkpoint — main #124 / PRs #122 and #125 — 2026-11-30
+## Current integration checkpoint — main #124 / PRs #122, #125, and #126 — 2026-11-30
 
-GitHub confirms `main` at `201e0c89c24d0712afb7e0faaeea67218442a683`. PR #99 is normally integrated at `f94296f` from final documentation-only head `f267d1e`; this satisfies M2-05 as an integrated experimental offline report. PR #122 remains draft at exact head `19c220cdd95e77d36c69b80db6eeed3090cc1219` (1,779 tests, zero skips, six local checks; 12 official successes and two conditional skips; no review/thread). PR #125 remains open, non-draft at `aa09ab290b738fed99bcb3a5a258866c9444a9d9` (1,766 tests, zero skips, six local checks); its hosted quality check was cancelled at 61%, leaving the required check unsatisfied. Neither PR is integrated.
+GitHub confirms `main` at `201e0c89c24d0712afb7e0faaeea67218442a683`. PR #61 is integrated at merge `eea114554615509d8a0286621b81c323c2779c7a`; its in-process G-01 responder and tests are in current `main`. PR #99 is normally integrated at `f94296f` from final documentation-only head `f267d1e`; this satisfies M2-05 as an integrated experimental offline report.
+
+PR #122 remains draft at exact head `19c220cdd95e77d36c69b80db6eeed3090cc1219` (1,779 local tests, zero skips, six local checks; 12 official successes and two conditional skips; no review/thread). PR #125 remains open, non-draft at `aa09ab290b738fed99bcb3a5a258866c9444a9d9` (1,766 local tests, zero skips, six local checks); its hosted quality check was cancelled at 61%, leaving the required check unsatisfied. PR #126 is open draft at exact head `2955a0429f4da16cd3237b62d92889fd24f91138`; all five PR-triggered workflows for that exact SHA completed successfully, with independent review pending and no review threads. All three active PRs target the unchanged main SHA above and remain unintegrated.
 
 | Work item | Status | Next action / boundary |
 | --- | --- | --- |
 | PR #122 / M3-01 OIDC | Open draft; exact-head local and official checks passed, no independent review | Keep draft; await review; resource ACL, retrieval/tool authorization and deployment acceptance remain open |
 | PR #125 / G-02 fence-abort regression | Open, non-draft; exact-head local gate passed; hosted quality was cancelled and remains required | Keep open; do not treat cancellation as success or bypass it; preserve current review state |
+| PR #126 / exact temporal optimization | Open draft; official five-workflow set succeeded on exact head; independent review pending | Keep separate; review optimized estimator parity and schema-2 local receipts; reconcile the PR description's stale “CI pending” text before review |
 | M2-05 local decision report / PR #99 | Integrated experimentally at merge `f94296f`; final head `f267d1e` changed six docs files relative to base, with five official workflows successful | Reuse for bounded offline report composition; no live provider, route, persistence, reviewer identity or action authority |
+| G-01 current-head responder | Integrated experimental through PR #61 merge `eea1145`; source and focused tests are in `main` | Do not duplicate the in-process responder; no HTTP listener, persistence, ACL, or independently trusted current-head service is delivered |
 | M1 synthetic end-to-end | Integrated experimental; default test-double, explicit local WorldKernel parity provenance and late-publication abstention demonstrated | Preserve synthetic-only status; no empirical or production claim |
 | M4-01 synthetic maintenance | Owner-selected documentation proposal on `codex/m4-02-synthetic-maintenance`; prior checkpoint `456c63f` is an ancestor; independent review pending | Reconcile active documentation branches, run exact local gate, then offer a separate review candidate |
 | M4-02 maintenance workflow | Planned; no source, test, model card or dataset card | M2-05 local-report dependency is satisfied; wait for M4-01 review/integration before implementation |
@@ -507,7 +511,7 @@ coordination.
 | ID | Priority | Current status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
 | DOC-01 | P0 | ready | None | Reconcile stale introductory status, semantic map and current source/ledger; preserve dated evidence, resolve conflicting instructions, verify linked atlas. |
-| G-01 | P0 | ready | PR #50 | Review existing protocol and implement a minimal testable service-side signed current-head response and independent storage contract; no live deployment. Use existing verifier and canonical signing domain; negative wire/nonce/scope/key tests. |
+| G-01 | P0 | integrated (experimental in-process responder) | PR #50 | PR #61 integrates the bounded in-process signed current-head responder and read-only store protocol. Existing tests cover wire/nonce/scope/key errors and a response verified by the client. No HTTP listener, persistence, ACL, or independently operated authority. |
 | G-02 | P0 | planned | G-01 | Authenticated, replay-resistant signed head advance, persistent transactional CAS and exact predecessor checks; reject stale/conflicting/unauthorized writes and test two concurrent writers, interrupted commit and reopen. |
 | G-03 | P0 | planned | G-01, G-02 | Actual client/server integration with fictional data, isolated test trust, outages, expiry and failure cases; verify signed remote head mismatch and no permission grants; audit recovery and supplied forks. |
 | G-04 | P1 | blocked | G-03, B-03 | Operational trust review: separately administered storage, key custody, identities, monitoring, authenticated access and restore evidence. Do not deploy or claim independence without approval. |
