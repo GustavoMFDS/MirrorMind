@@ -284,8 +284,11 @@ identify the candidate as planned, not implemented.
   card exists.
 - No M4-specific behavioral tests, data acquisition, runtime capability
   changes, engine edits, branch protections or GitHub Actions runs are claimed
-  by this proposal. The separate repository local-quality gate is recorded in
-  [LOCAL_QUALITY_GATE](../LOCAL_QUALITY_GATE.md).
-- Next action: complete the ten-check local gate on the exact reconciled tree,
-  then offer M4-01 as a separate documentation review candidate. Begin M4-02
-  source implementation only after M4-01 is accepted and integrated.
+  by this proposal. The exact reconciliation candidate
+  `8a1a80db5aa0d46552027ea26466f8f2d203b143` passed the ten-check local gate
+  with 1,795 tests and zero skips; its receipt and limitations are recorded in
+  [LOCAL_QUALITY_GATE](../LOCAL_QUALITY_GATE.md). This validates repository
+  quality, not maintenance behavior or scientific utility.
+- Next action: publish the reconciled M4-01 proposal as a separate documentation
+  review candidate. Re-run the exact gate for any descendant. Begin M4-02 source
+  implementation only after M4-01 is accepted and integrated.

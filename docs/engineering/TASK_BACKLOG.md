@@ -12,7 +12,7 @@ GitHub confirms main `df2f157cc03f1bf6527caa4aed364da334ecde02`, normal merge of
 | M2-05 offline decision report / PR #99 | Integrated experimentally at `f94296f` from final docs-only head `f267d1e` | Reuse for bounded offline composition only; no live provider, route, persistence, reviewer identity or action authority |
 | G-01 current-head responder | Integrated experimentally through #61 merge `eea1145` | Do not duplicate; no HTTP listener, persistence, ACL or independent authority |
 | M1 synthetic end-to-end | Integrated experimental; default test-double, explicit local WorldKernel parity provenance and late-publication abstention demonstrated | Preserve synthetic-only status; no empirical or production claim |
-| M4-01 synthetic maintenance | Owner-selected documentation proposal on `codex/m4-02-synthetic-maintenance`; still pending independent review/integration | Finish current-main documentation reconciliation, run the ten-check exact-tree local gate, then prepare a separate review candidate |
+| M4-01 synthetic maintenance | Owner-selected documentation proposal reconciled with #126; exact candidate `8a1a80d` passed the ten-check local gate (1,795 tests, zero skips) | Publish a separate documentation review candidate; wait for independent review/integration before M4-02 implementation |
 | M4-02 maintenance workflow | Planned; no source, test, model card or dataset card | M2-05 report dependency is met; do not implement until M4-01 review/integration is accepted |
 | UCI #352 | Stopped at approved group cap | No reread, retry, sampling, chunking, reacquisition or cap increase |
 | Census | Archived release prerequisite | Option B: wait for a release-specific archived artifact; no acquisition or processing |
@@ -594,13 +594,14 @@ with each executable slice; M3 consolidates operational enforcement.
   exact origin/main `df2f157cc03f1bf6527caa4aed364da334ecde02`; no runtime edits.
 - Surfaces: M4 proposal, decision record, backlog, status, handoff, debugging,
   learning, system map, semantic coverage, atlas and local gate record.
-- Status: documentation-only current-main reconciliation is in progress; no
-  review PR is open and no maintenance runtime capability exists.
-- Evidence: owner selection in this conversation and source/test walkthrough
-  in [the M4 proposal](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md).
-- Next action: complete the ten-check local gate on the exact reconciled tree,
-  then offer M4-01 as a separate documentation review candidate. Prior receipts
-  remain scoped to their exact SHAs. Do not start M4-02 until M4-01 review and
+- Status: documentation-only reconciliation is gated on exact candidate
+  `8a1a80db5aa0d46552027ea26466f8f2d203b143`; no maintenance runtime capability
+  exists and no review PR has been published yet.
+- Evidence: 1,795 tests, zero skips and all ten local checks passed; receipt
+  and restricted attempt are recorded in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md).
+  The local script did not query GitHub.
+- Next action: publish the reconciled documentation candidate for independent
+  review. Re-gate any descendant. Do not start M4-02 until M4-01 review and
   integration are complete.
 - Blocker IDs: none for M4-01 analysis. M2-05 is integrated experimental and
   satisfies the local offline-report dependency; review is the remaining gate.
