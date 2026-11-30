@@ -1,6 +1,16 @@
 # Project status — current baseline, 2026-11-30
 
-## Current integration checkpoint — main #124 / active draft #122 — 2026-11-30
+## Current integration checkpoint - main #126 / G-02 reconciliation - 2026-11-30
+
+`main` is `df2f157cc03f1bf6527caa4aed364da334ecde02` after the normal merge of PR #126 (MM-OPT). Its tree `0eceec9cdf927477ac92871b2237fb0bdd68562e` matches the validated PR head. The [PR evidence](https://github.com/GustavoMFDS/MirrorMind/pull/126#issuecomment-7288625888) records 12 successful checks and 51/51 differential matches; the [post-merge Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46493047167) passed 1,792 tests with three optional WorldKernel skips and 88.88% combined coverage. All nine observed post-merge checks succeeded. The owner exception to independent review applied only to #126; it does not extend to other PRs.
+
+PR #125 (G-02) is reconciled locally with this main at merge commit `20f0d4c61c7d4f56521dd6c80d1e115fed09af3c`, preserving original PR head `aa09ab290b738fed99bcb3a5a258866c9444a9d9`. The focused `tests/unit/test_atomic_governed_publisher.py` suite passed 51 tests on that merge commit. This documentation descendant requires its own ten-check local gate before publication. No new hosted result is claimed for it; independent review and integration remain pending. The denied-COMMIT regression is test-only and does not establish crash or hardware durability or operational trust.
+
+PR #122 remains separate and draft at observed head `19c220cdd95e77d36c69b80db6eeed3090cc1219`; reconciliation with the new main is pending. Preserve the existing resource-authorization and deployment boundaries.
+
+Keep zero paid Actions spend and all protections, the B-01/B-02/B-04/B-05 restrictions, Census option B, and the no-reread/no-reacquisition boundary for UCI #352. No production readiness, empirical forecast, causal or action authority is implied.
+
+## Historical integration checkpoint — main #124 / active draft #122 — 2026-11-30
 
 `main` is `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal merge of PR #124. PR #124 integrated the P6-INT-01–05 synthetic temporal-estimator and pooling increment; earlier #52–#123 and #99 work is already represented in the main ancestry. Do not replay those merges. The exact PR head `d0af790aeb1109a035330539411cf2312b7df86b` passed 1,765 tests, zero skips and all six local checks. All five observed PR workflows completed successfully: [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46350295297), [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46350295333), [documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46350295290), [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46350295334) and [portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46350295335). These checks are scoped to that exact head; the merge commit is a separate state.
 
