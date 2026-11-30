@@ -1,14 +1,22 @@
 # Local quality gate and historical Actions fallback
 
-## Current integration checkpoint - PR #122 sync with PR #124 main - 2026-11-30
+## Current integration checkpoint - PR #122 published head - 2026-11-30
 
-Main is 201e0c89c24d0712afb7e0faaeea67218442a683, the normal merge of PR #124. Sync commit d5f75d2d164a48f12b9b2eac33f2145a5b3066d5 preserves the previous PR #122 head a77a9b16135a5004285d2bf76f26e503d82d4f25 as its first parent and integrated main as its second parent.
+Main is `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal merge of PR #124. Published PR #122 head `87434e1363a447ec9554d7119687741e9fc500a8` includes sync commit `d5f75d2d164a48f12b9b2eac33f2145a5b3066d5`, which preserves previous PR head `a77a9b16135a5004285d2bf76f26e503d82d4f25` as its first parent and integrated main as its second parent.
 
-The complete local gate on exact head d5f75d2 passed **1,779 tests, zero skips and all six checks**: pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger. Pytest took 224.89 seconds and emitted one existing Starlette/httpx deprecation warning. WorldKernel 0.0.1 was installed from exact source commit 9b133ef873f2b6a7206c9c5742d40df4fccdb04a. Receipt: results/local-quality-gate-d5f75d2d164a48f12b9b2eac33f2145a5b3066d5-p122-p124-sync.json; SHA-256 5ACD6CAE5E44595D953DC9D3B890E00CE0E08FA9376F430463D14F723383B7D2. It records local_gate_passed_not_official_ci and official_github_actions_status not_checked_by_this_script.
+The complete local gate on exact head `87434e1363a447ec9554d7119687741e9fc500a8` passed **1,779 tests, zero skips and all six checks**: pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger. Pytest took 259.27 seconds and emitted one existing Starlette/httpx deprecation warning. WorldKernel `0.0.1` was installed from exact source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt: `results/local-quality-gate-87434e1363a447ec9554d7119687741e9fc500a8-p122-p124-sync-final.json`; SHA-256 `9A5C110F5B490363BE9F18441E804C9CD1C2C7006951C60B0193ED605A0D6A54`. It records `local_gate_passed_not_official_ci` and `official_github_actions_status not_checked_by_this_script`.
 
-A sandbox-restricted attempt was interrupted after the documented Windows TestClient/AnyIO socketpair hang pattern; it emitted no receipt and is not counted. The unchanged complete gate above ran in the authorized local context. This record applies only to d5f75d2. The documentation commit containing this record is a distinct head and requires its own exact-head gate; publish no descendant until that gate passes. Query hosted statuses separately after publication.
+Supplemental checks on the same head: coverage-instrumented pytest passed 1,779 tests with zero skips; total measured coverage was **89.23%**, above the unchanged 85% threshold. Whole-package `mypy --warn-unused-ignores src/mirrormind` passed 106 files, and `mypy --strict src/mirrormind/modules/retrieval` passed five files.
 
-The previous b6cff70 checkpoint below is preserved as historical evidence. The latest live PR description remains the source for published head, receipt, hosted checks and independent review. Keep PR #122 draft; this gate is not CI, review approval or merge authorization.
+Exact-head GitHub diagnostics recorded 11 successful checks, two conditional skips and one cancelled check. [Repository quality run 46356763413](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46356763413) passed package and container-smoke jobs; its quality job stopped during coverage after 1,776 passed, three optional WorldKernel skips and 594.57 seconds. The workflow declares a 10-minute timeout in [`quality.yml`](https://github.com/GustavoMFDS/MirrorMind/blob/87434e1363a447ec9554d7119687741e9fc500a8/.github/workflows/quality.yml#L16). The log contains no billing message or annotation. The configured timeout is consistent with this observed cancellation; it does not explain other historical failures. No workflow was manually rerun. Other exact-head successes and expected conditional skips are listed in the live PR body.
+
+The previous `d5f75d2` gate and `b6cff70` checkpoint below are preserved as historical evidence. Keep PR #122 draft pending independent review; local checks are not CI, review approval or merge authorization.
+
+## Historical checkpoint - PR #122 sync with PR #124 main - 2026-11-30
+
+The complete local gate on exact head `d5f75d2d164a48f12b9b2eac33f2145a5b3066d5` passed **1,779 tests, zero skips and all six checks**: pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger. Pytest took 224.89 seconds and emitted one existing Starlette/httpx deprecation warning. WorldKernel `0.0.1` was installed from exact source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt: `results/local-quality-gate-d5f75d2d164a48f12b9b2eac33f2145a5b3066d5-p122-p124-sync.json`; SHA-256 `5ACD6CAE5E44595D953DC9D3B890E00CE0E08FA9376F430463D14F723383B7D2`. It records `local_gate_passed_not_official_ci` and `official_github_actions_status not_checked_by_this_script`.
+
+A sandbox-restricted attempt was interrupted after the documented Windows TestClient/AnyIO socketpair hang pattern; it emitted no receipt and is not counted. The unchanged complete gate then passed in the authorized local context. This historical record applies only to `d5f75d2`.
 
 ## Historical checkpoint - PR #122 sync with PR #123 - 2026-11-30
 
