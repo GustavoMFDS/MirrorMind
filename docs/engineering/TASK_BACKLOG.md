@@ -589,7 +589,7 @@ with each executable slice; M3 consolidates operational enforcement.
   active OIDC branch and based on exact origin/main 201e0c89.
 - Surfaces: M4 proposal, accepted decision record, backlog and architecture /
   learning navigation; no source or API changes.
-- Status: local documentation draft prepared; no commit or PR yet.
+- Status: local documentation candidate is committed on this branch; no PR is open.
 - Evidence: owner selection in this conversation and source/test walkthrough
   in [the M4 proposal](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md).
 - Next action: reconcile documentation after PR #122 review; then close
