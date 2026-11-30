@@ -1,6 +1,18 @@
 # Project status — current baseline, 2026-11-29
 
-## Current integration checkpoint — 2026-11-29
+## Current integration checkpoint — post-PR #123 — 2026-11-29
+
+`main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e`, the normal merge of PR #123, with first parent PR #121 merge `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85` and second parent exact PR #123 head `bf6a091554aa4a623e693761b204bb6f269b9fa9`. PRs #119–#123 and #99 are integrated; earlier #52–#117 work is already represented in main.
+
+PR #123's exact head passed the documented full local gate: 1,701 tests, zero skips and six checks using reviewed WorldKernel `0.0.1` at `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`; receipt SHA-256 `3f74835d1af144c988128270687ebaa0c3f73de7bc20cd53324870bce50a5aa3`. Its native synthetic replay matched 144 paths, 144,144 PMFs and 112,896 scored evaluations, with maximum absolute probability error `1.2989609388114332e-14`; archive SHA-256 `d77cdabfa2c5104d1bc9dbbdb18ed173943a4431d3c60d3e6737a113b0acaf5`. The exact PR head had 12 successful official checks and two conditional skips. Local gate, replay and hosted checks are distinct, head-scoped evidence; none establishes empirical validity.
+
+P5-F is synthetic research only: no universal winner was found, lag-2 structure was unsupported in the tested configuration, and the adaptive comparator showed no universal advantage. No model was promoted. P3-C remains a negative six-axis synthetic comparison with its support and identifiability caveats; neither study validates forecasts on real retail demand.
+
+M1's synthetic CLI/API composes generated evidence, historical diagnostics, a 28-day profile, policy comparison and a versioned decision trace. The default path uses the test double; explicit local CLI selection invokes the pinned MirrorMind-owned WorldKernel policy handler. This is demonstrable end to end on generated evidence, but remains experimental. Approved-source evidence and empirical forecast/uncertainty remain blocked by B-01/B-02; broader engine isolation by B-04. Open draft PR #122 implements OIDC validation inside MirrorMind for two sensitive POST routes; its published head `79ef167354c3a82d913db9ab79fb7a002fce4414` predates synchronization with PR #123. Do not transfer earlier local or hosted evidence to a descendant: run and record exact-head checks after synchronization, then await independent review. Tenant resource ACLs, retrieval/tool authorization, durable job identity and real issuer/deployment acceptance remain open.
+
+PR #99 / M2-05 remains integrated experimentally from exact head `f267d1e` at merge `f94296f`. M2-04 remains gated by B-05; M2-06 depends on approved M1F-03 evidence and M2-04. Keep Census option B, do not acquire Census data or reread UCI #352, preserve approved UCI caps/retention, spend zero on Actions and preserve repository protections. No production readiness, forecast promotion, causal or business-action authorization follows from these integrations.
+
+## Historical checkpoint after PR #121 — 2026-11-29
 
 `main` is `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85`, a normal merge of PR #121. The merge has first parent PR #120 merge `ed21a16a06704f894caa7b241dc698ec0eb32591` and second parent PR #121 head `281e4937281cd0c37d0006fa75e0f65d3a9e90ea`. PR #119 and #120 are incorporated; PR #99 was integrated at `f94296f`. The previously consolidated #52–#117 work is already represented in main.
 

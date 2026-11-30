@@ -1,6 +1,25 @@
 # Task backlog — prioritized execution register
 
-## Current integration checkpoint — 2026-11-29
+## Current integration checkpoint — post-PR #123 — 2026-11-29
+
+`main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e`, the normal PR #123 merge on PR #121 merge `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85`, with PR #123 head `bf6a091554aa4a623e693761b204bb6f269b9fa9` as its second parent. PRs #119–#123 and #99, plus the earlier #52–#117 consolidation, are integrated. Do not replay or duplicate those merges.
+
+PR #123's exact head passed 1,701 tests, zero skips and six local checks with the reviewed WorldKernel pin. Its recorded native synthetic replay matched 144 paths, 144,144 PMFs and 112,896 scored evaluations; maximum absolute probability error was `1.2989609388114332e-14`. It had 12 successful official checks and two conditional skips on that exact head. P5-F is a synthetic diagnostic with no universal winner; lag-2 structure was unsupported in the tested configuration. Preserve the negative evidence and do not promote a model or claim empirical validation.
+
+| Work item | Status | Next action / boundary |
+| --- | --- | --- |
+| Issue #118 P5-F / #123 | Integrated | Retain exact replay evidence and limitations; synthetic-only, no promotion |
+| PR #122 / M3-01 OIDC | Open draft; OIDC boundary selected | Sync to this main without duplicate commits; execute the full gate and query official checks for the exact descendant, then await independent review; do not merge |
+| M1 synthetic E2E | Integrated experimental | Keep generated-data workflow runnable; advance only toward approved evidence, temporal baselines, uncertainty and traceable human review |
+| UCI #352 | Stopped at approved group cap | No reread, retry, sampling, chunking or cap increase |
+| Census | Archived release prerequisite | Option B: wait for a release-specific archived artifact; no acquisition or processing |
+| WorldKernel | Optional local pinned handler | Keep versioned contracts; B-04 remains open for broader hostile-code/service isolation |
+| M2-04 live provider | Blocked by B-05 | No credentials, paid service or external transfer; retain local scripted tests |
+| M2-06 applied-AI acceptance | Blocked by dependencies | Requires approved M1F-03 evidence/forecast/simulation and M2-04 provider acceptance |
+
+Paid Actions spend remains zero. Preserve branch protections and distinguish local validation from official CI. Continue only independent work that advances the accepted milestones; do not open unrelated experiments.
+
+## Historical checkpoint after PR #121 — 2026-11-29
 
 `main` is `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85`, the normal PR #121 merge. Its first parent is PR #120 merge `ed21a16a06704f894caa7b241dc698ec0eb32591`; its second parent is exact PR #121 head `281e4937281cd0c37d0006fa75e0f65d3a9e90ea`. PR #119, #120 and #121 are integrated. PR #99 is integrated at `f94296f`; PR #116 and #117 are in the supplied main ancestry. Do not replay or duplicate the previously consolidated #52–#121 work.
 

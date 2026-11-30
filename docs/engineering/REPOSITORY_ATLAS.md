@@ -1460,3 +1460,24 @@ forecast claims or cross-repository changes.
 
 - [src/mirrormind/api/auth.py](../../src/mirrormind/api/auth.py) — bounded OIDC access-token verifier and immutable request principal; configured issuer/JWKS only.
 - [OIDC API authentication walkthrough](OIDC_API_AUTHENTICATION.md) — route policy, configuration, failure semantics, tests, exercises and limits.
+
+## P5-INT-01 experimental additions
+
+- [Structural residual implementation](../../src/mirrormind/domains/retail/census_structural_residual.py) - exact local predictive law.
+- [Unit tests](../../tests/unit/test_census_structural_residual.py) - reference, fixture and guards.
+- [Change request](changes/M1C_04_P5_STRUCTURAL_RESIDUAL.md) - scope and acceptance.
+- [Walkthrough](CENSUS_STRUCTURAL_RESIDUAL.md) - mathematics, limits, and reproduction.
+
+## P5-INT-02 experimental additions
+
+- [Multiscale source](../../src/mirrormind/domains/retail/census_structural_multiscale.py) - bounded chronological sequence.
+- [Tests](../../tests/unit/test_census_structural_multiscale.py) - frozen fixtures and reference.
+- [Change request](changes/M1C_04_P5_MULTISCALE.md) - acceptance and impact.
+- [Walkthrough](CENSUS_STRUCTURAL_MULTISCALE.md) - data flow and limits.
+
+## P5-INT-03 experimental additions
+
+- [Dictionary pool source](../../src/mirrormind/domains/retail/census_dictionary_pool.py) - local bounded composition.
+- [Tests](../../tests/unit/test_census_dictionary_pool.py) - rational recurrence and frozen fixtures.
+- [Change request](changes/M1C_04_P5_DICTIONARY_POOL.md) - acceptance and impact.
+- [Walkthrough](CENSUS_DICTIONARY_POOL.md) - execution and limits.

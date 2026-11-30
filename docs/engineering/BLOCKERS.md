@@ -1,6 +1,16 @@
 # Blocker and decision register
 
-## Current integration checkpoint — 2026-11-29
+## Current integration checkpoint — post-PR #123 — 2026-11-29
+
+`main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e`, the normal PR #123 merge on PR #121 merge `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85`. PR #123 adds synthetic P5-F diagnostic research only. Its exact head passed the full local gate (1,701 tests, zero skips, six checks) and had 12 successful official checks plus two conditional skips; its replay and receipt are scoped to the recorded PR head. These results do not resolve empirical, source-rights or production blockers.
+
+PR #122 remains draft with the owner-selected OIDC validation boundary. Its published head predates synchronization with #123; do not transfer the previous gate or hosted statuses to the synced descendant. Preserve candidate ancestry, run the full temporary local gate after synchronization and query exact-head official statuses before review. The selected issuer/audience/claim-validation design resolves the identity choice for this slice; tenant resource authorization, retrieval/tool authorization and real deployment acceptance remain incomplete.
+
+B-01/B-02 remain external source-rights and temporal-evaluation gates; B-04 limits WorldKernel to the versioned, trusted local handler and does not establish hostile-code isolation; B-05 gates live-provider evaluation. Census stays option B and UCI #352 must not be reread or reacquired. B-08: the owner confirms Actions is unavailable after included allowance exhaustion, with no paid spend authorized. Preserve required checks and branch protections; do not attribute a failure to billing without run-level evidence. A persistent shared-workstation self-hosted runner remains unauthorized and unsuitable for untrusted PR code; no isolated ephemeral runner has been selected. Use only the documented temporary local full gate and label it non-CI evidence.
+
+No production readiness, empirical forecast claim, model promotion, causal claim or business-action authorization follows from the current integrations.
+
+## Historical checkpoint after PR #121 — 2026-11-29
 
 `main` is `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85`, the normal merge of PR #121; its second parent is exact candidate `281e4937281cd0c37d0006fa75e0f65d3a9e90ea`. PR #119–#121 and PR #99 are integrated. PR #121 passed 1,656 local tests, zero skips and six checks; its PR record reports 12 successful official checks and two expected conditional skips. The four post-merge workflow runs subsequently completed successfully. See [the gate receipt](LOCAL_QUALITY_GATE.md) for exact hashes and evidence boundaries.
 

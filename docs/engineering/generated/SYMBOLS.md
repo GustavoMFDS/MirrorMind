@@ -210,6 +210,23 @@ Static imports (including inside functions): `__future__`, `collections`, `datac
 | `StructuralBounds` | class | `class StructuralBounds` | — | [L155](../../../src/mirrormind/domains/retail/census_counterfactual.py#L155) |
 | `counterfactual_bounds` | function | `def counterfactual_bounds(factual: History, graph: Graph, axes: State, event: State, schedule_a: Schedule, schedule_b: Schedule) -> StructuralBounds` | Sharp contrast bounds over independent occurrence-specific response laws. | [L170](../../../src/mirrormind/domains/retail/census_counterfactual.py#L170) |
 
+## `mirrormind.domains.retail.census_dictionary_pool`
+
+Source: [`src/mirrormind/domains/retail/census_dictionary_pool.py`](../../../src/mirrormind/domains/retail/census_dictionary_pool.py)
+
+Static imports (including inside functions): `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_joint_pool`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_structural_multiscale`, `mirrormind.domains.retail.census_structural_residual`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `DictionaryIssuance` | class | `class DictionaryIssuance` | — | [L24](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L24) |
+| `DictionarySequence` | class | `class DictionarySequence` | — | [L36](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L36) |
+| `_uniform` | function | `def _uniform(n: int) -> Weights` | — | [L47](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L47) |
+| `_check` | function | `def _check(values: Weights) -> None` | — | [L51](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L51) |
+| `_mix` | function | `def _mix(weights: Weights, laws: tuple[Weights, ...]) -> Weights` | — | [L58](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L58) |
+| `_update` | function | `def _update(weights: Weights, likelihoods: Weights, share: float=0.0) -> Weights` | — | [L72](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L72) |
+| `_generic_laws` | function | `def _generic_laws(history: History) -> tuple[Weights, ...]` | — | [L82](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L82) |
+| `run_dictionary_pool` | function | `def run_dictionary_pool(history: History) -> DictionarySequence` | Recompute a bounded sequence, including a final unscored prediction. | [L99](../../../src/mirrormind/domains/retail/census_dictionary_pool.py#L99) |
+
 ## `mirrormind.domains.retail.census_evaluation`
 
 Source: [`src/mirrormind/domains/retail/census_evaluation.py`](../../../src/mirrormind/domains/retail/census_evaluation.py)
@@ -600,6 +617,33 @@ Static imports (including inside functions): `__future__`, `dataclasses`, `datet
 | `_partition` | function | `def _partition(plan: CensusOriginSchedule) -> tuple[tuple[CensusForecastOrigin, ...], ...]` | — | [L41](../../../src/mirrormind/domains/retail/census_split.py#L41) |
 | `census_schedule_sha256` | function | `def census_schedule_sha256(plan: CensusOriginSchedule) -> str` | Fingerprint validated schedule and fixed partition policy. | [L75](../../../src/mirrormind/domains/retail/census_split.py#L75) |
 | `evaluate_frozen_census_split` | function | `def evaluate_frozen_census_split(records: tuple[CensusVintageRecord, ...], *, plan: CensusOriginSchedule, expected_schedule_sha256: str, split: Literal['validation', 'holdout']) -> dict[str, object]` | Compare a caller-retained schedule digest before fictional scoring. | [L93](../../../src/mirrormind/domains/retail/census_split.py#L93) |
+
+## `mirrormind.domains.retail.census_structural_multiscale`
+
+Source: [`src/mirrormind/domains/retail/census_structural_multiscale.py`](../../../src/mirrormind/domains/retail/census_structural_multiscale.py)
+
+Static imports (including inside functions): `dataclasses`, `math`, `mirrormind.domains.retail.census_joint_pool`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_structural_residual`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `StructuralIssuance` | class | `class StructuralIssuance` | — | [L20](../../../src/mirrormind/domains/retail/census_structural_multiscale.py#L20) |
+| `StructuralMultiscale` | class | `class StructuralMultiscale` | — | [L29](../../../src/mirrormind/domains/retail/census_structural_multiscale.py#L29) |
+| `_window_fits` | function | `def _window_fits(history: History, dictionary: str) -> tuple[StructuralResidual, ...]` | — | [L39](../../../src/mirrormind/domains/retail/census_structural_multiscale.py#L39) |
+| `_check_weights` | function | `def _check_weights(weights: Weights) -> None` | — | [L51](../../../src/mirrormind/domains/retail/census_structural_multiscale.py#L51) |
+| `run_structural_multiscale` | function | `def run_structural_multiscale(history: History, *, dictionary: str, strategy: str) -> StructuralMultiscale` | Issue then observe on a bounded prefix, with a final unscored prediction. | [L58](../../../src/mirrormind/domains/retail/census_structural_multiscale.py#L58) |
+
+## `mirrormind.domains.retail.census_structural_residual`
+
+Source: [`src/mirrormind/domains/retail/census_structural_residual.py`](../../../src/mirrormind/domains/retail/census_structural_residual.py)
+
+Static imports (including inside functions): `dataclasses`, `fractions`, `itertools`, `math`, `mirrormind.domains.retail.census_modular`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_maps` | function | `def _maps(size: int) -> tuple[tuple[tuple[int, ...], bool], ...]` | — | [L20](../../../src/mirrormind/domains/retail/census_structural_residual.py#L20) |
+| `StructuralResidual` | class | `class StructuralResidual` | One-step synthetic posterior predictive; not an authority receipt. | [L33](../../../src/mirrormind/domains/retail/census_structural_residual.py#L33) |
+| `_encode` | function | `def _encode(state: State) -> int` | — | [L47](../../../src/mirrormind/domains/retail/census_structural_residual.py#L47) |
+| `fit_structural_residual` | function | `def fit_structural_residual(history: History, *, dictionary: str) -> StructuralResidual` | Integrate all map/family/parameter hypotheses on 0..96 observed transitions. | [L51](../../../src/mirrormind/domains/retail/census_structural_residual.py#L51) |
 
 ## `mirrormind.domains.retail.census_structured_marginals`
 
