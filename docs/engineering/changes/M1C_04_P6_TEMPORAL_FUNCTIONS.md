@@ -43,3 +43,6 @@ rollback by isolated module removal. Frozen P6 archive SHA256
 
 ## Focused validation
 25 focused tests passed in 0.91s. Initial test import ordering diagnostic corrected. Full exact-head gate and review pending.
+
+## Exact-head checkpoint
+832d5f93fe0430cba2b58ab8cbc6782ba6ad09ad: 1750 tests passed, zero skips, one existing warning, 216.96s pytest, six local checks. Receipt SHA256 d68bb6450f620c01abb9cb72c2802fee68d3812c25dfde08a419b8c6a6bc66b3. Not hosted CI.

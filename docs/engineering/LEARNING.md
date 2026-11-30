@@ -1381,3 +1381,7 @@ Follow [temporal context posterior](CENSUS_TEMPORAL_CONTEXT.md); derive the Beta
 ## P6 structured function exercise
 
 Follow [structured temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md); derive integrated match evidence and compare explicit truth-table evaluation with XOR bit counts. Explain why complement-equivalent functions cannot identify residual polarity separately.
+
+## P6 temporal pool exercise
+
+Follow [temporal pool](CENSUS_TEMPORAL_POOL.md); derive the fixed-share recurrence and explain why mixing complete joint laws differs from multiplying pooled marginals.

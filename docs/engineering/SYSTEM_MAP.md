@@ -649,3 +649,7 @@ alternative weighted-kernel mixtures; the public contract is unchanged.
 ## P6-INT-02 experimental structured temporal functions
 
 [Structured temporal fit](CENSUS_TEMPORAL_FUNCTIONS.md): observed prefix -> context bitsets -> canonical function match counts -> exact per-axis posterior -> factorized joint law. No existing runtime consumer.
+
+## P6-INT-03 experimental temporal pool
+
+[Temporal pool](CENSUS_TEMPORAL_POOL.md) composes exact context and structured fits over observed suffixes, then convex window and expert mixtures. No API or existing runtime caller.

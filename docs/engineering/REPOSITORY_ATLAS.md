@@ -1489,3 +1489,10 @@ forecast claims or cross-repository changes.
 - [Tests](../../tests/unit/test_census_temporal_functions.py) - rational reference and frozen tables/fixtures.
 - [Walkthrough](CENSUS_TEMPORAL_FUNCTIONS.md) - mathematics and limits.
 - [Change request](changes/M1C_04_P6_TEMPORAL_FUNCTIONS.md) - scope and acceptance.
+
+## P6-INT-03 experimental additions
+
+- [Temporal pool source](../../src/mirrormind/domains/retail/census_temporal_pool.py) - chronological synthetic pooling.
+- [Tests](../../tests/unit/test_census_temporal_pool.py) - rational recurrence and frozen fixtures.
+- [Walkthrough](CENSUS_TEMPORAL_POOL.md) - architecture, chronology and limits.
+- [Change request](changes/M1C_04_P6_TEMPORAL_POOL.md) - acceptance and scope.

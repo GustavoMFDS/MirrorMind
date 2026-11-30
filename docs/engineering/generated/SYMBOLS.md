@@ -669,6 +669,22 @@ Static imports (including inside functions): `__future__`, `collections`, `itert
 | `fit_temporal_models` | function | `def fit_temporal_models(history: tuple[State, ...]) -> dict[str, TransitionMatrix]` | Estimate fixed row laws using only the supplied 24 observed states. | [L33](../../../src/mirrormind/domains/retail/census_temporal_models.py#L33) |
 | `predict_temporal_models` | function | `def predict_temporal_models(history: tuple[State, ...], horizon: int) -> dict[str, JointPMF]` | Propagate each fixed estimated law, without selecting a model. | [L77](../../../src/mirrormind/domains/retail/census_temporal_models.py#L77) |
 
+## `mirrormind.domains.retail.census_temporal_pool`
+
+Source: [`src/mirrormind/domains/retail/census_temporal_pool.py`](../../../src/mirrormind/domains/retail/census_temporal_pool.py)
+
+Static imports (including inside functions): `dataclasses`, `math`, `mirrormind.domains.retail.census_joint_pool`, `mirrormind.domains.retail.census_modular`, `mirrormind.domains.retail.census_structural_residual`, `mirrormind.domains.retail.census_temporal_context`, `mirrormind.domains.retail.census_temporal_functions`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `TemporalIssuance` | class | `class TemporalIssuance` | — | [L20](../../../src/mirrormind/domains/retail/census_temporal_pool.py#L20) |
+| `TemporalSequence` | class | `class TemporalSequence` | — | [L30](../../../src/mirrormind/domains/retail/census_temporal_pool.py#L30) |
+| `_check` | function | `def _check(values: Weights) -> None` | — | [L41](../../../src/mirrormind/domains/retail/census_temporal_pool.py#L41) |
+| `_mix` | function | `def _mix(weights: Weights, laws: tuple[Weights, ...]) -> Weights` | — | [L48](../../../src/mirrormind/domains/retail/census_temporal_pool.py#L48) |
+| `_share` | function | `def _share(weights: Weights, likelihoods: Weights) -> Weights` | — | [L60](../../../src/mirrormind/domains/retail/census_temporal_pool.py#L60) |
+| `_window_laws` | function | `def _window_laws(prefix: History) -> tuple[tuple[Weights, ...], ...]` | — | [L70](../../../src/mirrormind/domains/retail/census_temporal_pool.py#L70) |
+| `run_temporal_pool` | function | `def run_temporal_pool(history: History) -> TemporalSequence` | Issue from observed prefixes only; include a final unscored law. | [L87](../../../src/mirrormind/domains/retail/census_temporal_pool.py#L87) |
+
 ## `mirrormind.domains.retail.census_vintages`
 
 Source: [`src/mirrormind/domains/retail/census_vintages.py`](../../../src/mirrormind/domains/retail/census_vintages.py)

@@ -845,3 +845,7 @@ See [temporal context posterior](CENSUS_TEMPORAL_CONTEXT.md). Verify exact tuple
 ## P6 structured functions
 
 See [structured temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md). Check canonical table order, complement semantics, bitsets and Beta evidence before comparing PMFs.
+
+## P6 temporal pool
+
+See [temporal pool](CENSUS_TEMPORAL_POOL.md). Inspect issuance-time weights and suffix target counts; never update before observation or score the final target.
