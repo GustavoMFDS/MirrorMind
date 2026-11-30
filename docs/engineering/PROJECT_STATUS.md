@@ -1,6 +1,24 @@
 # Project status - current baseline, 2026-11-30
 
-## Current integration checkpoint - main #126 and review queue - 2026-11-30
+## Current integration checkpoint - main #125 / OIDC reconciliation - 2026-11-30
+
+`main` is `00c201645f6529734556f97c51e902f2844e0383`, the normal merge of PR #125, with tree `70b97340346e84439725111f4cbbaf39521b2b20`. All nine post-merge checks succeeded; [Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46521708086) passed 1,793 tests, three optional WorldKernel skips and 88.89% coverage. The [PR #125 evidence](https://github.com/GustavoMFDS/MirrorMind/pull/125#issuecomment-7292650036) records the local 1,796-test ten-check gate and 12 successful hosted checks. The owner exception was limited to #125, as the prior exception was limited to #126. The G-02 regression covers denied SQLite COMMIT rollback and reopen, not process-crash or hardware durability, remote identity or operational trust.
+
+PR #122 remains draft. The observed remote head `a2731512854e8e70a6263254ee043c274328b08a` had 1,809 local tests and ten checks recorded in its PR, with three observed hosted analysis successes and missing required API/catalog results. The local reconciliation incorporates #125 while preserving both parents; the new candidate needs its own gate and hosted validation. No independent review or merge is claimed. Maintain the experimental OIDC boundary: only the two existing sensitive POST routes, no resource ACL, live issuer, revocation, job identity or deployment acceptance.
+
+PR #127 remains separate at observed head `b668f8ae1b489abf050c710fb52b3d3763af3ca7`; 11 hosted checks passed, one was running and two were conditionally skipped at inspection. No acceptance or M4-02 implementation is implied. Preserve all approval and spending boundaries, B-01/B-02/B-04/B-05/B-08, Census option B and no UCI #352 reread, acquisition, retry, sampling, chunking or cap increase.
+
+## Historical integration checkpoint - main #126 / G-02 reconciliation - 2026-11-30
+
+`main` is `df2f157cc03f1bf6527caa4aed364da334ecde02` after the normal merge of PR #126 (MM-OPT). Its tree `0eceec9cdf927477ac92871b2237fb0bdd68562e` matches the validated PR head. The [PR evidence](https://github.com/GustavoMFDS/MirrorMind/pull/126#issuecomment-7288625888) records 12 successful checks and 51/51 differential matches; the [post-merge Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46493047167) passed 1,792 tests with three optional WorldKernel skips and 88.88% combined coverage. All nine observed post-merge checks succeeded. The owner exception to independent review applied only to #126; it does not extend to other PRs.
+
+PR #125 (G-02) is reconciled locally with this main at merge commit `20f0d4c61c7d4f56521dd6c80d1e115fed09af3c`, preserving original PR head `aa09ab290b738fed99bcb3a5a258866c9444a9d9`. The focused `tests/unit/test_atomic_governed_publisher.py` suite passed 51 tests on that merge commit. This documentation descendant requires its own ten-check local gate before publication. No new hosted result is claimed for it; independent review and integration remain pending. The denied-COMMIT regression is test-only and does not establish crash or hardware durability or operational trust.
+
+PR #122 remains separate and draft at observed head `19c220cdd95e77d36c69b80db6eeed3090cc1219`; reconciliation with the new main is pending. Preserve the existing resource-authorization and deployment boundaries.
+
+Keep zero paid Actions spend and all protections, the B-01/B-02/B-04/B-05 restrictions, Census option B, and the no-reread/no-reacquisition boundary for UCI #352. No production readiness, empirical forecast, causal or action authority is implied.
+
+## Historical integration checkpoint - main #126 and review queue - 2026-11-30
 
 `main` is `df2f157cc03f1bf6527caa4aed364da334ecde02`, the normal merge of PR #126. This is the current baseline; historical receipts and hosted checks remain scoped to their named heads.
 
@@ -35,6 +53,8 @@ PR #122 is a separate open draft for the owner-selected OIDC boundary. Its last 
 The subsequent docs-only candidate at `32af56e` passed 1,779 tests, zero skips and all six local checks. Its first full attempt exposed a local Graphify index inside the documentation tree, which the atlas correctly rejected; the generated index was moved intact to ignored `results/` and the unchanged exact-head gate then passed. Receipt and reproduction details are in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). This remains local evidence and does not replace hosted CI or independent review. Keep the PR draft and consult its live body for any later published head and exact-head diagnostics.
 
 B-01/B-02 block approved real-source evidence and temporal evaluation. Census remains option B; do not acquire it or reread UCI #352. B-04 limits WorldKernel to a trusted local handler; B-05 blocks live-provider credentials and spend. B-08 preserves zero paid Actions spend and repository protections. No production readiness, causal claim, forecast promotion or action authorization follows.
+
+Historical G-02 follow-up at the pre-#125 checkpoint was a review candidate on `codex/g02-fence-cas`, based on this main. It adds regression and learning material for a denied SQLite `COMMIT` after the existing signed-transition insert; it does not change the writer implementation or promote the experimental registry. The exact-head temporary local gate passed 1,766 tests, zero skips and all six checks with WorldKernel `0.0.1` installed from reviewed commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. This is local evidence, not official CI. Independent review remains pending. The behavior evidence is limited to the local rollback/reopen path, not OS crash recovery, hardware durability or an external authority.
 
 ## Historical integration checkpoint — pre-PR #121 main — 2026-11-29
 

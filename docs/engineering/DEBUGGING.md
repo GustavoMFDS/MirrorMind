@@ -144,6 +144,17 @@ Never repair by silently inserting unsigned records or granting
 publish/ingestion permission. A publisher write may race a registry
 comparison because there is no two-file transaction.
 
+If `append` returns `signed registry append aborted without commit`, inspect
+the exact local database error only in a synthetic test; the public error is
+intentionally fixed. Run
+`test_registry_commit_denial_rolls_back_insert_and_reopens` to inject a
+SQLite authorizer denial at `COMMIT` after `INSERT`, then reopen the registry
+and confirm the head and row count remain at the prior state. A successful
+regression covers this deterministic in-transaction abort only. It is not
+evidence for abrupt process death, power loss, damaged storage or independent
+durability. Preserve both database files and signed inputs if a real local
+failure occurs; do not manually append or delete unsigned records.
+
 ## Challenged HTTPS current-head read fails or remote signer disagrees
 
 Inspect the [protocol and threat model](REMOTE_FENCE_HEAD_CLIENT.md)

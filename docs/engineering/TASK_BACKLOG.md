@@ -1,6 +1,28 @@
 # Task backlog - prioritized execution register
 
-## Current integration checkpoint - main #126 and review queue - 2026-11-30
+## Current integration checkpoint - main #125 / OIDC reconciliation - 2026-11-30
+
+`main` is `00c201645f6529734556f97c51e902f2844e0383`, the normal merge of PR #125, with tree `70b97340346e84439725111f4cbbaf39521b2b20`. All nine post-merge checks succeeded; [Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46521708086) passed 1,793 tests, three optional WorldKernel skips and 88.89% coverage. The [PR #125 evidence](https://github.com/GustavoMFDS/MirrorMind/pull/125#issuecomment-7292650036) records the local 1,796-test ten-check gate and 12 successful hosted checks. The owner exception was limited to #125, as the prior exception was limited to #126. The G-02 regression covers denied SQLite COMMIT rollback and reopen, not process-crash or hardware durability, remote identity or operational trust.
+
+PR #122 remains draft. The observed remote head `a2731512854e8e70a6263254ee043c274328b08a` had 1,809 local tests and ten checks recorded in its PR, with three observed hosted analysis successes and missing required API/catalog results. The local reconciliation incorporates #125 while preserving both parents; the new candidate needs its own gate and hosted validation. No independent review or merge is claimed. Maintain the experimental OIDC boundary: only the two existing sensitive POST routes, no resource ACL, live issuer, revocation, job identity or deployment acceptance.
+
+PR #127 remains separate at observed head `b668f8ae1b489abf050c710fb52b3d3763af3ca7`; 11 hosted checks passed, one was running and two were conditionally skipped at inspection. No acceptance or M4-02 implementation is implied. Preserve all approval and spending boundaries, B-01/B-02/B-04/B-05/B-08, Census option B and no UCI #352 reread, acquisition, retry, sampling, chunking or cap increase.
+
+Next: reconcile and validate #122 without changing its runtime scope. Keep #127 independent and review-pending. G-02 local regression increment is integrated; G-03 and operational acceptance remain separate.
+
+## Historical integration checkpoint - main #126 / G-02 reconciliation - 2026-11-30
+
+`main` is `df2f157cc03f1bf6527caa4aed364da334ecde02` after the normal merge of PR #126 (MM-OPT). Its tree `0eceec9cdf927477ac92871b2237fb0bdd68562e` matches the validated PR head. The [PR evidence](https://github.com/GustavoMFDS/MirrorMind/pull/126#issuecomment-7288625888) records 12 successful checks and 51/51 differential matches; the [post-merge Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46493047167) passed 1,792 tests with three optional WorldKernel skips and 88.88% combined coverage. All nine observed post-merge checks succeeded. The owner exception to independent review applied only to #126; it does not extend to other PRs.
+
+PR #125 (G-02) is reconciled locally with this main at merge commit `20f0d4c61c7d4f56521dd6c80d1e115fed09af3c`, preserving original PR head `aa09ab290b738fed99bcb3a5a258866c9444a9d9`. The focused `tests/unit/test_atomic_governed_publisher.py` suite passed 51 tests on that merge commit. This documentation descendant requires its own ten-check local gate before publication. No new hosted result is claimed for it; independent review and integration remain pending. The denied-COMMIT regression is test-only and does not establish crash or hardware durability or operational trust.
+
+PR #122 remains separate and draft at observed head `19c220cdd95e77d36c69b80db6eeed3090cc1219`; reconciliation with the new main is pending. Preserve the existing resource-authorization and deployment boundaries.
+
+Keep zero paid Actions spend and all protections, the B-01/B-02/B-04/B-05 restrictions, Census option B, and the no-reread/no-reacquisition boundary for UCI #352. No production readiness, empirical forecast, causal or action authority is implied.
+
+Next: finish exact-head local validation for #125, publish only after the gate passes, verify official checks and obtain scoped acceptance. Then reconcile #122 separately.
+
+## Historical integration checkpoint - main #126 and review queue - 2026-11-30
 
 `main` is `df2f157cc03f1bf6527caa4aed364da334ecde02`. PRs #119–#126, #99 and earlier #52–#117 work are integrated; do not replay them. PR #66 remains the normal consolidation of #60, #61 and #64. The active queue is limited to reviewing existing work and closing acceptance gaps; do not add disconnected features.
 
@@ -519,7 +541,7 @@ coordination.
 | --- | --- | --- | --- | --- |
 | DOC-01 | P0 | ready | None | Reconcile stale introductory status, semantic map and current source/ledger; preserve dated evidence, resolve conflicting instructions, verify linked atlas. |
 | G-01 | P0 | integrated (experimental) | PR #50 | PR #61, consolidated by PR #66, implements the bounded read-only in-process signed current-head responder and typed store contract with clock/store failure regressions. No route, persistence, authentication, nonce ledger, deployed authority or live deployment is included; see the exact merged-state gate in the current checkpoint above. |
-| G-02 | P0 | planned | G-01 | Authenticated, replay-resistant signed head advance, persistent transactional CAS and exact predecessor checks; reject stale/conflicting/unauthorized writes and test two concurrent writers, interrupted commit and reopen. |
+| G-02 | P0 | in progress (experimental) | G-01 | PR #125 integrated the denied-COMMIT rollback/reopen regression; local signed CAS and concurrent single-winner behavior are covered. Authenticated service mutation, process-crash and hardware durability, and external trust remain unproven. |
 | G-03 | P0 | planned | G-01, G-02 | Actual client/server integration with fictional data, isolated test trust, outages, expiry and failure cases; verify signed remote head mismatch and no permission grants; audit recovery and supplied forks. |
 | G-04 | P1 | blocked | G-03, B-03 | Operational trust review: separately administered storage, key custody, identities, monitoring, authenticated access and restore evidence. Do not deploy or claim independence without approval. |
 | ENG-01 | P1 | ready | None | Keep canonical checkout clean; record exact gates, check remote CI and improve reproducibility without lowering protections. Review dependency and warning changes separately. |
