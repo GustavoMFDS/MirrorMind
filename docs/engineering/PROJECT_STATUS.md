@@ -1,6 +1,22 @@
-# Project status — current baseline, 2026-11-29
+# Project status - current baseline, 2026-11-30
 
-## Current integration checkpoint — post-PR #123 — 2026-11-29
+## Current integration checkpoint - post-PR #124 - 2026-11-30
+
+`main` is `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal merge of PR #124, with parents `7b159bbbfcf605e02194e603f6f7f97608bfc87e` and `d0af790aeb1109a035330539411cf2312b7df86b`. It integrates isolated P6-INT-01 through INT-05 synthetic temporal-context, function and pooling estimators; code-bearing revision `707bcd6cb437f2ea1ae251e25a3c934399f2dcfb`.
+
+The final PR candidate passed 1,765 tests, zero skips and six local checks; receipt SHA-256: `028FEBFACA9350DF1B55701DB3A793F489533FCCF1A755248CAAC3789C0A4967`. The PR records 12 successful hosted checks and two conditional skips for that head. The owner explicitly authorized a PR-specific exception to independent review; no independent approval is claimed. These are not post-merge results, empirical forecast evidence or model promotion.
+
+P6 remains isolated synthetic research with no production caller, API or default. Its methods and limitations are covered by [context](CENSUS_TEMPORAL_CONTEXT.md), [functions](CENSUS_TEMPORAL_FUNCTIONS.md) and [pooling](CENSUS_TEMPORAL_POOL.md). P5-F found no universal winner and did not support lag-2 structure in the tested configuration. P3-C remains negative synthetic evidence with support and identifiability caveats. Preserve these findings.
+
+M1's synthetic retail CLI/API is an experimental end-to-end path over fictional data. It composes evidence, a 28-day profile, policy comparison, optional pinned WorldKernel parity and DecisionTrace; late publication causes abstention. This is not empirical validation, production authorization or model promotion.
+
+PR #122 is a separate open draft for experimental OIDC validation on two sensitive POST routes. A local sync candidate includes integrated main 201e0c8 and preserves PR #122 ancestry. It must pass the complete local gate at its exact clean head before publication; the earlier a77a9b1 evidence does not transfer. Consult the live PR after publication for current head, receipt, hosted status and review. Keep review and integration decisions separate.
+
+B-01/B-02 block approved real-source evidence and temporal evaluation. Census remains option B; do not acquire it or reread UCI #352. B-04 limits WorldKernel to a trusted local handler; B-05 blocks live-provider credentials and spend. B-08 preserves zero paid Actions spend and repository protections. No production readiness, causal claim, forecast promotion or action authorization follows.
+
+## Historical integration checkpoint — pre-PR #121 main — 2026-11-29
+
+## Historical integration checkpoint — post-PR #123 — 2026-11-29
 
 `main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e`, the normal merge of PR #123, with first parent PR #121 merge `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85` and second parent exact PR #123 head `bf6a091554aa4a623e693761b204bb6f269b9fa9`. PRs #119–#123 and #99 are integrated; earlier #52–#117 work is already represented in main.
 

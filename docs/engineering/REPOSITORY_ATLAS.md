@@ -1481,3 +1481,24 @@ forecast claims or cross-repository changes.
 - [Tests](../../tests/unit/test_census_dictionary_pool.py) - rational recurrence and frozen fixtures.
 - [Change request](changes/M1C_04_P5_DICTIONARY_POOL.md) - acceptance and impact.
 - [Walkthrough](CENSUS_DICTIONARY_POOL.md) - execution and limits.
+
+## P6-INT-01 experimental additions
+
+- [Temporal context source](../../src/mirrormind/domains/retail/census_temporal_context.py) - exact bounded synthetic fit.
+- [Tests](../../tests/unit/test_census_temporal_context.py) - independent rational reference and frozen fixtures.
+- [Walkthrough](CENSUS_TEMPORAL_CONTEXT.md) - mathematics and limits.
+- [Change request](changes/M1C_04_P6_TEMPORAL_CONTEXT.md) - scope and acceptance.
+
+## P6-INT-02 experimental additions
+
+- [Structured temporal source](../../src/mirrormind/domains/retail/census_temporal_functions.py) - exact bounded Boolean fit.
+- [Tests](../../tests/unit/test_census_temporal_functions.py) - rational reference and frozen tables/fixtures.
+- [Walkthrough](CENSUS_TEMPORAL_FUNCTIONS.md) - mathematics and limits.
+- [Change request](changes/M1C_04_P6_TEMPORAL_FUNCTIONS.md) - scope and acceptance.
+
+## P6-INT-03 experimental additions
+
+- [Temporal pool source](../../src/mirrormind/domains/retail/census_temporal_pool.py) - chronological synthetic pooling.
+- [Tests](../../tests/unit/test_census_temporal_pool.py) - rational recurrence and frozen fixtures.
+- [Walkthrough](CENSUS_TEMPORAL_POOL.md) - architecture, chronology and limits.
+- [Change request](changes/M1C_04_P6_TEMPORAL_POOL.md) - acceptance and scope.

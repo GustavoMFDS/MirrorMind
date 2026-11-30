@@ -500,3 +500,9 @@ empirical or causal claim follows from these tests or scores.
 | Source module | Level | Current behavior and learning guide |
 | --- | :---: | --- |
 | [Dictionary pool](../../src/mirrormind/domains/retail/census_dictionary_pool.py) | G | [Adaptive complete-law mixture](CENSUS_DICTIONARY_POOL.md); experimental opt-in only. |
+
+- [P6 temporal context](CENSUS_TEMPORAL_CONTEXT.md): experimental exact lag-context law and parent posterior; no empirical/causal or operational claim.
+
+- [P6 structured temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md): experimental canonical Boolean dictionary, exact posterior, no causal or operational claim.
+
+- [P6 temporal pool](CENSUS_TEMPORAL_POOL.md): experimental bounded complete-law window and expert combination; no causal, empirical or operational claim.

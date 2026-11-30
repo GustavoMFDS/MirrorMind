@@ -1,16 +1,18 @@
-# Agent handoff — continuous engineering and documentation standard
+# Agent handoff - continuous engineering and documentation standard
 
-## Current integration checkpoint — post-PR #123 — 2026-11-29
+## Current integration checkpoint - post-PR #124 - 2026-11-30
 
-`main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e`, the normal merge of PR #123. Its first parent is `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85` (PR #121 merge), and its second parent is PR #123 head `bf6a091554aa4a623e693761b204bb6f269b9fa9`. PRs #119–#123 and #99 are incorporated; earlier #52–#117 work is already in the supplied main ancestry. Do not replay or duplicate those merges.
+`main` is `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal merge of PR #124. Its parents preserve pre-merge main `7b159bbbfcf605e02194e603f6f7f97608bfc87e` and exact candidate `d0af790aeb1109a035330539411cf2312b7df86b`. The candidate contains code-bearing P6 revision `707bcd6cb437f2ea1ae251e25a3c934399f2dcfb`.
 
-PR #123 adds three Issue #118 P5-F synthetic research diagnostics: dictionary-pool, multiscale and structural-residual comparators. Its exact head passed the documented local gate with 1,701 tests, zero skips and all six checks using reviewed WorldKernel `0.0.1` at `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`; its receipt SHA-256 is `3f74835d1af144c988128270687ebaa0c3f73de7bc20cd53324870bce50a5aa3`. The native synthetic replay at source `74ca8723c6c784cc09316d1ff762015b9b61e778` matched 144 paths, 144,144 PMFs and 112,896 scored evaluations, with maximum absolute probability error `1.2989609388114332e-14`; replay archive SHA-256 is `d77cdabfa2c5104d1bc9dbbdb18ed173943a4431d3c60d3e6737a113b0acaf5`. PR #123's exact head had 12 successful official checks and two conditional skips. Those hosted results and the local receipt apply only to their recorded heads.
+P6-INT-01 through INT-05 add isolated synthetic temporal-context, function and pooled estimators for Issue #118. They have no production caller, API, default, persisted output or authorization change. The final PR candidate passed 1,765 tests, zero skips and all six local checks; receipt SHA-256: `028FEBFACA9350DF1B55701DB3A793F489533FCCF1A755248CAAC3789C0A4967`. The PR reports 12 successful official checks and two conditional skips on that exact head. The owner authorized a PR-specific exception to independent review; no independent review is claimed. These are candidate-scoped results, not a post-merge gate or empirical evidence. See [context](CENSUS_TEMPORAL_CONTEXT.md), [functions](CENSUS_TEMPORAL_FUNCTIONS.md), [pooling](CENSUS_TEMPORAL_POOL.md) and their evidence entries.
 
-P5-F remains synthetic research, not a product forecast or promoted model. It found no universal winner; lag-2 structure is unsupported in the tested configuration and the adaptive comparator has no universal advantage. No empirical validity, real-data rights, causal interpretation or operational action follows. See the [P5-F protocol](changes/M1C_04_P5_STRUCTURAL_RESIDUAL.md), [multiscale protocol](changes/M1C_04_P5_MULTISCALE.md) and [dictionary-pool protocol](changes/M1C_04_P5_DICTIONARY_POOL.md). P3-C's negative comparison and its support and identifiability limitations remain unchanged.
+P5-F remains synthetic research with no universal winner; tested lag-2 structure was unsupported. P3-C remains a negative synthetic comparison with support and identifiability caveats. Preserve these findings; do not promote models. M1's synthetic vertical workflow is runnable and experimental: it composes evidence, forecasts, policy comparison, optional WorldKernel parity and DecisionTrace, and abstains on late publication. It authorizes no actions or writes.
 
-The only remaining open integration PR is #122, carrying the owner-selected OIDC validation inside MirrorMind for two sensitive POST routes. Sync commit `b6cff703281265c2d91aa78507deac3058cfda04` preserves both parents (`79ef167` PR #122 and `7b159bb` main after #123). This exact candidate passed the full local gate with 1,715 tests, zero skips and all six checks using the reviewed WorldKernel pin; its receipt and the additional mypy results are recorded in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). A restricted-runner attempt timed out on pytest, then the unchanged gate passed outside that restriction. Exact-head workflow/status queries found no official run or status; the owner confirmed Actions allowance exhaustion and no paid spend is authorized. Review and inline-thread queries were empty. Keep #122 draft until independent review; do not merge or change protections. The implementation does not provide retrieval/tool authorization, tenant resource ACLs, durable job identity, real issuer/deployment acceptance or production readiness. Any docs-only descendant still needs an exact-head gate. See the [OIDC walkthrough](OIDC_API_AUTHENTICATION.md) and [change request](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md).
+PR #122 remains a separate open draft for the owner-selected OIDC boundary. A local sync candidate includes integrated main 201e0c8 and preserves PR #122 ancestry. It must pass the complete local gate at its exact clean head before publication; the earlier a77a9b1 receipt does not transfer. Check the live PR after publication for exact head, hosted status and review. Keep it draft pending independent review. No retrieval/tool authorization, tenant resource ACL, durable job identity, real issuer/deployment acceptance or production readiness is implied.
 
-Keep Census option B (wait for a release-specific archived artifact), do not acquire data or reread UCI #352, preserve approved UCI caps/retention, and keep paid Actions spend at zero. B-01/B-02 block real-source and empirical acceptance; B-04 limits broader WorldKernel service isolation; B-05 gates live-provider work; B-08 preserves required checks and branch protections without assuming a failure cause. M1 synthetic execution is demonstrable, but these integrations establish no production readiness, forecast promotion, causal claim or business-action authorization. Continue independent work that advances M1 without opening unrelated scope.
+B-01/B-02 gate approved sources and empirical temporal evaluation. Census remains option B; do not acquire data or reread UCI #352. B-04 limits WorldKernel to the trusted pinned local handler; B-05 blocks live providers. B-08 keeps paid spend at zero and the temporary local gate; preserve protections and distinguish local results from CI.
+
+Acceptance for the OIDC sync candidate is a complete local gate on its exact clean head, a receipt in the live PR and independent review before integration. Avoid duplicate research and disconnected infrastructure while the queue settles.
 
 ## Historical checkpoint after PR #121 — 2026-11-29
 
@@ -64,7 +66,9 @@ or thread was found. These facts apply only to `eb6b7aa`; the live PR body is
 authoritative after this checkpoint. Any next commit requires its own gate and
 exact-head status query.
 
-## Next actions
+## Historical next actions - superseded on 2026-11-30
+
+The following actions are retained as dated history; use the current checkpoint above.
 
 1. Keep #99 open for independent review; keep #110–#113 open and draft
    pending review and topological integration.

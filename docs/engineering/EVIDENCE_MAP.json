@@ -2210,5 +2210,89 @@
     "test": "tests/unit/test_census_dictionary_pool.py",
     "function": "test_frozen_p5f_issuances",
     "limitation": "Frozen P5-F fixture checks bounded predictions and hazard weights at selected origins, not full native replay or empirical skill."
+  },
+  {
+    "id": "MM-TCTX-001",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_CONTEXT.md",
+    "test": "tests/unit/test_census_temporal_context.py",
+    "function": "test_exact_sequential_reference",
+    "limitation": "Independent rational short-prefix reference for bounded synthetic factorized predictions; no empirical skill or causal identification."
+  },
+  {
+    "id": "MM-TCTX-002",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_CONTEXT.md",
+    "test": "tests/unit/test_census_temporal_context.py",
+    "function": "test_frozen_p6c_context_fixtures",
+    "limitation": "Four frozen synthetic origin/dictionary fixtures check PMFs and one posterior mass; not a full native replay."
+  },
+  {
+    "id": "MM-TCTX-003",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_CONTEXT.md",
+    "test": "tests/unit/test_census_temporal_context.py",
+    "function": "test_invalid_history_rejected_before_fit",
+    "limitation": "Malformed input is rejected before fitting; does not certify chronology or source rights."
+  },
+  {
+    "id": "MM-TFUN-001",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_FUNCTIONS.md",
+    "test": "tests/unit/test_census_temporal_functions.py",
+    "function": "test_exact_sequential_function_reference",
+    "limitation": "Independent rational short-prefix reference for synthetic factorized predictions; no empirical or causal identification."
+  },
+  {
+    "id": "MM-TFUN-002",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_FUNCTIONS.md",
+    "test": "tests/unit/test_census_temporal_functions.py",
+    "function": "test_frozen_dictionary_order_and_essential_inputs",
+    "limitation": "Frozen finite dictionary ordering and essential inputs only; not arbitrary function coverage."
+  },
+  {
+    "id": "MM-TFUN-003",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_FUNCTIONS.md",
+    "test": "tests/unit/test_census_temporal_functions.py",
+    "function": "test_frozen_p6c_function_fixtures",
+    "limitation": "Four frozen origin/dictionary fixtures check PMFs and two posterior entries; not full native replay."
+  },
+  {
+    "id": "MM-TFUN-004",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_FUNCTIONS.md",
+    "test": "tests/unit/test_census_temporal_functions.py",
+    "function": "test_invalid_function_history_before_fit",
+    "limitation": "Malformed histories rejected before feature extraction; not source or chronology certification."
+  },
+  {
+    "id": "MM-TPOOL-001",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_POOL.md",
+    "test": "tests/unit/test_census_temporal_pool.py",
+    "function": "test_rational_pool_recurrence_and_suffixes",
+    "limitation": "Rational recurrence given exact component laws, not independently refitted models or empirical evidence."
+  },
+  {
+    "id": "MM-TPOOL-002",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_POOL.md",
+    "test": "tests/unit/test_census_temporal_pool.py",
+    "function": "test_frozen_p6c_pool_issuances",
+    "limitation": "Three frozen synthetic origins and four complete laws; not full replay."
+  },
+  {
+    "id": "MM-TPOOL-003",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_POOL.md",
+    "test": "tests/unit/test_census_temporal_pool.py",
+    "function": "test_future_mutation_and_final_issuance",
+    "limitation": "Bounded mutation and unscored final issuance checks; does not certify source chronology."
+  },
+  {
+    "id": "MM-TPOOL-004",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_POOL.md",
+    "test": "tests/unit/test_census_temporal_pool.py",
+    "function": "test_window_cap_and_suffix_deduplication",
+    "limitation": "Full-length structural bound uses test-double fitters, not a full native replay."
+  },
+  {
+    "id": "MM-TPOOL-005",
+    "guide": "docs/engineering/CENSUS_TEMPORAL_POOL.md",
+    "test": "tests/unit/test_census_temporal_pool.py",
+    "function": "test_invalid_history_before_pool_fit",
+    "limitation": "Malformed input rejected before fitting; no source or action authorization."
   }
 ]
