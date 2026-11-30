@@ -10,7 +10,7 @@ B-08 owner-reported Actions allowance exhaustion and the zero-paid-spend decisio
 
 No production readiness, empirical forecast claim, model promotion, causal claim or business-action authorization follows from these integrations.
 
-G-02's deterministic denied-commit regression is being prepared on a local branch based on this main; the existing writer is unchanged. It does not resolve the operational trust limitations in B-04 or create an external authority.
+G-02's deterministic denied-commit regression is prepared on a local branch based on this main; the existing writer is unchanged. Its exact-head temporary local gate passed 1,766 tests, zero skips and six checks with the reviewed WorldKernel pin. Independent review remains pending. This does not resolve the operational trust limitations in B-04 or create an external authority.
 
 ## Historical integration checkpoint — pre-PR #121 main — 2026-11-29
 

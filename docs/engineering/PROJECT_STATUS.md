@@ -10,7 +10,7 @@ The M1 synthetic retail CLI was smoke-run against code at `707bcd6` with Python 
 
 M1 remains experimental and incomplete: approved-source evidence and empirical evaluation are blocked by B-01/B-02; broader WorldKernel isolation remains B-04; production identity/resource authorization and deployment acceptance remain open under M3-01. Census remains option B; do not acquire Census data or reread UCI #352. Preserve zero paid Actions spend, required checks and repository protections. The observed PR #124 workflows do not establish current quota, cost or the cause of earlier missing runs.
 
-G-02 follow-up remains a local candidate on `codex/g02-fence-cas`, based on this main. It adds regression and learning material for a denied SQLite `COMMIT` after the existing signed-transition insert; it does not change the writer implementation or promote the experimental registry. Its evidence is limited to the tested local rollback/reopen path, not OS crash recovery, hardware durability or an external authority.
+G-02 follow-up remains a review candidate on `codex/g02-fence-cas`, based on this main. It adds regression and learning material for a denied SQLite `COMMIT` after the existing signed-transition insert; it does not change the writer implementation or promote the experimental registry. The exact-head temporary local gate passed 1,766 tests, zero skips and all six checks with WorldKernel `0.0.1` installed from reviewed commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. This is local evidence, not official CI. Independent review remains pending. The behavior evidence is limited to the local rollback/reopen path, not OS crash recovery, hardware durability or an external authority.
 
 ## Historical integration checkpoint — pre-PR #121 main — 2026-11-29
 
