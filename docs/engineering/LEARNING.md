@@ -1449,3 +1449,7 @@ the public fit. Shift the oldest bit out and append a new observation
 only after issuing its predictive law. Check the warmup and final
 unscored issuance. See [temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md)
 and [temporal pool](CENSUS_TEMPORAL_POOL.md).
+
+## OIDC optional NumericDate exercise
+
+Inspect `_identity_from_claims` in `src/mirrormind/api/auth.py` and `test_oidc_rejects_invalid_access_token_profile` in `tests/integration/test_api.py`. Explain why a valid signature does not establish claim shape, and why validating an optional claim when present differs from requiring it. Run the focused tests using generated keys only. This exercise does not prove provider interoperability.

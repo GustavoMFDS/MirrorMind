@@ -83,7 +83,10 @@ pass.
 
 The access token must include `iss`, `aud`, `sub`, `client_id`, `jti`, `iat`,
 `exp`, the configured tenant array and the configured scope string. `nbf`,
-when present, is validated by PyJWT. Route scope mapping is not operator
+when present, is validated for time by PyJWT and must also satisfy the
+same bounded, finite, nonnegative NumericDate shape as `iat` and `exp`.
+Booleans, strings, null and negative values are rejected even with a valid
+signature. Omission remains permitted. Route scope mapping is not operator
 configurable: scenario validation needs `scenarios:validate`; synthetic
 decision execution needs `decisions:execute`.
 

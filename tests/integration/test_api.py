@@ -166,6 +166,12 @@ def test_oidc_rejects_invalid_access_token_profile(oidc_api):
         {"aud": "another-api"},
         {"exp": int(time.time()) - 120, "iat": int(time.time()) - 600},
         {"iat": int(time.time()) + 60},
+        {"nbf": True},
+        {"nbf": "1"},
+        {"nbf": -1},
+        {"nbf": None},
+        {"nbf": float("inf")},
+        {"nbf": int(time.time()) + 60},
         {"sub": None},
         {"client_id": ""},
         {"jti": ""},
@@ -251,6 +257,14 @@ def test_oidc_authorizes_signed_tenant_and_required_scope_only(oidc_api):
         json=scenario,
         headers=oidc_api.auth_headers(tenant_id="tenant-a"),
     )
+    valid_nbf = oidc_api.client.post(
+        "/v1/scenarios/validate",
+        json=scenario,
+        headers=oidc_api.auth_headers(token=oidc_api.issue_token(
+            claims={"nbf": int(time.time()) - 1},
+        )),
+    )
+    assert valid_nbf.status_code == 200
     token_with_untrusted_key_url = oidc_api.issue_token(
         header={"jku": "https://attacker.example/keys.json"}
     )

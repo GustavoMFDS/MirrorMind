@@ -901,3 +901,7 @@ float conversion or weight mixing. On a mismatch stop the regression
 run, preserve the receipt and input identity, and do not relax the
 comparison tolerance or reuse old gate evidence. See
 [temporal pool](CENSUS_TEMPORAL_POOL.md).
+
+## OIDC optional NumericDate regression
+
+A signed token with a malformed optional `nbf` previously passed the route because PyJWT coerces some values to integers. Check the signed claims after signature verification: the same bounded NumericDate predicate applies to `nbf` when present. The regression expects generic 401 for boolean, string, negative, null, nonfinite and future values, and retains a valid past `nbf` and omission. No live issuer is contacted.

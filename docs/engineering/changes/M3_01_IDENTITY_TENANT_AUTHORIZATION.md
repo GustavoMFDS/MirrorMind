@@ -220,3 +220,14 @@ provider credentials or network request.
 **Implementation evidence:** code is present in this PR. Mark M3-01 in
 progress until a reviewed service data/tool boundary consumes the principal
 and tenant scope. No provider/deployment acceptance is implied.
+
+## 7. OIDC-F01 optional NumericDate follow-up
+
+The local audit reproduced HTTP 200 for signed tokens containing boolean,
+string or negative `nbf`. Reuse the existing NumericDate predicate after
+signature and temporal verification in `_identity_from_claims`. Acceptance:
+malformed or future `nbf` returns generic 401; a valid past `nbf` and
+omission remain accepted. The existing profile and authorization tests
+cover this path. No issuer, algorithm, tenant, scope, dependency or route
+change is permitted. Revert this isolated commit if a compatibility issue
+is found; do not relax the gate or claim production acceptance.

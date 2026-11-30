@@ -283,6 +283,7 @@ def _identity_from_claims(claims: dict[str, Any], settings: OIDCSettings) -> _Ve
         or not _numeric_date(issued_at)
         or not _numeric_date(expires_at)
         or expires_at <= issued_at
+        or ("nbf" in claims and not _numeric_date(claims["nbf"]))
     ):
         raise InvalidAccessToken
 
