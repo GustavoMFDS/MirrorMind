@@ -12,6 +12,45 @@ Exact-head GitHub diagnostics recorded 11 successful checks, two conditional ski
 
 The previous `d5f75d2` gate and `b6cff70` checkpoint below are preserved as historical evidence. Keep PR #122 draft pending independent review; local checks are not CI, review approval or merge authorization.
 
+## PR #66 baseline documentation gate — exact head `892a46c` — 2026-11-30
+
+This docs-only commit reconciles the integrated PR #66 state in the handoff,
+project status and backlog. The reviewed source tree is unchanged from
+`84c3b686`; WorldKernel `0.0.1` was confirmed at reviewed commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`.
+
+The first six-check attempt in the restricted execution context reached the
+gate's 900-second pytest timeout (`exit_code: 124`) before reporting a test
+count. Its incomplete receipt is
+`results/local-quality-gate-892a46c13e73426d1b9a24161dcd42724603fb76-pr66-docs.json`
+(SHA-256 `7BC9DEECFD1D8CFC5BCCAC44AD5CB6BD9DE108E0504DDA391837DAB7CDA6222C`).
+It is neither a pass nor a product-test failure.
+
+A bounded diagnostic of
+`tests/integration/test_api.py::test_health` with
+`faulthandler_timeout=5` captured the test blocked in
+`socket.accept` → Windows Proactor `_fallback_socketpair` while
+`TestClient` started its AnyIO portal. The focused process was interrupted
+after the dump; this is diagnostic evidence, not a test result. The API tests
+use in-process `TestClient`; tests exercising outbound JWKS/fence clients
+replace openers with fakes. No source or test file changed.
+
+The diagnostic and successful gate used
+`D:\MirrorMind\.venv\Scripts\python.exe` (Python 3.13.5), pytest 9.2.0,
+Starlette 1.10.0 and httpx 0.29.0, with `PYTHONPATH` bound to this checkout's
+`src` directory. The optional WorldKernel distribution was version 0.0.1 at
+the exact reviewed source commit stated above.
+
+The unchanged full gate then passed in the loopback-enabled local context on
+the same exact head: **1,779 tests, zero skips and all six checks**. Pytest
+took 289.72 seconds and emitted one existing Starlette/httpx
+`TestClient` deprecation warning. `ruff check examples` also passed. Receipt:
+`results/local-quality-gate-892a46c13e73426d1b9a24161dcd42724603fb76-pr66-docs-authorized-local.json`
+(SHA-256 `28E298953A5F7F8DCE18047E3B036CB674401B9875ABABD1E6DF8E448FD5E0DD`).
+Status is `local_gate_passed_not_official_ci`; Actions were not checked by
+the script. This reproduces the restricted Windows loopback boundary for
+this execution only and does not diagnose unrelated timeouts.
+
 ## Historical checkpoint - PR #122 sync with PR #124 main - 2026-11-30
 
 The complete local gate on exact head `d5f75d2d164a48f12b9b2eac33f2145a5b3066d5` passed **1,779 tests, zero skips and all six checks**: pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger. Pytest took 224.89 seconds and emitted one existing Starlette/httpx deprecation warning. WorldKernel `0.0.1` was installed from exact source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt: `results/local-quality-gate-d5f75d2d164a48f12b9b2eac33f2145a5b3066d5-p122-p124-sync.json`; SHA-256 `5ACD6CAE5E44595D953DC9D3B890E00CE0E08FA9376F430463D14F723383B7D2`. It records `local_gate_passed_not_official_ci` and `official_github_actions_status not_checked_by_this_script`.
