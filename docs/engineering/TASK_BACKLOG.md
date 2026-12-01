@@ -1,12 +1,28 @@
 # Task backlog - prioritized execution register
 
-## Current integration checkpoint - main #122 / M4-01 reconciliation - 2026-11-30
+## Current integration checkpoint - main #127 merge / M4-01 integrated - 2026-12-01
 
-`main` is `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a`, the normal merge of PR #122 from `b6c2c2363fe674c04f00a73f11a7cf686aef315c`. The integrated tree `5c1f024716924a2a55734a3274a2099129ba48f2` matches the tested candidate. Its ten-check local gate and 12 official checks passed; [Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46541764756) reported 1,807 passed, three optional WorldKernel skips and 88.88% coverage. The owner authorized an exception to independent review for this exact #122 candidate only. At reconciliation, [post-merge Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46546894366) was still running; no final post-merge acceptance is claimed. OIDC remains experimental: the two existing sensitive POST routes only, no real issuer, resource ACL, revocation, job identity or deployment acceptance.
+`main` is `eede530ce3bdf798bbd67047b8c436ed461d8dca`, the normal merge of PR #127 from exact head `5eb59e9ea36d97706ad5494c49a32d05fd8928c4`. Its tree `f2e675cf56c5543c3043131e53b0fe30b7cb6a3a` matches the tested candidate. The exact PR head passed the local schema-2 gate with 1,810 tests, zero skips and ten checks; final official evidence records six workflows, 12 successful checks, two conditional skips, zero failures, 1,807 hosted tests passed, three optional WorldKernel skips and 88.88% coverage. Review and inline-thread queries returned no independent review entries. PR #127 is integrated; M4-01 is still a documentation-only proposal, not an implementation. M4-02 remains gated on independent review and its acceptance criteria.
 
-PR #127 is the owner-selected M4-01 synthetic-maintenance proposal, not an implementation. Previous head `b668f8ae1b489abf050c710fb52b3d3763af3ca7` passed ten local checks and 12 hosted checks on main #125, with 1,796 local tests recorded in its PR and 1,793 hosted tests (three optional WorldKernel skips). The new reconciliation must pass its own gate and hosted checks. M4-02 remains gated on acceptance and integration of [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md); no review, new runtime capability, real-source acquisition or actuation is authorized. M2-05 is integrated experimental, satisfying only its offline-report dependency.
+| Work item | Status | Next action / boundary |
+| --- | --- | --- |
+| PR #127 / M4-01 synthetic maintenance | Integrated normally at `eede530`; exact source candidate `5eb59e9`, documentation-only, tree `f2e675c`; local gate 1,810/zero skips/10 checks; hosted evidence 12 successes/two conditional skips; no independent review recorded. | Keep M4-02 implementation gated on independent review and acceptance. No runtime, scientific, real-data or actuation claims. |
+| PR #122 / M3-01 OIDC | Integrated normally at `8d6ef6c`; experimental authentication for two sensitive POST routes only. | Complete resource ACL, tool/retrieval/job-boundary authorization, revocation and deployment acceptance before calling M3-01 done. |
+| M1 synthetic end-to-end | Integrated experimental path using fictional data; composes evidence, forecast diagnostics, policy comparison, optional WorldKernel parity and DecisionTrace. | Advance only existing M1 acceptance criteria; maintain synthetic scope and evidence distinctions. Do not duplicate existing components or promote models. |
+| M2-05 offline decision report / PR #99 | Integrated experimentally; bounded offline composition only. | No live provider, route, persistence, reviewer identity or action authority. |
+| PR #125 / G-02 denied-commit regression | Integrated normally at `00c2016`; test demonstrates controlled SQLite rollback/reopen. | Reuse integrated regression. Do not claim process-crash recovery, hardware durability or external authority. |
+| PR #126 / exact temporal optimization | Integrated normally at `df2f157`. | Reuse main baseline; do not duplicate optimization commits. |
+| G-01 current-head responder | Integrated experimentally through PR #61 and consolidated #66. | Do not duplicate; no HTTP listener, persistence, ACL or independent authority. |
+| UCI #352 | Processing stopped at approved 250,000 product-day group ceiling. | No reread, retry, sampling, chunking, reacquisition or cap increase. |
+| Census | Archived release prerequisite; owner chose option B. | Wait for a release-specific archived artifact; no acquisition or processing. |
+| WorldKernel / B-04 | Exact-pinned local synthetic handler works; selected result and parity source are separately recorded. | Continue only inside the versioned local contract. Broader hostile-code/service isolation remains open; do not modify the separate repository. |
+| M2-04 live provider / B-05 | Blocked by credentials, spend and external-evaluation approval. | No credentials, paid service or external transfer; retain local scripted tests. |
+| M2-06 applied-AI acceptance | Dependency-blocked. | Requires accepted M1F-03 evidence/forecast/simulation and M2-04 provider acceptance. |
+| B-08 Actions | Owner reports included allowance exhausted; observed exact-head workflows succeeded, which does not establish remaining quota or explain earlier cancellations. | Preserve protections and all verifiers; use temporary local gate and report it as non-CI. No manual reruns or billing inference. Self-hosted execution remains a separate security design and is not enabled. |
 
-Preserve B-01/B-02/B-04/B-05/B-08, Census option B, the UCI #352 no-reread/no-reacquisition boundary, zero paid spend, all verifiers and protections. G-02's integrated regression demonstrates controlled SQLite rollback/reopen only. No production readiness, empirical forecast, causal claim, model promotion or action authority follows. Earlier snapshots below are historical, not current instructions.
+Historical checkpoint details and receipts remain below, scoped to their exact revisions.
+
+## Historical integration checkpoint - main #125 / OIDC reconciliation - 2026-11-30
 
 ## Historical integration checkpoint - main #125 / OIDC reconciliation - 2026-11-30
 
@@ -622,7 +638,7 @@ with each executable slice; M3 consolidates operational enforcement.
 
 | ID | Priority | Initial status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
-| M4-01 | P2 | open documentation proposal PR #127; owner selected synthetic maintenance; independent review pending | M1F-02 | Source-based contract comparison and owner-selected domain proposal are recorded in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). Initial published head `598a9d5` was based on #126; the current head and validation are in the live PR body. No runtime behavior or M4 capability is delivered. |
+| M4-01 | P2 | integrated normally at main `eede530` from PR #127 head `5eb59e9`; documentation-only; independent review not recorded | M1F-02 | Source-based contract comparison and owner-selected domain proposal are recorded in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). Exact-head local and hosted evidence are recorded in the merged PR. No runtime behavior or M4 capability is delivered. |
 | M4-02 | P2 | planned; implementation not started | M4-01, M2-05 | Add a strict synthetic maintenance adapter, temporal risk evaluation, paired policy test double and reproducible trace/report only after independent review and integration of M4-01. M2-05 is integrated experimental and satisfies the offline-report dependency only. Proposed scope and tests are in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). |
 | M4-03 | P2 | planned | M4-02, M3-05 | Verify version compatibility, optional-engine separation, regression across domains and reproducible release acceptance; owner release decision remains separate. |
 

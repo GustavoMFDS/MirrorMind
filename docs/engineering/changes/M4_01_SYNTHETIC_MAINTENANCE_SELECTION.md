@@ -281,20 +281,15 @@ identify the candidate as planned, not implemented.
 ## 10. Current evidence and next action
 
 - Owner decision: synthetic maintenance selected on 2026-11-30.
-- Source baseline: main contains PR #125 at `00c201645f6529734556f97c51e902f2844e0383`, a normal merge on top of PR #126 `df2f157cc03f1bf6527caa4aed364da334ecde02`. The source paths reviewed for the simulator boundary remain in MirrorMind; neither merge adds a maintenance adapter.
-- M4-01 status: documentation-only proposal is open as [PR #127](https://github.com/GustavoMFDS/MirrorMind/pull/127). Its branch was reconciled with the current main while preserving PR ancestry. The live PR body records the exact current head, local receipt, hosted checks and review state; earlier receipts apply only to their named candidates.
-- M4-02 status: planned; no maintenance code, test, model card or dataset
-  card exists.
-- No M4-specific behavioral tests, data acquisition, runtime capability
-  changes, engine edits, branch protections or GitHub Actions runs are claimed
-  by this proposal. The prior reconciliation candidate
-  `8a1a80db5aa0d46552027ea26466f8f2d203b143` passed the ten-check local gate
-  with 1,795 tests and zero skips; its receipt remains in [LOCAL_QUALITY_GATE](../LOCAL_QUALITY_GATE.md).
-  This validates repository quality, not maintenance behavior or scientific
-  utility, and does not transfer to the PR #127 descendant.
-- Next action: obtain independent review and integrate M4-01 normally. Begin
-  M4-02 source implementation only after M4-01 is accepted and integrated.
+- Integration: PR #127 merged normally into main at `eede530ce3bdf798bbd67047b8c436ed461d8dca`; parents are main #122 `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a` and PR candidate `5eb59e9ea36d97706ad5494c49a32d05fd8928c4`. The merge tree `f2e675cf56c5543c3043131e53b0fe30b7cb6a3a` matches the tested candidate.
+- Exact-head local evidence: 1,810 tests, zero skips, ten schema-2 checks, integrity preserved; receipt SHA-256 `3e5687cb73fea8ae822dd817dbd3f9e290d6046280dd6911641396707e9287c3` ([PR record](https://github.com/GustavoMFDS/MirrorMind/pull/127#issuecomment-7296958891)). The receipt itself records installation provenance as unverified.
+- Exact-head hosted evidence: six workflows, 12 successful checks, two conditional skips, zero failures; Python CI reported 1,807 passed, three optional WorldKernel skips and 88.88% coverage ([final PR record](https://github.com/GustavoMFDS/MirrorMind/pull/127#issuecomment-7297468871)).
+- Review state: GitHub review and inline-thread queries returned no independent review entries. Integration does not establish independent technical or scientific approval.
+- M4-01 status: integrated documentation proposal only. No maintenance code, behavioral test, model card, dataset card, runtime capability, engine edit or real-data permission was added.
+- M4-02 status: planned; no maintenance code, test, model card or dataset card exists. Keep implementation gated on independent review of M4-01 and the acceptance criteria above.
+- The synthetic proposal does not establish equipment reliability, empirical calibration, causal effects, policy optimality, production deployment or action authority. No data was acquired and no paid service or branch-protection change was used.
+- Next action: obtain independent review of the integrated proposal. Only after that review and any required changes may M4-02 implementation begin.
 
 ## 11. Reconciliation with integrated OIDC
 
-Main `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a` integrates the experimental OIDC route boundary. This does not add a maintenance route or authorize a new service. The M4-01 candidate preserves both decisions MM-026 and MM-027 and must pass a new exact-head gate before publication. The earlier PR receipts remain historical; M4-02 is not started.
+Main `eede530ce3bdf798bbd67047b8c436ed461d8dca` includes PR #122 at `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a` and PR #127. The experimental OIDC boundary still covers only two sensitive POST routes. It does not add a maintenance route, resource ACL, new identity provider or deployment acceptance. The M4-01 proposal preserves decisions MM-026 and MM-027; M4-02 remains unimplemented and review-gated.
