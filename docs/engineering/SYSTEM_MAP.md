@@ -107,6 +107,17 @@ and [STRUCTURE](../STRUCTURE.md).
 | Introduce real forecasting service | [RETAIL_MVP](../RETAIL_MVP.md), [ROADMAP](../ROADMAP.md) | Approved snapshot, locked independent holdout, calibrated risk and serving/permission tests |
 | Run bounded local tool orchestration | [`modules/agents/orchestrator.py`](../../src/mirrormind/modules/agents/orchestrator.py), [`modules/agents/registry.py`](../../src/mirrormind/modules/agents/registry.py), [M2-03 walkthrough](M2_TOOL_ORCHESTRATION.md) | [unit regressions](../../tests/unit/test_bounded_tool_orchestration.py) and [CLI integration](../../tests/integration/test_m2_tool_orchestration_cli.py) cover static tools, plain-data revalidation against Pydantic `model_copy(update=...)` bypasses, call/turn/byte limits, immutable registry, sanitized refusals, injection resistance and citation membership; scripted provider only, no route, live provider, semantic entailment or action authority |
 
+## M4 candidate — planned, not implemented
+
+The owner selected a synthetic maintenance workflow as the second reference
+domain. The proposal is [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md).
+No domains/maintenance/ package, maintenance API, real-source adapter,
+forecast, simulation or capability exists yet. core/contracts.py and
+modules/simulation/gateway.py are generic envelopes; the current
+WorldKernel mapping and M1 workflow remain retail-specific. M4-02 is planned
+behind its documented backlog dependencies and must not relax the existing
+allowlist or introduce a core-to-domain import.
+
 ## Non-negotiable boundaries
 - General-purpose decision platform; retail is the first reference domain, not a hard-coded limitation.
 - Keep **observed evidence**, **forecast estimates** and **simulated counterfactuals** conceptually separate.

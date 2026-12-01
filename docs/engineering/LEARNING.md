@@ -1430,6 +1430,32 @@ Follow [structured temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md); derive int
 
 Follow [temporal pool](CENSUS_TEMPORAL_POOL.md); derive the fixed-share recurrence and explain why mixing complete joint laws differs from multiplying pooled marginals.
 
+## Guided exercise — design a second domain without changing core
+
+Read the [M4-01 proposal](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md),
+then open core/contracts.py, core/decision_trace.py,
+modules/simulation/gateway.py, modules/simulation/worldkernel_mapping.py
+and the retail policy simulator.
+
+1. Mark which fields are generic envelopes and which encode inventory
+   semantics. Explain why a generic dict[str, Any] does not validate a
+   maintenance domain.
+2. Trace a retail ScenarioSpec through the allowlisted mapper. Identify the
+   exact rejection that should occur for a maintenance world today.
+3. Sketch a frozen, extra-forbid MaintenanceScenarioV1 using only synthetic
+   daily inputs. Include separate observation and availability times, units,
+   bounded horizon/runs and explicit policy IDs.
+4. Derive seven-day event risk from a discrete daily hazard and explain which
+   records are available at each forecast origin.
+5. List the unit and integration regressions needed to prove no look-ahead,
+   paired innovations, state isolation, trace provenance, deterministic
+   replay and abstention.
+6. Explain why matching synthetic outputs do not establish real equipment
+   reliability, causal effects, policy optimality or permission to actuate.
+
+The exercise describes planned work, not currently executable maintenance
+code. Do not invent test results or add an API capability for a proposal.
+
 ## Exercise: local versus hosted quality evidence
 
 Read the ordered ten-check manifest in

@@ -6,7 +6,15 @@ The ten-check gate below supersedes the six-check procedure. All earlier
 receipts and checkpoint descriptions are historical and remain tied to
 their original exact revisions. The local gate is not official CI.
 
-## Current integration checkpoint — main #125 and PR #122 — 2026-11-30
+## Current integration checkpoint - main #122 / M4-01 reconciliation - 2026-11-30
+
+`main` is `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a`, the normal merge of PR #122 from `b6c2c2363fe674c04f00a73f11a7cf686aef315c`. The integrated tree `5c1f024716924a2a55734a3274a2099129ba48f2` matches the tested candidate. Its ten-check local gate and 12 official checks passed; [Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46541764756) reported 1,807 passed, three optional WorldKernel skips and 88.88% coverage. The owner authorized an exception to independent review for this exact #122 candidate only. At reconciliation, [post-merge Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46546894366) was still running; no final post-merge acceptance is claimed. OIDC remains experimental: the two existing sensitive POST routes only, no real issuer, resource ACL, revocation, job identity or deployment acceptance.
+
+PR #127 is the owner-selected M4-01 synthetic-maintenance proposal, not an implementation. Previous head `b668f8ae1b489abf050c710fb52b3d3763af3ca7` passed ten local checks and 12 hosted checks on main #125, with 1,796 local tests recorded in its PR and 1,793 hosted tests (three optional WorldKernel skips). The new reconciliation must pass its own gate and hosted checks. M4-02 remains gated on acceptance and integration of [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md); no review, new runtime capability, real-source acquisition or actuation is authorized. M2-05 is integrated experimental, satisfying only its offline-report dependency.
+
+Preserve B-01/B-02/B-04/B-05/B-08, Census option B, the UCI #352 no-reread/no-reacquisition boundary, zero paid spend, all verifiers and protections. G-02's integrated regression demonstrates controlled SQLite rollback/reopen only. No production readiness, empirical forecast, causal claim, model promotion or action authority follows. Earlier snapshots below are historical, not current instructions.
+
+## Historical integration checkpoint — main #125 and PR #122 — 2026-11-30
 
 Current `main` is `00c201645f6529734556f97c51e902f2844e0383`, the normal
 integration of PR #125. Hosted and local results remain scoped to their
@@ -1782,3 +1790,15 @@ The local Docker engine was unavailable; official container smoke passed.
 The independent review thread was unresolved at this checkpoint. PR #87 later
 merged normally at `45a84d2a4528755a88fccf8d766b5ef18518b9d8`. These
 exact-SHA results do not transfer to a later commit.
+
+## Historical M4-01 reconciliation — exact candidate `8a1a80d` — 2026-11-30
+
+The documentation-only M4-01 reconciliation merged current main #126 while preserving both parent histories and combining the overlapping engineering walkthroughs. On exact candidate `8a1a80db5aa0d46552027ea26466f8f2d203b143`, the full schema-2 local gate passed: **1,795 tests, zero skips, and all ten checks**. Pytest took 383.36 seconds; total gate time was 427.10 seconds. The existing Starlette/httpx deprecation warning remains. Ruff, catalog, atlas, evidence, capabilities, package typing (106 files) and strict retrieval typing (five files) passed; integrity remained true. WorldKernel `0.0.1` was present, and its installed `direct_url.json` names reviewed source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`; the gate receipt itself conservatively records general installation provenance as unverified.
+
+Receipt: `results/local-quality-gate-8a1a80db5aa0d46552027ea26466f8f2d203b143-m4-01-unrestricted.json`, SHA-256 `30E47E4F1853D17DDF213759754695BF4F5EE0A1B3C82099552EB7C975FC0210`. Its GitHub field is `not_checked_by_this_script`; this is local validation, not official CI, independent review, a maintenance behavior test, or production evidence.
+
+A restricted-runner attempt on the same SHA reached the unchanged 900-second pytest timeout with exit code 124 and preserved tree/environment integrity. Its receipt is `results/local-quality-gate-8a1a80db5aa0d46552027ea26466f8f2d203b143-m4-01-reconcile.json`, SHA-256 `6E562AF5DB6710BFEC513372FC77359BEF505738B94E8D3C461208931D942B56`. This is an incomplete environment attempt, not a product test failure or pass. The unchanged gate then passed outside that restriction on the same SHA. Any documentation descendant still requires its own exact-head gate.
+
+## Historical M4-01 main #125 gate
+
+PR #127 head `b668f8ae1b489abf050c710fb52b3d3763af3ca7` passed the schema-2 local gate; receipt SHA-256 `B17E31E430702C808BF0FFC1F82164B2338D6FD2430AD2C11B753004DC510BE3`. [Hosted Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46532564316) passed 1,793 tests with three optional skips and 88.89% coverage. These are exact historical results, not acceptance of a descendant.

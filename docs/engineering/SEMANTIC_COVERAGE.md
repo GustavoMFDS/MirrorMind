@@ -507,6 +507,14 @@ empirical or causal claim follows from these tests or scores.
 
 - [P6 temporal pool](CENSUS_TEMPORAL_POOL.md): experimental bounded complete-law window and expert combination; no causal, empirical or operational claim.
 
+## Planned second-domain selection
+
+M4-01 selected synthetic maintenance by owner decision and prepared a
+source-based M4-02 proposal. This is a plan only: no maintenance source path,
+test, dataset/model card, API route or capability is implemented. Until
+M4-02 is separately reviewed and delivered, the source map above remains
+retail-focused; see [the M4 proposal](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md).
+
 ## Shared binary types and temporal internals
 
 [Binary type aliases](../../src/mirrormind/core/binary_types.py) are

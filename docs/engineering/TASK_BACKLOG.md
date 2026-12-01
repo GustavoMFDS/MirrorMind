@@ -1,6 +1,14 @@
 # Task backlog - prioritized execution register
 
-## Current integration checkpoint - main #125 / OIDC reconciliation - 2026-11-30
+## Current integration checkpoint - main #122 / M4-01 reconciliation - 2026-11-30
+
+`main` is `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a`, the normal merge of PR #122 from `b6c2c2363fe674c04f00a73f11a7cf686aef315c`. The integrated tree `5c1f024716924a2a55734a3274a2099129ba48f2` matches the tested candidate. Its ten-check local gate and 12 official checks passed; [Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46541764756) reported 1,807 passed, three optional WorldKernel skips and 88.88% coverage. The owner authorized an exception to independent review for this exact #122 candidate only. At reconciliation, [post-merge Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46546894366) was still running; no final post-merge acceptance is claimed. OIDC remains experimental: the two existing sensitive POST routes only, no real issuer, resource ACL, revocation, job identity or deployment acceptance.
+
+PR #127 is the owner-selected M4-01 synthetic-maintenance proposal, not an implementation. Previous head `b668f8ae1b489abf050c710fb52b3d3763af3ca7` passed ten local checks and 12 hosted checks on main #125, with 1,796 local tests recorded in its PR and 1,793 hosted tests (three optional WorldKernel skips). The new reconciliation must pass its own gate and hosted checks. M4-02 remains gated on acceptance and integration of [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md); no review, new runtime capability, real-source acquisition or actuation is authorized. M2-05 is integrated experimental, satisfying only its offline-report dependency.
+
+Preserve B-01/B-02/B-04/B-05/B-08, Census option B, the UCI #352 no-reread/no-reacquisition boundary, zero paid spend, all verifiers and protections. G-02's integrated regression demonstrates controlled SQLite rollback/reopen only. No production readiness, empirical forecast, causal claim, model promotion or action authority follows. Earlier snapshots below are historical, not current instructions.
+
+## Historical integration checkpoint - main #125 / OIDC reconciliation - 2026-11-30
 
 `main` is `00c201645f6529734556f97c51e902f2844e0383`, the normal merge of PR #125, with tree `70b97340346e84439725111f4cbbaf39521b2b20`. All nine post-merge checks succeeded; [Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46521708086) passed 1,793 tests, three optional WorldKernel skips and 88.89% coverage. The [PR #125 evidence](https://github.com/GustavoMFDS/MirrorMind/pull/125#issuecomment-7292650036) records the local 1,796-test ten-check gate and 12 successful hosted checks. The owner exception was limited to #125, as the prior exception was limited to #126. The G-02 regression covers denied SQLite COMMIT rollback and reopen, not process-crash or hardware durability, remote identity or operational trust.
 
@@ -604,7 +612,7 @@ with each executable slice; M3 consolidates operational enforcement.
 
 | ID | Priority | Initial status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
-| M3-01 | P1 | in progress (owner selected OIDC; draft PR #122) | M1F-01 | [OIDC walkthrough](OIDC_API_AUTHENTICATION.md), [change request](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md). Current scenario and synthetic-decision POST routes validate a strict configured bearer token, signed tenant membership and route scope with generated-key cross-tenant regressions. Published head `87434e1` passes the complete local gate; [exact evidence](LOCAL_QUALITY_GATE.md) records the 1,779-test result, supplemental typing/coverage checks and hosted timeout cancellation. Independent review is pending and the PR remains draft. Future retrieval/tool routes, resource-level ACL, tenant provisioning and real issuer/deployment acceptance remain open. Jobs remain M3-02. |
+| M3-01 | P1 | in progress (experimental OIDC integrated in PR #122) | M1F-01 | [OIDC walkthrough](OIDC_API_AUTHENTICATION.md), [change request](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md). Signed tenant membership and route scopes protect the two existing sensitive POST routes. Resource ACL, retrieval/tool service boundaries, tenant provisioning, real issuer and deployment acceptance remain open; jobs remain M3-02. |
 | M3-02 | P1 | planned | M1F-02, M3-01 | Durable bounded job execution, idempotency, cancellation, timeout, crash recovery and versioned persisted outcomes. |
 | M3-03 | P1 | planned | M2-03, M3-02 | Enforced server budgets for model calls/tokens and separate compute/simulation work; concurrency, overspend and denial tests. |
 | M3-04 | P1 | planned | M3-01, M3-02 | Redacted logs/tracing, secret handling, health, operational metrics, recovery runbook and backup validation. |
@@ -614,8 +622,8 @@ with each executable slice; M3 consolidates operational enforcement.
 
 | ID | Priority | Initial status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
-| M4-01 | P2 | planned | M1F-02 | Compare core contracts against a distinct candidate domain, justify a reference workflow and choose with owner review if scope changes. |
-| M4-02 | P2 | planned | M4-01, M2-05 | Add a second domain adapter, appropriate data/model/decision contracts and actual reproducible reference workflow; core has no retail-specific dependencies. |
+| M4-01 | P2 | open documentation proposal PR #127; owner selected synthetic maintenance; independent review pending | M1F-02 | Source-based contract comparison and owner-selected domain proposal are recorded in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). Initial published head `598a9d5` was based on #126; the current head and validation are in the live PR body. No runtime behavior or M4 capability is delivered. |
+| M4-02 | P2 | planned; implementation not started | M4-01, M2-05 | Add a strict synthetic maintenance adapter, temporal risk evaluation, paired policy test double and reproducible trace/report only after independent review and integration of M4-01. M2-05 is integrated experimental and satisfies the offline-report dependency only. Proposed scope and tests are in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). |
 | M4-03 | P2 | planned | M4-02, M3-05 | Verify version compatibility, optional-engine separation, regression across domains and reproducible release acceptance; owner release decision remains separate. |
 
 ## Task claim and update format

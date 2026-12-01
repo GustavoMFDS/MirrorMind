@@ -160,3 +160,5 @@ These conventions are shared across WorldKernel, MirrorMind and NeuroShift, but 
 - [Experimental P6 structured temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md) - exact Boolean lag dictionary, local synthetic scope.
 
 - [Experimental P6 temporal pooling](CENSUS_TEMPORAL_POOL.md) - bounded chronological complete-law combination, local only.
+
+- [M4-01 synthetic maintenance domain selection](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md) — owner-selected second-domain proposal and explicit M4-02 synthetic-only scope; no maintenance runtime capability is implemented.

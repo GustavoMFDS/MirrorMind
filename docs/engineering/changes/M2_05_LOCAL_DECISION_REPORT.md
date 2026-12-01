@@ -113,7 +113,7 @@ browser isolation or screen-reader certification.
 
 ## 6. Evidence after implementation
 
-- Commit / PR: [PR #99](https://github.com/GustavoMFDS/MirrorMind/pull/99), initially published at `62912e1174c84cefe3f17009c695600b315072d3` on `codex/m2-05-usable-decision-workflow-20261128`; open and awaiting independent review.
+- Commit / PR: [PR #99](https://github.com/GustavoMFDS/MirrorMind/pull/99) merged normally at `f94296fdbc6128037fc11591c97bc5d5793369cc` from final head `f267d1e660369a9d79d9cf576ba714d7479d6b02`. Its diff against base `f72deb57e6e6ae5132f0861483ab4387752a1d89` contains six documentation files; five official workflows succeeded: [API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218644047), [repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218644013), [documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218644065), [research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218644020) and [portfolio](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46218644021). The owner authorized this final docs-only head to integrate without an additional local gate or independent review. The earlier code-bearing implementation head `62912e1174c84cefe3f17009c695600b315072d3` has separate exact-head local gate evidence below.
 - Modified symbols: `ScriptedSyntheticProvider.__init__`, `next_turn`,
   `build_report`, `_script_json`, `main`, `renderAgent` and `renderWorkflow`.
 - Tests executed, result, environment: focused command
