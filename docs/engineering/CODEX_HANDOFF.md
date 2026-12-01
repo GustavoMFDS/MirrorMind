@@ -1,5 +1,10 @@
 # Agent handoff - continuous engineering and documentation standard
 
+## M4-02 local candidate checkpoint - 2026-12-01
+
+Base main `29c497158137438938f0f5ba4a0c3ea82c210f89` (PR #128, all nine post-merge checks passed, 1807 tests, three optional WorldKernel skips, 88.875636% coverage). M4-01 is integrated; the owner separately accepted protocol v4 and scoped proposal-review exception. M4-02 local synthetic implementation and two identical local reports exist; integration and implementation review remain pending. See [M4-02 guide](M4_SYNTHETIC_MAINTENANCE.md) and [exact protocol acceptance](changes/m4_02_protocol/ACCEPTANCE.json). PR #129/G-03 is separate concurrent work. No public API capability or core/gateway change, no real data, actuation, paid services or WorldKernel maintenance support. M4-03 and owner release gates remain separate. Earlier checkpoints below are historical.
+
+
 ## Current integration checkpoint - main #127 merge / M4-01 integrated - 2026-12-01
 
 `main` is `eede530ce3bdf798bbd67047b8c436ed461d8dca`, the normal merge of PR #127 with parents #122 main `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a` and PR head `5eb59e9ea36d97706ad5494c49a32d05fd8928c4`. Integrated tree `f2e675cf56c5543c3043131e53b0fe30b7cb6a3a` matches the tested candidate. Exact-head PR evidence records 1,810 local tests, zero skips and ten checks; the final hosted record reports six workflows, 12 successful checks, two conditional skips, zero failures, and hosted Python CI with 1,807 passed, three optional WorldKernel skips and 88.88% coverage ([record](https://github.com/GustavoMFDS/MirrorMind/pull/127#issuecomment-7297468871)). Local evidence and hosted evidence are separate.

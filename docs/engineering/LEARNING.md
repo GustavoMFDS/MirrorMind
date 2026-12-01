@@ -1,5 +1,10 @@
 # Learning while building
 
+## M4-02 exercise: synthetic risk and paired policies
+
+Read [maintenance guide](M4_SYNTHETIC_MAINTENANCE.md). Work through 28 completed exposure days crossing an age band, and reproduce the seven-day survival product on hand-authored counts. Delay a preceding record in a test fixture and explain abstention. Force a final-day failure and explain why pending repair is not charged. Do not modify or tune the frozen experiment; use separate hand-authored fixtures.
+
+
 Goal: be able to **explain, change and troubleshoot** this project without outsourcing every step to an AI agent.
 
 ## A practical 30–45 minute session

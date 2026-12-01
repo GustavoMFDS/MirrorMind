@@ -293,3 +293,7 @@ identify the candidate as planned, not implemented.
 ## 11. Reconciliation with integrated OIDC
 
 Main `eede530ce3bdf798bbd67047b8c436ed461d8dca` includes PR #122 at `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a` and PR #127. The experimental OIDC boundary still covers only two sensitive POST routes. It does not add a maintenance route, resource ACL, new identity provider or deployment acceptance. The M4-01 proposal preserves decisions MM-026 and MM-027; M4-02 remains unimplemented and review-gated.
+
+## 12. Subsequent acceptance and local implementation checkpoint
+
+The historical proposal above is preserved. PR #127 integrated it under a scoped merge exception; the owner subsequently accepted frozen M4-02 v4 under a separate explicit proposal-review exception, recorded in [acceptance](m4_02_protocol/ACCEPTANCE.json). The [M4-02 candidate guide](../M4_SYNTHETIC_MAINTENANCE.md) records implemented local behavior and tests; independent implementation review, integration, M4-03 and owner release are still distinct. Do not interpret earlier historical pending statements as current source-start prohibition or claim independent review occurred.

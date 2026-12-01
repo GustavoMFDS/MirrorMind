@@ -1516,3 +1516,32 @@ forecast claims or cross-repository changes.
 
 - [Binary type aliases](../../src/mirrormind/core/binary_types.py) - shared structural annotations with legacy aliases.
 - [Change request](changes/MM_OPT_05_06.md) - scoped implementation, benchmark and historical regression provenance.
+
+## M4-02 local synthetic maintenance candidate inventory
+
+- [`docs/engineering/M4_SYNTHETIC_MAINTENANCE.md`](../../docs/engineering/M4_SYNTHETIC_MAINTENANCE.md) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`docs/engineering/changes/m4_02_protocol/ACCEPTANCE.json`](../../docs/engineering/changes/m4_02_protocol/ACCEPTANCE.json) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`docs/engineering/changes/m4_02_protocol/DATASET_CARD_DRAFT.md`](../../docs/engineering/changes/m4_02_protocol/DATASET_CARD_DRAFT.md) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`docs/engineering/changes/m4_02_protocol/MODEL_CARD_DRAFT.md`](../../docs/engineering/changes/m4_02_protocol/MODEL_CARD_DRAFT.md) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`docs/engineering/changes/m4_02_protocol/protocol-review-v4.json`](../../docs/engineering/changes/m4_02_protocol/protocol-review-v4.json) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`examples/m4_synthetic_maintenance.py`](../../examples/m4_synthetic_maintenance.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`src/mirrormind/domains/maintenance/__init__.py`](../../src/mirrormind/domains/maintenance/__init__.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`src/mirrormind/domains/maintenance/contracts.py`](../../src/mirrormind/domains/maintenance/contracts.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`src/mirrormind/domains/maintenance/generator.py`](../../src/mirrormind/domains/maintenance/generator.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`src/mirrormind/domains/maintenance/innovations.py`](../../src/mirrormind/domains/maintenance/innovations.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`src/mirrormind/domains/maintenance/metrics.py`](../../src/mirrormind/domains/maintenance/metrics.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`src/mirrormind/domains/maintenance/policies.py`](../../src/mirrormind/domains/maintenance/policies.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`src/mirrormind/domains/maintenance/report_contract.py`](../../src/mirrormind/domains/maintenance/report_contract.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`src/mirrormind/domains/maintenance/risk.py`](../../src/mirrormind/domains/maintenance/risk.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`src/mirrormind/domains/maintenance/temporal.py`](../../src/mirrormind/domains/maintenance/temporal.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`src/mirrormind/domains/maintenance/trace.py`](../../src/mirrormind/domains/maintenance/trace.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`src/mirrormind/domains/maintenance/workflow.py`](../../src/mirrormind/domains/maintenance/workflow.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`tests/integration/test_maintenance_cli.py`](../../tests/integration/test_maintenance_cli.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`tests/unit/test_maintenance_contracts.py`](../../tests/unit/test_maintenance_contracts.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`tests/unit/test_maintenance_generator.py`](../../tests/unit/test_maintenance_generator.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`tests/unit/test_maintenance_policies.py`](../../tests/unit/test_maintenance_policies.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`tests/unit/test_maintenance_risk.py`](../../tests/unit/test_maintenance_risk.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`tests/unit/test_maintenance_temporal.py`](../../tests/unit/test_maintenance_temporal.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`tests/unit/test_maintenance_trace.py`](../../tests/unit/test_maintenance_trace.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`tests/unit/test_maintenance_workflow.py`](../../tests/unit/test_maintenance_workflow.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
+- [`m4_02_protocol/.gitattributes`](changes/m4_02_protocol/.gitattributes) - scoped LF checkout for the frozen artifact digests.

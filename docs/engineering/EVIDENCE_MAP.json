@@ -2329,5 +2329,54 @@
     "test": "tests/unit/test_census_temporal_pool.py",
     "function": "test_rolling_preparation_matches_every_batch_window",
     "limitation": "Three bounded histories; preparation equality, not a general proof or performance SLA."
+  },
+  {
+    "id": "MM-MAINT-001",
+    "guide": "docs/engineering/M4_SYNTHETIC_MAINTENANCE.md",
+    "test": "tests/unit/test_maintenance_temporal.py",
+    "function": "test_maintenance_future_mutation_does_not_affect_origin",
+    "limitation": "Future fictional rows cannot change the earlier as-of prefix in the controlled regression; no authenticated availability or operational-source claim."
+  },
+  {
+    "id": "MM-MAINT-002",
+    "guide": "docs/engineering/M4_SYNTHETIC_MAINTENANCE.md",
+    "test": "tests/unit/test_maintenance_risk.py",
+    "function": "test_maintenance_hazard_risk_matches_survival_product",
+    "limitation": "Hand-authored counts establish the frozen survival arithmetic only; no empirical accuracy, calibration or inference."
+  },
+  {
+    "id": "MM-MAINT-003",
+    "guide": "docs/engineering/M4_SYNTHETIC_MAINTENANCE.md",
+    "test": "tests/unit/test_maintenance_policies.py",
+    "function": "test_maintenance_policies_share_innovations_without_sharing_state",
+    "limitation": "Controlled deterministic innovations verify pairing and state isolation in local simulation; no causal or optimal policy inference."
+  },
+  {
+    "id": "MM-MAINT-004",
+    "guide": "docs/engineering/M4_SYNTHETIC_MAINTENANCE.md",
+    "test": "tests/unit/test_maintenance_trace.py",
+    "function": "test_maintenance_trace_identifies_selected_simulator",
+    "limitation": "Local result digest and V2 links identify the selected test double; no authenticated provenance or action authority."
+  },
+  {
+    "id": "MM-MAINT-005",
+    "guide": "docs/engineering/M4_SYNTHETIC_MAINTENANCE.md",
+    "test": "tests/unit/test_maintenance_workflow.py",
+    "function": "test_maintenance_report_contract_rejects_mutated_accounting",
+    "limitation": "Strict report wire contract rejects selected malformed or inconsistent fields even with a recomputed digest; not a hostile-code sandbox."
+  },
+  {
+    "id": "MM-MAINT-006",
+    "guide": "docs/engineering/M4_SYNTHETIC_MAINTENANCE.md",
+    "test": "tests/integration/test_maintenance_cli.py",
+    "function": "test_maintenance_shared_contracts_import_without_domain_implementations",
+    "limitation": "Fresh subprocess denies domain and WorldKernel imports while shared contracts and gateway import; no general dependency or deployment certification."
+  },
+  {
+    "id": "MM-MAINT-007",
+    "guide": "docs/engineering/M4_SYNTHETIC_MAINTENANCE.md",
+    "test": "tests/integration/test_maintenance_cli.py",
+    "function": "test_maintenance_cli_produces_strict_local_report",
+    "limitation": "Actual generated cohorts produce a strict local report with no operational authority; no external dataset, model promotion or release acceptance."
   }
 ]

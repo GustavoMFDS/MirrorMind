@@ -1,5 +1,10 @@
 # Task backlog - prioritized execution register
 
+## M4-02 local candidate checkpoint - 2026-12-01
+
+Base main `29c497158137438938f0f5ba4a0c3ea82c210f89` (PR #128, all nine post-merge checks passed, 1807 tests, three optional WorldKernel skips, 88.875636% coverage). M4-01 is integrated; the owner separately accepted protocol v4 and scoped proposal-review exception. M4-02 local synthetic implementation and two identical local reports exist; integration and implementation review remain pending. See [M4-02 guide](M4_SYNTHETIC_MAINTENANCE.md) and [exact protocol acceptance](changes/m4_02_protocol/ACCEPTANCE.json). PR #129/G-03 is separate concurrent work. No public API capability or core/gateway change, no real data, actuation, paid services or WorldKernel maintenance support. M4-03 and owner release gates remain separate. Earlier checkpoints below are historical.
+
+
 ## Current integration checkpoint - main #127 merge / M4-01 integrated - 2026-12-01
 
 `main` is `eede530ce3bdf798bbd67047b8c436ed461d8dca`, the normal merge of PR #127 from exact head `5eb59e9ea36d97706ad5494c49a32d05fd8928c4`. Its tree `f2e675cf56c5543c3043131e53b0fe30b7cb6a3a` matches the tested candidate. The exact PR head passed the local schema-2 gate with 1,810 tests, zero skips and ten checks; final official evidence records six workflows, 12 successful checks, two conditional skips, zero failures, 1,807 hosted tests passed, three optional WorldKernel skips and 88.88% coverage. Review and inline-thread queries returned no independent review entries. PR #127 is integrated; M4-01 is still a documentation-only proposal, not an implementation. M4-02 remains gated on independent review and its acceptance criteria.
@@ -639,7 +644,7 @@ with each executable slice; M3 consolidates operational enforcement.
 | ID | Priority | Initial status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
 | M4-01 | P2 | integrated normally at main `eede530` from PR #127 head `5eb59e9`; documentation-only; independent review not recorded | M1F-02 | Source-based contract comparison and owner-selected domain proposal are recorded in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). Exact-head local and hosted evidence are recorded in the merged PR. No runtime behavior or M4 capability is delivered. |
-| M4-02 | P2 | planned; implementation not started | M4-01, M2-05 | Add a strict synthetic maintenance adapter, temporal risk evaluation, paired policy test double and reproducible trace/report only after independent review and integration of M4-01. M2-05 is integrated experimental and satisfies the offline-report dependency only. Proposed scope and tests are in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). |
+| M4-02 | P2 | local experimental candidate; exact gate and integration pending | M4-01, M2-05 | [Maintenance workflow and evidence](M4_SYNTHETIC_MAINTENANCE.md); proposal-review exception scoped to frozen v4; independent implementation review remains distinct. |
 | M4-03 | P2 | planned | M4-02, M3-05 | Verify version compatibility, optional-engine separation, regression across domains and reproducible release acceptance; owner release decision remains separate. |
 
 ## Task claim and update format

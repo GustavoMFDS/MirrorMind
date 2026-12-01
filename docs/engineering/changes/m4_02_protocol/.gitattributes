@@ -1,0 +1,3 @@
+# Keep the frozen protocol and acceptance artifacts byte-stable on Windows.
+*.json text eol=lf
+*.md text eol=lf
