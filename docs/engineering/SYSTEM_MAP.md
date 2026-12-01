@@ -710,3 +710,7 @@ Standalone [context](CENSUS_TEMPORAL_CONTEXT.md) and
 Shared [binary aliases](../../src/mirrormind/core/binary_types.py)
 have no runtime validation or authority. No API, persisted schema,
 model promotion or domain behavior changes.
+
+## M3-01 local resource composition
+
+[Resource authorization](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md) maps the trusted verified principal to an exact operator grant, tenant partition, filtered index and fixed permitted registry. Existing routes and offline CLI remain unchanged. No durable tenant authority or service exposure.

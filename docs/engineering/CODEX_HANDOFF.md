@@ -1125,3 +1125,7 @@ $env:PYTHONPATH = (Resolve-Path src).Path
 ```
 
 The default path selects the policy test double; explicit WorldKernel mode selects the pinned local handler and matches its reference simulator exactly; the late-publication case abstains before forecast/simulation. These fictional in-memory smoke results are not empirical evidence or an additional gate.
+
+## M3-01 local resource checkpoint - 2026-12-01
+
+Owner-approved [resource authorization](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md) exists on a separate local branch based on `68e7ce5`. Targeted 99 tests passed; full gate and publication/integration remain separate. PR #132 candidate untouched. M3-02 durable jobs still require design.

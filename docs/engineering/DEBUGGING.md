@@ -965,3 +965,7 @@ comparison tolerance or reuse old gate evidence. See
 ## OIDC optional NumericDate regression
 
 A signed token with a malformed optional `nbf` previously passed the route because PyJWT coerces some values to integers. Check the signed claims after signature verification: the same bounded NumericDate predicate applies to `nbf` when present. The regression expects generic 401 for boolean, string, negative, null, nonfinite and future values, and retains a valid past `nbf` and omission. No live issuer is contacted.
+
+## M3-01 resource denial
+
+Run `python -m pytest -q tests/unit/test_resource_authorization.py tests/integration/test_api.py`. Check exact issuer, subject, tenant, code-owned scope and grant; inspect trusted fictional partition configuration locally without logging identities or credentials. Unknown resources and malformed requests deny before indexing or provider entry; never widen permissions to make a fixture pass. See [scope and limits](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md).
