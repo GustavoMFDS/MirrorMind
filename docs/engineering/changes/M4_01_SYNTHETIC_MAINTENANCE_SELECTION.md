@@ -294,3 +294,7 @@ identify the candidate as planned, not implemented.
   utility, and does not transfer to the PR #127 descendant.
 - Next action: obtain independent review and integrate M4-01 normally. Begin
   M4-02 source implementation only after M4-01 is accepted and integrated.
+
+## 11. Reconciliation with integrated OIDC
+
+Main `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a` integrates the experimental OIDC route boundary. This does not add a maintenance route or authorize a new service. The M4-01 candidate preserves both decisions MM-026 and MM-027 and must pass a new exact-head gate before publication. The earlier PR receipts remain historical; M4-02 is not started.

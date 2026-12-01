@@ -4,19 +4,7 @@
 decision workflow while keeping MirrorMind domain-neutral.
 An accepted architecture is not equivalent to implemented AI.
 
-Current state (2026-11-26): PR #62 is merged at
-`a456034c55ed7634ad4768b26788fec09dab1d08`; it integrates the synthetic M1
-evidence-to-decision flow and preserves PR #52–#59 ancestry. The separate
-Census evaluation is open for review as PR #63, with its current exact head
-and receipt in the PR body. Retrieval PR #60 and G-01 PR #61 remain separate
-review items. The synthetic CLI/API path composes generated evidence, fixed
-historical diagnostics, a 28-day profile, policy comparison and a versioned
-trace. The default API/CLI use the test double; explicit local CLI selection
-uses the pinned MirrorMind-owned WorldKernel policy handler. All remain
-experimental. Approved-source evidence, empirical forecast/uncertainty,
-authenticated human review, persistent results and production service controls
-remain open. See the current [blockers](BLOCKERS.md), [status](PROJECT_STATUS.md)
-and [backlog](TASK_BACKLOG.md) for live review states.
+Current state (2026-11-29): `main` is `7b159bbbfcf605e02194e603f6f7f97608bfc87e`, the normal PR #123 merge on PR #121 merge `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85`. PR #123 integrates synthetic Issue #118 P5-F diagnostic comparators; they do not change the M1 workflow or promote a forecast. PRs #119–#123 and #99 are integrated. The M1 synthetic CLI/API composes generated evidence, historical diagnostics, a 28-day profile, policy comparison and a versioned trace. The default API/CLI use the test double; explicit local CLI selection uses the pinned MirrorMind-owned WorldKernel policy handler. These behaviors are demonstrable end to end on generated evidence but remain experimental. Approved-source evidence and empirical forecast/uncertainty remain blocked by B-01/B-02; broader engine isolation remains under B-04. OIDC identity is in draft PR #122 and has not been accepted or merged; authenticated human review, persistent results and production controls remain open. M2 live-provider work is separately gated by B-05. See [blockers](BLOCKERS.md), [status](PROJECT_STATUS.md) and [backlog](TASK_BACKLOG.md).
 
 ## 1. Dependency-ordered milestones
 
@@ -29,7 +17,7 @@ and [backlog](TASK_BACKLOG.md) for live review states.
 | **M1e — first simulation gateway** | Concrete, optional WorldKernel adapter over explicit version mapping and trusted worlds | SDK contract tests, unsupported input rejections, server-owned budgets, real fixture E2E without fabricating stock | `worldkernel_adapter` may become experimental after tests |
 | **M1f — reviewable decision comparison** | Trace observations, forecasts and conditional scenario outcomes without automatic business writes | Decision trace, approval gates, cost budgets and independent replay | No agentic automation or operational promise until implemented |
 
-## Current baseline after PR #62 merge — 2026-11-26
+## Historical baseline after PR #62 merge — 2026-11-26 (superseded)
 
 PR #62 integrates the synthetic M1 flow from PRs #52–#59. Its
 post-merge `main` baseline passed 835 tests with zero skips and all six local
@@ -59,9 +47,10 @@ B-01/B-02 keep real-source use and empirical acceptance open. See the
 
 ### Local CLI smoke on the reconciled candidate
 
-At branch head `bb0d8dbbbc71c174d4c2a3d1ad180a74160cfaaf`, the M1 CLI files
-were unchanged from merged `main`. These deterministic fictional-input runs
-were executed locally with WorldKernel installed from the reviewed pin:
+At branch head `fa1faf64c5af8a08a4939798a2c37e1469299839`, the M1 CLI,
+runtime and test paths were unchanged from PR #121's merged tree. These
+deterministic fictional-input runs were executed locally with WorldKernel
+installed from the reviewed pin:
 
 ```bash
 python -m examples.m1_retail_decision_workflow --as-of 2011-01-26 --replications 12 --seed 317 --engine test-double
@@ -75,7 +64,10 @@ with one selected execution receipt versus a selected plus parity receipt.
 Both kept `action_authorized=false` and `writes_performed=false`. The third
 returned `abstained_required_history_unavailable`, with `trace=null`, the
 policy not invoked, and no authorization or writes. These are local runtime
-smokes, not CI or empirical/source acceptance. Regressions are in
+smokes, not CI or empirical/source acceptance. The exact PR #121 head
+separately passed the documented full local gate; the smoke output itself
+was generated on `fa1faf6`, whose M1 source/test paths match the merged
+candidate. Regressions are in
 [`test_retail_synthetic_decision_workflow_cli.py`](../../tests/integration/test_retail_synthetic_decision_workflow_cli.py),
 [`test_synthetic_decision_workflow.py`](../../tests/unit/test_synthetic_decision_workflow.py),
 and [`test_worldkernel_policy_world_engine.py`](../../tests/integration/test_worldkernel_policy_world_engine.py).

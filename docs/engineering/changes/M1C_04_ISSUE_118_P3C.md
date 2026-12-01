@@ -270,12 +270,33 @@ is not promoted, does not alter runtime behavior or capabilities, and does
 not identify a causal graph or estimate retail demand. In particular, the
 factorized model cannot represent a shared same-step shock.
 
-After reconciling origin's draft PR #119 and documenting the overlapping
-file boundary, exact head `a1a57eba8bd1a3bde20a6f2106fd7205aedea724` also
-passed the full gate: 1,565 tests, zero skips, six successful checks and one
-existing TestClient deprecation warning in 183.04 seconds. Receipt SHA-256 is
-`55FDF74BEF759ADF9E5F4ABE8AD114079B755BDE65326F0892BD107CCFA0CF81`; the
-local receipt marks official Actions as not checked. P3-C remains local and
-unpublished because draft #119 changes five of the same human-written docs.
-Reconcile the branch only after that PR's separate review/integration
-decision, then gate the exact final descendant before publication.
+The pre-integration candidate `a1a57eba8bd1a3bde20a6f2106fd7205aedea724`
+also passed the full gate: 1,565 tests, zero skips, six successful checks and
+one existing TestClient deprecation warning in 183.04 seconds. Receipt SHA-256
+was `55FDF74BEF759ADF9E5F4ABE8AD114079B755BDE65326F0892BD107CCFA0CF81`;
+the local receipt marked official Actions as not checked. Its statement that
+P3-C remained unpublished was correct at that historical checkpoint and has
+been superseded by the integration below.
+
+### Integrated candidate and retained limitations
+
+PR #121 merged normally at `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85` from
+exact candidate `281e4937281cd0c37d0006fa75e0f65d3a9e90ea`. That candidate
+passed 1,656 tests, zero skips and all six documented local checks with
+reviewed WorldKernel `0.0.1` at
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt SHA-256:
+`A299FEF5CD87A8EF11E9F87EF9B82AEF4830E96023E16DE7BC1F59AB962038D`.
+Its PR record reports 12 successful official checks and two expected
+conditional skips. The merge's four post-merge workflow runs completed
+successfully; the exact IDs and local receipt path are in the
+[gate log](../LOCAL_QUALITY_GATE.md). No P3-F/P4 replay was repeated.
+
+The exact research claim remains six-axis synthetic only, with no model
+promotion, empirical accuracy or causal interpretation. Review found two
+additional limitations: a two-axis `candidate_models` call raises
+`ArithmeticError` because the frozen prior includes parent-size-three mass
+that is absent in that dimension; and opposite signed-polarity labels are not
+separately identifiable under symmetric `Beta(1,1)` evidence. The frozen
+report uses six axes, so neither limitation changes its reported metrics.
+Do not advertise two-axis support or infer causal direction from the polarity
+diagnostic; see the [model card](../model_cards/ISSUE_118_P3C_SYNTHETIC.md).

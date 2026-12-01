@@ -249,7 +249,34 @@ warning. WorldKernel `0.0.1` came from reviewed commit
 `results/local-quality-gate-056e5e95d4df163a0416fe8e9132f8bfd8e31eda-authorized.json`
 (SHA-256 `E9043019203CAB7E54BE2EC9B946D4F8B673C2375EB82FC7393EAD52D2F54DBD`).
 The receipt records official Actions as not checked; no CI evidence is claimed.
-Re-run the exact gate after any later documentation-only commit before review.
+This receipt is historical and applies only to `056e5e9`; later gate evidence
+must be cited by its exact SHA rather than transferred to this commit.
+
+The documentation-inclusive PR #121 head `281e4937281cd0c37d0006fa75e0f65d3a9e90ea`
+passed 1,656 tests, zero skips and all six documented local checks with the
+same reviewed WorldKernel pin. Receipt:
+`results/local-quality-gate-281e4937281cd0c37d0006fa75e0f65d3a9e90ea-p3c-final.json`
+(SHA-256 `A299FEF5CD87A8EF11E9F87EF9B82AEF4830E96023E16DE7BC1F59AB962038D`).
+The PR record reports 12 successful official checks and two expected
+conditional skips; post-merge checks are recorded separately in the
+[current gate log](../LOCAL_QUALITY_GATE.md). This is evidence that the
+frozen six-axis study passes its implementation gate, not model validation.
+
+### Review limitations retained at integration
+
+- The frozen protocol calls `candidate_models` only for six axes. A direct
+  call with two axes raises `ArithmeticError`: the frozen prior allocates
+  equal mass across parent-set sizes zero through three, but size three is
+  absent in a two-axis space, leaving total prior mass at `3/4`. Do not
+  advertise two-axis support or change the frozen research script under this
+  result; any correction needs a separate protocol/version and regression.
+- Opposite signed-polarity labels are not separately identifiable under the
+  symmetric `Beta(1,1)` evidence and complementary match parameters, even
+  when synthetic truth is available to diagnostics. Do not interpret the
+  polarity diagnostic as identifying causal direction.
+- The formal PR review list was empty at integration. The owner authorized a
+  scoped integration after author-side technical review; this is not an
+  independent scientific review or external-data evaluation.
 
 ## 5. Decision-use boundary
 

@@ -1,80 +1,209 @@
 # Local quality gate and historical Actions fallback
 
-## Receipt schema 2: current procedure
+## Receipt schema 2 — current procedure
 
 The ten-check gate below supersedes the six-check procedure. All earlier
 receipts and checkpoint descriptions are historical and remain tied to
 their original exact revisions. The local gate is not official CI.
 
-## Current baseline reference — main #125 merge — 2026-11-30
+## Current integration checkpoint - main #122 / M4-01 reconciliation - 2026-11-30
 
-GitHub reports `main` at `00c201645f6529734556f97c51e902f2844e0383`, normal merge of PR #125 on top of #126. Current project status and backlog are in [PROJECT_STATUS](PROJECT_STATUS.md) and [TASK_BACKLOG](TASK_BACKLOG.md). For exact PR candidate validation receipts and live hosted-check diagnostics, use each current PR body; never transfer an earlier SHA's result to a descendant.
+`main` is `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a`, the normal merge of PR #122 from `b6c2c2363fe674c04f00a73f11a7cf686aef315c`. The integrated tree `5c1f024716924a2a55734a3274a2099129ba48f2` matches the tested candidate. Its ten-check local gate and 12 official checks passed; [Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46541764756) reported 1,807 passed, three optional WorldKernel skips and 88.88% coverage. The owner authorized an exception to independent review for this exact #122 candidate only. At reconciliation, [post-merge Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46546894366) was still running; no final post-merge acceptance is claimed. OIDC remains experimental: the two existing sensitive POST routes only, no real issuer, resource ACL, revocation, job identity or deployment acceptance.
 
-## Historical integration checkpoint — main #126 — 2026-11-30
+PR #127 is the owner-selected M4-01 synthetic-maintenance proposal, not an implementation. Previous head `b668f8ae1b489abf050c710fb52b3d3763af3ca7` passed ten local checks and 12 hosted checks on main #125, with 1,796 local tests recorded in its PR and 1,793 hosted tests (three optional WorldKernel skips). The new reconciliation must pass its own gate and hosted checks. M4-02 remains gated on acceptance and integration of [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md); no review, new runtime capability, real-source acquisition or actuation is authorized. M2-05 is integrated experimental, satisfying only its offline-report dependency.
 
-GitHub reports `main` at `df2f157cc03f1bf6527caa4aed364da334ecde02`, the normal merge commit for PR #126. Its first parent is candidate head `2955a0429f4da16cd3237b62d92889fd24f91138`; its second parent is the prior main `201e0c89c24d0712afb7e0faaeea67218442a683`. Exact-head diagnostics for #126 report 12 successful checks and two conditional skips (`deploy`, `release-rehearsal`); no check is reported as failed or cancelled. This is official hosted evidence for the #126 head, not a gate result for later descendants.
+Preserve B-01/B-02/B-04/B-05/B-08, Census option B, the UCI #352 no-reread/no-reacquisition boundary, zero paid spend, all verifiers and protections. G-02's integrated regression demonstrates controlled SQLite rollback/reopen only. No production readiness, empirical forecast, causal claim, model promotion or action authority follows. Earlier snapshots below are historical, not current instructions.
 
-The #126 PR record reports 1,795 passing tests and all ten local gate checks on its candidate; its schema-2 receipt and coverage evidence remain bound to that exact head. They do not validate a later M4 candidate. The temporary gate remains local evidence and does not query GitHub.
+## Historical integration checkpoint — main #125 and PR #122 — 2026-11-30
 
-PR #122 remains an open draft at `19c220cdd95e77d36c69b80db6eeed3090cc1219`; its hosted checks and six-check receipt were tied to a merge base at `201e0c8`, before #126. PR #125 remains open at `aa09ab290b738fed99bcb3a5a258866c9444a9d9`; its hosted quality job was cancelled at the ten-minute boundary and remains unsatisfied. Its log contains no billing message, so the cause is not attributed to billing. Both branches require reconciliation with current `main` and exact-head review/check evidence. No required protection was bypassed.
+Current `main` is `00c201645f6529734556f97c51e902f2844e0383`, the normal
+integration of PR #125. Hosted and local results remain scoped to their
+recorded exact commits. PR #122 is open and remains a draft. Its validated
+code-bearing baseline is `e228d14cf33d03026f0e78e449285420b4b724bb`, based
+on this main revision. Sync merge `0aa81d2bb6abea730d228f7ae0ca262ab467d7e7`
+preserves the former PR head and integrated main as parents.
 
-## M4-01 current-main reconciliation — exact candidate `8a1a80d` — 2026-11-30
+The exact-head PR evidence comment records 74 focused tests and a complete
+schema-2 local gate with **1,810 tests passed, zero skips, all ten checks
+passed, and checkout integrity preserved**. Its reported receipt SHA-256 is
+`e38c0c967dd1c75e13012ad7b8cdc923e39d3123313c43c4113b0ee11d96a3a8`; this
+was owner/author-posted evidence, not a receipt retained in this worktree.
+The gate is local evidence, not official CI, review or merge approval.
 
-The documentation-only M4-01 reconciliation merged current main #126 while preserving both parent histories and combining the overlapping engineering walkthroughs. On exact candidate `8a1a80db5aa0d46552027ea26466f8f2d203b143`, the full schema-2 local gate passed: **1,795 tests, zero skips, and all ten checks**. Pytest took 383.36 seconds; total gate time was 427.10 seconds. The existing Starlette/httpx deprecation warning remains. Ruff, catalog, atlas, evidence, capabilities, package typing (106 files) and strict retrieval typing (five files) passed; integrity remained true. WorldKernel `0.0.1` was present, and its installed `direct_url.json` names reviewed source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`; the gate receipt itself conservatively records general installation provenance as unverified.
+All five exact-head PR workflows subsequently completed successfully:
+[Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46535856608),
+[repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46535856587),
+[engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46535856453),
+[research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46535856573),
+and [public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46535856606).
+Deploy and release-rehearsal jobs were conditional skips. Review and inline
+thread queries are empty. The exact commit's results do not transfer to a
+descendant; every later commit requires its own exact-head gate. Keep the PR
+draft and preserve all checks and protections.
 
-Receipt: `results/local-quality-gate-8a1a80db5aa0d46552027ea26466f8f2d203b143-m4-01-unrestricted.json`, SHA-256 `30E47E4F1853D17DDF213759754695BF4F5EE0A1B3C82099552EB7C975FC0210`. Its GitHub field is `not_checked_by_this_script`; this is local validation, not official CI, independent review, a maintenance behavior test, or production evidence.
+### Historical integration checkpoint — main #126 / PR #122 head `58dc13c`
 
-A restricted-runner attempt on the same SHA reached the unchanged 900-second pytest timeout with exit code 124 and preserved tree/environment integrity. Its receipt is `results/local-quality-gate-8a1a80db5aa0d46552027ea26466f8f2d203b143-m4-01-reconcile.json`, SHA-256 `6E562AF5DB6710BFEC513372FC77359BEF505738B94E8D3C461208931D942B56`. This is an incomplete environment attempt, not a product test failure or pass. The unchanged gate then passed outside that restriction on the same SHA. Any documentation descendant still requires its own exact-head gate.
+At the earlier checkpoint, `main` was `df2f157cc03f1bf6527caa4aed364da334ecde02`.
+The exact `58dc13ce33da05997b5e1c31a0c8f75a2b7322d2` gate passed 1,809 tests,
+zero skips and all ten checks (receipt SHA-256
+`2FD12F2987726FED6C83D93FA98B4665D36B0D069681D1C59839350135C44B53`). Its
+workflow and mergeability observations below are historical and apply only
+to those revisions.
 
-## Historical integration checkpoint — main #124 / PRs #122 and #125 — 2026-11-30
+### Historical PR #122 head — `19c220c`
 
-GitHub confirms `main` at `201e0c89c24d0712afb7e0faaeea67218442a683`. PR #122 exact head `19c220cdd95e77d36c69b80db6eeed3090cc1219` passed the six-check local gate with 1,779 tests and zero skips (receipt SHA-256 `66183226505F1BDE321A56AF6B99D4865148F191182528051BDCBB0D1775DEDA`); official checks reported 12 successes and two conditional skips. PR #125 exact head `aa09ab290b738fed99bcb3a5a258866c9444a9d9` passed the local gate with 1,766 tests and zero skips (receipt SHA-256 `110AEEFE781AC295404AD1F3E5AC6548BC75F42CF61170AB5554E7A72058EC16`). Its hosted repository-quality job was cancelled during coverage at 61% after 9m59s under a 10-minute timeout. The log contains no billing message; cancellation origin remains unproven and the required check is unsatisfied.
+PR #122 remains a draft at exact head
+`19c220cdd95e77d36c69b80db6eeed3090cc1219`, based on older main
+`201e0c89c24d0712afb7e0faaeea67218442a683`; GitHub currently marks it
+unmergeable. That head's earlier six-check local gate passed 1,779 tests,
+zero skips and all six checks; the PR reports 12 successful hosted checks
+and two conditional skips. Repository quality on that old merge ref reported
+1,776 hosted passes, three optional WorldKernel skips, 88.83% coverage and
+both typing jobs successful. Its receipt and run links are preserved in the
+live PR. These results validate the old base only. The current-base merge
+had one content conflict in this file; its resolution is in the ancestry-
+preserving candidate `b2485f16a2842794afbb37c72b53a4dbb4f7a855`.
+The full ten-check schema-2 gate on that candidate passed **1,809 tests,
+zero skips and all ten checks**, with checkout integrity preserved. Receipt
+SHA-256 is `6349B90B10367567920492ADCF3BD9F166608DD79D58C7D516B4B2D23550254F`.
+This local validation does not constitute official CI, independent review or
+merge approval. Query the live PR for current
+publication, exact-head checks, review and thread state.
 
-To test the exact ancestry-preserving combination rather than two isolated branches, a disposable ignored tree merged #122 first and #125 second. The exact tree `6fc94b9a5eeb4c1d0c249f7654c79168e29c9615` passed **1,780 tests, zero skips and all six checks** with WorldKernel `0.0.1` from reviewed source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`; whole-package mypy passed 106 files and strict retrieval mypy passed five. Receipt: `results/integration-review-122-125-20261130-localrepo/results/local-quality-gate-6fc94b9a5eeb4c1d0c249f7654c79168e29c9615-integrated-122-125.json`, SHA-256 `2F0DD80DE80E42AB5D5463B60550FFEC382BDFD08220E3F9D18B12D5A7EE1584`. This ignored-tree evidence is local-only and may not exist in another checkout; it is not CI, a PR, or a merge.
+At that historical checkpoint, PR #125 was open and non-draft at
+`8a892bb422404f65fac36a86cea96b3017b10353`, and PR #127 was the M4-01
+proposal at `598a9d5466464423b3030ed7afd2538d7dcfa94e`. Those refs and their
+review states have since changed; use the current integration checkpoint
+above and [project status](PROJECT_STATUS.md) for the live baseline.
 
-PR #99 is integrated normally at merge `f94296fdbc6128037fc11591c97bc5d5793369cc` from exact final head `f267d1e660369a9d79d9cf576ba714d7479d6b02`. The final PR diff against base `f72deb57e6e6ae5132f0861483ab4387752a1d89` is six documentation files and five official workflows succeeded. The owner authorized integration without a new local gate or independent review for that docs-only head. The code-bearing implementation head `62912e1174c84cefe3f17009c695600b315072d3` separately passed 1,032 tests, zero skips and six local checks. Do not transfer its gate to `f267d1e`.
+### PR #122 ancestry-preserving #126 merge — exact local candidate `b2485f1`
 
-These exact-head PR receipts and the combined-tree receipt are separate evidence. No Actions rerun, paid service, timeout change, workflow/protection change or runner registration was made. Keep billing cause unresolved.
+The manual resolution preserves both parents: PR #122 head
+`19c220cdd95e77d36c69b80db6eeed3090cc1219` and current main
+`df2f157cc03f1bf6527caa4aed364da334ecde02`. The candidate's ten-check
+schema-2 local gate passed **1,809 tests, zero skips, and all ten checks**:
+public lock input, dependency integrity, pytest, Ruff, symbol catalog, atlas,
+evidence map, capability ledger, whole-package mypy, and strict retrieval
+mypy. Pytest took 264.30 seconds; total gate time was 286.31 seconds. Python
+was 3.13.5. Ruff and all four documentation guards passed. Mypy passed 107
+source files and strict retrieval typing passed five. One existing
+Starlette/httpx deprecation warning remains.
 
-The separate M4-01 documentation candidate at exact SHA
-`e9db32278421a9c811dcb1aaef05d390ae4834b2` passed the complete local
-six-check gate: **1,765 pytest tests, zero skips, and all six checks**.
-Pytest took 242.36 seconds and emitted the existing Starlette/httpx
-deprecation warning. WorldKernel `0.0.1` was installed from reviewed source
-commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt:
-`results/local-quality-gate-e9db32278421a9c811dcb1aaef05d390ae4834b2-m4-docs-unrestricted.json`,
-SHA-256 `620BA4D8853A5346AAC40AFEFCB6721E046FB0451F705FBC29F5A8E52110D200`.
-It records `local_gate_passed_not_official_ci`; this script did not query
-GitHub.
+WorldKernel `0.0.1` was independently inspected in the gate environment; its
+`direct_url.json` identifies reviewed source commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. The receipt records installation
+provenance as `not_verified`; package inventory is informational. Receipt:
+`results/local-quality-gate-b2485f16a2842794afbb37c72b53a4dbb4f7a855-pr122-main126.json`,
+SHA-256 `6349B90B10367567920492ADCF3BD9F166608DD79D58C7D516B4B2D23550254F`.
+It records `local_gate_passed_not_official_ci`, `integrity_preserved: true`
+and `official_github_actions_status: not_checked_by_this_script`.
 
-On that same SHA, the restricted-sandbox invocation reached the gate's
-unchanged 900-second pytest timeout and ended with exit 124 before a test
-summary. Its separate receipt is
-`results/local-quality-gate-e9db32278421a9c811dcb1aaef05d390ae4834b2-m4-docs.json`,
-SHA-256 `495DA94D93790B0DA81D3E961F432B39015B6958154BA8CED56CBB955F0B1A0A`.
-This is an incomplete restricted attempt, not a completed failing test
-suite. The unchanged gate passed outside that restriction on the same SHA;
-the difference does not identify the underlying platform cause. Any later
-documentation commit requires its own exact-head gate.
+This receipt applies only to `b2485f1`. Subsequent documentation edits need
+their own exact-head gate. GitHub workflow results for published `19c220c`
+remain scoped to that older base. The receipt itself did not query hosted
+status; query the live PR for any later checks on a published descendant.
 
-## Historical integration checkpoint — PR #120 baseline — 2026-11-29
+### Historical PR #122 base before #126
 
-Main at reconciliation is `ed21a16a06704f894caa7b241dc698ec0eb32591`, the normal merge of PR #120.
-PR #119 merged at `4f42193b20c55c8b408b12d0ab42405e6b9b1e69`.
-Both exact PR heads (2de3b73 and 160c52d) passed 12 official checks with
-two expected conditional skips. See [integration evidence](https://github.com/GustavoMFDS/MirrorMind/issues/118#issuecomment-7262049546).
-The #120 final tree equals the tested PR tree. The owner-side technical
-review exception was scoped to those integrations; no independent formal
-approval is asserted. Main post-merge CI is separate.
+Main is `201e0c89c24d0712afb7e0faaeea67218442a683`, the normal merge of PR #124. Published PR #122 head `87434e1363a447ec9554d7119687741e9fc500a8` includes sync commit `d5f75d2d164a48f12b9b2eac33f2145a5b3066d5`, which preserves previous PR head `a77a9b16135a5004285d2bf76f26e503d82d4f25` as its first parent and integrated main as its second parent.
 
-This isolated P3-C reconciliation preserves the committed ancestry at
-`d31405a3f3915b211edd9118eeab58a186af2c67` and the integrated main; the original Codex worktree is untouched.
-P3-C is an offline synthetic diagnostic, not a promoted estimator. Its
-36-path/144-origin replays and prior receipts are recorded in the
-[P3-C change request](changes/M1C_04_ISSUE_118_P3C.md) and
-[model card](model_cards/ISSUE_118_P3C_SYNTHETIC.md). Earlier receipts
-do not attest to this combined descendant. No new full gate is claimed
-until a receipt exists for the exact candidate.
+The complete local gate on exact head `87434e1363a447ec9554d7119687741e9fc500a8` passed **1,779 tests, zero skips and all six checks**: pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger. Pytest took 259.27 seconds and emitted one existing Starlette/httpx deprecation warning. WorldKernel `0.0.1` was installed from exact source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt: `results/local-quality-gate-87434e1363a447ec9554d7119687741e9fc500a8-p122-p124-sync-final.json`; SHA-256 `9A5C110F5B490363BE9F18441E804C9CD1C2C7006951C60B0193ED605A0D6A54`. It records `local_gate_passed_not_official_ci` and `official_github_actions_status not_checked_by_this_script`.
+
+Supplemental checks on the same head: coverage-instrumented pytest passed 1,779 tests with zero skips; total measured coverage was **89.23%**, above the unchanged 85% threshold. Whole-package `mypy --warn-unused-ignores src/mirrormind` passed 106 files, and `mypy --strict src/mirrormind/modules/retrieval` passed five files.
+
+Exact-head GitHub diagnostics recorded 11 successful checks, two conditional skips and one cancelled check. [Repository quality run 46356763413](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46356763413) passed package and container-smoke jobs; its quality job stopped during coverage after 1,776 passed, three optional WorldKernel skips and 594.57 seconds. The workflow declares a 10-minute timeout in [`quality.yml`](https://github.com/GustavoMFDS/MirrorMind/blob/87434e1363a447ec9554d7119687741e9fc500a8/.github/workflows/quality.yml#L16). The log contains no billing message or annotation. The configured timeout is consistent with this observed cancellation; it does not explain other historical failures. No workflow was manually rerun. Other exact-head successes and expected conditional skips are listed in the live PR body.
+
+The previous `d5f75d2` gate and `b6cff70` checkpoint below are preserved as historical evidence. Keep PR #122 draft pending independent review; local checks are not CI, review approval or merge authorization.
+
+### Docs-only continuation gate — exact head `32af56e` — 2026-11-30
+
+The code-bearing OIDC tree is unchanged from published head `87434e1`; this
+continuation contains documentation only. The full local gate passed **1,779
+tests, zero skips and all six checks**: pytest, Ruff, symbol catalog, atlas,
+evidence and capabilities. Pytest took 261.99 seconds and emitted the
+existing Starlette/httpx `TestClient` deprecation warning. The receipt is
+`results/local-quality-gate-32af56eede7a60276fc868480f6af03e3904a85b-p122-local-loopback.json`
+(SHA-256 `3B0727BD6D70201368015B8583D6A9B69691EE7DB15D914C9474E6ADE33E6476`).
+It records `local_gate_passed_not_official_ci`; official Actions were not
+queried by the script.
+
+An initial restricted invocation was interrupted after the documented
+Windows `TestClient`/AnyIO socketpair stall and produced no receipt. The
+unchanged loopback-enabled retry then completed pytest with 1,778 passes and
+one failure: `test_live_repository_passes_linked_inventory` correctly rejected
+the untracked generated file
+`docs/engineering/changes/graphify-out/cache/stat-index.json` because it had
+no atlas link. The 13,341-byte Graphify stat index was moved intact to the
+Git-ignored path
+`results/graphify-docs-changes-cache-20261130/cache/stat-index.json`; no
+tracked source or documentation was changed. Repeating the same gate on the
+same SHA then passed all six checks. The initial failure was local generated
+artifact contamination, not an application or atlas rule defect.
+
+This receipt applies only to `32af56e`. Any later docs-only publication needs
+its own exact-head gate; consult the live PR body for the current published
+head and hosted diagnostics.
+
+## PR #66 baseline documentation gate — exact head `892a46c` — 2026-11-30
+
+This docs-only commit reconciles the integrated PR #66 state in the handoff,
+project status and backlog. The reviewed source tree is unchanged from
+`84c3b686`; WorldKernel `0.0.1` was confirmed at reviewed commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`.
+
+The first six-check attempt in the restricted execution context reached the
+gate's 900-second pytest timeout (`exit_code: 124`) before reporting a test
+count. Its incomplete receipt is
+`results/local-quality-gate-892a46c13e73426d1b9a24161dcd42724603fb76-pr66-docs.json`
+(SHA-256 `7BC9DEECFD1D8CFC5BCCAC44AD5CB6BD9DE108E0504DDA391837DAB7CDA6222C`).
+It is neither a pass nor a product-test failure.
+
+A bounded diagnostic of
+`tests/integration/test_api.py::test_health` with
+`faulthandler_timeout=5` captured the test blocked in
+`socket.accept` → Windows Proactor `_fallback_socketpair` while
+`TestClient` started its AnyIO portal. The focused process was interrupted
+after the dump; this is diagnostic evidence, not a test result. The API tests
+use in-process `TestClient`; tests exercising outbound JWKS/fence clients
+replace openers with fakes. No source or test file changed.
+
+The diagnostic and successful gate used
+`D:\MirrorMind\.venv\Scripts\python.exe` (Python 3.13.5), pytest 9.2.0,
+Starlette 1.10.0 and httpx 0.29.0, with `PYTHONPATH` bound to this checkout's
+`src` directory. The optional WorldKernel distribution was version 0.0.1 at
+the exact reviewed source commit stated above.
+
+The unchanged full gate then passed in the loopback-enabled local context on
+the same exact head: **1,779 tests, zero skips and all six checks**. Pytest
+took 289.72 seconds and emitted one existing Starlette/httpx
+`TestClient` deprecation warning. `ruff check examples` also passed. Receipt:
+`results/local-quality-gate-892a46c13e73426d1b9a24161dcd42724603fb76-pr66-docs-authorized-local.json`
+(SHA-256 `28E298953A5F7F8DCE18047E3B036CB674401B9875ABABD1E6DF8E448FD5E0DD`).
+Status is `local_gate_passed_not_official_ci`; Actions were not checked by
+the script. This reproduces the restricted Windows loopback boundary for
+this execution only and does not diagnose unrelated timeouts.
+
+## Historical checkpoint - PR #122 sync with PR #124 main - 2026-11-30
+
+The complete local gate on exact head `d5f75d2d164a48f12b9b2eac33f2145a5b3066d5` passed **1,779 tests, zero skips and all six checks**: pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger. Pytest took 224.89 seconds and emitted one existing Starlette/httpx deprecation warning. WorldKernel `0.0.1` was installed from exact source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt: `results/local-quality-gate-d5f75d2d164a48f12b9b2eac33f2145a5b3066d5-p122-p124-sync.json`; SHA-256 `5ACD6CAE5E44595D953DC9D3B890E00CE0E08FA9376F430463D14F723383B7D2`. It records `local_gate_passed_not_official_ci` and `official_github_actions_status not_checked_by_this_script`.
+
+A sandbox-restricted attempt was interrupted after the documented Windows TestClient/AnyIO socketpair hang pattern; it emitted no receipt and is not counted. The unchanged complete gate then passed in the authorized local context. This historical record applies only to `d5f75d2`.
+
+## Historical checkpoint - PR #122 sync with PR #123 - 2026-11-30
+
+Main is `7b159bbbfcf605e02194e603f6f7f97608bfc87e`, the normal PR #123 merge. Sync commit `b6cff703281265c2d91aa78507deac3058cfda04` preserves PR #122 head `79ef167354c3a82d913db9ab79fb7a002fce4414` as first parent and the updated main as second parent.
+
+The exact sync candidate passed the temporary full local gate: **1,715 tests, zero skips and all six checks** (pytest, Ruff, symbol catalog, repository atlas, evidence map and capability ledger). Pytest took 248.16 seconds and emitted one existing Starlette/httpx deprecation warning. WorldKernel `0.0.1` was installed with PEP 610 source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt: `results/local-quality-gate-b6cff703281265c2d91aa78507deac3058cfda04-oidc-p5-sync-unsandboxed.json`, SHA-256 `D43249EA305EEBAF8EBF3E8B4615C620557ECA5A56A41A2CB278107EDD055618`. The receipt states `local_gate_passed_not_official_ci` and `official_github_actions_status: not_checked_by_this_script`.
+
+The same candidate passed `mypy --warn-unused-ignores src/mirrormind` (103 source files) and `mypy --strict src/mirrormind/modules/retrieval` (5 source files). A preceding restricted-sandbox invocation timed out in pytest with exit 124; its failed receipt is `results/local-quality-gate-b6cff703281265c2d91aa78507deac3058cfda04-oidc-p5-sync.json` (SHA-256 `7001F13B024263F8BC1D80A93B2727B1F53885D5270895475256BF28D5D3A8FA`). The documented Windows Starlette TestClient/AnyIO socketpair restriction explains the environment-specific hang. The exact gate then passed unchanged outside that restriction; no tests, timeouts, verifiers or acceptance criteria were changed.
+
+Exact-head GitHub queries for `b6cff70` returned no PR-triggered workflow runs or commit statuses. The owner confirms included Actions allowance exhaustion and prohibits paid spend; this local gate is not CI. PR #122 remains draft, and review/thread queries returned no independent review. Do not merge or transfer this receipt to a later SHA. The live PR body records subsequent candidates and exact-head evidence.
+
+## Historical checkpoint after PR #121 — 2026-11-29
+
+`main` is `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85`, the normal PR #121 merge. Exact PR #121 head `281e4937281cd0c37d0006fa75e0f65d3a9e90ea` passed 1,656 tests, zero skips and all six documented checks with reviewed WorldKernel `0.0.1` at `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`. Receipt: `results/local-quality-gate-281e4937281cd0c37d0006fa75e0f65d3a9e90ea-p3c-final.json`, SHA-256 `A299FEF5CD87A8EF11E9F87EF9B82AEF4830E96023E16DE7BC1F59AB962038D`. The JSON says `official_github_actions_status: not_checked_by_this_script`; this is local evidence.
+
+The PR timeline reports 12 successful official checks and two expected conditional skips. The four post-merge workflow runs `46308050793`, `46308050820`, `46308050807` and `46308050815` completed successfully; their job details were queried independently. Do not transfer local or hosted evidence to later commits. PR #121 integrates six-axis synthetic Issue #118 P3-C research without model promotion or a new P3-F/P4 replay.
 
 Keep the no-acquisition/no-UCI-reread boundary, existing retention and caps,
 zero paid Actions spend, required checks and branch protections. Census
@@ -86,6 +215,12 @@ quality job initially failed three type diagnostics, corrected at
 160c52d; whole-package typing, strict retrieval, coverage and all official
 checks subsequently passed. Run both pinned mypy commands on new code
 before publication. Do not label local receipts hosted CI.
+
+For PR #121, the exact receipt above contains passing entries for `pytest`,
+`ruff`, `catalog`, `atlas`, `evidence` and `capabilities`. The local gate
+reported 1,656 tests and zero skips in the PR timeline. Its count and six
+check statuses are scoped to candidate `281e493`; the successful post-merge
+workflows are separate GitHub evidence for merge `e1d8d2a`.
 
 The P4-E corrected head 1ee07b5 passed 1,639 tests and six checks;
 receipt SHA-256 BC98397E1D2FF8D4F2914C809214D4FA05AB1481C9585D3D27A70F3A90761950.
@@ -564,7 +699,7 @@ status endpoint returned no records, which does not negate these workflow
 runs. Current review and thread queries found none for #99. No paid spend,
 runner, workflow, verifier or protection changed.
 
-## Current continuation after PR #92 - 2026-11-28
+## Historical continuation after PR #92 - 2026-11-28
 
 Current remote `main` is `843fc5f4ea8310947f2626f486561de56401f3e2`, merged
 through PR #92. PRs #87–#92 are integrated. Feature commit
@@ -1655,3 +1790,15 @@ The local Docker engine was unavailable; official container smoke passed.
 The independent review thread was unresolved at this checkpoint. PR #87 later
 merged normally at `45a84d2a4528755a88fccf8d766b5ef18518b9d8`. These
 exact-SHA results do not transfer to a later commit.
+
+## Historical M4-01 reconciliation — exact candidate `8a1a80d` — 2026-11-30
+
+The documentation-only M4-01 reconciliation merged current main #126 while preserving both parent histories and combining the overlapping engineering walkthroughs. On exact candidate `8a1a80db5aa0d46552027ea26466f8f2d203b143`, the full schema-2 local gate passed: **1,795 tests, zero skips, and all ten checks**. Pytest took 383.36 seconds; total gate time was 427.10 seconds. The existing Starlette/httpx deprecation warning remains. Ruff, catalog, atlas, evidence, capabilities, package typing (106 files) and strict retrieval typing (five files) passed; integrity remained true. WorldKernel `0.0.1` was present, and its installed `direct_url.json` names reviewed source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`; the gate receipt itself conservatively records general installation provenance as unverified.
+
+Receipt: `results/local-quality-gate-8a1a80db5aa0d46552027ea26466f8f2d203b143-m4-01-unrestricted.json`, SHA-256 `30E47E4F1853D17DDF213759754695BF4F5EE0A1B3C82099552EB7C975FC0210`. Its GitHub field is `not_checked_by_this_script`; this is local validation, not official CI, independent review, a maintenance behavior test, or production evidence.
+
+A restricted-runner attempt on the same SHA reached the unchanged 900-second pytest timeout with exit code 124 and preserved tree/environment integrity. Its receipt is `results/local-quality-gate-8a1a80db5aa0d46552027ea26466f8f2d203b143-m4-01-reconcile.json`, SHA-256 `6E562AF5DB6710BFEC513372FC77359BEF505738B94E8D3C461208931D942B56`. This is an incomplete environment attempt, not a product test failure or pass. The unchanged gate then passed outside that restriction on the same SHA. Any documentation descendant still requires its own exact-head gate.
+
+## Historical M4-01 main #125 gate
+
+PR #127 head `b668f8ae1b489abf050c710fb52b3d3763af3ca7` passed the schema-2 local gate; receipt SHA-256 `B17E31E430702C808BF0FFC1F82164B2338D6FD2430AD2C11B753004DC510BE3`. [Hosted Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46532564316) passed 1,793 tests with three optional skips and 88.89% coverage. These are exact historical results, not acceptance of a descendant.
