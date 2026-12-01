@@ -105,9 +105,11 @@ depending on the host date or weakening production expiry.
 
 The experimental [G-01 in-process responder](REMOTE_FENCE_HEAD_SERVICE.md)
 uses the same canonical protocol helpers and a read-only storage `Protocol`.
-It is not wired to this client's HTTPS transport, and no route, listener,
-persistent store or deployment exists. A generated-key test passes its bytes
-through this existing verifier to check wire compatibility.
+Production has no route, listener, persistent remote store or deployment. The
+G-03 tests adapt the responder behind a test-only local TLS listener; they call
+this reader's unmodified urllib/TLS path using a per-test CA and a DNS shim
+limited to the fictional endpoint. The fixture does not change the production
+endpoint allowlist or add a transport injection hook.
 
 ## What this changes and what it cannot guarantee
 
@@ -138,10 +140,13 @@ release approval or proof of numeric forecasting readiness.
 ## Reproducible synthetic verification
 
 All tests use fictional packets, temporary SQLite databases, generated
-Ed25519 signing keys and fake in-memory HTTPS responses. **No live
-network endpoint or external authority service was contacted**;
-real TLS interoperability, trust operations and remote recovery
-remain unverified.
+Ed25519 signing keys and fake stores. The transport unit tests use fake
+in-memory HTTPS responses; the two G-03 selectors perform actual local HTTPS
+requests to an ephemeral loopback listener using a generated CA and a scoped
+DNS shim. **No external endpoint or authority service is contacted.** This
+proves local HTTP framing, TLS hostname verification, signature and nonce
+checks together; external CA interoperability, trust operations, remote
+recovery and deployment remain unverified.
 
 - `MM-RHEAD-001`:
   `tests/unit/test_atomic_governed_publisher.py::test_remote_challenged_head_matches_signed_local_heads_without_permissions`
@@ -157,6 +162,10 @@ remain unverified.
   `tests/unit/test_atomic_governed_publisher.py::test_remote_https_fetch_uses_fresh_nonce_and_never_calls_real_network`
 - `MM-RHEAD-007`:
   `tests/unit/test_atomic_governed_publisher.py::test_remote_https_transport_enforces_timeout_mime_bytes_and_no_redirects`
+- `MM-RHEAD-014`:
+  `tests/unit/test_atomic_governed_publisher.py::test_remote_head_client_completes_loopback_https_round_trip_without_grants`
+- `MM-RHEAD-015`:
+  `tests/unit/test_atomic_governed_publisher.py::test_remote_head_client_rejects_loopback_https_mismatch_expiry_and_outages`
 
 ```bash
 python -m pytest -q tests/unit/test_atomic_governed_publisher.py

@@ -163,7 +163,7 @@ failure occurs; do not manually append or delete unsigned records.
 ## Challenged HTTPS current-head read fails or remote signer disagrees
 
 Inspect the [protocol and threat model](REMOTE_FENCE_HEAD_CLIENT.md)
-and [generated-key/fake HTTPS regressions](../../tests/unit/test_atomic_governed_publisher.py).
+and [generated-key fake-transport and loopback HTTPS regressions](../../tests/unit/test_atomic_governed_publisher.py).
 Require an explicit trusted HTTPS domain with its fixed path;
 validate outbound CA/hostname and firewall separately, without
 disabling TLS checks or enabling redirects. A signed response must
@@ -175,7 +175,14 @@ ahead, behind, stale or falsely signing a head. Preserve minimal
 hash evidence and verify each side with independent operators.
 Never log signer private keys or source rows, retry with stale
 pins, bypass on outage or use read receipt to authorize publishing.
-No live authority is deployed in the project.
+No live authority is deployed in the project. The
+`test_remote_head_client_completes_loopback_https_round_trip_without_grants`
+and `test_remote_head_client_rejects_loopback_https_mismatch_expiry_and_outages`
+selectors bind only a test listener to loopback and use a temporary CA. If
+they fail, inspect the fixture's SAN, scoped DNS mapping, listener teardown and
+frozen clock; do not disable certificate validation or change the production
+endpoint allowlist. Their local success does not establish external TLS or
+remote authority operations.
 
 If the fake HTTPS regression reports that the **local integrated fence** is
 expired while its signed response is fresh, compare the fixture's
