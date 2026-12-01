@@ -4,13 +4,19 @@
 
 The ten-check gate below supersedes the six-check procedure. All receipts and checkpoint descriptions remain tied to their exact revisions. The local gate is not official CI.
 
-## Current main #128 baseline and G-03 validation - 2026-12-01
+## Current main #128 baseline and PR #129 validation - 2026-12-01
 
 `main` is `29c497158137438938f0f5ba4a0c3ea82c210f89`, the normal merge of PR #128, with tree `7d20a63f81d02f89497a3de8ce1d3ce06025436b`. Its parents are main #127 `eede530ce3bdf798bbd67047b8c436ed461d8dca` and documentation candidate `831e9d452bbd47cdda5dfaa2404ce14815f44d45`. The #128 source candidate's schema-2 receipt records all ten checks passing and integrity preserved; receipt SHA-256 `5810A8CB75962E95727E43FA715F92AEED99C6BC1E52208B1C494396335D89D6`. It is a documentation-only refresh. This receipt is scoped to the exact candidate and does not assert hosted CI.
 
-G-03's code-bearing commit `2a88d09fc16d07924576345b84d74026075e6789`, based on main #127, passed the complete schema-2 local gate on Python `3.13.5`: **1,812 tests, zero skips and all ten checks**. Pytest took 222.92 seconds; total gate time was 253.37 seconds. One existing Starlette/httpx TestClient deprecation warning appeared. WorldKernel `0.0.1` was separately verified in PEP 610 metadata at reviewed source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`; MirrorMind was installed editable so the worker process could import the checkout. The receipt itself conservatively records general installation provenance as unverified. See the [G-03 change request](changes/G03_LOOPBACK_HTTPS_INTEGRATION.md) for the behavior scope.
+G-03's code-bearing commit `2a88d09fc16d07924576345b84d74026075e6789`, based on main #127, passed the complete schema-2 local gate on Python `3.13.5`: **1,812 tests, zero skips and all ten checks**. Pytest took 222.92 seconds; total gate time was 253.37 seconds. One existing Starlette/httpx TestClient deprecation warning appeared. WorldKernel `0.0.1` was separately verified in PEP 610 metadata at reviewed source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`; MirrorMind was installed editable so the worker process could import the checkout. The receipt itself conservatively records general installation provenance as unverified. This pre-sync receipt is historical for the source commit only.
 
-Receipt: `results/local-quality-gate-2a88d09fc16d07924576345b84d74026075e6789-g03-final2.json`, SHA-256 `7519F68DB79A8E22CE345E1E3CA53ED3154702057B225A7CF63945CB8B1C0E41`. Its GitHub field is `not_checked_by_this_script`: this is local evidence, not official CI or review. It predates the #128 synchronization and cannot validate the later merge or documentation descendant. The final exact-head gate result must be included in the review PR body.
+Receipt: `results/local-quality-gate-2a88d09fc16d07924576345b84d74026075e6789-g03-final2.json`, SHA-256 `7519F68DB79A8E22CE345E1E3CA53ED3154702057B225A7CF63945CB8B1C0E41`. Its GitHub field is `not_checked_by_this_script`; it cannot validate the later merge or documentation descendant.
+
+### PR #129 exact-head validation
+
+PR #129 head `ba264e53064e0de8e63e0e12199579f0b76b435a` preserves the code commit and the normal #128 main ancestry. The complete schema-2 local gate passed on this exact head: **1,812 tests, zero skips, ten checks, integrity preserved**. Python was `3.13.5`; the existing Starlette/httpx TestClient deprecation warning remained. Receipt: `results/local-quality-gate-ba264e53064e0de8e63e0e12199579f0b76b435a-g03-post128.json`, SHA-256 `44585093FCB27689348C8B7E30EAE5E7031AED47AF36A91CF0E9FFA06EDFA3DA`. The receipt's workflow field is `not_checked_by_this_script`; it is local validation, not CI.
+
+Five PR-triggered workflows were separately observed completed successfully on this same head: Research maintenance, Public portfolio site, Repository quality, Engineering documentation catalog and Python API CI (including test and Python 3.12/3.13 compatibility jobs). No workflow was manually rerun. PR #129 is open and non-draft; reviews and inline threads were empty at the latest query. These statuses are not a review approval or merge decision. See [PR #129](https://github.com/GustavoMFDS/MirrorMind/pull/129).
 
 ### G-03 local setup attempts and diagnosis
 

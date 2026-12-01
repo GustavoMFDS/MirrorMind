@@ -1,10 +1,10 @@
 # Blocker and decision register
 
-## Current integration checkpoint - main #128 baseline refresh / G-03 candidate - 2026-12-01
+## Current integration checkpoint - main #128 / G-03 PR #129 - 2026-12-01
 
 `main` is `29c497158137438938f0f5ba4a0c3ea82c210f89`, the normal merge of PR #128 from `831e9d452bbd47cdda5dfaa2404ce14815f44d45`, with main #127 `eede530ce3bdf798bbd67047b8c436ed461d8dca` as first parent and tree `7d20a63f81d02f89497a3de8ce1d3ce06025436b`. PR #128 refreshes documentation only; no runtime behavior changed.
 
-G-03 now has a test-only HTTPS client/server integration candidate. Its code-bearing commit `2a88d09fc16d07924576345b84d74026075e6789` passed 1,812 tests, zero skips and all ten local checks. The branch preserves #128 ancestry through merge `89b51d8cf75b6775bde1b846cfa4fa9bc134f07f`; the code receipt is pre-sync and cannot validate the descendant. A full exact-head gate is required before opening the G-03 review request. G-03 creates no production listener, independent authority or permission grant; G-04 and B-03 remain separate blockers.
+G-03's test-only HTTPS client/server integration is published in [PR #129](https://github.com/GustavoMFDS/MirrorMind/pull/129), open and non-draft at exact head `ba264e53064e0de8e63e0e12199579f0b76b435a`, based on main #128. The branch preserves code commit `2a88d09fc16d07924576345b84d74026075e6789` and main ancestry through merge `89b51d8cf75b6775bde1b846cfa4fa9bc134f07f`. Its exact-head local schema-2 gate passed 1,812 tests, zero skips and all ten checks; receipt SHA-256 `44585093FCB27689348C8B7E30EAE5E7031AED47AF36A91CF0E9FFA06EDFA3DA`. Five PR workflows completed successfully. Review and inline-thread queries are empty. This validates the test-only socket path, not a production listener, independent authority or permission grant; G-04 and B-03 remain separate blockers.
 
 PR #127's merge integrates M4-01 as a documentation-only synthetic-maintenance proposal. Review and inline-thread queries returned no independent review entries. Integration is recorded separately from reviewer approval. M4-02 implementation remains gated on independent review as well as its acceptance criteria; no maintenance runtime, model or real-data permission is delivered.
 

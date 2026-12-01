@@ -1,9 +1,11 @@
 # Change request — G-03 isolated HTTPS client/server integration
 
-> **Status:** test-only integration is implemented. The code-bearing commit
-> passed its exact-head local gate. Any synchronized or documentation-inclusive
-> publication candidate must pass its own exact-head gate; the source receipt
-> below is not transferable to a descendant.
+> **Status:** test-only integration is implemented and published for independent
+> review in [PR #129](https://github.com/GustavoMFDS/MirrorMind/pull/129), exact
+> head `ba264e53064e0de8e63e0e12199579f0b76b435a`. The exact-head local gate
+> passed 1,812 tests, zero skips and all ten checks; five PR workflows succeeded.
+> The PR remains unreviewed and unmerged. Evidence and limits are recorded in
+> [the local gate history](../LOCAL_QUALITY_GATE.md).
 
 ## 1. Goal in plain language
 
@@ -67,9 +69,9 @@ keys or source payloads or alter the production endpoint allowlist.
   learning guides, evidence map, atlas and backlog. Do not promote a runtime
   capability or change the generated symbol catalog unless source symbols
   change.
-- [x] Run the focused integration selectors, then the documented complete
-  local quality gate on the committed candidate. Record the exact SHA and
-  distinguish local validation from official CI.
+- [x] Run the focused integration selectors and the documented complete
+  local quality gate on the synchronized, documentation-inclusive PR head.
+  Record the exact SHA and distinguish local validation from official CI.
 
 ## 3. Impact map
 

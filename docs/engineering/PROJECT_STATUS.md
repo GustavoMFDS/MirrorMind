@@ -1,10 +1,10 @@
 # Project status - current baseline, 2026-12-01
 
-## Current integration checkpoint - main #128 baseline refresh / G-03 candidate - 2026-12-01
+## Current integration checkpoint - main #128 / G-03 PR #129 - 2026-12-01
 
 `main` is `29c497158137438938f0f5ba4a0c3ea82c210f89`, the normal merge of PR #128 from `831e9d452bbd47cdda5dfaa2404ce14815f44d45`. Its parents are main #127 `eede530ce3bdf798bbd67047b8c436ed461d8dca` and the documentation candidate; tree `7d20a63f81d02f89497a3de8ce1d3ce06025436b` matches that candidate. PR #128 refreshed the post-M4-01 documentation baseline and added no runtime capability.
 
-Branch `codex/g03-local-https-integration` carries the [test-only G-03 socket integration](changes/G03_LOOPBACK_HTTPS_INTEGRATION.md) from code commit `2a88d09fc16d07924576345b84d74026075e6789`; merge `89b51d8cf75b6775bde1b846cfa4fa9bc134f07f` preserves that commit and current main ancestry. The code-bearing commit passed 1,812 tests, zero skips and all ten local schema-2 checks (receipt SHA-256 `7519F68DB79A8E22CE345E1E3CA53ED3154702057B225A7CF63945CB8B1C0E41`). That receipt predates the #128 synchronization and does not validate a descendant; a fresh exact-head gate is required before publication. The local script did not check GitHub Actions. No hosted CI, production listener or authority is claimed.
+PR #129 is open, non-draft and mergeable at exact head `ba264e53064e0de8e63e0e12199579f0b76b435a`, based on main #128 `29c497158137438938f0f5ba4a0c3ea82c210f89`. It preserves code commit `2a88d09fc16d07924576345b84d74026075e6789` and the #128 ancestry through merge `89b51d8cf75b6775bde1b846cfa4fa9bc134f07f`. The complete exact-head local schema-2 gate passed 1,812 tests, zero skips, all ten checks and integrity verification; receipt SHA-256 is `44585093FCB27689348C8B7E30EAE5E7031AED47AF36A91CF0E9FFA06EDFA3DA`. All five PR-triggered workflows were observed completed successfully on this exact head. No independent review or inline thread is recorded. This test-only work adds no production listener, capability, permission or operational authority; see the [G-03 change request](changes/G03_LOOPBACK_HTTPS_INTEGRATION.md) and [local gate record](LOCAL_QUALITY_GATE.md).
 
 PR #122 is integrated at `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a`. Its OIDC behavior is experimental and limited to two sensitive POST routes. M3-01 remains partial: resource ACL, retrieval/tool/job authorization, revocation, live issuer and deployment acceptance are not delivered.
 
@@ -18,7 +18,7 @@ PR #122 is integrated at `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a`. Its OIDC be
 
 ### Active constraints
 
-Census follows owner-selected option B: wait for a release-specific archived artifact; do not acquire or process data. UCI #352 processing stopped at the authorized 250,000 product-day group ceiling; do not reread, retry, sample, chunk, reacquire or raise the limit. WorldKernel remains an exact-pinned local synthetic integration behind versioned contracts; broader hostile-code/service isolation is unresolved. B-05 forbids credentials, paid providers and external evaluation. The owner reports the included Actions allowance exhausted and prohibits paid spend; preserve all protections and use the temporary local gate as local-only evidence. Successful workflows do not establish current quota or explain prior cancellations.
+Census follows owner-selected option B: wait for a release-specific archived artifact; do not acquire or process data. UCI #352 processing stopped at the authorized 250,000 product-day group ceiling; do not reread, retry, sample, chunk, reacquire or raise the limit. WorldKernel remains an exact-pinned local synthetic integration behind versioned contracts; broader hostile-code/service isolation is unresolved. B-05 forbids credentials, paid providers and external evaluation. The owner reports the included Actions allowance exhausted and prohibits paid spend; preserve all protections and use the temporary local gate as local-only evidence. PR #129's five successful runs do not establish current quota or explain prior cancellations.
 
 Graphify's local navigation map covers 102 `docs/engineering/changes` files (66,218 words) with 446 nodes, 520 unique edges and 25 communities. Outputs are ignored under `results/graphify-docs-changes-20261130/graphify-out/`; no runtime claims or measured token savings follow.
 
