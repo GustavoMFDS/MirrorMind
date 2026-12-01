@@ -447,12 +447,33 @@ def test_result_expiry_during_final_authority_check(tmp_path):
     assert store.get(A, job.job_id).state == "timed_out"
 
 
-def _install_test_worker(monkeypatch, source):
+def _test_python_argv(source, *args):
+    import os
     import sys
+    from pathlib import Path
 
+    if os.name == "nt":
+        executable = getattr(sys, "_base_executable", None)
+        site_packages = Path(sys.prefix) / "Lib" / "site-packages"
+        if not isinstance(executable, str) or not Path(executable).is_file():
+            raise RuntimeError("base Python interpreter unavailable for process test")
+        if not site_packages.is_dir():
+            raise RuntimeError("virtualenv packages unavailable for process test")
+        bootstrap = (
+            "import site; "
+            f"site.addsitedir({str(site_packages)!r}); "
+            f"exec({source!r})"
+        )
+        return [str(executable), "-c", bootstrap, *args]
+    return [sys.executable, "-c", source, *args]
+
+
+def _install_test_worker(monkeypatch, source):
     from mirrormind.api import job_supervisor
 
-    monkeypatch.setattr(job_supervisor, "_worker_argv", lambda: [sys.executable, "-c", source])
+    monkeypatch.setattr(
+        job_supervisor, "_worker_argv", lambda: _test_python_argv(source)
+    )
 
 
 def _test_child_alive(pid):
@@ -542,6 +563,23 @@ def test_supervisor_runs_fixed_worker_and_persists_bound_result(store):
     assert result.input_sha256 == receipt.input_sha256
     assert result.workflow["status"] == "synthetic_comparison_ready_experimental"
     assert result.action_authorized is False and result.writes_performed is False
+
+
+def test_worker_argv_uses_direct_interpreter_process():
+    import os
+    import sys
+    from pathlib import Path
+
+    from mirrormind.api import job_supervisor
+
+    argv = job_supervisor._worker_argv()
+    if os.name == "nt":
+        assert Path(argv[0]).resolve() == Path(sys._base_executable).resolve()
+        assert argv[1] == "-c"
+        assert "site.addsitedir" in argv[2]
+        assert "runpy.run_module('mirrormind.api.synthetic_job_worker'" in argv[2]
+    else:
+        assert argv == [sys.executable, "-m", "mirrormind.api.synthetic_job_worker"]
 
 
 def test_supervisor_sanitizes_environment_and_rejects_wrong_response(
@@ -657,7 +695,6 @@ def test_supervisor_enforces_monotonic_execution_deadline(
 
 def test_worker_lock_excludes_a_second_process(tmp_path):
     import subprocess
-    import sys
 
     from mirrormind.api import job_supervisor
 
@@ -672,7 +709,7 @@ def test_worker_lock_excludes_a_second_process(tmp_path):
     with job_supervisor._exclusive_worker_lock(store_path) as acquired:
         assert acquired
         result = subprocess.run(
-            [sys.executable, "-c", code, str(store_path)],
+            _test_python_argv(code, str(store_path)),
             cwd=job_supervisor._SOURCE_ROOT,
             env=job_supervisor._worker_environment(),
             capture_output=True,
@@ -687,7 +724,6 @@ def test_worker_lock_excludes_a_second_process(tmp_path):
 def test_worker_parent_guard_exits_after_supervisor_process_dies():
     import json
     import subprocess
-    import sys
 
     from mirrormind.api import job_supervisor
 
@@ -697,7 +733,7 @@ def test_worker_parent_guard_exits_after_supervisor_process_dies():
         "guard = _install_parent_guard(); "
         "assert guard is not None; time.sleep(30)"
     )
-    child_argv = [sys.executable, "-c", child_code]
+    child_argv = _test_python_argv(child_code)
     parent_code = (
         "import json, os, subprocess, sys; "
         "env = json.loads(sys.argv[1]); "
@@ -708,12 +744,12 @@ def test_worker_parent_guard_exits_after_supervisor_process_dies():
         "print(child.pid, flush=True); os._exit(0)"
     )
     parent = subprocess.Popen(
-        [
-            sys.executable, "-c", parent_code,
+        _test_python_argv(
+            parent_code,
             json.dumps(job_supervisor._worker_environment()),
             json.dumps(child_argv),
             str(job_supervisor._SOURCE_ROOT),
-        ],
+        ),
         cwd=job_supervisor._SOURCE_ROOT,
         env=job_supervisor._worker_environment(),
         stdout=subprocess.PIPE,
@@ -764,13 +800,12 @@ def test_fenced_completion_rejects_monotonic_late_result(store, monkeypatch):
 def test_process_tree_cleanup_kills_the_exact_child():
     import os
     import subprocess
-    import sys
     import time
 
     from mirrormind.api.job_supervisor import _ProcessTree
 
     process = subprocess.Popen(
-        [sys.executable, "-c", "import time; time.sleep(30)"],
+        _test_python_argv("import time; time.sleep(30)"),
         stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
@@ -791,3 +826,92 @@ def test_process_tree_cleanup_kills_the_exact_child():
         if process.poll() is None:
             process.kill()
             process.wait()
+
+
+def test_supervisor_crash_reaps_worker_and_restart_recovers_lease(tmp_path, store):
+    import json
+    import subprocess
+    import time
+
+    from mirrormind.api import durable_jobs, job_supervisor
+    from mirrormind.api.job_supervisor import LocalJobSupervisor
+
+    job = store.submit(A, "supervisor-crash-recovery", request())
+    assigned_pid_file = tmp_path / "assigned-worker.pid"
+    guarded_pid_file = tmp_path / "guarded-worker.pid"
+    child_code = (
+        "import os, time; from pathlib import Path; "
+        "from mirrormind.api.synthetic_job_worker import _install_parent_guard; "
+        "guard = _install_parent_guard(); "
+        "assert guard is not None; "
+        f"Path({str(guarded_pid_file)!r}).write_text(str(os.getpid()), encoding='utf-8'); "
+        "time.sleep(30)"
+    )
+    parent_code = """\
+import json, sys
+from pathlib import Path
+from mirrormind.api import job_supervisor
+from mirrormind.api.durable_jobs import DispatchGrant, DispatchSnapshot, JobStore
+from mirrormind.api.job_supervisor import LocalJobSupervisor
+from mirrormind.api.resource_authorization import ResourceAuthorizer, ResourceGrant, TenantCorpus
+issuer = 'https://issuer.example.test/'
+grant = ResourceGrant(issuer=issuer, subject='alice', tenant_id='tenant-a', fixture_principal_id='opaque-owner', tool_names=('run_synthetic_retail_decision',))
+authority = ResourceAuthorizer((grant,), (TenantCorpus(issuer=issuer, tenant_id='tenant-a', documents=()),))
+store = JobStore(Path(sys.argv[1]), authority, create=False, clock=lambda: 1000)
+job_supervisor._worker_argv = lambda: json.loads(sys.argv[2])
+parent_tree = job_supervisor._ProcessTree
+class CapturedProcessTree(parent_tree):
+    def __init__(self, process):
+        super().__init__(process)
+        Path(sys.argv[3]).write_text(str(process.pid), encoding='utf-8')
+job_supervisor._ProcessTree = CapturedProcessTree
+snapshot = DispatchSnapshot(grants=(DispatchGrant(issuer=issuer, subject='alice', tenant_id='tenant-a', issued_ms=1000, expires_ms=31000),))
+LocalJobSupervisor(store, lambda: snapshot).run_once()
+"""
+    child_argv = _test_python_argv(child_code)
+    supervisor_process = subprocess.Popen(
+        _test_python_argv(
+            parent_code, str(store.path), json.dumps(child_argv),
+            str(assigned_pid_file),
+        ),
+        cwd=job_supervisor._SOURCE_ROOT,
+        env=job_supervisor._worker_environment(),
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        shell=False,
+        close_fds=True,
+    )
+    worker_pid = None
+    try:
+        deadline = time.monotonic() + 5
+        while ((not assigned_pid_file.exists() or not guarded_pid_file.exists())
+               and supervisor_process.poll() is None and time.monotonic() < deadline):
+            time.sleep(0.02)
+        assert assigned_pid_file.exists() and guarded_pid_file.exists()
+        assert supervisor_process.poll() is None
+        worker_pid = int(guarded_pid_file.read_text(encoding="utf-8"))
+        assert worker_pid == int(assigned_pid_file.read_text(encoding="utf-8"))
+        assert store.get(A, job.job_id).state == "running"
+        supervisor_process.kill()
+        supervisor_process.wait(timeout=5)
+        _wait_for_test_child_exit(worker_pid)
+    finally:
+        if supervisor_process.poll() is None:
+            supervisor_process.kill()
+            supervisor_process.wait(timeout=5)
+        if worker_pid is not None and _test_child_alive(worker_pid):
+            _kill_test_child(worker_pid)
+
+    now = 1000 + durable_jobs.LEASE_MS + 1
+    recovered = JobStore(store.path, authority(A), create=False, clock=lambda: now)
+    assert recovered.get(A, job.job_id).state == "queued"
+    supervisor = LocalJobSupervisor(
+        recovered, lambda: dispatch(A, issued=now, expires=now + 30_000)
+    )
+    assert supervisor.run_once()
+    receipt = recovered.get(A, job.job_id)
+    result = recovered.result(A, job.job_id)
+    assert receipt.state == "succeeded"
+    assert receipt.attempt == receipt.generation == 2
+    assert result.generation == 2 and result.action_authorized is False

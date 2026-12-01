@@ -35,7 +35,19 @@ _LOCAL_LOCKS: dict[str, threading.Lock] = {}
 
 
 def _worker_argv() -> list[str]:
-    """The only production command; tests may monkeypatch this private seam."""
+    """Launch the fixed module in the current runtime without a Windows venv shim."""
+    if os.name == "nt":
+        base_executable = getattr(sys, "_base_executable", None)
+        site_packages = Path(sys.prefix) / "Lib" / "site-packages"
+        if (not isinstance(base_executable, str) or not Path(base_executable).is_file()
+                or not site_packages.is_dir()):
+            raise RuntimeError("fixed worker interpreter unavailable")
+        bootstrap = (
+            "import runpy, site; "
+            f"site.addsitedir({str(site_packages)!r}); "
+            "runpy.run_module('mirrormind.api.synthetic_job_worker', run_name='__main__')"
+        )
+        return [str(Path(base_executable).resolve()), "-c", bootstrap]
     return [sys.executable, "-m", "mirrormind.api.synthetic_job_worker"]
 
 
