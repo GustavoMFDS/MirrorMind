@@ -38,6 +38,9 @@ def test_measurement_runs_one_fixed_synthetic_job_without_identity_output(
     assert report["scope"]["external_services_used"] is False
     assert report["metrics"]["completed_jobs"] == 1
     assert report["metrics"]["failed_jobs"] == 0
+    assert set(report["metrics"]["job_state_counts"]) == {
+        "queued", "running", "cancelled", "timed_out", "failed", "succeeded"
+    }
     serialized = json.dumps(report, sort_keys=True)
     assert "synthetic-subject-" not in serialized
     assert "synthetic-tenant-" not in serialized

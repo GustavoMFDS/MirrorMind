@@ -169,7 +169,10 @@ def measure(iterations: int) -> dict[str, object]:
             "completed_jobs": health.succeeded,
             "failed_jobs": len(failures),
             "job_state_counts": health.model_dump(
-                mode="json", exclude={"schema_version", "total"}
+                mode="json",
+                exclude={
+                    "schema_version", "database_schema_version", "schema_status", "total"
+                },
             ),
             "latency_ms": {
                 "p50": _percentile(latencies_ms, 50),

@@ -88,6 +88,18 @@ tracked and untracked modifications before job composition, while
 path. Evidence map entries: `MM-MEASURE-001` (measurement shape/privacy) and
 `MM-MEASURE-002` (clean candidate binding).
 
+### Preserved initial candidate diagnostic
+
+The first 16-iteration run on `ffcce158cc1320406f356d2863155c559152d322`
+completed 16 jobs with zero failures. Receipt
+`results/m3-05-synthetic-jobs-ffcce158cc1320406f356d2863155c559152d322.json`
+(SHA-256 `CDF5E6EA40BEA1DCCFF20B5CE90C9E3DE3698C6C41941F594511CB3901A5195D`)
+was retained after inspection found that `job_state_counts` also included
+schema metadata. That violated the documented count-only output contract, so
+this receipt is superseded and must not be used as the M3-05 measurement
+result. The smoke test now asserts the exact six state keys; rerun the protocol
+on a clean corrected candidate.
+
 ## 4. Scope, security and failure semantics
 
 - Workload uses a fixed historical date, one replication and deterministic
