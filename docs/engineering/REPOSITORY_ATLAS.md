@@ -1546,3 +1546,7 @@ forecast claims or cross-repository changes.
 - [`tests/unit/test_maintenance_trace.py`](../../tests/unit/test_maintenance_trace.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
 - [`tests/unit/test_maintenance_workflow.py`](../../tests/unit/test_maintenance_workflow.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
 - [`m4_02_protocol/.gitattributes`](changes/m4_02_protocol/.gitattributes) - scoped LF checkout for the frozen artifact digests.
+
+## M4-03 compatibility work
+
+- [Compatibility acceptance and dependency record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md): baseline, proposed tests and release boundary.

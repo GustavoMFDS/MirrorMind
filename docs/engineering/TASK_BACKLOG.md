@@ -652,7 +652,7 @@ with each executable slice; M3 consolidates operational enforcement.
 | --- | --- | --- | --- | --- |
 | M4-01 | P2 | integrated normally at main `eede530` from PR #127 head `5eb59e9`; documentation-only; independent review not recorded | M1F-02 | Source-based contract comparison and owner-selected domain proposal are recorded in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). Exact-head local and hosted evidence are recorded in the merged PR. No runtime behavior or M4 capability is delivered. |
 | M4-02 | P2 | integrated at main `2b2e73f` from exact PR #130 head `36bce88`; offline synthetic experiment only | M4-01, M2-05 | [Maintenance workflow and evidence](M4_SYNTHETIC_MAINTENANCE.md). Exact-head local gate: 1,891 passed/zero skips/ten checks; official pre-merge: 1,888 passed/three optional skips/12 checks; nine post-merge checks succeeded. Preserve frozen protocol, original results, post-result correction and pre-run attestation limitation. M4-03, G-04 and operational release remain separate gates; no empirical or operational claim. |
-| M4-03 | P2 | planned | M4-02, M3-05 | Verify version compatibility, optional-engine separation, regression across domains and reproducible release acceptance; owner release decision remains separate. |
+| M4-03 | P2 | preliminary local compatibility work in progress; final acceptance blocked on M3-05 | M4-02, M3-05 | [Compatibility acceptance](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md): baseline evidence and targeted boundary regressions; exact-head full gate, wheel/CI evidence and owner release decision remain separate. |
 
 ## Task claim and update format
 

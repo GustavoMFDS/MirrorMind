@@ -1,5 +1,9 @@
 # Project status - current baseline, 2026-12-01
 
+## M4-03 preliminary compatibility checkpoint - 2026-12-01
+
+Baseline `68e7ce586e6f4182a597eee6671ad6b3dc28d4a2` (PR #131) is integrated and all nine post-merge checks passed. See [M4-03 compatibility acceptance](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md) for supported-version baseline, local exact-pin and release replay evidence, and narrow local boundary regressions. Final M4-03 acceptance remains dependent on M3-05; no WorldKernel maintenance mapping, real-data or operational release is authorized. Earlier checkpoints remain historical.
+
 ## Current integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
 
 `main` is `2b2e73f4e5e718c9e8e466e6a3859960da2a5955`, the normal merge of PR #130. Its parents are prior main #129 `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` and exact PR head `36bce883cb4ae33cea41cb7aa71884195b5eecfa`; integrated tree `e4f4248c8d1eeab5adb89d1216195c4a14bf9528` matches the validated candidate. The owner authorized a scoped exact-head implementation-review exception. No independent review is claimed.

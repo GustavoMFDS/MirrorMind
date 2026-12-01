@@ -710,3 +710,7 @@ Standalone [context](CENSUS_TEMPORAL_CONTEXT.md) and
 Shared [binary aliases](../../src/mirrormind/core/binary_types.py)
 have no runtime validation or authority. No API, persisted schema,
 model promotion or domain behavior changes.
+
+## M4-03 compatibility boundary
+
+The [compatibility acceptance record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md) verifies the two default synthetic CLI paths independently of the opposite domain and optional engine; shared contracts remain unchanged. Only explicit retail mappings use the pinned worker. M3-05 and release acceptance remain separate.

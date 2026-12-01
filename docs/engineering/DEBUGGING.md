@@ -965,3 +965,7 @@ comparison tolerance or reuse old gate evidence. See
 ## OIDC optional NumericDate regression
 
 A signed token with a malformed optional `nbf` previously passed the route because PyJWT coerces some values to integers. Check the signed claims after signature verification: the same bounded NumericDate predicate applies to `nbf` when present. The regression expects generic 401 for boolean, string, negative, null, nonfinite and future values, and retains a valid past `nbf` and omission. No live issuer is contacted.
+
+## M4-03 compatibility regressions
+
+Run `python -m pytest -q -rs tests/integration/test_maintenance_cli.py tests/unit/test_worldkernel_runner.py` to investigate cross-domain or worker launch regressions. Inspect unexpected import errors and distinguish absent engine skips from actual pinned-engine execution. A maintenance mapping must reject before worker launch; do not relax the allowlist. See [M4-03 acceptance](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md).

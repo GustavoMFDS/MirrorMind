@@ -1,8 +1,8 @@
 # Living Engineering Knowledge
 
-## Local M4-02 maintenance candidate
+## M4 synthetic maintenance and compatibility
 
-[Second-domain synthetic maintenance workflow](M4_SYNTHETIC_MAINTENANCE.md) documents frozen protocol, local evidence and limitations. Review/integration pending; no new public route or production capability.
+[Second-domain synthetic maintenance workflow](M4_SYNTHETIC_MAINTENANCE.md) is integrated as an offline experiment. [M4-03 compatibility acceptance](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md) records preliminary checks and the M3-05 dependency. No new public route or production capability.
 
 
 This is the entry point for **understanding, changing, testing and maintaining** this repository. It is documentation for both engineers and AI coding agents, not a substitute for reading and validating the source.
