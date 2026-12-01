@@ -1,18 +1,18 @@
 # Local quality gate and historical Actions fallback
 
-## Receipt schema 2 — current procedure
+## Receipt schema 2 - current procedure
 
-The ten-check gate below supersedes the six-check procedure. All earlier
-receipts and checkpoint descriptions are historical and remain tied to
-their original exact revisions. The local gate is not official CI.
+The ten-check gate below supersedes the six-check procedure. All receipts and checkpoint descriptions remain tied to their exact revisions. The local gate is not official CI.
 
-## Current integration checkpoint - main #122 / M4-01 reconciliation - 2026-11-30
+## Current integration checkpoint - main #127 merge / M4-01 integrated - 2026-12-01
 
-`main` is `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a`, the normal merge of PR #122 from `b6c2c2363fe674c04f00a73f11a7cf686aef315c`. The integrated tree `5c1f024716924a2a55734a3274a2099129ba48f2` matches the tested candidate. Its ten-check local gate and 12 official checks passed; [Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46541764756) reported 1,807 passed, three optional WorldKernel skips and 88.88% coverage. The owner authorized an exception to independent review for this exact #122 candidate only. At reconciliation, [post-merge Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46546894366) was still running; no final post-merge acceptance is claimed. OIDC remains experimental: the two existing sensitive POST routes only, no real issuer, resource ACL, revocation, job identity or deployment acceptance.
+`main` is `eede530ce3bdf798bbd67047b8c436ed461d8dca`. Merge tree `f2e675cf56c5543c3043131e53b0fe30b7cb6a3a` matches exact PR #127 candidate `5eb59e9ea36d97706ad5494c49a32d05fd8928c4`. That exact candidate passed the schema-2 local gate with 1,810 tests, zero skips, ten checks and preserved integrity; receipt SHA-256 `3e5687cb73fea8ae822dd817dbd3f9e290d6046280dd6911641396707e9287c3` ([PR evidence](https://github.com/GustavoMFDS/MirrorMind/pull/127#issuecomment-7296958891)). The gate itself records installation provenance as unverified. A separate read of the installed WorldKernel `direct_url.json` in the local executor confirmed version `0.0.1` at reviewed source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`.
 
-PR #127 is the owner-selected M4-01 synthetic-maintenance proposal, not an implementation. Previous head `b668f8ae1b489abf050c710fb52b3d3763af3ca7` passed ten local checks and 12 hosted checks on main #125, with 1,796 local tests recorded in its PR and 1,793 hosted tests (three optional WorldKernel skips). The new reconciliation must pass its own gate and hosted checks. M4-02 remains gated on acceptance and integration of [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md); no review, new runtime capability, real-source acquisition or actuation is authorized. M2-05 is integrated experimental, satisfying only its offline-report dependency.
+The final exact-head hosted record reports six workflows, 12 successful checks, two conditional skips and zero failures. Python CI reported 1,807 passed, three optional WorldKernel skips and 88.88% coverage ([evidence](https://github.com/GustavoMFDS/MirrorMind/pull/127#issuecomment-7297468871)). These hosted and local results are distinct. The tested source commit is the PR head; the integrated main merge has the same tree, not the same commit SHA.
 
-Preserve B-01/B-02/B-04/B-05/B-08, Census option B, the UCI #352 no-reread/no-reacquisition boundary, zero paid spend, all verifiers and protections. G-02's integrated regression demonstrates controlled SQLite rollback/reopen only. No production readiness, empirical forecast, causal claim, model promotion or action authority follows. Earlier snapshots below are historical, not current instructions.
+A separate local documentation candidate `201eff9ac157e2baa4a483d446e6ac60e1f9f5a1` passed the same full gate: 1,810 tests, zero skips and ten checks, integrity preserved; receipt SHA-256 `EC848989492CA0BD400BDC36A4DBE99F3D09189498095F08E010CDE09276D1E3`. It was not published and is not this main commit or a validation of any new descendant. The current baseline-documentation branch must receive its own exact-head gate before publication. The live pull request is authoritative for its exact current head, receipt and hosted status.
+
+## Historical integration checkpoint — main #125 and PR #122 — 2026-11-30
 
 ## Historical integration checkpoint — main #125 and PR #122 — 2026-11-30
 

@@ -1,12 +1,25 @@
-# Project status - current baseline, 2026-11-30
+# Project status - current baseline, 2026-12-01
 
-## Current integration checkpoint - main #122 / M4-01 reconciliation - 2026-11-30
+## Current integration checkpoint - main #127 merge / M4-01 integrated - 2026-12-01
 
-`main` is `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a`, the normal merge of PR #122 from `b6c2c2363fe674c04f00a73f11a7cf686aef315c`. The integrated tree `5c1f024716924a2a55734a3274a2099129ba48f2` matches the tested candidate. Its ten-check local gate and 12 official checks passed; [Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46541764756) reported 1,807 passed, three optional WorldKernel skips and 88.88% coverage. The owner authorized an exception to independent review for this exact #122 candidate only. At reconciliation, [post-merge Python CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46546894366) was still running; no final post-merge acceptance is claimed. OIDC remains experimental: the two existing sensitive POST routes only, no real issuer, resource ACL, revocation, job identity or deployment acceptance.
+`main` is `eede530ce3bdf798bbd67047b8c436ed461d8dca`, the normal merge of PR #127. Its parents are main #122 `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a` and PR #127 head `5eb59e9ea36d97706ad5494c49a32d05fd8928c4`; integrated tree `f2e675cf56c5543c3043131e53b0fe30b7cb6a3a` matches the tested candidate. Exact-head local and hosted evidence is recorded in the [merged PR body and final evidence](https://github.com/GustavoMFDS/MirrorMind/pull/127#issuecomment-7297468871). Review and thread queries returned no independent review entries. M4-01 is a documentation proposal only; M4-02 remains gated on independent review and acceptance, with no runtime capability or real-data permission implied.
 
-PR #127 is the owner-selected M4-01 synthetic-maintenance proposal, not an implementation. Previous head `b668f8ae1b489abf050c710fb52b3d3763af3ca7` passed ten local checks and 12 hosted checks on main #125, with 1,796 local tests recorded in its PR and 1,793 hosted tests (three optional WorldKernel skips). The new reconciliation must pass its own gate and hosted checks. M4-02 remains gated on acceptance and integration of [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md); no review, new runtime capability, real-source acquisition or actuation is authorized. M2-05 is integrated experimental, satisfying only its offline-report dependency.
+PR #122 is integrated at `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a`. Its OIDC behavior is experimental and limited to two sensitive POST routes. M3-01 remains partial: resource ACL, retrieval/tool/job authorization, revocation, live issuer and deployment acceptance are not delivered.
 
-Preserve B-01/B-02/B-04/B-05/B-08, Census option B, the UCI #352 no-reread/no-reacquisition boundary, zero paid spend, all verifiers and protections. G-02's integrated regression demonstrates controlled SQLite rollback/reopen only. No production readiness, empirical forecast, causal claim, model promotion or action authority follows. Earlier snapshots below are historical, not current instructions.
+### Functional baseline
+
+- **M1 synthetic path:** experimental, fictional-data composition exists across evidence, forecast diagnostics, policy comparison, optional pinned WorldKernel parity and DecisionTrace. It does not establish empirical accuracy, production readiness or action authority. M1 acceptance remains governed by the backlog.
+- **M2-05 offline decision report:** integrated experimental composition; no live provider, durable service route, reviewer identity or action authority.
+- **M3-01 identity:** partially implemented experimental OIDC on two existing sensitive POST routes; broader tenant/resource authorization remains open.
+- **M4-01/M4-02:** M4-01 proposal is integrated as documentation. Independent review is not recorded. M4-02 has no implementation and remains review-gated.
+
+### Active constraints
+
+Census follows owner-selected option B: wait for a release-specific archived artifact; do not acquire or process data. UCI #352 processing stopped at the authorized 250,000 product-day group ceiling; do not reread, retry, sample, chunk, reacquire or raise the limit. WorldKernel remains an exact-pinned local synthetic integration behind versioned contracts; broader hostile-code/service isolation is unresolved. B-05 forbids credentials, paid providers and external evaluation. The owner reports the included Actions allowance exhausted and prohibits paid spend; preserve all protections and use the temporary local gate as local-only evidence. Successful workflows do not establish current quota or explain prior cancellations.
+
+Graphify's local navigation map covers 102 `docs/engineering/changes` files (66,218 words) with 446 nodes, 520 unique edges and 25 communities. Outputs are ignored under `results/graphify-docs-changes-20261130/graphify-out/`; no runtime claims or measured token savings follow.
+
+## Historical integration checkpoint - main #125 / OIDC reconciliation - 2026-11-30
 
 ## Historical integration checkpoint - main #125 / OIDC reconciliation - 2026-11-30
 
