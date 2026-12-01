@@ -167,6 +167,17 @@ class ResourceAuthorizer:
                 return grant
         raise ResourceDenied()
 
+    def authorize_job(self, principal: AuthenticatedPrincipal,
+                      operation: Literal["submit", "read", "cancel"]) -> None:
+        """Local synthetic job admission; not durable dispatch authority."""
+        if type(operation) is not str or operation not in ("submit", "read", "cancel"):
+            raise ResourceDenied()
+        grant = self._grant(principal, f"jobs:{operation}")
+        if DECISION_TOOL not in grant.tool_names:
+            raise ResourceDenied()
+        if operation == "submit":
+            self._grant(principal, DECISION_SCOPE)
+
     def _index(self, grant: ResourceGrant) -> InMemoryEvidenceIndex:
         corpus = next(c for c in self._corpora if (c.issuer, c.tenant_id) == (grant.issuer, grant.tenant_id))
         return InMemoryEvidenceIndex.build(corpus.documents, EvidenceAccessContext(

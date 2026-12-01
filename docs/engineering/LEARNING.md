@@ -1495,3 +1495,7 @@ Inspect `_identity_from_claims` in `src/mirrormind/api/auth.py` and `test_oidc_r
 ## M3-01 resource authorization exercise
 
 Read [the scoped local composition](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md). Trace a signed principal through the test-only route, the explicit grant and filtered BM25 index. Explain why tenant membership and a route scope alone do not imply collection access, and why queued work will need separate execution authority.
+
+## M3-02 A1 checkpoint
+
+Read [M3-02 A1](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) and trace two concurrent submissions with the same owner/key through BEGIN IMMEDIATE. Explain why a queued row does not authorize a worker and why cancellation is not proof of process termination.

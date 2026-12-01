@@ -1129,3 +1129,7 @@ The default path selects the policy test double; explicit WorldKernel mode selec
 ## M3-01 local resource checkpoint - 2026-12-01
 
 Owner-approved [resource authorization](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md) exists on a separate local branch based on `68e7ce5`. Targeted 99 tests passed; full gate and publication/integration remain separate. PR #132 candidate untouched. M3-02 durable jobs still require design.
+
+## M3-02 A1 checkpoint
+
+[M3-02 A1](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) is owner-approved local admission only; 105 targeted tests passed. M3-01 postmerge 9/9 passed. Next A2/B implement fenced transitions and fresh dispatch authority before enabling execution.

@@ -1557,3 +1557,6 @@ forecast claims or cross-repository changes.
 ## M3-02 durable synthetic jobs proposal
 
 - [Durable synthetic jobs](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md): local storage, owner isolation, execution authority, fencing and failure criteria; no implementation yet.
+
+- [Job admission and queued persistence](../../src/mirrormind/api/durable_jobs.py) - A1 non-dispatching local store.
+- [Job store regressions](../../tests/unit/test_durable_jobs.py) - actual SQLite owner, restart, quota and idempotency tests.

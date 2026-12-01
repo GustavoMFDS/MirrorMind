@@ -969,3 +969,7 @@ A signed token with a malformed optional `nbf` previously passed the route becau
 ## M3-01 resource denial
 
 Run `python -m pytest -q tests/unit/test_resource_authorization.py tests/integration/test_api.py`. Check exact issuer, subject, tenant, code-owned scope and grant; inspect trusted fictional partition configuration locally without logging identities or credentials. Unknown resources and malformed requests deny before indexing or provider entry; never widen permissions to make a fixture pass. See [scope and limits](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md).
+
+## M3-02 A1 checkpoint
+
+Run `python -m pytest -q tests/unit/test_durable_jobs.py`; check the explicit local DB path, current owner grant, schema version, canonical digest and clock. Do not reset a corrupt store or widen permission. See [M3-02](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md).
