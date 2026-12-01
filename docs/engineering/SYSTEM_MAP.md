@@ -1,5 +1,10 @@
 # MirrorMind — system map
 
+## Local M4-02 candidate path
+
+CLI -> generated daily records -> two-clock eligibility -> prequential risk and matched diagnostics -> origin-126 local paired policy simulation -> DecisionTraceV2 -> strict validated canonical JSON stdout. [Maintenance guide](M4_SYNTHETIC_MAINTENANCE.md). No HTTP route, external engine or shared-core dependency on the domain. Earlier system-map checkpoints below are historical.
+
+
 Updated against GitHub `main` `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85` on 2026-11-29. This merge integrates PR #121 from exact head `281e4937281cd0c37d0006fa75e0f65d3a9e90ea`; PR #119 and #120 are also integrated. PR #99's offline M2-05 workflow is integrated at `f94296f`. P3-C is a six-axis synthetic dependency-structure/intensity diagnostic with a negative comparison and no model promotion; the P4-D replay remains bound to core `4aa0e1813b06fac52c719d19af629b68e9780ce2`, and P4-E's synthetic recovery findings remain negative. Census option B awaits a release-specific archived artifact; no source acquisition or UCI reread is authorized. The integrated M1 path remains experimental and does not establish real-source performance or production readiness.
 
 The current PR #122 worktree adds the M3-01 OIDC boundary below. Its source,

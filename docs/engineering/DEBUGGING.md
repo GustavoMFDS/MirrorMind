@@ -1,5 +1,10 @@
 # Debugging and recovery playbook
 
+## M4-02 candidate debugging
+
+Follow [maintenance guide](M4_SYNTHETIC_MAINTENANCE.md): validate both clocks, immediate predecessor and exposure counts before risk; check planned/corrective service and pending repairs before costs. Compare protocol and report digests on a mismatch; never adjust frozen parameters to improve observed metrics. No operational writes to recover.
+
+
 This guide is a **method**, not an automated repair service.
 
 ## Evidence-first procedure

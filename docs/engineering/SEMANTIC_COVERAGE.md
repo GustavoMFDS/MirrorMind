@@ -507,13 +507,23 @@ empirical or causal claim follows from these tests or scores.
 
 - [P6 temporal pool](CENSUS_TEMPORAL_POOL.md): experimental bounded complete-law window and expert combination; no causal, empirical or operational claim.
 
-## Planned second-domain selection
+## Second-domain experimental candidate
 
-M4-01 selected synthetic maintenance by owner decision and prepared a
-source-based M4-02 proposal. This is a plan only: no maintenance source path,
-test, dataset/model card, API route or capability is implemented. Until
-M4-02 is separately reviewed and delivered, the source map above remains
-retail-focused; see [the M4 proposal](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md).
+M4-01 selected synthetic maintenance; the exact v4 proposal received scoped owner acceptance. [M4-02 guide](M4_SYNTHETIC_MAINTENANCE.md) records a local candidate, not an integrated or production capability.
+
+| Source module | Level | Current candidate behavior |
+| --- | :---: | --- |
+| [`__init__.py`](../../src/mirrormind/domains/maintenance/__init__.py) | I | Local synthetic domain; [guide](M4_SYNTHETIC_MAINTENANCE.md). |
+| [`contracts.py`](../../src/mirrormind/domains/maintenance/contracts.py) | G | Local synthetic domain; [guide](M4_SYNTHETIC_MAINTENANCE.md). |
+| [`generator.py`](../../src/mirrormind/domains/maintenance/generator.py) | G | Local synthetic domain; [guide](M4_SYNTHETIC_MAINTENANCE.md). |
+| [`innovations.py`](../../src/mirrormind/domains/maintenance/innovations.py) | G | Local synthetic domain; [guide](M4_SYNTHETIC_MAINTENANCE.md). |
+| [`metrics.py`](../../src/mirrormind/domains/maintenance/metrics.py) | G | Local synthetic domain; [guide](M4_SYNTHETIC_MAINTENANCE.md). |
+| [`policies.py`](../../src/mirrormind/domains/maintenance/policies.py) | G | Local synthetic domain; [guide](M4_SYNTHETIC_MAINTENANCE.md). |
+| [`report_contract.py`](../../src/mirrormind/domains/maintenance/report_contract.py) | G | Local synthetic domain; [guide](M4_SYNTHETIC_MAINTENANCE.md). |
+| [`risk.py`](../../src/mirrormind/domains/maintenance/risk.py) | G | Local synthetic domain; [guide](M4_SYNTHETIC_MAINTENANCE.md). |
+| [`temporal.py`](../../src/mirrormind/domains/maintenance/temporal.py) | G | Local synthetic domain; [guide](M4_SYNTHETIC_MAINTENANCE.md). |
+| [`trace.py`](../../src/mirrormind/domains/maintenance/trace.py) | G | Local synthetic domain; [guide](M4_SYNTHETIC_MAINTENANCE.md). |
+| [`workflow.py`](../../src/mirrormind/domains/maintenance/workflow.py) | G | Local synthetic domain; [guide](M4_SYNTHETIC_MAINTENANCE.md). |
 
 ## Shared binary types and temporal internals
 

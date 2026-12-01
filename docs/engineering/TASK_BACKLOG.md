@@ -1,6 +1,16 @@
 # Task backlog - prioritized execution register
 
-## Current integration checkpoint - main #128 baseline refresh / G-03 candidate - 2026-12-01
+## M4-02 post-result contract correction checkpoint - 2026-12-01
+
+PR #130 head `617f536083232e572dbd3e283c07aaf3ea72cccf` passed local and official CI, but merge remains held on the retrospective target-state conflict found after CI. A scoped local correction and new hand-authored regression tests are being validated; preserve all original results and frozen protocol bytes. No publication or merge of the correction is authorized by the previous exact-head approval. See [maintenance guide](M4_SYNTHETIC_MAINTENANCE.md#post-result-temporal-contract-correction). Earlier checkpoints are historical.
+
+## Current checkpoint - G-03 integrated / M4-02 reconciliation - 2026-12-01
+
+Main `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` is the normal merge of PR #129 from exact head `ba264e53064e0de8e63e0e12199579f0b76b435a` and prior main `29c497158137438938f0f5ba4a0c3ea82c210f89`. Its tree `584aea6391633c2376293e1886341293cfa01e6b` matches the validated candidate. Exact-head local gate: 1812 tests, zero skips, ten checks; hosted PR: 12 successful checks, two expected conditional skips. The owner granted a scoped review exception for #129 only; post-merge CI was still pending at this checkpoint. G-03 is a test-only TLS loopback regression, not a deployed authority; G-04/B-03 remains blocked.
+
+M4-02 protocol v4 received explicit owner acceptance and a scoped proposal-review exception. Draft PR #130 at `865cb0a54a2b3f506878cf79cd9a86b62171f4c6` passed its exact-head local gate (1881 tests, zero skips, ten checks); official CI was still in progress at this checkpoint. Its local reconciliation with main preserves both histories and all frozen protocol bytes; this descendant requires a new exact-head gate and publication authorization. See [M4-02 guide](M4_SYNTHETIC_MAINTENANCE.md) and [acceptance](changes/m4_02_protocol/ACCEPTANCE.json). No implementation-review exception, merge authorization or production acceptance is implied. The separate Codex documentation commit `84bdac3` was not published or included. Preserve all blockers, Census option B, UCI #352 stop, zero paid spend and branch protections. Earlier checkpoints below are historical.
+
+## Historical integration checkpoint - main #128 baseline refresh / G-03 candidate - 2026-12-01
 
 `main` is `29c497158137438938f0f5ba4a0c3ea82c210f89`, the normal merge of PR #128 from documentation head `831e9d452bbd47cdda5dfaa2404ce14815f44d45`; first parent is main #127 `eede530ce3bdf798bbd67047b8c436ed461d8dca`, tree `7d20a63f81d02f89497a3de8ce1d3ce06025436b`. PR #128 refreshes the post-M4-01 documentation baseline without runtime changes. The PR #127 and #122 states below remain historical and scoped to their exact evidence.
 
@@ -8,7 +18,7 @@ G-03 code commit `2a88d09fc16d07924576345b84d74026075e6789` passed the local sch
 
 | Work item | Status | Next action / boundary |
 | --- | --- | --- |
-| PR #127 / M4-01 synthetic maintenance | Integrated normally at `eede530`; exact source candidate `5eb59e9`, documentation-only, tree `f2e675c`; local gate 1,810/zero skips/10 checks; hosted evidence 12 successes/two conditional skips; no independent review recorded. | Keep M4-02 implementation gated on independent review and acceptance. No runtime, scientific, real-data or actuation claims. |
+| PR #127 / M4-01 synthetic maintenance | Integrated documentation proposal; separate frozen v4 proposal acceptance is recorded. | M4-02 implementation review and integration remain separate. No scientific, real-data or actuation claims. |
 | PR #122 / M3-01 OIDC | Integrated normally at `8d6ef6c`; experimental authentication for two sensitive POST routes only. | Complete resource ACL, tool/retrieval/job-boundary authorization, revocation and deployment acceptance before calling M3-01 done. |
 | M1 synthetic end-to-end | Integrated experimental path using fictional data; composes evidence, forecast diagnostics, policy comparison, optional WorldKernel parity and DecisionTrace. | Advance only existing M1 acceptance criteria; maintain synthetic scope and evidence distinctions. Do not duplicate existing components or promote models. |
 | M2-05 offline decision report / PR #99 | Integrated experimentally; bounded offline composition only. | No live provider, route, persistence, reviewer identity or action authority. |
@@ -641,7 +651,7 @@ with each executable slice; M3 consolidates operational enforcement.
 | ID | Priority | Initial status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
 | M4-01 | P2 | integrated normally at main `eede530` from PR #127 head `5eb59e9`; documentation-only; independent review not recorded | M1F-02 | Source-based contract comparison and owner-selected domain proposal are recorded in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). Exact-head local and hosted evidence are recorded in the merged PR. No runtime behavior or M4 capability is delivered. |
-| M4-02 | P2 | planned; implementation not started | M4-01, M2-05 | Add a strict synthetic maintenance adapter, temporal risk evaluation, paired policy test double and reproducible trace/report only after independent review and integration of M4-01. M2-05 is integrated experimental and satisfies the offline-report dependency only. Proposed scope and tests are in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). |
+| M4-02 | P2 | draft PR #130; scoped local target-label contract correction pending validation | M4-01, M2-05 | [Maintenance workflow and evidence](M4_SYNTHETIC_MAINTENANCE.md); preserve prior experiment; new exact-head publication, review and merge approval pending. |
 | M4-03 | P2 | planned | M4-02, M3-05 | Verify version compatibility, optional-engine separation, regression across domains and reproducible release acceptance; owner release decision remains separate. |
 
 ## Task claim and update format

@@ -1,0 +1,16 @@
+{
+  "status": "FROZEN_BY_EXPLICIT_OWNER_ACCEPTANCE",
+  "protocol_sha256": "5fd2856344706014867d51f7f7c238f7b0bef89c2368fba6e4558e0b0f7f7482",
+  "dataset_card_sha256": "5a9dca0ca6f0c5e3bcc0de9e3e3241dec8403bd90328e1c64be74071fcdb4a98",
+  "model_card_sha256": "cfb76b1cbec518d0346c56e1967648c2b991a15b3935cf5684e9719dcf390d26",
+  "source_main": "29c497158137438938f0f5ba4a0c3ea82c210f89",
+  "recorded_utc": "2026-12-01T02:37:36.915050+00:00",
+  "owner_authorization": "Aceito o protocolo experimental M4-02 v4, SHA-256 5fd2856344706014867d51f7f7c238f7b0bef89c2368fba6e4558e0b0f7f7482, e autorizo a exce\u00e7\u00e3o espec\u00edfica \u00e0 revis\u00e3o independente da proposta, seu congelamento e a implementa\u00e7\u00e3o local sint\u00e9tica, preservando todas as demais restri\u00e7\u00f5es e valida\u00e7\u00f5es.",
+  "scope": "Proposal review exception only. Local synthetic implementation; no merge/release exception, real data, external services, actuation, API promotion or protection changes.",
+  "independent_review": false,
+  "prior_pending_record_sha256": "8442851abca0734bea3f073e5bb863765d44739ea2698aae3eedd0d4082d5dc5",
+  "invalid_earlier_record_sha256": "53c7f906bc35a2e4f4e522b756fcd6425ec9b55dff81919d78c52f9c809640a0",
+  "evaluation_histories_generated_before_acceptance": false,
+  "note": "Accepted original bytes retain their draft label. This separate receipt records actual explicit acceptance. Earlier local prototype remains subject to validation.",
+  "encoding_correction_of_sha256": "aa3b41afabdf1a6d60f85753239b1c56e9870695fbdd944945acc9efeaef9bd4"
+}
