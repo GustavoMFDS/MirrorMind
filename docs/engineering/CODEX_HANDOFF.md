@@ -1,14 +1,16 @@
 # Agent handoff - continuous engineering and documentation standard
 
-## M4-02 post-result contract correction checkpoint - 2026-12-01
+## Current integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
 
-PR #130 head `617f536083232e572dbd3e283c07aaf3ea72cccf` passed local and official CI, but merge remains held on the retrospective target-state conflict found after CI. A scoped local correction and new hand-authored regression tests are being validated; preserve all original results and frozen protocol bytes. No publication or merge of the correction is authorized by the previous exact-head approval. See [maintenance guide](M4_SYNTHETIC_MAINTENANCE.md#post-result-temporal-contract-correction). Earlier checkpoints are historical.
+`main` is `2b2e73f4e5e718c9e8e466e6a3859960da2a5955`, the normal merge of PR #130. Its parents are prior main #129 `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` and exact PR head `36bce883cb4ae33cea41cb7aa71884195b5eecfa`; tree `e4f4248c8d1eeab5adb89d1216195c4a14bf9528` matches the validated candidate. The owner authorized a scoped exact-head implementation-review exception; this does not represent an independent review.
 
-## Current checkpoint - G-03 integrated / M4-02 reconciliation - 2026-12-01
+PR #130 local gate: 1,891 passed, zero skips, ten checks. Official pre-merge CI: 1,888 passed, three optional skips, 12 successful checks and two expected conditional skips. Four post-merge workflows and nine checks then completed successfully. See [the M4-02 guide](M4_SYNTHETIC_MAINTENANCE.md) for exact evidence and [local gate history](LOCAL_QUALITY_GATE.md) for the separate G-03 timeout diagnosis.
 
-Main `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` is the normal merge of PR #129 from exact head `ba264e53064e0de8e63e0e12199579f0b76b435a` and prior main `29c497158137438938f0f5ba4a0c3ea82c210f89`. Its tree `584aea6391633c2376293e1886341293cfa01e6b` matches the validated candidate. Exact-head local gate: 1812 tests, zero skips, ten checks; hosted PR: 12 successful checks, two expected conditional skips. The owner granted a scoped review exception for #129 only; post-merge CI was still pending at this checkpoint. G-03 is a test-only TLS loopback regression, not a deployed authority; G-04/B-03 remains blocked.
+G-03 is integrated as a test-only loopback HTTPS regression; its runtime API and capability ledger remain unchanged. The local Windows Proactor/loopback stall was reproduced before OIDC authentication code; the prior timeout and process diagnosis remain documented, with the full-gate attribution explicitly limited to a supported hypothesis.
 
-M4-02 protocol v4 received explicit owner acceptance and a scoped proposal-review exception. Draft PR #130 at `865cb0a54a2b3f506878cf79cd9a86b62171f4c6` passed its exact-head local gate (1881 tests, zero skips, ten checks); official CI was still in progress at this checkpoint. Its local reconciliation with main preserves both histories and all frozen protocol bytes; this descendant requires a new exact-head gate and publication authorization. See [M4-02 guide](M4_SYNTHETIC_MAINTENANCE.md) and [acceptance](changes/m4_02_protocol/ACCEPTANCE.json). No implementation-review exception, merge authorization or production acceptance is implied. The separate Codex documentation commit `84bdac3` was not published or included. Preserve all blockers, Census option B, UCI #352 stop, zero paid spend and branch protections. Earlier checkpoints below are historical.
+M4-02 remains strictly an offline synthetic experiment. Keep its immutable protocol/cards and original report evidence; the post-result correction is not model tuning. No empirical model claim, real-data permission, external execution, equipment control, production readiness or business-action authority follows. M4-03 compatibility, G-04 operational trust and operational release remain separate gates.
+
+Preserve B-01/B-02/B-04/B-05/B-08, Census option B, UCI #352 no-reread/no-reacquisition, zero paid spend, all checks and branch protections. G-02 demonstrates controlled SQLite rollback/reopen only. Do not change runtime code in this documentation reconciliation.
 
 ## Historical integration checkpoint - main #128 baseline refresh / G-03 candidate - 2026-12-01
 

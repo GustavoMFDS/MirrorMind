@@ -1,9 +1,15 @@
 # Change request — G-03 isolated HTTPS client/server integration
 
-> **Status:** test-only integration is implemented. The code-bearing commit
-> passed its exact-head local gate. Any synchronized or documentation-inclusive
-> publication candidate must pass its own exact-head gate; the source receipt
-> below is not transferable to a descendant.
+> **Status:** test-only integration was merged normally through
+> [PR #129](https://github.com/GustavoMFDS/MirrorMind/pull/129) at merge commit
+> `86c1d88e17dc0f269f89ee8d2c74e7db5359b643`. Exact PR head
+> `ba264e53064e0de8e63e0e12199579f0b76b435a` passed the complete local gate
+> with 1,812 tests, zero skips and all ten checks; five PR workflows and all
+> nine post-merge check runs succeeded. The owner authorized a scoped exact-head
+> exception to independent review; no independent approval is claimed. The
+> integrated tree matches the validated candidate. Evidence and limits are in
+> [the local gate history](../LOCAL_QUALITY_GATE.md). G-04 operational
+> acceptance remains separate.
 
 ## 1. Goal in plain language
 
@@ -67,9 +73,9 @@ keys or source payloads or alter the production endpoint allowlist.
   learning guides, evidence map, atlas and backlog. Do not promote a runtime
   capability or change the generated symbol catalog unless source symbols
   change.
-- [x] Run the focused integration selectors, then the documented complete
-  local quality gate on the committed candidate. Record the exact SHA and
-  distinguish local validation from official CI.
+- [x] Run the focused integration selectors and the documented complete
+  local quality gate on the synchronized, documentation-inclusive PR head.
+  Record the exact SHA and distinguish local validation from official CI.
 
 ## 3. Impact map
 
@@ -177,10 +183,11 @@ contract and negative tests rather than adding a production test-only bypass.
 ## 7. Implementation evidence after completion
 
 - Code-bearing commit: `2a88d09fc16d07924576345b84d74026075e6789`.
-  The branch was subsequently synchronized with main #128 by merge
-  `89b51d8cf75b6775bde1b846cfa4fa9bc134f07f`; the source-head gate below does
-  not validate that descendant. The final synchronized review head and its
-  receipt belong in the pull request description.
+  The branch was synchronized with main #128 by merge
+  `89b51d8cf75b6775bde1b846cfa4fa9bc134f07f`, then merged as PR #129 at
+  `86c1d88e17dc0f269f89ee8d2c74e7db5359b643`. Main's tree matches validated
+  candidate head `ba264e53064e0de8e63e0e12199579f0b76b435a`; its exact-head
+  gate receipt is recorded in [LOCAL_QUALITY_GATE](../LOCAL_QUALITY_GATE.md).
 - Production symbols changed: none. The change adds test-only transport
   integration and documentation; `/v1/capabilities` and runtime behavior are
   unchanged.
@@ -199,7 +206,8 @@ contract and negative tests rather than adding a production test-only bypass.
 - Evidence selectors are recorded in `EVIDENCE_MAP.json`; local client/service
   walkthroughs, system map, debugging guide, learning guide, atlas and backlog
   were updated and passed the gate's reference guards.
-- Independent review and operational acceptance remain separate. This test
-  harness is not a deployed service, independent authority, or G-04 trust
-  review. It grants no publication, ingestion, forecast or business-action
-  permission.
+- The scoped owner exception allowed integration without independent review;
+  it does not represent independent approval. Operational acceptance remains
+  separate under G-04. This test harness is not a deployed service or
+  independent authority. It grants no publication, ingestion, forecast or
+  business-action permission.

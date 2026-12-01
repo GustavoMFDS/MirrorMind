@@ -1,14 +1,30 @@
 # Project status - current baseline, 2026-12-01
 
-## M4-02 post-result contract correction checkpoint - 2026-12-01
+## Current integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
 
-PR #130 head `617f536083232e572dbd3e283c07aaf3ea72cccf` passed local and official CI, but merge remains held on the retrospective target-state conflict found after CI. A scoped local correction and new hand-authored regression tests are being validated; preserve all original results and frozen protocol bytes. No publication or merge of the correction is authorized by the previous exact-head approval. See [maintenance guide](M4_SYNTHETIC_MAINTENANCE.md#post-result-temporal-contract-correction). Earlier checkpoints are historical.
+`main` is `2b2e73f4e5e718c9e8e466e6a3859960da2a5955`, the normal merge of PR #130. Its parents are prior main #129 `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` and exact PR head `36bce883cb4ae33cea41cb7aa71884195b5eecfa`; integrated tree `e4f4248c8d1eeab5adb89d1216195c4a14bf9528` matches the validated candidate. The owner authorized a scoped exact-head implementation-review exception. No independent review is claimed.
 
-## Current checkpoint - G-03 integrated / M4-02 reconciliation - 2026-12-01
+PR #130's exact head passed the full local gate: **1,891 tests, zero skips and all ten checks**; receipt SHA-256 `20a0788ef0146474a20f524b531f3bdf3b3b37ab38b3b8e3cd5cf67d4d694c0f`. Official pre-merge CI reported **1,888 passed, three optional skips and 12 successful checks**; two workflow jobs were expected conditional skips. After merge, four workflows and all nine check runs completed successfully: [Engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46673673593), [Repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46673673446), [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46673673651) and [Push on main](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46673671729). Local, pre-merge hosted and post-merge evidence remain distinct.
 
-Main `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` is the normal merge of PR #129 from exact head `ba264e53064e0de8e63e0e12199579f0b76b435a` and prior main `29c497158137438938f0f5ba4a0c3ea82c210f89`. Its tree `584aea6391633c2376293e1886341293cfa01e6b` matches the validated candidate. Exact-head local gate: 1812 tests, zero skips, ten checks; hosted PR: 12 successful checks, two expected conditional skips. The owner granted a scoped review exception for #129 only; post-merge CI was still pending at this checkpoint. G-03 is a test-only TLS loopback regression, not a deployed authority; G-04/B-03 remains blocked.
+G-03 remains an integrated test-only TLS loopback regression. Its exact-head gate, scoped owner exception and post-merge CI are recorded in the [G-03 change request](changes/G03_LOOPBACK_HTTPS_INTEGRATION.md) and [local gate history](LOCAL_QUALITY_GATE.md). The prior restricted-Windows pytest timeout and OIDC diagnostic are preserved there; they do not identify an application defect.
 
-M4-02 protocol v4 received explicit owner acceptance and a scoped proposal-review exception. Draft PR #130 at `865cb0a54a2b3f506878cf79cd9a86b62171f4c6` passed its exact-head local gate (1881 tests, zero skips, ten checks); official CI was still in progress at this checkpoint. Its local reconciliation with main preserves both histories and all frozen protocol bytes; this descendant requires a new exact-head gate and publication authorization. See [M4-02 guide](M4_SYNTHETIC_MAINTENANCE.md) and [acceptance](changes/m4_02_protocol/ACCEPTANCE.json). No implementation-review exception, merge authorization or production acceptance is implied. The separate Codex documentation commit `84bdac3` was not published or included. Preserve all blockers, Census option B, UCI #352 stop, zero paid spend and branch protections. Earlier checkpoints below are historical.
+M4-02 is integrated strictly as an offline synthetic experiment. The original report and frozen protocol/cards remain intact; no winner, empirical accuracy, calibration, causal inference, model promotion, real-data permission, external execution, equipment control or production readiness is established. The post-result target-label correction, preserved negative/audit evidence and original pre-run attestation limitation are documented in [the M4-02 guide](M4_SYNTHETIC_MAINTENANCE.md). M4-03 compatibility, G-04 operational trust and operational release remain separate gates.
+
+Preserve existing blockers: B-01/B-02 source rights and temporal evaluation; Census option B and the UCI #352 no-reread boundary; B-04 WorldKernel isolation; B-05 credentials/spend/external evaluation; B-08 zero paid spend and unchanged protections. Nine post-merge check successes do not prove restored Actions quota or explain historical failures.
+
+## Current functional baseline
+
+- **M1 synthetic path:** experimental, fictional-data composition exists across evidence, forecast diagnostics, policy comparison, optional pinned WorldKernel parity and DecisionTrace. It does not establish empirical accuracy, production readiness or action authority. M1 acceptance remains governed by the backlog.
+- **M2-05 offline decision report:** integrated experimental composition; no live provider, durable service route, reviewer identity or action authority.
+- **M3-01 identity:** partially implemented experimental OIDC on two existing sensitive POST routes; broader tenant/resource authorization remains open.
+- **M4-01/M4-02:** M4-01 proposal is integrated as documentation. M4-02 is integrated only as the offline synthetic reference experiment in #130; see the current checkpoint and guide for exact evidence and limits.
+- **G-03:** test-only loopback HTTPS is integrated; runtime API and capability ledger remain unchanged. G-04 operational trust remains blocked by B-03.
+
+### Active constraints
+
+Census follows owner-selected option B: wait for a release-specific archived artifact; do not acquire or process data. UCI #352 processing stopped at the authorized 250,000 product-day group ceiling; do not reread, retry, sample, chunk, reacquire or raise the limit. WorldKernel remains an exact-pinned local synthetic integration behind versioned contracts; broader hostile-code/service isolation is unresolved. B-05 forbids credentials, paid providers and external evaluation. The owner reports the included Actions allowance exhausted and prohibits paid spend; preserve all protections and use the temporary local gate as local-only evidence. Nine successful post-merge checks do not establish restored quota or explain earlier cancellations. The previous local pytest timeout is documented in [the gate record](LOCAL_QUALITY_GATE.md); it is not evidence of an application failure or a reason to weaken checks.
+
+Graphify's local navigation map covers 102 `docs/engineering/changes` files (66,218 words) with 446 nodes, 520 unique edges and 25 communities. Outputs are ignored under `results/graphify-docs-changes-20261130/graphify-out/`; no runtime claims or measured token savings follow.
 
 ## Historical integration checkpoint - main #128 baseline refresh / G-03 candidate - 2026-12-01
 
@@ -17,20 +33,6 @@ M4-02 protocol v4 received explicit owner acceptance and a scoped proposal-revie
 Branch `codex/g03-local-https-integration` carries the [test-only G-03 socket integration](changes/G03_LOOPBACK_HTTPS_INTEGRATION.md) from code commit `2a88d09fc16d07924576345b84d74026075e6789`; merge `89b51d8cf75b6775bde1b846cfa4fa9bc134f07f` preserves that commit and current main ancestry. The code-bearing commit passed 1,812 tests, zero skips and all ten local schema-2 checks (receipt SHA-256 `7519F68DB79A8E22CE345E1E3CA53ED3154702057B225A7CF63945CB8B1C0E41`). That receipt predates the #128 synchronization and does not validate a descendant; a fresh exact-head gate is required before publication. The local script did not check GitHub Actions. No hosted CI, production listener or authority is claimed.
 
 PR #122 is integrated at `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a`. Its OIDC behavior is experimental and limited to two sensitive POST routes. M3-01 remains partial: resource ACL, retrieval/tool/job authorization, revocation, live issuer and deployment acceptance are not delivered.
-
-### Functional baseline
-
-- **M1 synthetic path:** experimental, fictional-data composition exists across evidence, forecast diagnostics, policy comparison, optional pinned WorldKernel parity and DecisionTrace. It does not establish empirical accuracy, production readiness or action authority. M1 acceptance remains governed by the backlog.
-- **M2-05 offline decision report:** integrated experimental composition; no live provider, durable service route, reviewer identity or action authority.
-- **M3-01 identity:** partially implemented experimental OIDC on two existing sensitive POST routes; broader tenant/resource authorization remains open.
-- **M4-01/M4-02:** M4-01 proposal is integrated as documentation. Independent review is not recorded. M4-02 has no implementation and remains review-gated.
-- **G-03:** test-only loopback HTTPS integration exercises the existing client and responder; the runtime API and capability ledger remain unchanged. G-04 operational trust remains blocked by B-03.
-
-### Active constraints
-
-Census follows owner-selected option B: wait for a release-specific archived artifact; do not acquire or process data. UCI #352 processing stopped at the authorized 250,000 product-day group ceiling; do not reread, retry, sample, chunk, reacquire or raise the limit. WorldKernel remains an exact-pinned local synthetic integration behind versioned contracts; broader hostile-code/service isolation is unresolved. B-05 forbids credentials, paid providers and external evaluation. The owner reports the included Actions allowance exhausted and prohibits paid spend; preserve all protections and use the temporary local gate as local-only evidence. Successful workflows do not establish current quota or explain prior cancellations.
-
-Graphify's local navigation map covers 102 `docs/engineering/changes` files (66,218 words) with 446 nodes, 520 unique edges and 25 communities. Outputs are ignored under `results/graphify-docs-changes-20261130/graphify-out/`; no runtime claims or measured token savings follow.
 
 ## Historical integration checkpoint - main #125 / OIDC reconciliation - 2026-11-30
 
