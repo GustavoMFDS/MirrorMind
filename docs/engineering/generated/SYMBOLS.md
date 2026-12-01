@@ -25,9 +25,41 @@ No top-level classes or functions.
 
 Source: [`src/mirrormind/api/app.py`](../../../src/mirrormind/api/app.py)
 
-Static imports (including inside functions): `.routes`, `fastapi`, `mirrormind`
+Static imports (including inside functions): `.auth`, `.routes`, `fastapi`, `mirrormind`
 
-No top-level classes or functions.
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `create_app` | function | `def create_app(oidc_settings: OIDCSettings \| None=None) -> FastAPI` | Build API with explicit OIDC configuration or fail-closed env settings. | [L11](../../../src/mirrormind/api/app.py#L11) |
+
+## `mirrormind.api.auth`
+
+Source: [`src/mirrormind/api/auth.py`](../../../src/mirrormind/api/auth.py)
+
+Static imports (including inside functions): `__future__`, `collections.abc`, `dataclasses`, `fastapi`, `fastapi.security`, `http.client`, `json`, `jwt`, `jwt.exceptions`, `math`, `os`, `re`, `time`, `typing`, `urllib.error`, `urllib.parse`, `urllib.request`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_RejectRedirectHandler` | class | `class _RejectRedirectHandler` | Keep a fixed configured JWKS URI from silently redirecting elsewhere. | [L41](../../../src/mirrormind/api/auth.py#L41) |
+| `_RejectRedirectHandler.redirect_request` | method | `def redirect_request(self, request, response, code, message, headers, new_url)` | — | [L44](../../../src/mirrormind/api/auth.py#L44) |
+| `OIDCConfigurationError` | class | `class OIDCConfigurationError` | Raised when the service has incomplete or unsafe OIDC configuration. | [L48](../../../src/mirrormind/api/auth.py#L48) |
+| `InvalidAccessToken` | class | `class InvalidAccessToken` | Raised for an invalid token without retaining its contents. | [L52](../../../src/mirrormind/api/auth.py#L52) |
+| `IdentityProviderUnavailable` | class | `class IdentityProviderUnavailable` | Raised when the configured JWKS source cannot be reached safely. | [L56](../../../src/mirrormind/api/auth.py#L56) |
+| `_InvalidJWKSResponse` | class | `class _InvalidJWKSResponse` | Raised when the configured JWKS source returns an unsafe response. | [L60](../../../src/mirrormind/api/auth.py#L60) |
+| `OIDCSettings` | class | `class OIDCSettings` | Operator-owned issuer, audience, JWKS endpoint and claim-name mapping. | [L65](../../../src/mirrormind/api/auth.py#L65) |
+| `OIDCSettings.__post_init__` | method | `def __post_init__(self) -> None` | — | [L74](../../../src/mirrormind/api/auth.py#L74) |
+| `OIDCSettings.from_environment` | method | `def from_environment(cls) -> OIDCSettings \| None` | Load trusted deployment settings; incomplete configuration fails closed. | [L104](../../../src/mirrormind/api/auth.py#L104) |
+| `_VerifiedIdentity` | class | `class _VerifiedIdentity` | Validated issuer claims kept in memory only for the current request. | [L134](../../../src/mirrormind/api/auth.py#L134) |
+| `AuthenticatedPrincipal` | class | `class AuthenticatedPrincipal` | Minimal immutable request principal created only after JWT verification. | [L144](../../../src/mirrormind/api/auth.py#L144) |
+| `_validate_https_url` | function | `def _validate_https_url(value: str, label: str) -> None` | Reject insecure or ambiguous operator-supplied identity endpoints. | [L153](../../../src/mirrormind/api/auth.py#L153) |
+| `OIDCAuthenticator` | class | `class OIDCAuthenticator` | Verify bounded access tokens against one configured issuer and JWKS URI. | [L174](../../../src/mirrormind/api/auth.py#L174) |
+| `OIDCAuthenticator.__init__` | method | `def __init__(self, settings: OIDCSettings, *, jwks_client: Any \| None=None) -> None` | — | [L177](../../../src/mirrormind/api/auth.py#L177) |
+| `OIDCAuthenticator.authenticate` | method | `def authenticate(self, token: str) -> _VerifiedIdentity` | Validate token profile, key, signature and required identity claims. | [L186](../../../src/mirrormind/api/auth.py#L186) |
+| `_BoundedPyJWKClient` | class | `class _BoundedPyJWKClient` | Use PyJWT key parsing while bounding and pinning JWKS HTTP responses. | [L228](../../../src/mirrormind/api/auth.py#L228) |
+| `_BoundedPyJWKClient.fetch_data` | method | `def fetch_data(self) -> dict[str, Any]` | Fetch at most 256 KiB and 32 keys without following redirects. | [L231](../../../src/mirrormind/api/auth.py#L231) |
+| `_identity_from_claims` | function | `def _identity_from_claims(claims: dict[str, Any], settings: OIDCSettings) -> _VerifiedIdentity` | Apply strict claim shape and resource-bound checks after signature validation. | [L272](../../../src/mirrormind/api/auth.py#L272) |
+| `_bounded_identifier` | function | `def _bounded_identifier(value: Any, maximum_length: int) -> TypeGuard[str]` | Accept non-empty printable claim identifiers without changing their case. | [L317](../../../src/mirrormind/api/auth.py#L317) |
+| `_numeric_date` | function | `def _numeric_date(value: Any) -> TypeGuard[int \| float]` | Accept finite numeric dates in the inclusive Unix range 0..253402300799. | [L326](../../../src/mirrormind/api/auth.py#L326) |
+| `require_tenant_scope` | function | `def require_tenant_scope(required_scope: str) -> Callable[..., AuthenticatedPrincipal]` | Create a route dependency that binds a tenant selector to signed claims. | [L337](../../../src/mirrormind/api/auth.py#L337) |
 
 ## `mirrormind.api.routes.__init__`
 
@@ -39,21 +71,21 @@ No top-level classes or functions.
 
 Source: [`src/mirrormind/api/routes/decisions.py`](../../../src/mirrormind/api/routes/decisions.py)
 
-Static imports (including inside functions): `...domains.retail.synthetic_decision_workflow`, `fastapi`
+Static imports (including inside functions): `...domains.retail.synthetic_decision_workflow`, `..auth`, `fastapi`, `typing`
 
 | Symbol | Kind | Signature | Docstring first line | Source |
 | --- | --- | --- | --- | --- |
-| `compare_synthetic_retail_decisions` | function | `def compare_synthetic_retail_decisions(request: SyntheticDecisionWorkflowRequest) -> dict[str, object]` | Return a deterministic fictional comparison without writes or engine I/O. | [L13](../../../src/mirrormind/api/routes/decisions.py#L13) |
+| `compare_synthetic_retail_decisions` | function | `def compare_synthetic_retail_decisions(request: SyntheticDecisionWorkflowRequest, _principal: Annotated[AuthenticatedPrincipal, Depends(require_tenant_scope('decisions:execute'))]) -> dict[str, object]` | Return a deterministic fictional comparison without writes or engine I/O. | [L16](../../../src/mirrormind/api/routes/decisions.py#L16) |
 
 ## `mirrormind.api.routes.scenarios`
 
 Source: [`src/mirrormind/api/routes/scenarios.py`](../../../src/mirrormind/api/routes/scenarios.py)
 
-Static imports (including inside functions): `...core.contracts`, `fastapi`
+Static imports (including inside functions): `...core.contracts`, `..auth`, `fastapi`, `typing`
 
 | Symbol | Kind | Signature | Docstring first line | Source |
 | --- | --- | --- | --- | --- |
-| `validate_scenario` | function | `def validate_scenario(spec: ScenarioSpec) -> dict[str, object]` | — | [L10](../../../src/mirrormind/api/routes/scenarios.py#L10) |
+| `validate_scenario` | function | `def validate_scenario(spec: ScenarioSpec, _principal: Annotated[AuthenticatedPrincipal, Depends(require_tenant_scope('scenarios:validate'))]) -> dict[str, object]` | — | [L13](../../../src/mirrormind/api/routes/scenarios.py#L13) |
 
 ## `mirrormind.api.routes.system`
 

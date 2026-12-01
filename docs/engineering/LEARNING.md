@@ -26,6 +26,30 @@ The catalog captures syntax; use official Python docs, implementation and tests 
 2. Explain how a versioned Pydantic contract validates input and how invalid input is reported.
 3. Add a harmless optional validation field in a practice branch, then write tests for old and new payloads.
 4. Explain the distinction between a gateway *interface* and a functioning WorldKernel integration.
+
+## OIDC identity and tenant boundary
+
+Use the [OIDC walkthrough](OIDC_API_AUTHENTICATION.md) and trace one
+authenticated request through `create_app`, `OIDCAuthenticator.authenticate`,
+`_identity_from_claims` and `require_tenant_scope`.
+
+1. Explain why `typ=at+jwt` is checked separately from signature verification,
+   why unsupported `crit`/`b64` parameters fail closed and why a token `jku`
+   cannot change the configured key source.
+2. Change the generated fixture's `X-Tenant-ID` to a tenant absent from the
+   signed claim; run `test_oidc_authorizes_signed_tenant_and_required_scope_only`
+   and predict the generic 403.
+3. Remove the required route scope but keep the identity valid. Explain why
+   this produces the same denial body without revealing whether tenant or
+   action permission was missing.
+4. Remove all OIDC environment settings and run
+   `test_oidc_sensitive_routes_fail_closed_when_unconfigured`; public health
+   remains available while sensitive operations return 503.
+
+Expected observation: the returned principal is frozen and contains no bearer
+token; the two existing workflows still receive only their original typed
+inputs. These generated-key tests do not establish real issuer compatibility,
+tenant data isolation or production readiness.
 5. Draft a future evidence/forecast/simulation flow that keeps observed data, predictions and simulated results distinct, without claiming that it exists.
 
 You should be able to add a contract field, test a route and explain compatibility before agent-led feature work.
@@ -1425,3 +1449,7 @@ the public fit. Shift the oldest bit out and append a new observation
 only after issuing its predictive law. Check the warmup and final
 unscored issuance. See [temporal functions](CENSUS_TEMPORAL_FUNCTIONS.md)
 and [temporal pool](CENSUS_TEMPORAL_POOL.md).
+
+## OIDC optional NumericDate exercise
+
+Inspect `_identity_from_claims` in `src/mirrormind/api/auth.py` and `test_oidc_rejects_invalid_access_token_profile` in `tests/integration/test_api.py`. Explain why a valid signature does not establish claim shape, and why validating an optional claim when present differs from requiring it. Run the focused tests using generated keys only. This exercise does not prove provider interoperability.

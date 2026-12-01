@@ -16,6 +16,13 @@
       "notes": "Pydantic shape and limited cross-field validation only; not evidence authorization or scenario execution."
     },
     {
+      "id": "api_oidc_authentication",
+      "status": "experimental",
+      "source": "src/mirrormind/api/auth.py",
+      "test": "tests/integration/test_api.py::test_oidc_authorizes_signed_tenant_and_required_scope_only",
+      "notes": "Sensitive POST routes validate configured RFC 9068-style RS256 access tokens against one operator-pinned HTTPS issuer, audience and JWKS URI; JWKS transport is bounded to 256 KiB and 32 keys with no redirects. Routes then require a signed tenant_ids array, per-route scope and matching X-Tenant-ID selector. Missing configuration fails closed; health, capabilities and static OpenAPI docs stay public. Generated in-memory keys prove local code paths only. No live issuer, tenant store, resource-specific data enforcement, job propagation, revocation lookup, key custody, rate limit or deployed service readiness."
+    },
+    {
       "id": "simulation_gateway_protocol",
       "status": "interface_only",
       "source": "src/mirrormind/modules/simulation/gateway.py",

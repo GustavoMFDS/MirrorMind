@@ -1024,6 +1024,7 @@ source permission or retrieval route is provided.
 | [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md) | Work-item and milestone acceptance, verification and owner review requirements |
 | [`BLOCKERS.md`](BLOCKERS.md) | External dependency, approval evidence, decision owner and safe independent work |
 | [`CODEX_HANDOFF.md`](CODEX_HANDOFF.md) | Safe parallel work, source walkthrough and learning standard, resume instructions |
+| [`changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md`](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md) | Owner-decision proposal for the identity trust boundary, tenant scope, compatibility and security acceptance |
 
 These are engineering planning and navigation documents. They do not
 add a runtime capability or authorize real ingestion, deployment,
@@ -1455,6 +1456,11 @@ forecast claims or cross-repository changes.
 - [P4-E per-replicate JSONL](evidence/issue118_p4e_synthetic_recovery.replicates.jsonl) - metric and posterior records for all 576 deterministic runs.
 
 - [tests/unit/test_census_trajectory_lab.py](../../tests/unit/test_census_trajectory_lab.py) - explicit offline frozen-trajectory lab report and configuration bounds.
+
+### M3-01 API identity and tenant authorization
+
+- [src/mirrormind/api/auth.py](../../src/mirrormind/api/auth.py) — bounded OIDC access-token verifier and immutable request principal; configured issuer/JWKS only.
+- [OIDC API authentication walkthrough](OIDC_API_AUTHENTICATION.md) — route policy, configuration, failure semantics, tests, exercises and limits.
 
 ## P5-INT-01 experimental additions
 

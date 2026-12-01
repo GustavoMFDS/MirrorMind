@@ -20,11 +20,12 @@ sources without relying on a manually maintained file-count assertion.
 | --- | :---: | --- |
 | [`src/mirrormind/__init__.py`](../../src/mirrormind/__init__.py) | I | Package marker; no automatic execution |
 | [`src/mirrormind/api/__init__.py`](../../src/mirrormind/api/__init__.py) | I | Stable `app` export |
-| [`src/mirrormind/api/app.py`](../../src/mirrormind/api/app.py) | G | Route composition; [API walkthrough](API_WALKTHROUGH.md) |
+| [`src/mirrormind/api/app.py`](../../src/mirrormind/api/app.py) | G | Explicit app composition and fail-closed OIDC setup; [API walkthrough](API_WALKTHROUGH.md), [OIDC walkthrough](OIDC_API_AUTHENTICATION.md) |
+| [`src/mirrormind/api/auth.py`](../../src/mirrormind/api/auth.py) | G | Configured RFC 9068-style access-token verification and route-level tenant/scope policy; generated-key tests only; [OIDC walkthrough](OIDC_API_AUTHENTICATION.md) |
 | [`src/mirrormind/api/routes/__init__.py`](../../src/mirrormind/api/routes/__init__.py) | I | Package boundary |
 | [`src/mirrormind/api/routes/system.py`](../../src/mirrormind/api/routes/system.py) | G | Health and truthful capabilities; [API walkthrough](API_WALKTHROUGH.md) |
-| [`src/mirrormind/api/routes/scenarios.py`](../../src/mirrormind/api/routes/scenarios.py) | G | Data validation only; [API walkthrough](API_WALKTHROUGH.md) |
-| [`src/mirrormind/api/routes/decisions.py`](../../src/mirrormind/api/routes/decisions.py) | G | Strict experimental route for the generated retail decision workflow; no real ingestion, engine or write path; [API walkthrough](API_WALKTHROUGH.md) |
+| [`src/mirrormind/api/routes/scenarios.py`](../../src/mirrormind/api/routes/scenarios.py) | G | OIDC tenant/scope boundary plus data validation only; [API walkthrough](API_WALKTHROUGH.md) |
+| [`src/mirrormind/api/routes/decisions.py`](../../src/mirrormind/api/routes/decisions.py) | G | OIDC tenant/scope boundary plus strict experimental generated retail workflow; no real ingestion, engine or write path; [API walkthrough](API_WALKTHROUGH.md) |
 | [`src/mirrormind/core/__init__.py`](../../src/mirrormind/core/__init__.py) | I | Core package marker |
 | [`src/mirrormind/core/contracts.py`](../../src/mirrormind/core/contracts.py) | G | Versioned Pydantic fields and two cross-field rules; [contracts walkthrough](CONTRACT_WALKTHROUGH.md) |
 | [`src/mirrormind/core/decision_trace.py`](../../src/mirrormind/core/decision_trace.py) | G | Immutable v1 decision-result contract with local reference, time and review-digest validation; used by one synthetic producer; [walkthrough](DECISION_TRACE_RESULT.md) |
@@ -97,7 +98,7 @@ sources without relying on a manually maintained file-count assertion.
 | Capability | Current status | Evidence needed before promotion |
 | --- | --- | --- |
 | Health endpoint | Implemented in scaffold | Actual endpoint regression; not a dependency readiness probe |
-| Scenario contract shape and two cross-field rules | Implemented validation only | Pydantic unit and API tests; still no authorization or execution |
+| Scenario API contract | Implemented validation behind experimental OIDC tenant/scope authorization | Pydantic unit and API tests; still no scenario execution, runtime quota or resource-level ACL |
 | Local retail synthetic evidence flow | Experimental composition only | Generated fixture tests; no real-source rights, publisher provenance, authorized ingestion or API execution |
 | Synthetic retail decision workflow | Experimental local CLI/API composition | V2 trace references the selected engine contract and output digest; WorldKernel path separately links parity-oracle evidence and replays deterministically; source and empirical gates remain open |
 | SimulationGateway Protocol | Interface only | A concrete executor and validated engine result; pure request translation now has separate unit evidence |
@@ -108,7 +109,7 @@ sources without relying on a manually maintained file-count assertion.
 | Forecasting | Planned | Temporal holdout, leakage prevention, baselines, uncertainty evaluation |
 | Agentic workflow | Planned | Tool privilege boundaries, approval and cost limits, audit |
 | Decision evaluation | Planned | Reproducible objectives/assumptions and comparison outputs |
-| Tenant isolation/production auth | Planned | Threat model, authorization tests, audit and security review |
+| Current API OIDC authentication | Experimental | Generated-key route tests only; real issuer, tenant store/resource ACL, retrieval/tool propagation, audit, operational isolation and security review remain outstanding |
 
 **No function in the repository currently provides** live forecasting,
 retrieval, authorized source connectors, autonomous actions, verified business

@@ -2,6 +2,7 @@
 
 This guide traces the implemented methods in
 [`api/app.py`](../../src/mirrormind/api/app.py),
+[`api/auth.py`](../../src/mirrormind/api/auth.py),
 [`api/routes/system.py`](../../src/mirrormind/api/routes/system.py),
 [`api/routes/scenarios.py`](../../src/mirrormind/api/routes/scenarios.py)
 and [`api/routes/decisions.py`](../../src/mirrormind/api/routes/decisions.py),
@@ -11,19 +12,21 @@ plus the [shared contracts](CONTRACT_WALKTHROUGH.md).
 
 | Symbol | HTTP behavior | What it does NOT imply |
 | --- | --- | --- |
-| `mirrormind.api.app:app` | Creates one FastAPI instance; attaches system, scenario and decision routers | Running a worker, starting an agent, retrieving documents or creating a database |
+| `mirrormind.api.app:create_app` / `app` | Loads explicit or environment OIDC settings, installs a verifier when complete, attaches system/scenario/decision routers | Running a worker, starting an agent, retrieving documents or creating a database |
 | `system.health()` | `GET /health`, HTTP 200 and `{"status":"ok","service":"mirrormind-api"}` | Readiness of a future datastore/forecast/WorldKernel engine |
-| `system.capabilities()` | `GET /v1/capabilities`, reports `status="scaffold"`, two currently implemented API functions, experimental local-library capabilities (including the optional pinned WorldKernel adapter, fictional evidence retrieval and scripted M2-03 orchestration) and planned capabilities | It does not certify that experimental data are authorized, or that planned modules exist or execute |
-| `scenarios.validate_scenario(spec)` | `POST /v1/scenarios/validate`; Pydantic validates v0.1 `ScenarioSpec`, returns a summary with `validated_not_executed` | Forecast, RAG, simulation, approval, audit or budget enforcement |
-| `decisions.compare_synthetic_retail_decisions(request)` | `POST /v1/decision-workflows/retail/synthetic`; invokes one bounded in-memory fictional evidence-to-comparison service with the policy test double and returns an experimental trace or explicit abstention | Real data, source authorization, empirical forecast, calibrated interval, WorldKernel call, policy ranking, persistence, human approval or operational writes |
+| `system.capabilities()` | `GET /v1/capabilities`, reports `status="scaffold"`, implemented API functions, experimental local-library capabilities (including `api_oidc_authentication`) and planned capabilities | It does not certify that experimental data are authorized, or that planned modules exist or execute |
+| `scenarios.validate_scenario(spec, principal)` | `POST /v1/scenarios/validate`; requires a verified tenant and `scenarios:validate`, then Pydantic validates v0.1 `ScenarioSpec` and returns `validated_not_executed` | Forecast, RAG, simulation, approval, audit or runtime budget enforcement |
+| `decisions.compare_synthetic_retail_decisions(request, principal)` | `POST /v1/decision-workflows/retail/synthetic`; requires a verified tenant and `decisions:execute`, then invokes the bounded fictional workflow | Real data, source authorization, empirical forecast, calibrated interval, WorldKernel call, policy ranking, persistence, human approval or operational writes |
 
-`mirrormind.api:app` is the stable import expected by uvicorn.
+`mirrormind.api:app` remains the stable import expected by uvicorn.
 The API layer contains no statistical model or domain-specific
-inventory rules. There is **no authentication** in this M0
-scaffold, and it currently has no explicit HTTP request body-size,
-rate or concurrency controls. Pydantic/domain bounds do not replace
-transport or shared-capacity limits, so the scaffold must not be
-exposed as a public or production API.
+inventory rules. The two sensitive POST routes now require the
+experimental OIDC boundary in [`OIDC_API_AUTHENTICATION.md`](OIDC_API_AUTHENTICATION.md).
+Health, capability and static OpenAPI/Swagger/ReDoc metadata remain public. If issuer, audience and
+JWKS URI are absent, sensitive routes return 503; partial configuration
+fails app creation. Authentication does not make the scaffold production
+ready: it still lacks explicit HTTP body-size, rate and concurrency controls,
+tenant storage, resource-level ACLs, jobs, monitoring and deployment review.
 
 ## 2. Four requests; four different claims
 
@@ -34,11 +37,21 @@ curl http://127.0.0.1:8000/health
 curl http://127.0.0.1:8000/v1/capabilities
 curl -X POST http://127.0.0.1:8000/v1/scenarios/validate \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $MIRRORMIND_ACCESS_TOKEN" \
+  -H "X-Tenant-ID: $MIRRORMIND_TENANT_ID" \
   --data @examples/retail-scenario.json
 curl -X POST http://127.0.0.1:8000/v1/decision-workflows/retail/synthetic \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $MIRRORMIND_ACCESS_TOKEN" \
+  -H "X-Tenant-ID: $MIRRORMIND_TENANT_ID" \
   --data '{"as_of":"2011-01-26","replications":12,"seed":317}'
 ```
+
+The POST examples require a separately configured compatible issuer and a
+real access token minted for the configured API audience. This repository has
+no selected issuer or token-issuance flow. To reproduce auth locally without
+credentials or network access, run the generated-key tests documented in the
+[OIDC walkthrough](OIDC_API_AUTHENTICATION.md).
 
 The scenario route returns `validated_not_executed` deliberately. The
 synthetic decision route executes the local Python policy test double on
@@ -47,10 +60,12 @@ experimental. HTTP composition never injects the trusted local comparator and
 cannot start a WorldKernel worker; only the local CLI has an explicit
 `--engine worldkernel` option. Neither path writes business state.
 
-FastAPI generates HTTP 422 for invalid Pydantic body
-validation. The scaffold does not currently add a durable
-job store, independent authentication/authorization, a request
-body-size limit, rate/concurrency controls or a domain-specific
+Authentication failures return generic 401; tenant or scope denial returns
+generic 403; absent verifier configuration, unavailable JWKS transport or an
+unsafe/over-limit JWKS response returns generic 503. Authenticated bodies
+still use FastAPI HTTP 422 for invalid Pydantic/domain inputs. The API does not
+add a durable job store,
+request body-size limit, rate/concurrency controls or domain-specific
 source-validation layer.
 
 ## 3. Curated observations (not certifications)
@@ -61,6 +76,14 @@ source-validation layer.
 | **MM-API-002** | `tests/integration/test_api.py::test_capabilities_do_not_overstate_implementation` verifies the scaffold lists the pinned local WorldKernel adapter under `experimental`, not `planned` | This test alone does not verify all future capability claims or the engine execution path |
 | **MM-API-003** | `tests/integration/test_api.py::test_runs_cannot_exceed_budget` returns HTTP 422 for excess declared run count | A rejected request is not evidence of enforced runtime quotas |
 | **MM-API-004** | `tests/integration/test_api.py::test_synthetic_retail_decision_route_returns_the_shared_service_result` matches the HTTP response to the local service result | Only the generated fixture and local policy test double execute; it is not a real decision or an authorized forecast |
+| **MM-OIDC-001** | `tests/integration/test_api.py::test_oidc_authorizes_signed_tenant_and_required_scope_only` permits a valid signed tenant/scope and denies a different tenant, missing tenant or route scope | Generated keys and the current routes only; no tenant-owned records or live issuer |
+| **MM-OIDC-002/003** | `test_oidc_rejects_invalid_access_token_profile` and `test_oidc_rejects_wrong_signature_and_unknown_key` reject invalid profile/claims, algorithm, signature and key id without token reflection | Local in-memory JWKS seam; no key rotation, external TLS or provider issuance evidence |
+| **MM-OIDC-004/005** | `test_oidc_sensitive_routes_fail_closed_when_unconfigured` and `test_oidc_jwks_transport_failure_is_unavailable` fail closed when config is absent or fake JWKS transport fails | Does not establish deployment configuration or real identity-provider availability |
+| **MM-OIDC-006** | `test_oidc_jwks_response_size_is_bounded` rejects declared or streamed JWKS bodies over 256 KiB before parsing | Fake responses only; does not establish real proxy, TLS, redirect or issuer behavior |
+| **MM-OIDC-007/008** | `test_oidc_jwks_redirects_are_rejected` verifies redirect refusal; `test_oidc_jwks_deeply_nested_json_is_rejected` verifies bounded malformed-JSON failure | Captured/fake transport only; does not establish real proxy or provider behavior |
+| **MM-OIDC-009** | `test_oidc_unsafe_jwks_response_is_unavailable` maps an oversized configured JWKS response to a generic 503 before reading its body | Fake response only; no real issuer or network availability is exercised |
+| **MM-OIDC-010** | `test_openapi_version_matches_project_version` confirms static OpenAPI, Swagger and ReDoc remain accessible without OIDC configuration | Does not establish deployment ingress controls or future dynamic metadata behavior |
+| **MM-OIDC-011** | `test_oidc_configured_jwks_verifies_signed_token_with_pinned_uri` parses a generated RSA JWK, validates the token signature and confirms token `jku` cannot change the configured key URI | Fake bounded response; no live issuer, TLS or key rotation |
 
 The `local_retail_synthetic_evidence_flow`,
 `local_retail_evidence_evaluation` and `local_retail_policy_test_double`
@@ -107,6 +130,14 @@ HTTP route starts an agent, accepts a provider, exposes a registry or performs
 an action. See the [M2-03 walkthrough](M2_TOOL_ORCHESTRATION.md) for provider,
 tool, size and citation boundaries.
 
+The new `api_oidc_authentication` capability is experimental. It verifies one
+operator-configured RFC 9068-style RS256 JWT access-token profile and protects
+the two current sensitive POST routes with tenant-claim and scope checks.
+There is no public retrieval or agent endpoint, so this does not authenticate
+their local caller-declared scopes. See the [OIDC walkthrough](OIDC_API_AUTHENTICATION.md)
+for configuration, claim constraints, error mapping, generated-key tests and
+the production limits.
+
 ```bash
 python -m pytest -q tests/integration/test_api.py
 python -m ruff check src tests
@@ -114,9 +145,9 @@ python scripts/docs/evidence.py --check
 ```
 
 Use these commands against the exact review head. A passing local
-`TestClient` suite verifies the tested handlers in-process; it does not
-establish deployed-service availability, authentication or production
-readiness.
+`TestClient` suite verifies the tested handlers and generated-token checks
+in-process; it does not establish real-issuer compatibility, deployed-service
+availability, key custody or production readiness.
 
 ## 4. Gateway interface and pure request mapping are not execution
 
