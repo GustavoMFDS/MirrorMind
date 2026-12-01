@@ -445,3 +445,349 @@ def test_result_expiry_during_final_authority_check(tmp_path):
         return dispatch(A, issued=31000, expires=61000)
     assert not store._complete_claim(claim, output, expired)
     assert store.get(A, job.job_id).state == "timed_out"
+
+
+def _install_test_worker(monkeypatch, source):
+    import sys
+
+    from mirrormind.api import job_supervisor
+
+    monkeypatch.setattr(job_supervisor, "_worker_argv", lambda: [sys.executable, "-c", source])
+
+
+def _test_child_alive(pid):
+    import ctypes
+    import os
+
+    if os.name == "nt":
+        from ctypes import wintypes
+
+        win_dll_name = "WinDLL"
+        kernel32 = getattr(ctypes, win_dll_name)("kernel32", use_last_error=True)
+        kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        kernel32.OpenProcess.restype = wintypes.HANDLE
+        kernel32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+        kernel32.WaitForSingleObject.restype = wintypes.DWORD
+        kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+        kernel32.CloseHandle.restype = wintypes.BOOL
+        handle = kernel32.OpenProcess(0x00100000, False, pid)  # SYNCHRONIZE
+        if not handle:
+            return False
+        try:
+            return kernel32.WaitForSingleObject(handle, 0) == 0x00000102
+        finally:
+            kernel32.CloseHandle(handle)
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def _wait_for_test_child_exit(pid, timeout=5.0):
+    import time
+
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if not _test_child_alive(pid):
+            return
+        time.sleep(0.02)
+    assert not _test_child_alive(pid)
+
+
+def _kill_test_child(pid):
+    import ctypes
+    import os
+    import signal
+
+    if os.name == "nt":
+        from ctypes import wintypes
+
+        win_dll_name = "WinDLL"
+        kernel32 = getattr(ctypes, win_dll_name)("kernel32", use_last_error=True)
+        kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        kernel32.OpenProcess.restype = wintypes.HANDLE
+        kernel32.TerminateProcess.argtypes = [wintypes.HANDLE, wintypes.UINT]
+        kernel32.TerminateProcess.restype = wintypes.BOOL
+        kernel32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+        kernel32.WaitForSingleObject.restype = wintypes.DWORD
+        kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+        kernel32.CloseHandle.restype = wintypes.BOOL
+        handle = kernel32.OpenProcess(0x0001 | 0x00100000, False, pid)
+        if handle:
+            try:
+                kernel32.TerminateProcess(handle, 1)
+                kernel32.WaitForSingleObject(handle, 5000)
+            finally:
+                kernel32.CloseHandle(handle)
+        return
+    try:
+        os.kill(pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+
+
+def test_supervisor_runs_fixed_worker_and_persists_bound_result(store):
+    from mirrormind.api.job_supervisor import LocalJobSupervisor
+
+    job = store.submit(A, "supervisor-success", request())
+    supervisor = LocalJobSupervisor(store, lambda: dispatch(A))
+    assert supervisor.run_once()
+    receipt = store.get(A, job.job_id)
+    result = store.result(A, job.job_id)
+    assert receipt.state == "succeeded"
+    assert result.generation == receipt.generation == 1
+    assert result.input_sha256 == receipt.input_sha256
+    assert result.workflow["status"] == "synthetic_comparison_ready_experimental"
+    assert result.action_authorized is False and result.writes_performed is False
+
+
+def test_supervisor_sanitizes_environment_and_rejects_wrong_response(
+    store, tmp_path, monkeypatch
+):
+    from mirrormind.api.job_supervisor import LocalJobSupervisor
+
+    marker = tmp_path / "environment.txt"
+    monkeypatch.setenv("MIRRORMIND_TEST_SECRET", "m3-test-secret-sentinel")
+    source = (
+        "import os, pathlib, sys; "
+        f"pathlib.Path({str(marker)!r}).write_text("
+        "os.getenv('MIRRORMIND_TEST_SECRET', 'absent')); "
+        "sys.stdin.buffer.read(); sys.stdout.write('{}\\\n')"
+    )
+    _install_test_worker(monkeypatch, source)
+    job = store.submit(A, "bad-response", request())
+
+    assert LocalJobSupervisor(store, lambda: dispatch(A)).run_once()
+    assert marker.read_text(encoding="utf-8") == "absent"
+    receipt = store.get(A, job.job_id)
+    assert receipt.state == "failed" and receipt.failure_code == "invalid_output"
+
+
+def test_supervisor_bounds_child_output(store, monkeypatch):
+    from mirrormind.api.job_supervisor import LocalJobSupervisor
+
+    _install_test_worker(
+        monkeypatch,
+        "import sys; sys.stdin.buffer.read(); "
+        "sys.stdout.buffer.write(b'x' * 300000); sys.stdout.buffer.flush()",
+    )
+    job = store.submit(A, "oversized-response", request())
+
+    assert LocalJobSupervisor(store, lambda: dispatch(A)).run_once()
+    receipt = store.get(A, job.job_id)
+    assert receipt.state == "failed" and receipt.failure_code == "invalid_output"
+
+
+def test_supervisor_sanitizes_worker_crash(store, monkeypatch):
+    from mirrormind.api.job_supervisor import LocalJobSupervisor
+
+    _install_test_worker(monkeypatch, "import sys; sys.stdin.buffer.read(); raise SystemExit(9)")
+    job = store.submit(A, "worker-crash", request())
+
+    assert LocalJobSupervisor(store, lambda: dispatch(A)).run_once()
+    receipt = store.get(A, job.job_id)
+    assert receipt.state == "failed" and receipt.failure_code == "worker_failed"
+
+
+def test_supervisor_terminates_and_reaps_child_on_cancel(store, tmp_path, monkeypatch):
+    import threading
+    import time
+
+    from mirrormind.api.job_supervisor import LocalJobSupervisor
+
+    pid_file = tmp_path / "child.pid"
+    source = (
+        "import os, pathlib, time; "
+        f"pathlib.Path({str(pid_file)!r}).write_text(str(os.getpid())); "
+        "time.sleep(30)"
+    )
+    _install_test_worker(monkeypatch, source)
+    job = store.submit(A, "cancel-running", request())
+    supervisor = LocalJobSupervisor(store, lambda: dispatch(A))
+    results = []
+    errors = []
+
+    def run():
+        try:
+            results.append(supervisor.run_once())
+        except BaseException as error:  # noqa: BLE001 - surfaced in the test thread
+            errors.append(error)
+
+    thread = threading.Thread(target=run)
+    thread.start()
+    deadline = time.monotonic() + 5
+    while not pid_file.exists() and time.monotonic() < deadline:
+        time.sleep(0.02)
+    assert pid_file.exists()
+    child_pid = int(pid_file.read_text(encoding="utf-8"))
+    store.cancel(A, job.job_id)
+    thread.join(5)
+    assert not thread.is_alive() and not errors and results == [True]
+    assert store.get(A, job.job_id).state == "cancelled"
+    _wait_for_test_child_exit(child_pid)
+
+
+def test_supervisor_enforces_monotonic_execution_deadline(
+    tmp_path, monkeypatch
+):
+    import time
+
+    from mirrormind.api import durable_jobs
+    from mirrormind.api.job_supervisor import LocalJobSupervisor
+
+    monkeypatch.setattr(durable_jobs, "EXECUTION_MS", 150)
+    clock = lambda: time.time_ns() // 1_000_000
+    local_store = JobStore(
+        tmp_path / "timeout.db", authority(A), create=True, clock=clock
+    )
+    job = local_store.submit(A, "short-deadline", request())
+    _install_test_worker(monkeypatch, "import sys, time; sys.stdin.buffer.read(); time.sleep(30)")
+
+    def fresh_short_grant():
+        now = clock()
+        return dispatch(A, issued=now, expires=now + durable_jobs.EXECUTION_MS)
+
+    assert LocalJobSupervisor(local_store, fresh_short_grant).run_once()
+    receipt = local_store.get(A, job.job_id)
+    assert receipt.state == "timed_out"
+
+
+def test_worker_lock_excludes_a_second_process(tmp_path):
+    import subprocess
+    import sys
+
+    from mirrormind.api import job_supervisor
+
+    store_path = tmp_path / "locked.db"
+    code = (
+        "import sys\n"
+        "from pathlib import Path\n"
+        "from mirrormind.api.job_supervisor import _exclusive_worker_lock\n"
+        "with _exclusive_worker_lock(Path(sys.argv[1])) as acquired:\n"
+        "    print('acquired' if acquired else 'busy')\n"
+    )
+    with job_supervisor._exclusive_worker_lock(store_path) as acquired:
+        assert acquired
+        result = subprocess.run(
+            [sys.executable, "-c", code, str(store_path)],
+            cwd=job_supervisor._SOURCE_ROOT,
+            env=job_supervisor._worker_environment(),
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=True,
+            shell=False,
+        )
+    assert result.stdout == "busy\n" and result.stderr == ""
+
+
+def test_worker_parent_guard_exits_after_supervisor_process_dies():
+    import json
+    import subprocess
+    import sys
+
+    from mirrormind.api import job_supervisor
+
+    child_code = (
+        "import time; "
+        "from mirrormind.api.synthetic_job_worker import _install_parent_guard; "
+        "guard = _install_parent_guard(); "
+        "assert guard is not None; time.sleep(30)"
+    )
+    child_argv = [sys.executable, "-c", child_code]
+    parent_code = (
+        "import json, os, subprocess, sys; "
+        "env = json.loads(sys.argv[1]); "
+        "env['MIRRORMIND_JOB_PARENT_PID'] = str(os.getpid()); "
+        "child = subprocess.Popen(json.loads(sys.argv[2]), env=env, "
+        "stdin=subprocess.DEVNULL, stdout=sys.stdout, stderr=subprocess.DEVNULL, "
+        "cwd=sys.argv[3], close_fds=True); "
+        "print(child.pid, flush=True); os._exit(0)"
+    )
+    parent = subprocess.Popen(
+        [
+            sys.executable, "-c", parent_code,
+            json.dumps(job_supervisor._worker_environment()),
+            json.dumps(child_argv),
+            str(job_supervisor._SOURCE_ROOT),
+        ],
+        cwd=job_supervisor._SOURCE_ROOT,
+        env=job_supervisor._worker_environment(),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        shell=False,
+    )
+    child_pid = None
+    try:
+        assert parent.stdout is not None
+        child_pid = int(parent.stdout.readline().strip())
+        parent.wait(timeout=5)
+        assert parent.returncode == 0
+        parent.communicate(timeout=5)
+        _wait_for_test_child_exit(child_pid)
+    finally:
+        if parent.poll() is None:
+            parent.kill()
+            parent.wait()
+        if child_pid is not None and _test_child_alive(child_pid):
+            _kill_test_child(child_pid)
+
+
+def test_fenced_completion_rejects_monotonic_late_result(store, monkeypatch):
+    import time
+
+    from mirrormind.api import durable_jobs
+    from mirrormind.domains.retail.synthetic_decision_workflow import (
+        run_synthetic_decision_workflow,
+    )
+
+    monkeypatch.setattr(durable_jobs, "EXECUTION_MS", 150)
+    job = store.submit(A, "monotonic-late-result", request())
+    claim = store._claim(
+        lambda: dispatch(A, issued=1000, expires=1150)
+    )
+    assert claim is not None
+    output = run_synthetic_decision_workflow(claim.request.workflow_request())
+
+    assert not store._complete_claim(
+        claim, output, lambda: dispatch(A, issued=1000, expires=1150),
+        monotonic_started=time.monotonic() - 0.2,
+    )
+    receipt = store.get(A, job.job_id)
+    assert receipt.state == "timed_out"
+
+
+def test_process_tree_cleanup_kills_the_exact_child():
+    import os
+    import subprocess
+    import sys
+    import time
+
+    from mirrormind.api.job_supervisor import _ProcessTree
+
+    process = subprocess.Popen(
+        [sys.executable, "-c", "import time; time.sleep(30)"],
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        start_new_session=os.name != "nt",
+        creationflags=(getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0x200)
+                       if os.name == "nt" else 0),
+        shell=False,
+    )
+    tree = _ProcessTree(process)
+    started = time.monotonic()
+    try:
+        tree.terminate()
+        tree.close()
+        process.wait(timeout=5)
+        assert time.monotonic() - started < 5
+        assert not _test_child_alive(process.pid)
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait()

@@ -1,4 +1,4 @@
-"""Local synthetic job admission, storage and fenced reservations. No worker launch yet."""
+"""Local synthetic job admission, persistence, fencing and result validation."""
 from __future__ import annotations
 
 import json
@@ -11,6 +11,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date
 from hashlib import sha256
+from math import isfinite
 from pathlib import Path
 from typing import Literal
 
@@ -480,7 +481,7 @@ class JobStore:
                    and g.issued_ms <= now < g.expires_ms for g in snapshot.grants)
 
     def _claim(self, source: Callable[[], DispatchSnapshot | None]) -> _Claim | None:
-        """Reserve at most one row atomically; no execution path in this increment."""
+        """Reserve one row atomically for the fixed local supervisor."""
         with self._connection() as con:
             now = self._now()
             rows = con.execute("SELECT * FROM jobs ORDER BY created_ms,job_id LIMIT 33").fetchall()
@@ -548,6 +549,17 @@ class JobStore:
                 return False
             return True
 
+    def _timeout_claim(self, claim: _Claim) -> bool:
+        """Persist the supervisor's monotonic hard deadline for the exact live fence."""
+        with self._connection() as con:
+            row = self._matching_claim(con, claim)
+            if row is None:
+                return False
+            if self._settle(con, row, self._now()).state != "running":
+                return False
+            self._transition(con, row, "timed_out")
+            return True
+
     def _fail_claim(self, claim: _Claim, code: Literal["worker_failed", "invalid_output"]) -> bool:
         if code not in ("worker_failed", "invalid_output"):
             raise ValueError("invalid worker failure")
@@ -565,8 +577,18 @@ class JobStore:
             return True
 
     def _complete_claim(self, claim: _Claim, output: object,
-                        source: Callable[[], DispatchSnapshot | None]) -> bool:
+                        source: Callable[[], DispatchSnapshot | None], *,
+                        monotonic_started: float | None = None) -> bool:
         """Commit only a validated result under current authority and the exact live fence."""
+        if monotonic_started is not None and (
+            type(monotonic_started) is not float or not isfinite(monotonic_started)
+            or monotonic_started > time.monotonic()
+        ):
+            raise ValueError("invalid monotonic execution start")
+
+        def attempt_timed_out() -> bool:
+            return (monotonic_started is not None
+                    and time.monotonic() - monotonic_started >= EXECUTION_MS / 1000)
         with self._connection() as con:
             row = self._matching_claim(con, claim)
             if row is None:
@@ -574,19 +596,25 @@ class JobStore:
             now = self._now()
             if self._settle(con, row, now).state != "running":
                 return False
-            if now >= claim.started_ms + EXECUTION_MS:
+            if now >= claim.started_ms + EXECUTION_MS or attempt_timed_out():
                 self._transition(con, row, "timed_out")
                 return False
             try:
                 result = _result_payload(claim.job_id, claim.generation, claim.request, output)
             except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
-                self._transition(con, row, "failed", "invalid_output")
+                if attempt_timed_out():
+                    self._transition(con, row, "timed_out")
+                else:
+                    self._transition(con, row, "failed", "invalid_output")
+                return False
+            if attempt_timed_out():
+                self._transition(con, row, "timed_out")
                 return False
             allowed = self._dispatch_allowed(row, source)
             now = self._now()
             if self._settle(con, row, now).state != "running":
                 return False
-            if now >= claim.started_ms + EXECUTION_MS:
+            if now >= claim.started_ms + EXECUTION_MS or attempt_timed_out():
                 self._transition(con, row, "timed_out")
                 return False
             if not allowed:
