@@ -902,6 +902,13 @@ service outages. Describe how a future HTTP adapter can map an unexpected
 exception at its transport boundary without broad catches inside the typed
 responder.
 
+Then run both G-03 `loopback_https` tests. Follow the request from
+`fetch_and_compare_remote_head` through the test-only TLS listener and back to
+`LocalIntegratedFenceRegistry.compare_local`. Explain how the fixture uses a
+generated CA and scoped DNS mapping while preserving the production URL and
+TLS checks, and why neither the success receipt nor a valid remote signature
+grants evidence permissions.
+
 
 ## Guided exercise — reject ambiguous worksheet cell payloads
 

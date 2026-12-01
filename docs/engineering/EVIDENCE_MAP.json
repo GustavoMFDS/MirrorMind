@@ -1582,6 +1582,20 @@
     "limitation": "In-process fake clock/store RuntimeErrors remain visible; no production adapter or future transport-level exception policy is tested."
   },
   {
+    "id": "MM-RHEAD-014",
+    "guide": "docs/engineering/REMOTE_FENCE_HEAD_SERVICE.md",
+    "test": "tests/unit/test_atomic_governed_publisher.py",
+    "function": "test_remote_head_client_completes_loopback_https_round_trip_without_grants",
+    "limitation": "Generated CA, fictional DNS mapping, loopback listener and synthetic registry prove the local HTTPS client/responder path only; no external CA, independently operated service, persistent remote state or permissions are established."
+  },
+  {
+    "id": "MM-RHEAD-015",
+    "guide": "docs/engineering/REMOTE_FENCE_HEAD_SERVICE.md",
+    "test": "tests/unit/test_atomic_governed_publisher.py",
+    "function": "test_remote_head_client_rejects_loopback_https_mismatch_expiry_and_outages",
+    "limitation": "Synthetic signed mismatch, expiry, store failure and stopped loopback listener fail closed without proving remote availability, honest freshness, persistent recovery or operational independence."
+  },
+  {
     "id": "MM-SEL-001",
     "guide": "docs/engineering/RETAIL_SELECTION_SENSITIVITY.md",
     "test": "tests/unit/test_retail_selection_sensitivity.py",
