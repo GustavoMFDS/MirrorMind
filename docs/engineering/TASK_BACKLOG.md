@@ -640,7 +640,7 @@ with each executable slice; M3 consolidates operational enforcement.
 
 | ID | Priority | Initial status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
-| M3-01 | P1 | in progress (experimental OIDC integrated in PR #122) | M1F-01 | [OIDC walkthrough](OIDC_API_AUTHENTICATION.md), [change request](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md). Signed tenant membership and route scopes protect the two existing sensitive POST routes. Resource ACL, retrieval/tool service boundaries, tenant provisioning, real issuer and deployment acceptance remain open; jobs remain M3-02. |
+| M3-01 | P1 | in progress (experimental OIDC integrated in PR #122) | M1F-01 | [OIDC walkthrough](OIDC_API_AUTHENTICATION.md), [change request](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md). Signed tenant membership and route scopes protect the two existing sensitive POST routes. Resource ACL, retrieval/tool service boundaries, tenant provisioning, real issuer and deployment acceptance remain open; jobs remain M3-02. [Resource authorization proposal](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md) awaits design acceptance. |
 | M3-02 | P1 | planned | M1F-02, M3-01 | Durable bounded job execution, idempotency, cancellation, timeout, crash recovery and versioned persisted outcomes. |
 | M3-03 | P1 | planned | M2-03, M3-02 | Enforced server budgets for model calls/tokens and separate compute/simulation work; concurrency, overspend and denial tests. |
 | M3-04 | P1 | planned | M3-01, M3-02 | Redacted logs/tracing, secret handling, health, operational metrics, recovery runbook and backup validation. |
