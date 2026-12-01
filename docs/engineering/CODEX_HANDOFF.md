@@ -1137,3 +1137,7 @@ Owner-approved [resource authorization](changes/M3_01_RESOURCE_AUTHORIZATION_AND
 ## M3-02 A2 checkpoint
 
 [Local fenced reservation](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) passed 118 targeted regressions. Schema 2 refuses unreleased schema 1. No worker launch or successful result transition; B must enforce actual process concurrency/reaping and final authority check before enabling execution.
+
+## M3-02 B1 checkpoint
+
+[Local fenced result persistence](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) passes 131 targeted regressions. Schema 3 rejects prior unreleased schemas; completion and owner read validate canonical versioned result. No actual worker launch; next B2 must implement the supervisor and process lifecycle with bounded output and real cancellation/reaping.

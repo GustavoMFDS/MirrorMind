@@ -16,7 +16,14 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, model_validator
 
-from mirrormind.domains.retail.synthetic_decision_workflow import SyntheticDecisionWorkflowRequest
+from mirrormind.core.decision_trace import DecisionTraceV2
+from mirrormind.domains.retail.synthetic_decision_workflow import (
+    WORKFLOW_SCHEMA_VERSION,
+    SyntheticDecisionWorkflowRequest,
+    _canonical_json_sha256,
+    _decision_identity_sha256,
+    _versioned_artifact_digests,
+)
 
 from .auth import AuthenticatedPrincipal
 from .resource_authorization import ResourceAuthorizer, ResourceDenied, ResourceGrant
@@ -25,7 +32,8 @@ MAX_JOBS = 32
 MAX_OWNER_JOBS = 8
 DEADLINE_MS = 120_000
 MAX_INPUT_BYTES = 4096
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
+MAX_RESULT_BYTES = 262_144
 LEASE_MS = 45_000
 EXECUTION_MS = 30_000
 MAX_ATTEMPTS = 2
@@ -40,11 +48,14 @@ _TABLE = """CREATE TABLE jobs (
     kind TEXT NOT NULL CHECK(kind = 'retail.synthetic_decision.v1'),
     idem TEXT NOT NULL, input_json TEXT NOT NULL, input_sha256 TEXT NOT NULL,
     created_ms INTEGER NOT NULL, deadline_ms INTEGER NOT NULL,
-    state TEXT NOT NULL CHECK(state IN ('queued','running','cancelled','timed_out','failed')),
+    state TEXT NOT NULL CHECK(state IN ('queued','running','cancelled','timed_out','failed','succeeded')),
     attempt INTEGER NOT NULL DEFAULT 0 CHECK(attempt BETWEEN 0 AND 2),
     generation INTEGER NOT NULL DEFAULT 0 CHECK(generation = attempt),
     started_ms INTEGER, lease_until_ms INTEGER,
+    result_json TEXT, result_sha256 TEXT,
     failure_code TEXT CHECK(failure_code IN ('authority_denied','attempts_exhausted','worker_failed','invalid_output')),
+    CHECK((state = 'succeeded' AND attempt > 0 AND result_json IS NOT NULL AND result_sha256 IS NOT NULL)
+          OR (state <> 'succeeded' AND result_json IS NULL AND result_sha256 IS NULL)),
     CHECK((state = 'running' AND attempt > 0 AND started_ms IS NOT NULL AND lease_until_ms IS NOT NULL)
           OR (state <> 'running' AND started_ms IS NULL AND lease_until_ms IS NULL)),
     CHECK((state = 'failed' AND failure_code IS NOT NULL) OR (state <> 'failed' AND failure_code IS NULL)),
@@ -82,15 +93,126 @@ class JobReceipt(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
     schema_version: Literal["mirrormind.job_receipt.v1"] = "mirrormind.job_receipt.v1"
     job_id: str
-    state: Literal["queued", "running", "cancelled", "timed_out", "failed"]
+    state: Literal["queued", "running", "cancelled", "timed_out", "failed", "succeeded"]
     attempt: StrictInt = Field(ge=0, le=MAX_ATTEMPTS)
     generation: StrictInt = Field(ge=0, le=MAX_ATTEMPTS)
     failure_code: FailureCode | None = None
+    result_sha256: str | None = None
     input_sha256: str
     created_ms: int
     deadline_ms: int
     action_authorized: Literal[False] = False
     writes_performed: Literal[False] = False
+
+
+class JobResult(BaseModel):
+    """Versioned, validated fictional workflow result bound to one fenced job."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+    schema_version: Literal["mirrormind.job_result.v1"] = "mirrormind.job_result.v1"
+    job_id: str
+    generation: StrictInt = Field(ge=1, le=MAX_ATTEMPTS)
+    input_sha256: str
+    workflow: dict[str, object]
+    result_sha256: str
+    action_authorized: Literal[False] = False
+    writes_performed: Literal[False] = False
+
+
+_WORKFLOW_FIELDS = frozenset(["action_authorized", "artifact_digests", "as_of", "decision_identity_sha256", "decision_status", "evaluation", "forecast", "forecast_evidence_receipt", "human_review", "ingestion_authorized", "schema_version", "simulation", "source_forecast_eligible", "source_status", "status", "trace", "trace_sha256", "uncertainty", "workflow_result_sha256", "worldkernel_execution", "writes_performed"])
+
+
+def _json_bytes(value: object) -> bytes:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                      allow_nan=False).encode("utf-8")
+
+
+def _validate_workflow(output: object, request: JobInput) -> dict[str, object]:
+    # The child is fixed trusted code; digests detect corruption, not hostile forgery.
+    if type(output) is not dict or len(_json_bytes(output)) > MAX_RESULT_BYTES:
+        raise ValueError("invalid workflow result")
+    normalized: dict[str, object] = json.loads(_json_bytes(output))
+    status = normalized.get("status")
+    abstained = status == "abstained_required_history_unavailable"
+    if status not in ("synthetic_comparison_ready_experimental", "abstained_required_history_unavailable"):
+        raise ValueError("invalid workflow status")
+    if set(normalized) != (_WORKFLOW_FIELDS | {"abstention"} if abstained else _WORKFLOW_FIELDS):
+        raise ValueError("invalid workflow fields")
+    if (normalized["schema_version"] != WORKFLOW_SCHEMA_VERSION or normalized["as_of"] != request.as_of.isoformat()
+            or normalized["source_status"] != "fictional_fixture_not_authenticated_or_authorized"
+            or normalized["decision_status"] != "comparison_only_no_policy_selection_or_authorization"
+            or normalized["worldkernel_execution"] != "worldkernel_not_invoked"
+            or normalized["human_review"] != "not_requested"
+            or any(normalized[k] is not False for k in ("action_authorized", "writes_performed",
+                                                   "ingestion_authorized", "source_forecast_eligible"))):
+        raise ValueError("invalid workflow authority or identity")
+    unsigned = dict(normalized)
+    digest = unsigned.pop("workflow_result_sha256")
+    if digest != _canonical_json_sha256(unsigned):
+        raise ValueError("workflow digest mismatch")
+    artifacts = _versioned_artifact_digests(normalized)
+    if normalized["artifact_digests"] != artifacts:
+        raise ValueError("artifact digest mismatch")
+    simulation = normalized["simulation"]
+    if not isinstance(simulation, dict):
+        raise TypeError("invalid simulation")
+    parity = {"reference_simulator_invoked": False, "status": "not_run", "result_sha256": None}
+    if simulation.get("reference_parity") != parity:
+        raise ValueError("unexpected reference engine")
+    if abstained:
+        abstention = normalized["abstention"]
+        if (not isinstance(abstention, dict)
+                or abstention.get("reason") != "seven_consecutive_published_days_are_required"
+                or normalized["forecast"] != {"status": "not_run_due_to_incomplete_history",
+                    "model": "seasonal_naive_lag7", "horizon_days": 28}
+                or any(normalized[k] is not None for k in ("trace", "trace_sha256", "decision_identity_sha256"))
+                or simulation != {"status": "not_run_due_to_forecast_abstention",
+                    "policy_test_double_invoked": False, "policy_test_double_result_selected": False,
+                    "selected_result_source": None, "reference_parity": parity}):
+            raise ValueError("invalid abstention")
+    else:
+        identity = _decision_identity_sha256(request.workflow_request(), artifacts)
+        trace = DecisionTraceV2.model_validate(normalized["trace"])
+        comparison = simulation.get("result")
+        if (normalized["decision_identity_sha256"] != identity or normalized["trace_sha256"] != trace.result_sha256
+                or trace.decision_ref != "decision-retail-synthetic-" + identity
+                or trace.human_review.status != "not_requested"
+                or simulation.get("selected_result_source") != "policy_test_double"
+                or simulation.get("policy_test_double_invoked") is not True
+                or simulation.get("policy_test_double_result_selected") is not True
+                or simulation.get("status") != "experimental_local_test_double_only"
+                or not isinstance(comparison, dict)
+                or comparison.get("schema_version") != "mirrormind.retail.policy_comparison.v1"
+                or comparison.get("engine_execution") != "worldkernel_not_invoked"
+                or comparison.get("engine_contract_ref") != "mirrormind.local.retail_policy_test_double.v1"
+                or comparison.get("decision_status") != "comparison_only_no_policy_selection_or_authorization"
+                or type(comparison.get("seed")) is not int or comparison["seed"] != request.seed
+                or type(comparison.get("replications")) is not int or comparison["replications"] != request.replications):
+            raise ValueError("invalid workflow trace or request binding")
+    return dict(normalized)
+
+
+def _result_payload(job_id: str, generation: int, request: JobInput, output: object) -> JobResult:
+    workflow = _validate_workflow(output, request)
+    payload = {"schema_version": "mirrormind.job_result.v1", "job_id": job_id,
+               "generation": generation, "input_sha256": _digest(_canonical(request)),
+               "workflow": workflow, "action_authorized": False, "writes_performed": False}
+    result = JobResult.model_validate({**payload, "result_sha256": sha256(_json_bytes(payload)).hexdigest()})
+    if len(_json_bytes(result.model_dump(mode="json"))) > MAX_RESULT_BYTES:
+        raise ValueError("job result exceeds limit")
+    return result
+
+
+def _stored_result(row: sqlite3.Row, request: JobInput) -> JobResult:
+    raw = row["result_json"]
+    if type(raw) is not str or len(raw.encode("utf-8")) > MAX_RESULT_BYTES:
+        raise ValueError("invalid persisted result")
+    result = JobResult.model_validate_json(raw)
+    expected = _result_payload(row["job_id"], row["generation"], request, result.workflow)
+    if (result != expected or result.result_sha256 != row["result_sha256"]
+            or _json_bytes(expected.model_dump(mode="json")) != raw.encode("utf-8")):
+        raise ValueError("persisted result mismatch")
+    return result
 
 
 class DispatchGrant(BaseModel):
@@ -172,7 +294,8 @@ def _receipt(row: sqlite3.Row) -> JobReceipt:
             raise ValueError
         receipt = JobReceipt(job_id=row["job_id"], state=row["state"], input_sha256=row["input_sha256"],
                              created_ms=row["created_ms"], deadline_ms=row["deadline_ms"],
-                             attempt=row["attempt"], generation=row["generation"], failure_code=row["failure_code"])
+                             attempt=row["attempt"], generation=row["generation"], failure_code=row["failure_code"],
+                             result_sha256=row["result_sha256"])
         if receipt.generation != receipt.attempt or (receipt.state == "failed") != (receipt.failure_code is not None):
             raise ValueError
         if receipt.state == "running":
@@ -182,6 +305,12 @@ def _receipt(row: sqlite3.Row) -> JobReceipt:
                     or row["lease_until_ms"] != min(row["started_ms"] + LEASE_MS, receipt.deadline_ms)):
                 raise ValueError
         elif row["started_ms"] is not None or row["lease_until_ms"] is not None:
+            raise ValueError
+        if receipt.state == "succeeded":
+            if receipt.attempt == 0:
+                raise ValueError
+            _stored_result(row, request)
+        elif row["result_json"] is not None or receipt.result_sha256 is not None:
             raise ValueError
         if receipt.state == "queued" and receipt.attempt >= MAX_ATTEMPTS:
             raise ValueError
@@ -434,3 +563,48 @@ class JobStore:
                 return False
             self._transition(con, row, "failed", code)
             return True
+
+    def _complete_claim(self, claim: _Claim, output: object,
+                        source: Callable[[], DispatchSnapshot | None]) -> bool:
+        """Commit only a validated result under current authority and the exact live fence."""
+        with self._connection() as con:
+            row = self._matching_claim(con, claim)
+            if row is None:
+                return False
+            now = self._now()
+            if self._settle(con, row, now).state != "running":
+                return False
+            if now >= claim.started_ms + EXECUTION_MS:
+                self._transition(con, row, "timed_out")
+                return False
+            try:
+                result = _result_payload(claim.job_id, claim.generation, claim.request, output)
+            except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
+                self._transition(con, row, "failed", "invalid_output")
+                return False
+            allowed = self._dispatch_allowed(row, source)
+            now = self._now()
+            if self._settle(con, row, now).state != "running":
+                return False
+            if now >= claim.started_ms + EXECUTION_MS:
+                self._transition(con, row, "timed_out")
+                return False
+            if not allowed:
+                self._transition(con, row, "failed", "authority_denied")
+                return False
+            cursor = con.execute("UPDATE jobs SET state='succeeded',started_ms=NULL,lease_until_ms=NULL,"
+                "result_json=?,result_sha256=? WHERE job_id=? AND state='running' AND generation=?",
+                (_json_bytes(result.model_dump(mode="json")).decode("utf-8"), result.result_sha256,
+                 claim.job_id, claim.generation))
+            if cursor.rowcount != 1:
+                raise ValueError("job completion conflict")
+            return True
+
+    def result(self, principal: AuthenticatedPrincipal, job_id: str) -> JobResult:
+        owner = self._owner(principal, "read")
+        with self._connection() as con:
+            row = self._find(con, owner, job_id)
+            receipt = self._settle(con, row, self._now())
+            if receipt.state != "succeeded":
+                raise ValueError("job result unavailable")
+            return _stored_result(row, JobInput.model_validate_json(row["input_json"]))

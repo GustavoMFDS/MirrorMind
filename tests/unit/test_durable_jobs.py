@@ -1,4 +1,5 @@
 """Local fictional job store ownership, persistence and admission tests."""
+import json
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
@@ -288,3 +289,159 @@ def test_intermediate_a1_schema_not_silently_migrated(store):
         con.execute("PRAGMA user_version=1")
     with pytest.raises(ValueError, match="unsupported job store schema"):
         JobStore(store.path, authority(A))
+
+
+def test_fenced_completion_and_result_reopen(store):
+    from mirrormind.domains.retail.synthetic_decision_workflow import (
+        run_synthetic_decision_workflow,
+    )
+
+    job = store.submit(A, "result", request())
+    claim = store._claim(lambda: dispatch(A))
+    assert claim is not None
+    output = run_synthetic_decision_workflow(claim.request.workflow_request())
+    assert store._complete_claim(claim, output, lambda: dispatch(A))
+    reopened = JobStore(store.path, authority(A, B), clock=lambda: 2000)
+    receipt = reopened.get(A, job.job_id)
+    assert receipt.state == "succeeded" and receipt.result_sha256 is not None
+    result = reopened.result(A, job.job_id)
+    assert result.workflow == json.loads(json.dumps(output)) and result.generation == 1
+    assert result.input_sha256 == receipt.input_sha256
+    assert result.result_sha256 == receipt.result_sha256
+    assert not reopened._complete_claim(claim, output, lambda: dispatch(A))
+    assert reopened.cancel(A, job.job_id) == receipt
+    with pytest.raises(ResourceDenied):
+        reopened.result(B, job.job_id)
+
+
+@pytest.mark.parametrize("mutation", ["flag", "digest", "seed", "schema", "extra", "oversize"])
+def test_invalid_worker_output_never_persists(store, mutation):
+    from mirrormind.domains.retail.synthetic_decision_workflow import (
+        _canonical_json_sha256,
+        run_synthetic_decision_workflow,
+    )
+
+    job = store.submit(A, "result", request())
+    claim = store._claim(lambda: dispatch(A))
+    output = run_synthetic_decision_workflow(claim.request.workflow_request())
+    if mutation == "flag":
+        output["action_authorized"] = True
+    elif mutation == "digest":
+        output["trace_sha256"] = "0" * 64
+    elif mutation == "seed":
+        output["simulation"]["result"]["seed"] = 99
+    elif mutation == "schema":
+        output["schema_version"] = "unknown"
+    elif mutation == "extra":
+        output["extra"] = "unexpected"
+    else:
+        output["extra"] = "x" * 300000
+    output.pop("workflow_result_sha256")
+    output["workflow_result_sha256"] = _canonical_json_sha256(output)
+    assert not store._complete_claim(claim, output, lambda: dispatch(A))
+    assert store.get(A, job.job_id).failure_code == "invalid_output"
+    with pytest.raises(ValueError):
+        store.result(A, job.job_id)
+
+
+def test_completion_rechecks_authority_and_cancellation(store):
+    from mirrormind.domains.retail.synthetic_decision_workflow import (
+        run_synthetic_decision_workflow,
+    )
+
+    job = store.submit(A, "a", request())
+    claim = store._claim(lambda: dispatch(A))
+    output = run_synthetic_decision_workflow(claim.request.workflow_request())
+    assert not store._complete_claim(claim, output, lambda: dispatch())
+    assert store.get(A, job.job_id).failure_code == "authority_denied"
+    job = store.submit(A, "b", request())
+    claim = store._claim(lambda: dispatch(A))
+    store.cancel(A, job.job_id)
+    assert not store._complete_claim(claim, output, lambda: dispatch(A))
+    assert store.get(A, job.job_id).state == "cancelled"
+
+
+def test_abstention_is_successful_non_authorizing_job(store):
+    from mirrormind.domains.retail.synthetic_decision_workflow import (
+        run_synthetic_decision_workflow,
+    )
+
+    req = request().model_copy(update={"as_of": date(2011, 1, 27)})
+    job = store.submit(A, "abstain", req)
+    claim = store._claim(lambda: dispatch(A))
+    output = run_synthetic_decision_workflow(claim.request.workflow_request())
+    assert store._complete_claim(claim, output, lambda: dispatch(A))
+    result = store.result(A, job.job_id)
+    assert result.workflow["status"] == "abstained_required_history_unavailable"
+    assert not result.action_authorized and not result.writes_performed
+
+
+def test_persisted_result_corruption_refused(store):
+    from mirrormind.domains.retail.synthetic_decision_workflow import (
+        run_synthetic_decision_workflow,
+    )
+
+    job = store.submit(A, "result", request())
+    claim = store._claim(lambda: dispatch(A))
+    output = run_synthetic_decision_workflow(claim.request.workflow_request())
+    assert store._complete_claim(claim, output, lambda: dispatch(A))
+    with sqlite3.connect(store.path) as con:
+        con.execute("UPDATE jobs SET result_sha256=? WHERE job_id=?", ("0" * 64, job.job_id))
+    with pytest.raises(ValueError, match="invalid persisted job"):
+        store.get(A, job.job_id)
+    with pytest.raises(ValueError, match="invalid persisted job"):
+        store.result(A, job.job_id)
+
+
+def test_cancel_completion_race_is_transactional(tmp_path):
+    from mirrormind.domains.retail.synthetic_decision_workflow import (
+        run_synthetic_decision_workflow,
+    )
+
+    store = JobStore(tmp_path / "jobs.db", authority(A), create=True, clock=lambda: 1000)
+    for i in range(6):
+        job = store.submit(A, f"race-{i}", request())
+        claim = store._claim(lambda: dispatch(A))
+        output = run_synthetic_decision_workflow(claim.request.workflow_request())
+        other = JobStore(store.path, authority(A), clock=lambda: 1000)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            completion = pool.submit(store._complete_claim, claim, output, lambda: dispatch(A))
+            cancellation = pool.submit(other.cancel, A, job.job_id)
+            completed = completion.result()
+            cancelled = cancellation.result()
+        final = store.get(A, job.job_id)
+        assert final == cancelled
+        assert final.state == ("succeeded" if completed else "cancelled")
+        assert (final.result_sha256 is not None) == completed
+        if not completed:
+            with pytest.raises(ValueError, match="job result unavailable"):
+                store.result(A, job.job_id)
+
+
+def test_result_binding_rejects_another_valid_request(store):
+    from mirrormind.domains.retail.synthetic_decision_workflow import (
+        run_synthetic_decision_workflow,
+    )
+
+    job = store.submit(A, "result", request())
+    claim = store._claim(lambda: dispatch(A))
+    wrong = run_synthetic_decision_workflow(request(318).workflow_request())
+    assert not store._complete_claim(claim, wrong, lambda: dispatch(A))
+    assert store.get(A, job.job_id).failure_code == "invalid_output"
+
+
+def test_result_expiry_during_final_authority_check(tmp_path):
+    from mirrormind.domains.retail.synthetic_decision_workflow import (
+        run_synthetic_decision_workflow,
+    )
+
+    now = [1000]
+    store = JobStore(tmp_path / "jobs.db", authority(A), create=True, clock=lambda: now[0])
+    job = store.submit(A, "result", request())
+    claim = store._claim(lambda: dispatch(A))
+    output = run_synthetic_decision_workflow(claim.request.workflow_request())
+    def expired():
+        now[0] = 31000
+        return dispatch(A, issued=31000, expires=61000)
+    assert not store._complete_claim(claim, output, expired)
+    assert store.get(A, job.job_id).state == "timed_out"

@@ -65,40 +65,47 @@ Static imports (including inside functions): `__future__`, `collections.abc`, `d
 
 Source: [`src/mirrormind/api/durable_jobs.py`](../../../src/mirrormind/api/durable_jobs.py)
 
-Static imports (including inside functions): `.auth`, `.resource_authorization`, `__future__`, `collections.abc`, `contextlib`, `dataclasses`, `datetime`, `hashlib`, `json`, `mirrormind.domains.retail.synthetic_decision_workflow`, `pathlib`, `pydantic`, `re`, `sqlite3`, `time`, `typing`, `uuid`
+Static imports (including inside functions): `.auth`, `.resource_authorization`, `__future__`, `collections.abc`, `contextlib`, `dataclasses`, `datetime`, `hashlib`, `json`, `mirrormind.core.decision_trace`, `mirrormind.domains.retail.synthetic_decision_workflow`, `pathlib`, `pydantic`, `re`, `sqlite3`, `time`, `typing`, `uuid`
 
 | Symbol | Kind | Signature | Docstring first line | Source |
 | --- | --- | --- | --- | --- |
-| `JobConflict` | class | `class JobConflict` | Same owner/key with a different normalized input. | [L56](../../../src/mirrormind/api/durable_jobs.py#L56) |
-| `JobLimit` | class | `class JobLimit` | Storage quota reached; never evict silently. | [L60](../../../src/mirrormind/api/durable_jobs.py#L60) |
-| `JobInput` | class | `class JobInput` | Narrow fixed fictional workload; not a generic worker specification. | [L64](../../../src/mirrormind/api/durable_jobs.py#L64) |
-| `JobInput.workflow_request` | method | `def workflow_request(self) -> SyntheticDecisionWorkflowRequest` | — | [L74](../../../src/mirrormind/api/durable_jobs.py#L74) |
-| `JobReceipt` | class | `class JobReceipt` | Minimized owner-visible status; no claims, identity or idempotency key. | [L79](../../../src/mirrormind/api/durable_jobs.py#L79) |
-| `DispatchGrant` | class | `class DispatchGrant` | Fresh operator-owned fictional execution permission, never stored in a job. | [L96](../../../src/mirrormind/api/durable_jobs.py#L96) |
-| `DispatchGrant._validate_grant` | method | `def _validate_grant(self) -> DispatchGrant` | — | [L108](../../../src/mirrormind/api/durable_jobs.py#L108) |
-| `DispatchSnapshot` | class | `class DispatchSnapshot` | Bounded exact-owner local allowlist; removal denies subsequent checks. | [L116](../../../src/mirrormind/api/durable_jobs.py#L116) |
-| `DispatchSnapshot._unique` | method | `def _unique(self) -> DispatchSnapshot` | — | [L123](../../../src/mirrormind/api/durable_jobs.py#L123) |
-| `_Claim` | class | `class _Claim` | Internal fenced reservation; does not launch or authorize a process by itself. | [L130](../../../src/mirrormind/api/durable_jobs.py#L130) |
-| `_canonical` | function | `def _canonical(request: JobInput) -> str` | — | [L143](../../../src/mirrormind/api/durable_jobs.py#L143) |
-| `_digest` | function | `def _digest(payload: str) -> str` | — | [L155](../../../src/mirrormind/api/durable_jobs.py#L155) |
-| `_receipt` | function | `def _receipt(row: sqlite3.Row) -> JobReceipt` | — | [L159](../../../src/mirrormind/api/durable_jobs.py#L159) |
-| `JobStore` | class | `class JobStore` | Separate explicit local SQLite store; trusted operator owns path, clock and authority. | [L193](../../../src/mirrormind/api/durable_jobs.py#L193) |
-| `JobStore.__init__` | method | `def __init__(self, path: Path, authority: ResourceAuthorizer, *, create: bool=False, clock: Callable[[], int] \| None=None) -> None` | — | [L200](../../../src/mirrormind/api/durable_jobs.py#L200) |
-| `JobStore.path` | method | `def path(self) -> Path` | — | [L225](../../../src/mirrormind/api/durable_jobs.py#L225) |
-| `JobStore._connection` | method | `def _connection(self, *, check_schema: bool=True) -> Iterator[sqlite3.Connection]` | — | [L229](../../../src/mirrormind/api/durable_jobs.py#L229) |
-| `JobStore._now` | method | `def _now(self) -> int` | — | [L252](../../../src/mirrormind/api/durable_jobs.py#L252) |
-| `JobStore._owner` | method | `def _owner(self, principal: AuthenticatedPrincipal, operation: Literal['submit', 'read', 'cancel']) -> tuple[str, str, str]` | — | [L261](../../../src/mirrormind/api/durable_jobs.py#L261) |
-| `JobStore._find` | method | `def _find(con: sqlite3.Connection, owner: tuple[str, str, str], job_id: str) -> sqlite3.Row` | — | [L267](../../../src/mirrormind/api/durable_jobs.py#L267) |
-| `JobStore._transition` | method | `def _transition(con: sqlite3.Connection, row: sqlite3.Row, state: str, failure: FailureCode \| None=None) -> JobReceipt` | — | [L277](../../../src/mirrormind/api/durable_jobs.py#L277) |
-| `JobStore._settle` | method | `def _settle(cls, con: sqlite3.Connection, row: sqlite3.Row, now: int, *, cancel: bool=False) -> JobReceipt` | — | [L288](../../../src/mirrormind/api/durable_jobs.py#L288) |
-| `JobStore.submit` | method | `def submit(self, principal: AuthenticatedPrincipal, idem: str, request: JobInput) -> JobReceipt` | — | [L304](../../../src/mirrormind/api/durable_jobs.py#L304) |
-| `JobStore.get` | method | `def get(self, principal: AuthenticatedPrincipal, job_id: str) -> JobReceipt` | — | [L327](../../../src/mirrormind/api/durable_jobs.py#L327) |
-| `JobStore.cancel` | method | `def cancel(self, principal: AuthenticatedPrincipal, job_id: str) -> JobReceipt` | — | [L332](../../../src/mirrormind/api/durable_jobs.py#L332) |
-| `JobStore._dispatch_allowed` | method | `def _dispatch_allowed(self, row: sqlite3.Row, source: Callable[[], DispatchSnapshot \| None]) -> bool` | — | [L337](../../../src/mirrormind/api/durable_jobs.py#L337) |
-| `JobStore._claim` | method | `def _claim(self, source: Callable[[], DispatchSnapshot \| None]) -> _Claim \| None` | Reserve at most one row atomically; no execution path in this increment. | [L353](../../../src/mirrormind/api/durable_jobs.py#L353) |
-| `JobStore._matching_claim` | method | `def _matching_claim(con: sqlite3.Connection, claim: _Claim) -> sqlite3.Row \| None` | — | [L385](../../../src/mirrormind/api/durable_jobs.py#L385) |
-| `JobStore._check_claim` | method | `def _check_claim(self, claim: _Claim, source: Callable[[], DispatchSnapshot \| None]) -> bool` | — | [L399](../../../src/mirrormind/api/durable_jobs.py#L399) |
-| `JobStore._fail_claim` | method | `def _fail_claim(self, claim: _Claim, code: Literal['worker_failed', 'invalid_output']) -> bool` | — | [L422](../../../src/mirrormind/api/durable_jobs.py#L422) |
+| `JobConflict` | class | `class JobConflict` | Same owner/key with a different normalized input. | [L67](../../../src/mirrormind/api/durable_jobs.py#L67) |
+| `JobLimit` | class | `class JobLimit` | Storage quota reached; never evict silently. | [L71](../../../src/mirrormind/api/durable_jobs.py#L71) |
+| `JobInput` | class | `class JobInput` | Narrow fixed fictional workload; not a generic worker specification. | [L75](../../../src/mirrormind/api/durable_jobs.py#L75) |
+| `JobInput.workflow_request` | method | `def workflow_request(self) -> SyntheticDecisionWorkflowRequest` | — | [L85](../../../src/mirrormind/api/durable_jobs.py#L85) |
+| `JobReceipt` | class | `class JobReceipt` | Minimized owner-visible status; no claims, identity or idempotency key. | [L90](../../../src/mirrormind/api/durable_jobs.py#L90) |
+| `JobResult` | class | `class JobResult` | Versioned, validated fictional workflow result bound to one fenced job. | [L108](../../../src/mirrormind/api/durable_jobs.py#L108) |
+| `_json_bytes` | function | `def _json_bytes(value: object) -> bytes` | — | [L125](../../../src/mirrormind/api/durable_jobs.py#L125) |
+| `_validate_workflow` | function | `def _validate_workflow(output: object, request: JobInput) -> dict[str, object]` | — | [L130](../../../src/mirrormind/api/durable_jobs.py#L130) |
+| `_result_payload` | function | `def _result_payload(job_id: str, generation: int, request: JobInput, output: object) -> JobResult` | — | [L195](../../../src/mirrormind/api/durable_jobs.py#L195) |
+| `_stored_result` | function | `def _stored_result(row: sqlite3.Row, request: JobInput) -> JobResult` | — | [L206](../../../src/mirrormind/api/durable_jobs.py#L206) |
+| `DispatchGrant` | class | `class DispatchGrant` | Fresh operator-owned fictional execution permission, never stored in a job. | [L218](../../../src/mirrormind/api/durable_jobs.py#L218) |
+| `DispatchGrant._validate_grant` | method | `def _validate_grant(self) -> DispatchGrant` | — | [L230](../../../src/mirrormind/api/durable_jobs.py#L230) |
+| `DispatchSnapshot` | class | `class DispatchSnapshot` | Bounded exact-owner local allowlist; removal denies subsequent checks. | [L238](../../../src/mirrormind/api/durable_jobs.py#L238) |
+| `DispatchSnapshot._unique` | method | `def _unique(self) -> DispatchSnapshot` | — | [L245](../../../src/mirrormind/api/durable_jobs.py#L245) |
+| `_Claim` | class | `class _Claim` | Internal fenced reservation; does not launch or authorize a process by itself. | [L252](../../../src/mirrormind/api/durable_jobs.py#L252) |
+| `_canonical` | function | `def _canonical(request: JobInput) -> str` | — | [L265](../../../src/mirrormind/api/durable_jobs.py#L265) |
+| `_digest` | function | `def _digest(payload: str) -> str` | — | [L277](../../../src/mirrormind/api/durable_jobs.py#L277) |
+| `_receipt` | function | `def _receipt(row: sqlite3.Row) -> JobReceipt` | — | [L281](../../../src/mirrormind/api/durable_jobs.py#L281) |
+| `JobStore` | class | `class JobStore` | Separate explicit local SQLite store; trusted operator owns path, clock and authority. | [L322](../../../src/mirrormind/api/durable_jobs.py#L322) |
+| `JobStore.__init__` | method | `def __init__(self, path: Path, authority: ResourceAuthorizer, *, create: bool=False, clock: Callable[[], int] \| None=None) -> None` | — | [L329](../../../src/mirrormind/api/durable_jobs.py#L329) |
+| `JobStore.path` | method | `def path(self) -> Path` | — | [L354](../../../src/mirrormind/api/durable_jobs.py#L354) |
+| `JobStore._connection` | method | `def _connection(self, *, check_schema: bool=True) -> Iterator[sqlite3.Connection]` | — | [L358](../../../src/mirrormind/api/durable_jobs.py#L358) |
+| `JobStore._now` | method | `def _now(self) -> int` | — | [L381](../../../src/mirrormind/api/durable_jobs.py#L381) |
+| `JobStore._owner` | method | `def _owner(self, principal: AuthenticatedPrincipal, operation: Literal['submit', 'read', 'cancel']) -> tuple[str, str, str]` | — | [L390](../../../src/mirrormind/api/durable_jobs.py#L390) |
+| `JobStore._find` | method | `def _find(con: sqlite3.Connection, owner: tuple[str, str, str], job_id: str) -> sqlite3.Row` | — | [L396](../../../src/mirrormind/api/durable_jobs.py#L396) |
+| `JobStore._transition` | method | `def _transition(con: sqlite3.Connection, row: sqlite3.Row, state: str, failure: FailureCode \| None=None) -> JobReceipt` | — | [L406](../../../src/mirrormind/api/durable_jobs.py#L406) |
+| `JobStore._settle` | method | `def _settle(cls, con: sqlite3.Connection, row: sqlite3.Row, now: int, *, cancel: bool=False) -> JobReceipt` | — | [L417](../../../src/mirrormind/api/durable_jobs.py#L417) |
+| `JobStore.submit` | method | `def submit(self, principal: AuthenticatedPrincipal, idem: str, request: JobInput) -> JobReceipt` | — | [L433](../../../src/mirrormind/api/durable_jobs.py#L433) |
+| `JobStore.get` | method | `def get(self, principal: AuthenticatedPrincipal, job_id: str) -> JobReceipt` | — | [L456](../../../src/mirrormind/api/durable_jobs.py#L456) |
+| `JobStore.cancel` | method | `def cancel(self, principal: AuthenticatedPrincipal, job_id: str) -> JobReceipt` | — | [L461](../../../src/mirrormind/api/durable_jobs.py#L461) |
+| `JobStore._dispatch_allowed` | method | `def _dispatch_allowed(self, row: sqlite3.Row, source: Callable[[], DispatchSnapshot \| None]) -> bool` | — | [L466](../../../src/mirrormind/api/durable_jobs.py#L466) |
+| `JobStore._claim` | method | `def _claim(self, source: Callable[[], DispatchSnapshot \| None]) -> _Claim \| None` | Reserve at most one row atomically; no execution path in this increment. | [L482](../../../src/mirrormind/api/durable_jobs.py#L482) |
+| `JobStore._matching_claim` | method | `def _matching_claim(con: sqlite3.Connection, claim: _Claim) -> sqlite3.Row \| None` | — | [L514](../../../src/mirrormind/api/durable_jobs.py#L514) |
+| `JobStore._check_claim` | method | `def _check_claim(self, claim: _Claim, source: Callable[[], DispatchSnapshot \| None]) -> bool` | — | [L528](../../../src/mirrormind/api/durable_jobs.py#L528) |
+| `JobStore._fail_claim` | method | `def _fail_claim(self, claim: _Claim, code: Literal['worker_failed', 'invalid_output']) -> bool` | — | [L551](../../../src/mirrormind/api/durable_jobs.py#L551) |
+| `JobStore._complete_claim` | method | `def _complete_claim(self, claim: _Claim, output: object, source: Callable[[], DispatchSnapshot \| None]) -> bool` | Commit only a validated result under current authority and the exact live fence. | [L567](../../../src/mirrormind/api/durable_jobs.py#L567) |
+| `JobStore.result` | method | `def result(self, principal: AuthenticatedPrincipal, job_id: str) -> JobResult` | — | [L603](../../../src/mirrormind/api/durable_jobs.py#L603) |
 
 ## `mirrormind.api.resource_authorization`
 
