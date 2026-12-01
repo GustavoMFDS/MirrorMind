@@ -4,11 +4,15 @@
 
 The ten-check gate below supersedes the six-check procedure. All receipts and checkpoint descriptions remain tied to their exact revisions. The local gate is not official CI.
 
-## Current main #129 post-merge baseline - 2026-12-01
+## Current main #130 post-merge baseline - 2026-12-01
 
-`main` is `86c1d88e17dc0f269f89ee8d2c74e7db5359b643`, the normal merge of PR #129. Its parents are main #128 `29c497158137438938f0f5ba4a0c3ea82c210f89` and exact PR head `ba264e53064e0de8e63e0e12199579f0b76b435a`; integrated tree `584aea6391633c2376293e1886341293cfa01e6b` matches the validated candidate tree. The owner authorized a scoped exact-head exception to independent review; this is not an independent-review claim.
+`main` is `2b2e73f4e5e718c9e8e466e6a3859960da2a5955`, the normal merge of PR #130. Its parents are main #129 `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` and exact PR head `36bce883cb4ae33cea41cb7aa71884195b5eecfa`; integrated tree `e4f4248c8d1eeab5adb89d1216195c4a14bf9528` matches the validated candidate tree. The owner authorized a scoped exact-head implementation-review exception; this is not an independent-review claim.
 
-Four post-merge workflows completed successfully: [Engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46571801198), [Repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46571801150), [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46571801269) and [Push on main](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46571800227). All nine associated check runs report `completed/success`, including `Analyze (python)`, `Analyze (actions)`, Python 3.12/3.13 compatibility, test, symbol catalog, package, quality and container smoke. The legacy commit-status endpoint has zero contexts and returns `pending`; it does not contradict the completed check-run results.
+PR #130's exact-head local gate passed **1,891 tests, zero skips, all ten checks**; receipt SHA-256 `20a0788ef0146474a20f524b531f3bdf3b3b37ab38b3b8e3cd5cf67d4d694c0f`. Official pre-merge CI passed **1,888 tests, three optional skips and 12 checks**; two workflow jobs were expected conditional skips. These are separate exact-head local and hosted evidence.
+
+Four post-merge workflows completed successfully: [Engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46673673593), [Repository quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46673673446), [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46673673651) and [Push on main](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46673671729). All nine associated check runs report `completed/success`, including `Analyze (python)`, `Analyze (actions)`, Python 3.12/3.13 compatibility, test, symbol catalog, package, quality and container smoke. The legacy commit-status endpoint has zero contexts and returns `pending`; it does not contradict the completed check-run results.
+
+M4-02 is integrated strictly as an offline synthetic experiment under the scoped owner exception. No independent review is claimed. Preserve the report, frozen protocol/cards, negative findings and pre-run attestation limitation; see [M4-02 evidence and limitations](M4_SYNTHETIC_MAINTENANCE.md). M4-03 compatibility, G-04 operational acceptance and operational release remain separate.
 
 ### PR #129 exact-head local validation
 

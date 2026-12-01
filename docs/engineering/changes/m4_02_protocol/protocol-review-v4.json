@@ -1,0 +1,170 @@
+{
+  "evaluation": {
+    "abstention_order": [
+      "origin_record_missing_or_late",
+      "repair_due",
+      "global_exposure_insufficient",
+      "required_band_exposure_insufficient"
+    ],
+    "baseline": "pooled seven-day risk 1-(1-h_global)^7; matched scored pairs only; abstain with candidate if its comparison is unavailable; report potential baseline-only eligibility separately",
+    "calibration": "no recalibration or model selection; diagnostic reliability only; no uncertainty interval claim",
+    "calibration_days": "84..125",
+    "calibration_origins": [
+      84,
+      91,
+      98,
+      105,
+      112,
+      119
+    ],
+    "label_cutoff": "epoch+184 days UTC (last day 181 observed at boundary 182, max delay 2); label extraction separate from forecast input; no missing day imputation; report unknown and abstentions separately",
+    "metric_denominators": "for each phase/generator count all asset-origin pairs, eligible forecasts, abstentions by reason, known target labels and scored pairs; Brier/log loss only on eligible known pairs; reliability bins left inclusive/right exclusive except final includes 1; report pooled baseline on same scored pairs",
+    "metrics": [
+      "Brier mean squared probability error",
+      "log loss natural log with probabilities clipped to [1e-12,1-1e-12] only for log loss",
+      "fixed reliability bins [0,.05,.1,.2,.4,1] with counts, mean risk and observed fraction; empty bins null",
+      "eligible, unknown, abstention counts; no scored pairs yields null metrics"
+    ],
+    "minimum_exposure_days_each_needed_band": 30,
+    "minimum_exposure_days_global": 100,
+    "origin": "day boundary; require immediately preceding immutable record available at or before origin, next-day repair flag false; age from its end age; if record absent/late or repair due, abstain; never use a later record to reconstruct origin state",
+    "prior": "Beta(1,1) pooled; age-band shrinkage 30 exposures",
+    "risk": "1-product(1-h_band(age+d)), d=1..7, completed exposure age before origin; band indexed by positive exposure day number",
+    "target": "only score an eligible operating-ready origin; confirmed first failure counts positive when every preceding day in target window is observed, operating and failure-free; complete seven operating failure-free days count negative; gaps or conflicting state before event yield unknown",
+    "test_days": "126..181",
+    "test_origins": [
+      126,
+      133,
+      140,
+      147,
+      154,
+      161,
+      168,
+      175
+    ],
+    "train_days": "0..83",
+    "training": "prequential expanding prefix, separately by generator; filter by both clocks before aggregation, then count unique operating asset-days and failures; no outcome-dependent hyperparameter selection; past test-period records may enter later forecasts only when available; no pooled fit across generators",
+    "uncertainty": "no confidence interval, calibrated prediction interval, or independent empirical inference; correlated assets/origins and synthetic data"
+  },
+  "generator": {
+    "age_bands_days": [
+      [
+        1,
+        30
+      ],
+      [
+        31,
+        60
+      ],
+      [
+        61,
+        null
+      ]
+    ],
+    "asset_ids": "asset-000 through asset-063; indices 0..63",
+    "assets": 64,
+    "daily_hazard_ppm": [
+      2000,
+      8000,
+      20000
+    ],
+    "days": 182,
+    "delay_mapping": "independent channel delay; use first 64 SHA256 bits modulo 3 (tiny modulo bias explicit); fixed JSON array compact separators ASCII; integer seed, asset and day indices",
+    "epoch_utc": "2020-01-01T00:00:00Z",
+    "failure_mapping": "failure if first 64 bits unsigned big endian < floor(ppm*2**64/1000000); exact integer comparison; no Python random/global state",
+    "historical_policy": "if repair due, full corrective day with zero exposure, no failure draw consumed for state transition, return age zero next boundary; else operate one day with hazard indexed by start completed age+1; failure at day end, repair due next day; completed age increments on each operating day",
+    "initial_age_days": "asset_index mod 90 completed exposure days; all start operating-ready",
+    "innovation": "canonical compact ASCII JSON array [version, generator_kind, seed, asset_index, day_index, channel]; generator_kind fixed or misspecified; channel failure or delay; first 8 digest bytes unsigned big endian; no implicit whitespace or newline",
+    "misspecified_hazard_ppm": "min(50000,(2000+150*exposure_day_number)*(1+asset_index%2))",
+    "record_fields": {
+      "asset_index": "strict integer 0..63",
+      "available_at": "UTC day-end plus integer 0..2 days",
+      "day_index": "strict integer 0..181",
+      "end_age_days": "strict nonnegative integer <=245",
+      "failure": "strict boolean",
+      "observed_at": "UTC day-end boundary",
+      "operating": "strict boolean",
+      "repair_due_next": "strict boolean",
+      "repair_due_start": "strict boolean",
+      "start_age_days": "strict nonnegative integer <=245"
+    },
+    "record_invariants": "operating iff not repair_due_start; failure implies operating; repair_due_next iff failure; operating end_age=start_age+1; repair day end_age=0; consecutive available records must agree on boundary age and repair flag; validate full generated chronology separately; never consult unavailable records for forecasts",
+    "record_timing": "day i spans [epoch+i days,epoch+(i+1) days); one immutable complete daily record observed at end; available at end plus 0..2 integer days; each contains start/end completed age and next-day repair flag; no revisions or duplicate asset/day keys",
+    "seed_fixed": 317,
+    "seed_misspecified": 811,
+    "version": "maintenance.synthetic.v1"
+  },
+  "main": "eede530ce3bdf798bbd67047b8c436ed461d8dca",
+  "open_review": [
+    "Separate independent proposal review or explicit scoped owner decision on this review gate is not recorded. Prior merge exception does not satisfy this by itself.",
+    "Confirm age>=1 preventive guard, synthetic thresholds/costs, as-of eligibility and prequential evaluation before freezing.",
+    "Implement and verify strict contracts, hash vectors, temporal and accounting regressions before running evaluation labels."
+  ],
+  "policy": {
+    "age_threshold_days": 60,
+    "alternatives": [
+      "corrective_only",
+      "age_scheduled",
+      "risk_threshold"
+    ],
+    "budget": "at most 64*28*32*3=172032 asset-policy-day transitions per generator; cap before allocation; run both generators separately",
+    "corrective_repair_hours": 24,
+    "cost_units": {
+      "corrective_repair": 40,
+      "downtime_hour": 1,
+      "planned_service": 10
+    },
+    "decision_rule": "repair due first; otherwise age_scheduled if age>=60, risk_threshold if fitted seven-day risk>=0.10 AND age>=1 completed exposure day; missing risk falls back to corrective-only, recorded; age>=1 guard prevents repeated preventive service on freshly reset asset; corrective-only never preventive",
+    "failure_timing": "failure at end of operating day; corrective downtime next day, no retroactive downtime; horizon-end pending repairs reported separately, not silently charged beyond horizon",
+    "fit": "freeze age-band estimator fitted at origin 126 for all policy replications, no test outcome use",
+    "horizon_days": 28,
+    "initial_state": "use only operating-ready assets with observed and available last history record at simulation origin day 126; same selected asset set and start ages for all policies; abstain whole comparison if none eligible; report exclusions",
+    "innovation_pairing": "canonical compact ASCII JSON array [version,generator_kind,simulation_seed,replication_index,asset_index,absolute_day_index,channel]; channel failure; policy excluded; same generator hazard as history, independent state copies",
+    "maintenance_transition": "repair due takes priority; planned service if selected at day start and no repair due; full 24 hours downtime, zero exposure; reset age to zero next boundary; otherwise operate; count planned/corrective service on execution day",
+    "max_transitions_both_generators": 344064,
+    "metric_accounting": "availability=operating asset-days/(selected assets*horizon); downtime hours=(planned+corrective days)*24; cost=10*planned+40*corrective+1*downtime_hours; failures separate from repairs; report horizon pending repairs; paired per-replication deltas, no optimality claim",
+    "metric_invariants": "each asset-day exactly one operating/planned/corrective; operating+planned+corrective=selected assets*28; downtime=24*(planned+corrective); failures<=operating; initial repair flags false; failures=corrective days+pending end-of-horizon repair flags; cost computed from integer counts; no future charges",
+    "planned_service_hours": 24,
+    "replications": 32,
+    "risk_threshold": 0.1,
+    "seed": 2718
+  },
+  "previous_draft_sha256": "8c8bb0979256efaa20ab70120eb03f11f6d2d1117535a6c1af7e4ad31897a16a",
+  "previous_review_sha256": "38909796eb3fb3ae8ad8557fa90409d83d86420dc450eda76ad30ddc7722a57c",
+  "retention": "in-memory synthetic records only by default; retain local protocol, aggregate reports, seeds/digests and approved test evidence; no raw operational inputs, network or external transfer",
+  "review_boundary": "PR127 merged under exact-head owner exception; PR128 records separate M4 proposal review before source implementation. No test labels generated.",
+  "review_note": "Corrected manually entered total transition count in v3; no experiment was run.",
+  "scope": "offline generated fictional maintenance only; no data acquisition, network, live equipment, action or write authority",
+  "serialization_vectors": [
+    {
+      "input": "[\"maintenance.synthetic.v1\",\"fixed\",317,0,0,\"failure\"]",
+      "sha256": "0342d24e1efe1f48942fea07bb66a7c10cad22e57027f4171c0e7343fd2aa00f",
+      "u64": 234981363545939784
+    },
+    {
+      "input": "[\"maintenance.synthetic.v1\",\"misspecified\",811,63,181,\"delay\"]",
+      "sha256": "66402b3afdc2f0119a04a48c2dd014a2fadad1c19f29f6bc2e1e3221c41cb060",
+      "u64": 7367936522743640081
+    },
+    {
+      "input": "[\"maintenance.synthetic.v1\",\"fixed\",2718,0,0,126,\"failure\"]",
+      "sha256": "b97956809eefdfeae75b1d5207d9017cafa3f7e7a8c2f0f1aada9c3ea58044f7",
+      "u64": 13364808479620980714
+    }
+  ],
+  "static_checks": {
+    "candidate_record_upper_bound": 11648,
+    "disjoint_origins": true,
+    "max_delay_label_cutoff_day": 184,
+    "max_pairs_per_generator": {
+      "calibration": 384,
+      "test": 512
+    },
+    "max_transitions_both_generators": 344064,
+    "max_transitions_per_generator": 172032,
+    "no_generated_labels": true,
+    "no_labels_or_histories_generated": true,
+    "positive_exposure_age_band_partition": true
+  },
+  "status": "review_ready_draft_not_frozen"
+}

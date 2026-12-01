@@ -164,6 +164,185 @@ Source: [`src/mirrormind/domains/__init__.py`](../../../src/mirrormind/domains/_
 
 No top-level classes or functions.
 
+## `mirrormind.domains.maintenance.__init__`
+
+Source: [`src/mirrormind/domains/maintenance/__init__.py`](../../../src/mirrormind/domains/maintenance/__init__.py)
+
+No top-level classes or functions.
+
+## `mirrormind.domains.maintenance.contracts`
+
+Source: [`src/mirrormind/domains/maintenance/contracts.py`](../../../src/mirrormind/domains/maintenance/contracts.py)
+
+Static imports (including inside functions): `__future__`, `datetime`, `pydantic`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `DailyRecord` | class | `class DailyRecord` | One complete immutable fictional asset-day, with two distinct clocks. | [L17](../../../src/mirrormind/domains/maintenance/contracts.py#L17) |
+| `DailyRecord.validate_record` | method | `def validate_record(self) -> DailyRecord` | — | [L33](../../../src/mirrormind/domains/maintenance/contracts.py#L33) |
+
+## `mirrormind.domains.maintenance.generator`
+
+Source: [`src/mirrormind/domains/maintenance/generator.py`](../../../src/mirrormind/domains/maintenance/generator.py)
+
+Static imports (including inside functions): `__future__`, `datetime`, `mirrormind.domains.maintenance.contracts`, `mirrormind.domains.maintenance.innovations`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `validate_history` | function | `def validate_history(records: tuple[DailyRecord, ...], *, assets: int, days: int) -> None` | Validate complete canonical asset-major prefixes, separately from as-of fitting. | [L14](../../../src/mirrormind/domains/maintenance/generator.py#L14) |
+| `_bounds` | function | `def _bounds(assets: int, days: int) -> None` | — | [L30](../../../src/mirrormind/domains/maintenance/generator.py#L30) |
+| `generate_history` | function | `def generate_history(kind: GeneratorKind, *, assets: int=ASSETS, days: int=DAYS) -> tuple[DailyRecord, ...]` | Generate the frozen cohort or a bounded prefix for structural tests. | [L37](../../../src/mirrormind/domains/maintenance/generator.py#L37) |
+
+## `mirrormind.domains.maintenance.innovations`
+
+Source: [`src/mirrormind/domains/maintenance/innovations.py`](../../../src/mirrormind/domains/maintenance/innovations.py)
+
+Static imports (including inside functions): `__future__`, `hashlib`, `json`, `mirrormind.domains.maintenance.contracts`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `history_innovation` | function | `def history_innovation(kind: GeneratorKind, asset_index: int, day_index: int, channel: Channel) -> int` | Return the first unsigned 64 bits of the frozen canonical history hash. | [L14](../../../src/mirrormind/domains/maintenance/innovations.py#L14) |
+| `hazard_ppm` | function | `def hazard_ppm(kind: GeneratorKind, asset_index: int, exposure_day: int) -> int` | Frozen fictional hazard on the positive exposure-day number. | [L27](../../../src/mirrormind/domains/maintenance/innovations.py#L27) |
+| `failure_from_draw` | function | `def failure_from_draw(draw: int, ppm: int) -> bool` | Exact integer threshold comparison, including both endpoints. | [L40](../../../src/mirrormind/domains/maintenance/innovations.py#L40) |
+
+## `mirrormind.domains.maintenance.metrics`
+
+Source: [`src/mirrormind/domains/maintenance/metrics.py`](../../../src/mirrormind/domains/maintenance/metrics.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `itertools`, `math`, `mirrormind.domains.maintenance.risk`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `ReliabilityBin` | class | `class ReliabilityBin` | — | [L17](../../../src/mirrormind/domains/maintenance/metrics.py#L17) |
+| `Scores` | class | `class Scores` | — | [L26](../../../src/mirrormind/domains/maintenance/metrics.py#L26) |
+| `Diagnostics` | class | `class Diagnostics` | — | [L33](../../../src/mirrormind/domains/maintenance/metrics.py#L33) |
+| `_probability` | function | `def _probability(value: float) -> None` | — | [L45](../../../src/mirrormind/domains/maintenance/metrics.py#L45) |
+| `_scores` | function | `def _scores(pairs: list[tuple[float, int]]) -> Scores` | — | [L50](../../../src/mirrormind/domains/maintenance/metrics.py#L50) |
+| `diagnostics` | function | `def diagnostics(pairs: tuple[tuple[RiskEstimate, int \| None], ...]) -> Diagnostics` | Compute both scores on the exact same eligible, known-label denominator. | [L65](../../../src/mirrormind/domains/maintenance/metrics.py#L65) |
+
+## `mirrormind.domains.maintenance.policies`
+
+Source: [`src/mirrormind/domains/maintenance/policies.py`](../../../src/mirrormind/domains/maintenance/policies.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `hashlib`, `json`, `mirrormind.domains.maintenance.contracts`, `mirrormind.domains.maintenance.innovations`, `mirrormind.domains.maintenance.risk`, `mirrormind.domains.maintenance.temporal`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `InitialAsset` | class | `class InitialAsset` | — | [L24](../../../src/mirrormind/domains/maintenance/policies.py#L24) |
+| `InitialAsset.__post_init__` | method | `def __post_init__(self) -> None` | — | [L28](../../../src/mirrormind/domains/maintenance/policies.py#L28) |
+| `PolicyMetrics` | class | `class PolicyMetrics` | — | [L36](../../../src/mirrormind/domains/maintenance/policies.py#L36) |
+| `PolicyMetrics.planned_downtime_hours` | method | `def planned_downtime_hours(self) -> int` | — | [L45](../../../src/mirrormind/domains/maintenance/policies.py#L45) |
+| `PolicyMetrics.unplanned_downtime_hours` | method | `def unplanned_downtime_hours(self) -> int` | — | [L49](../../../src/mirrormind/domains/maintenance/policies.py#L49) |
+| `PolicyMetrics.downtime_hours` | method | `def downtime_hours(self) -> int` | — | [L53](../../../src/mirrormind/domains/maintenance/policies.py#L53) |
+| `PolicyMetrics.cost_units` | method | `def cost_units(self) -> int` | — | [L57](../../../src/mirrormind/domains/maintenance/policies.py#L57) |
+| `PolicyMetrics.availability` | method | `def availability(self) -> float` | — | [L61](../../../src/mirrormind/domains/maintenance/policies.py#L61) |
+| `PolicyMetrics.maintenance_count` | method | `def maintenance_count(self) -> int` | — | [L65](../../../src/mirrormind/domains/maintenance/policies.py#L65) |
+| `PairedRun` | class | `class PairedRun` | — | [L70](../../../src/mirrormind/domains/maintenance/policies.py#L70) |
+| `PairedRun.cost_deltas` | method | `def cost_deltas(self) -> tuple[int, int]` | — | [L77](../../../src/mirrormind/domains/maintenance/policies.py#L77) |
+| `Comparison` | class | `class Comparison` | — | [L83](../../../src/mirrormind/domains/maintenance/policies.py#L83) |
+| `Comparison.abstained` | method | `def abstained(self) -> bool` | — | [L92](../../../src/mirrormind/domains/maintenance/policies.py#L92) |
+| `simulation_innovation` | function | `def simulation_innovation(kind: GeneratorKind, replication: int, asset_index: int, day: int) -> int` | A draw keyed by exogenous coordinates only, independent of policy. | [L96](../../../src/mirrormind/domains/maintenance/policies.py#L96) |
+| `_simulate` | function | `def _simulate(kind: GeneratorKind, policy: Policy, assets: tuple[InitialAsset, ...], fit: HazardFit, replication: int, days: int) -> PolicyMetrics` | — | [L110](../../../src/mirrormind/domains/maintenance/policies.py#L110) |
+| `simulate_pair` | function | `def simulate_pair(kind: GeneratorKind, assets: tuple[InitialAsset, ...], fit: HazardFit, replication: int, *, days: int=HORIZON) -> PairedRun` | Bounded paired run, with independent state per alternative; short prefixes for tests. | [L144](../../../src/mirrormind/domains/maintenance/policies.py#L144) |
+| `compare_policies` | function | `def compare_policies(kind: GeneratorKind, records: tuple[DailyRecord, ...]) -> Comparison` | Use only origin-126 available evidence; freeze fit and initial selection across runs. | [L164](../../../src/mirrormind/domains/maintenance/policies.py#L164) |
+
+## `mirrormind.domains.maintenance.report_contract`
+
+Source: [`src/mirrormind/domains/maintenance/report_contract.py`](../../../src/mirrormind/domains/maintenance/report_contract.py)
+
+Static imports (including inside functions): `__future__`, `mirrormind.core.decision_trace`, `mirrormind.domains.maintenance.contracts`, `mirrormind.domains.maintenance.metrics`, `mirrormind.domains.maintenance.risk`, `mirrormind.domains.maintenance.temporal`, `mirrormind.domains.maintenance.trace`, `pydantic`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `_StrictReport` | class | `class _StrictReport` | — | [L20](../../../src/mirrormind/domains/maintenance/report_contract.py#L20) |
+| `BinReport` | class | `class BinReport` | — | [L24](../../../src/mirrormind/domains/maintenance/report_contract.py#L24) |
+| `ScoreReport` | class | `class ScoreReport` | — | [L32](../../../src/mirrormind/domains/maintenance/report_contract.py#L32) |
+| `DiagnosticsReport` | class | `class DiagnosticsReport` | — | [L38](../../../src/mirrormind/domains/maintenance/report_contract.py#L38) |
+| `DiagnosticsReport.check_denominators` | method | `def check_denominators(self) -> DiagnosticsReport` | — | [L50](../../../src/mirrormind/domains/maintenance/report_contract.py#L50) |
+| `PhaseReport` | class | `class PhaseReport` | — | [L68](../../../src/mirrormind/domains/maintenance/report_contract.py#L68) |
+| `PhaseReport.check_phase` | method | `def check_phase(self) -> PhaseReport` | — | [L74](../../../src/mirrormind/domains/maintenance/report_contract.py#L74) |
+| `InitialAssetReport` | class | `class InitialAssetReport` | — | [L80](../../../src/mirrormind/domains/maintenance/report_contract.py#L80) |
+| `InitialAssetReport.check_age` | method | `def check_age(self) -> InitialAssetReport` | — | [L85](../../../src/mirrormind/domains/maintenance/report_contract.py#L85) |
+| `FitReport` | class | `class FitReport` | — | [L91](../../../src/mirrormind/domains/maintenance/report_contract.py#L91) |
+| `FitReport.check_counts` | method | `def check_counts(self) -> FitReport` | — | [L96](../../../src/mirrormind/domains/maintenance/report_contract.py#L96) |
+| `PolicyMetricReport` | class | `class PolicyMetricReport` | — | [L102](../../../src/mirrormind/domains/maintenance/report_contract.py#L102) |
+| `PolicyMetricReport.check_accounting` | method | `def check_accounting(self) -> PolicyMetricReport` | — | [L116](../../../src/mirrormind/domains/maintenance/report_contract.py#L116) |
+| `AlternativesReport` | class | `class AlternativesReport` | — | [L127](../../../src/mirrormind/domains/maintenance/report_contract.py#L127) |
+| `RunReport` | class | `class RunReport` | — | [L133](../../../src/mirrormind/domains/maintenance/report_contract.py#L133) |
+| `RunReport.check_deltas` | method | `def check_deltas(self) -> RunReport` | — | [L139](../../../src/mirrormind/domains/maintenance/report_contract.py#L139) |
+| `ComparisonReport` | class | `class ComparisonReport` | — | [L148](../../../src/mirrormind/domains/maintenance/report_contract.py#L148) |
+| `ComparisonReport.check_comparison` | method | `def check_comparison(self) -> ComparisonReport` | — | [L158](../../../src/mirrormind/domains/maintenance/report_contract.py#L158) |
+| `PolicyStudyReport` | class | `class PolicyStudyReport` | — | [L172](../../../src/mirrormind/domains/maintenance/report_contract.py#L172) |
+| `PolicyStudyReport.check_digest` | method | `def check_digest(self) -> PolicyStudyReport` | — | [L183](../../../src/mirrormind/domains/maintenance/report_contract.py#L183) |
+| `StudyReport` | class | `class StudyReport` | — | [L189](../../../src/mirrormind/domains/maintenance/report_contract.py#L189) |
+| `StudyReport.check_trace` | method | `def check_trace(self) -> StudyReport` | — | [L198](../../../src/mirrormind/domains/maintenance/report_contract.py#L198) |
+| `MaintenanceReport` | class | `class MaintenanceReport` | — | [L211](../../../src/mirrormind/domains/maintenance/report_contract.py#L211) |
+| `MaintenanceReport.check_report` | method | `def check_report(self) -> MaintenanceReport` | — | [L225](../../../src/mirrormind/domains/maintenance/report_contract.py#L225) |
+
+## `mirrormind.domains.maintenance.risk`
+
+Source: [`src/mirrormind/domains/maintenance/risk.py`](../../../src/mirrormind/domains/maintenance/risk.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `math`, `mirrormind.domains.maintenance.contracts`, `mirrormind.domains.maintenance.temporal`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `age_band` | function | `def age_band(exposure_day: int) -> int` | — | [L14](../../../src/mirrormind/domains/maintenance/risk.py#L14) |
+| `HazardFit` | class | `class HazardFit` | — | [L21](../../../src/mirrormind/domains/maintenance/risk.py#L21) |
+| `HazardFit.__post_init__` | method | `def __post_init__(self) -> None` | — | [L25](../../../src/mirrormind/domains/maintenance/risk.py#L25) |
+| `HazardFit.pooled_hazard` | method | `def pooled_hazard(self) -> float` | — | [L35](../../../src/mirrormind/domains/maintenance/risk.py#L35) |
+| `HazardFit.band_hazard` | method | `def band_hazard(self, band: int) -> float` | — | [L38](../../../src/mirrormind/domains/maintenance/risk.py#L38) |
+| `RiskEstimate` | class | `class RiskEstimate` | — | [L45](../../../src/mirrormind/domains/maintenance/risk.py#L45) |
+| `fit_hazard` | function | `def fit_hazard(records: tuple[DailyRecord, ...], origin_day: int) -> HazardFit` | Re-fit solely from the observed and available prefix at this origin. | [L51](../../../src/mirrormind/domains/maintenance/risk.py#L51) |
+| `risk_for_age` | function | `def risk_for_age(fit: HazardFit, age_days: int) -> RiskEstimate` | Seven-day point risk conditional on continuous exposure; no interval claim. | [L63](../../../src/mirrormind/domains/maintenance/risk.py#L63) |
+| `forecast_asset` | function | `def forecast_asset(records: tuple[DailyRecord, ...], asset_index: int, origin_day: int) -> RiskEstimate` | Convenience single-asset forecast, with fit and state at the same cutoff. | [L77](../../../src/mirrormind/domains/maintenance/risk.py#L77) |
+
+## `mirrormind.domains.maintenance.temporal`
+
+Source: [`src/mirrormind/domains/maintenance/temporal.py`](../../../src/mirrormind/domains/maintenance/temporal.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `datetime`, `mirrormind.domains.maintenance.contracts`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `OriginState` | class | `class OriginState` | — | [L17](../../../src/mirrormind/domains/maintenance/temporal.py#L17) |
+| `_origin_boundary` | function | `def _origin_boundary(origin_day: int) -> datetime` | — | [L24](../../../src/mirrormind/domains/maintenance/temporal.py#L24) |
+| `_asset` | function | `def _asset(asset_index: int) -> None` | — | [L30](../../../src/mirrormind/domains/maintenance/temporal.py#L30) |
+| `_bounded` | function | `def _bounded(records: tuple[DailyRecord, ...]) -> None` | — | [L35](../../../src/mirrormind/domains/maintenance/temporal.py#L35) |
+| `_index_observed_rows` | function | `def _index_observed_rows(records: tuple[DailyRecord, ...], cutoff: datetime) -> dict[tuple[int, int], DailyRecord]` | Validate available individual rows and unique keys without interpreting transitions. | [L40](../../../src/mirrormind/domains/maintenance/temporal.py#L40) |
+| `_index_available` | function | `def _index_available(records: tuple[DailyRecord, ...], cutoff: datetime) -> dict[tuple[int, int], DailyRecord]` | Strict forecast prefix: reject any inconsistent available adjacent state. | [L58](../../../src/mirrormind/domains/maintenance/temporal.py#L58) |
+| `as_of_records` | function | `def as_of_records(records: tuple[DailyRecord, ...], origin_day: int) -> tuple[DailyRecord, ...]` | Return only published, observed records, in canonical asset/day order. | [L68](../../../src/mirrormind/domains/maintenance/temporal.py#L68) |
+| `origin_state` | function | `def origin_state(available: tuple[DailyRecord, ...], asset_index: int, origin_day: int) -> OriginState` | Resolve the immediately preceding available row; never fill gaps from later rows. | [L74](../../../src/mirrormind/domains/maintenance/temporal.py#L74) |
+| `_state_from_index` | function | `def _state_from_index(indexed: dict[tuple[int, int], DailyRecord], asset_index: int, origin_day: int) -> OriginState` | — | [L81](../../../src/mirrormind/domains/maintenance/temporal.py#L81) |
+| `origin_states` | function | `def origin_states(records: tuple[DailyRecord, ...], origin_day: int) -> tuple[OriginState, ...]` | Resolve the whole cohort from one validated as-of index. | [L91](../../../src/mirrormind/domains/maintenance/temporal.py#L91) |
+| `target_label` | function | `def target_label(records: tuple[DailyRecord, ...], asset_index: int, origin_day: int) -> int \| None` | Retrospective label only. Never feed this result or its rows into an as-of fit. | [L97](../../../src/mirrormind/domains/maintenance/temporal.py#L97) |
+| `_label_from_index` | function | `def _label_from_index(indexed: dict[tuple[int, int], DailyRecord], state: OriginState) -> int \| None` | — | [L111](../../../src/mirrormind/domains/maintenance/temporal.py#L111) |
+| `target_labels` | function | `def target_labels(records: tuple[DailyRecord, ...], origin_day: int) -> tuple[int \| None, ...]` | Batch retrospective labels; never return label rows to the predictor. | [L129](../../../src/mirrormind/domains/maintenance/temporal.py#L129) |
+
+## `mirrormind.domains.maintenance.trace`
+
+Source: [`src/mirrormind/domains/maintenance/trace.py`](../../../src/mirrormind/domains/maintenance/trace.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `datetime`, `hashlib`, `json`, `mirrormind.core.decision_trace`, `mirrormind.domains.maintenance.contracts`, `mirrormind.domains.maintenance.policies`, `mirrormind.domains.maintenance.risk`, `mirrormind.domains.maintenance.temporal`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `canonical_digest` | function | `def canonical_digest(value: Any) -> str` | Canonical local JSON digest, not authenticated provenance. | [L42](../../../src/mirrormind/domains/maintenance/trace.py#L42) |
+| `comparison_payload` | function | `def comparison_payload(comparison: Comparison) -> dict[str, Any]` | Preserve integer counts, derived metrics and paired deltas for every replication. | [L48](../../../src/mirrormind/domains/maintenance/trace.py#L48) |
+| `trace_policy_study` | function | `def trace_policy_study(kind: GeneratorKind, records: tuple[DailyRecord, ...]) -> tuple[DecisionTraceV2, dict[str, Any]]` | Run the local comparison from eligible evidence and trace only its actual outputs. | [L66](../../../src/mirrormind/domains/maintenance/trace.py#L66) |
+
+## `mirrormind.domains.maintenance.workflow`
+
+Source: [`src/mirrormind/domains/maintenance/workflow.py`](../../../src/mirrormind/domains/maintenance/workflow.py)
+
+Static imports (including inside functions): `__future__`, `dataclasses`, `json`, `mirrormind.domains.maintenance.contracts`, `mirrormind.domains.maintenance.generator`, `mirrormind.domains.maintenance.metrics`, `mirrormind.domains.maintenance.report_contract`, `mirrormind.domains.maintenance.risk`, `mirrormind.domains.maintenance.temporal`, `mirrormind.domains.maintenance.trace`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `evaluate_phase` | function | `def evaluate_phase(records: tuple[DailyRecord, ...], origins: tuple[int, ...]) -> dict[str, Any]` | Prequential prediction; score only after all origin forecasts have been made. | [L24](../../../src/mirrormind/domains/maintenance/workflow.py#L24) |
+| `build_report` | function | `def build_report() -> dict[str, Any]` | Generate exactly the two frozen cohorts in memory; output aggregate results only. | [L45](../../../src/mirrormind/domains/maintenance/workflow.py#L45) |
+| `report_bytes` | function | `def report_bytes() -> bytes` | Deterministic report bytes; no runtime timings or wall-clock values. | [L66](../../../src/mirrormind/domains/maintenance/workflow.py#L66) |
+
 ## `mirrormind.domains.retail.__init__`
 
 Source: [`src/mirrormind/domains/retail/__init__.py`](../../../src/mirrormind/domains/retail/__init__.py)

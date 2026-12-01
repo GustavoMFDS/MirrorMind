@@ -1,5 +1,10 @@
 # Living Engineering Knowledge
 
+## Local M4-02 maintenance candidate
+
+[Second-domain synthetic maintenance workflow](M4_SYNTHETIC_MAINTENANCE.md) documents frozen protocol, local evidence and limitations. Review/integration pending; no new public route or production capability.
+
+
 This is the entry point for **understanding, changing, testing and maintaining** this repository. It is documentation for both engineers and AI coding agents, not a substitute for reading and validating the source.
 
 ## Delegated execution and current priorities
