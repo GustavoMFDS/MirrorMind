@@ -233,8 +233,10 @@ The integrated generated-key round trip is verified by the tests below.
 ## Tests and evidence
 
 All service tests use generated Ed25519 keys, a temporary fictional registry
-where client verification is needed, and an in-memory store. They make no live
-network call.
+where client verification is needed, and an in-memory store. Most call the
+typed responder directly. The two G-03 integration selectors cross an actual
+local TLS socket through a test-only HTTP adapter; none contacts an external
+endpoint.
 
 | Claim / test selector | What it demonstrates | Limitation |
 | --- | --- | --- |
@@ -244,17 +246,23 @@ network call.
 | MM-RHEAD-011 — `tests/unit/test_atomic_governed_publisher.py::test_remote_head_service_enforces_distinct_keys_and_bounded_clock` | Service signer cannot reuse a configured non-service ID/key; lifetime and invalid clock return/refuse bounded values. | Only the supplied key roster is checked; custody, completeness and clock trust are not established. |
 | MM-RHEAD-012 — `tests/unit/test_atomic_governed_publisher.py::test_remote_head_service_translates_typed_clock_failure_without_leaking` | A typed operational clock-adapter failure returns the same empty 503 as the typed store failure, without exposing adapter details. | Uses an injected in-process fake clock; does not test a real clock service, HTTP mapping or trusted time. |
 | MM-RHEAD-013 — `tests/unit/test_atomic_governed_publisher.py::test_remote_head_service_propagates_unexpected_adapter_programming_errors` | Unexpected clock/store `RuntimeError`s still propagate, preventing a broad catch from masking programming defects. | In-process exception behavior only; no future transport or production adapter is present. |
+| MM-RHEAD-014 — `tests/unit/test_atomic_governed_publisher.py::test_remote_head_client_completes_loopback_https_round_trip_without_grants` | The unchanged urllib client completes HTTP framing, local TLS hostname verification, a fresh challenge, Ed25519 response validation and exact comparison with the signed local registry. Its receipt grants no publication, ingestion or forecast permission. | Ephemeral test-only listener, generated CA, fictional DNS mapping and synthetic registry; no public endpoint, production listener, independent authority or external CA operation. |
+| MM-RHEAD-015 — `tests/unit/test_atomic_governed_publisher.py::test_remote_head_client_rejects_loopback_https_mismatch_expiry_and_outages` | A signed mismatched head, expired response, typed store outage/HTTP 503 and stopped server fail closed; each request uses a distinct nonce and local signed state is unchanged. | Synthetic local failures only; does not establish remote availability, honest freshness, persistent service recovery or operational independence. |
 
 Reproduce the focused tests and existing client regressions:
 
 ```powershell
 python -m pytest -q tests/unit/test_atomic_governed_publisher.py -k "remote_head_service_ or remote_challenged_head or remote_response or remote_head_distinct or remote_signed_head or remote_https_"
+python -m pytest -q tests/unit/test_atomic_governed_publisher.py -k loopback_https
 ```
 
 Run the exact-head local gate before review; see
 [local quality gate](LOCAL_QUALITY_GATE.md). A passing test proves behavior
 only for the executed local environment and the named fixtures. It is not
-official CI, TLS interoperability, a live service or deployment evidence.
+official CI, external TLS interoperability, a live service or deployment
+evidence. The loopback selectors use a generated CA, a test-only listener and
+a resolver scoped to the fictional service name; production URL validation
+and certificate verification remain unchanged.
 
 Run all six `test_remote_head_service_*` tests after changing the adapter error
 contract. The typed clock and store tests must return empty 503 responses;
@@ -274,6 +282,10 @@ in-process boundary.
 4. Trace `_canonical_remote_message` into `_signed_wire` and compare it with
    the client parser. Which test would fail if field order or whitespace
    changed?
+5. Run both `loopback_https` selectors. Trace the request through the scoped
+   DNS resolver, TLS SAN verification, HTTP adapter, responder and local
+   registry comparison. Change the certificate SAN in a practice branch and
+   identify why the client fails before the store is called.
 
 Expected observations: malformed wire is rejected before store access; a
 store outage produces bodyless 503; the verifier checks challenge and source
@@ -290,6 +302,13 @@ do not include private storage details or source rows in the response. If the
 client rejects a 200 response, preserve the non-sensitive status/field names
 and check configured service key, nonce, packet/snapshot digests, UTC interval
 and signature against the existing client tests.
+
+For a loopback integration failure, inspect only the fixture's generated CA,
+leaf SAN, resolver mapping, listener lifetime and frozen test clock. Keep
+certificate verification enabled. The error intentionally remains generic at
+the client boundary; the test fixture may be diagnosed locally without
+publishing private keys or nonce-bearing request paths. A passing local TLS
+handshake is not evidence for any deployed endpoint.
 
 To change this service contract, start from the linked G-01 change request and
 map the exact callers, verifier and tests. A future persistent implementation

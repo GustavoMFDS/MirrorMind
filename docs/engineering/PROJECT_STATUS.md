@@ -1,8 +1,10 @@
 # Project status - current baseline, 2026-12-01
 
-## Current integration checkpoint - main #127 merge / M4-01 integrated - 2026-12-01
+## Current integration checkpoint - main #128 baseline refresh / G-03 candidate - 2026-12-01
 
-`main` is `eede530ce3bdf798bbd67047b8c436ed461d8dca`, the normal merge of PR #127. Its parents are main #122 `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a` and PR #127 head `5eb59e9ea36d97706ad5494c49a32d05fd8928c4`; integrated tree `f2e675cf56c5543c3043131e53b0fe30b7cb6a3a` matches the tested candidate. Exact-head local and hosted evidence is recorded in the [merged PR body and final evidence](https://github.com/GustavoMFDS/MirrorMind/pull/127#issuecomment-7297468871). Review and thread queries returned no independent review entries. M4-01 is a documentation proposal only; M4-02 remains gated on independent review and acceptance, with no runtime capability or real-data permission implied.
+`main` is `29c497158137438938f0f5ba4a0c3ea82c210f89`, the normal merge of PR #128 from `831e9d452bbd47cdda5dfaa2404ce14815f44d45`. Its parents are main #127 `eede530ce3bdf798bbd67047b8c436ed461d8dca` and the documentation candidate; tree `7d20a63f81d02f89497a3de8ce1d3ce06025436b` matches that candidate. PR #128 refreshed the post-M4-01 documentation baseline and added no runtime capability.
+
+Branch `codex/g03-local-https-integration` carries the [test-only G-03 socket integration](changes/G03_LOOPBACK_HTTPS_INTEGRATION.md) from code commit `2a88d09fc16d07924576345b84d74026075e6789`; merge `89b51d8cf75b6775bde1b846cfa4fa9bc134f07f` preserves that commit and current main ancestry. The code-bearing commit passed 1,812 tests, zero skips and all ten local schema-2 checks (receipt SHA-256 `7519F68DB79A8E22CE345E1E3CA53ED3154702057B225A7CF63945CB8B1C0E41`). That receipt predates the #128 synchronization and does not validate a descendant; a fresh exact-head gate is required before publication. The local script did not check GitHub Actions. No hosted CI, production listener or authority is claimed.
 
 PR #122 is integrated at `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a`. Its OIDC behavior is experimental and limited to two sensitive POST routes. M3-01 remains partial: resource ACL, retrieval/tool/job authorization, revocation, live issuer and deployment acceptance are not delivered.
 
@@ -12,6 +14,7 @@ PR #122 is integrated at `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a`. Its OIDC be
 - **M2-05 offline decision report:** integrated experimental composition; no live provider, durable service route, reviewer identity or action authority.
 - **M3-01 identity:** partially implemented experimental OIDC on two existing sensitive POST routes; broader tenant/resource authorization remains open.
 - **M4-01/M4-02:** M4-01 proposal is integrated as documentation. Independent review is not recorded. M4-02 has no implementation and remains review-gated.
+- **G-03:** test-only loopback HTTPS integration exercises the existing client and responder; the runtime API and capability ledger remain unchanged. G-04 operational trust remains blocked by B-03.
 
 ### Active constraints
 

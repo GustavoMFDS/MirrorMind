@@ -1,14 +1,16 @@
 # Agent handoff - continuous engineering and documentation standard
 
-## Current integration checkpoint - main #127 merge / M4-01 integrated - 2026-12-01
+## Current integration checkpoint - main #128 baseline refresh / G-03 candidate - 2026-12-01
 
-`main` is `eede530ce3bdf798bbd67047b8c436ed461d8dca`, the normal merge of PR #127 with parents #122 main `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a` and PR head `5eb59e9ea36d97706ad5494c49a32d05fd8928c4`. Integrated tree `f2e675cf56c5543c3043131e53b0fe30b7cb6a3a` matches the tested candidate. Exact-head PR evidence records 1,810 local tests, zero skips and ten checks; the final hosted record reports six workflows, 12 successful checks, two conditional skips, zero failures, and hosted Python CI with 1,807 passed, three optional WorldKernel skips and 88.88% coverage ([record](https://github.com/GustavoMFDS/MirrorMind/pull/127#issuecomment-7297468871)). Local evidence and hosted evidence are separate.
+`main` is `29c497158137438938f0f5ba4a0c3ea82c210f89`, the normal merge of PR #128, with first parent PR #127 main `eede530ce3bdf798bbd67047b8c436ed461d8dca` and second parent documentation head `831e9d452bbd47cdda5dfaa2404ce14815f44d45`; tree `7d20a63f81d02f89497a3de8ce1d3ce06025436b`. PR #128 refreshed post-M4-01 documentation and made no runtime change.
+
+G-03 code commit `2a88d09fc16d07924576345b84d74026075e6789` adds the [test-only loopback HTTPS round trip](changes/G03_LOOPBACK_HTTPS_INTEGRATION.md) for the existing client and in-process responder; merge `89b51d8cf75b6775bde1b846cfa4fa9bc134f07f` preserves both the code commit and #128 ancestry. The code commit's exact local gate passed 1,812 tests, zero skips and all ten checks (receipt SHA-256 `7519F68DB79A8E22CE345E1E3CA53ED3154702057B225A7CF63945CB8B1C0E41`). This receipt applies only to that pre-sync source commit. Every later publication head must pass a fresh exact-head gate, with the current receipt recorded in its PR description. No official Actions check is claimed.
 
 M4-01 is now integrated as a documentation-only proposal for synthetic maintenance. Review and inline-thread queries returned no independent review entries. Do not treat integration as independent scientific/technical review. M4-02 source work remains gated on independent review and its acceptance criteria. No maintenance adapter, tests, model card, dataset card, runtime capability, real-source permission or actuation exists.
 
 PR #122 is integrated at `8d6ef6c3e5b038a40e117f977e7bfcedd4fb670a`; OIDC remains experimental on two sensitive POST routes only. Resource ACL, retrieval/tool and job authorization, revocation, real issuer and deployment acceptance remain open. M1's fictional-data vertical path remains experimental; it does not establish empirical forecast quality, production readiness or action authority.
 
-Preserve B-01/B-02/B-04/B-05/B-08, Census option B, UCI #352 no-reread/no-reacquisition, zero paid spend, all checks and branch protections. G-02 demonstrates controlled SQLite rollback/reopen only.
+Preserve B-01/B-02/B-04/B-05/B-08, Census option B, UCI #352 no-reread/no-reacquisition, zero paid spend, all checks and branch protections. G-02 demonstrates controlled SQLite rollback/reopen only. G-03 adds no deployed service or trust acceptance; G-04 remains blocked by B-03.
 
 Graphify mapped the selected `docs/engineering/changes` corpus (102 documents, 66,218 words) using the preinstalled module under Python 3.12 because the launcher targets unavailable Python 3.11. No package installation or network retrieval occurred. The local ignored navigation graph contains 446 nodes, 520 unique edges and 25 communities at `results/graphify-docs-changes-20261130/graphify-out/`. Token-reduction figures are heuristic; agent/API token telemetry was unavailable. Treat this graph as an index, never as proof of runtime behavior.
 

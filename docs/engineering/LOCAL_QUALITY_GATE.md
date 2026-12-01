@@ -4,7 +4,25 @@
 
 The ten-check gate below supersedes the six-check procedure. All receipts and checkpoint descriptions remain tied to their exact revisions. The local gate is not official CI.
 
-## Current integration checkpoint - main #127 merge / M4-01 integrated - 2026-12-01
+## Current main #128 baseline and G-03 validation - 2026-12-01
+
+`main` is `29c497158137438938f0f5ba4a0c3ea82c210f89`, the normal merge of PR #128, with tree `7d20a63f81d02f89497a3de8ce1d3ce06025436b`. Its parents are main #127 `eede530ce3bdf798bbd67047b8c436ed461d8dca` and documentation candidate `831e9d452bbd47cdda5dfaa2404ce14815f44d45`. The #128 source candidate's schema-2 receipt records all ten checks passing and integrity preserved; receipt SHA-256 `5810A8CB75962E95727E43FA715F92AEED99C6BC1E52208B1C494396335D89D6`. It is a documentation-only refresh. This receipt is scoped to the exact candidate and does not assert hosted CI.
+
+G-03's code-bearing commit `2a88d09fc16d07924576345b84d74026075e6789`, based on main #127, passed the complete schema-2 local gate on Python `3.13.5`: **1,812 tests, zero skips and all ten checks**. Pytest took 222.92 seconds; total gate time was 253.37 seconds. One existing Starlette/httpx TestClient deprecation warning appeared. WorldKernel `0.0.1` was separately verified in PEP 610 metadata at reviewed source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`; MirrorMind was installed editable so the worker process could import the checkout. The receipt itself conservatively records general installation provenance as unverified. See the [G-03 change request](changes/G03_LOOPBACK_HTTPS_INTEGRATION.md) for the behavior scope.
+
+Receipt: `results/local-quality-gate-2a88d09fc16d07924576345b84d74026075e6789-g03-final2.json`, SHA-256 `7519F68DB79A8E22CE345E1E3CA53ED3154702057B225A7CF63945CB8B1C0E41`. Its GitHub field is `not_checked_by_this_script`: this is local evidence, not official CI or review. It predates the #128 synchronization and cannot validate the later merge or documentation descendant. The final exact-head gate result must be included in the review PR body.
+
+### G-03 local setup attempts and diagnosis
+
+The first exact-head receipt stopped at `pip_check` because the fresh `.venv` had no `pip` module (`No module named pip`); lock input passed and no tests ran. Preserved receipt: `results/local-quality-gate-2a88d09fc16d07924576345b84d74026075e6789-g03.json`, SHA-256 `E5DFDEE2448AB4385ED8A71F15B274703212B164E995F9088D323EC11AD96C28`. Bootstrapping the bundled pip and verifying `pip check` resolved that environment issue.
+
+The next authorized local attempt failed three WorldKernel integration tests because MirrorMind was not installed in editable mode. This was reproduced from the worker's restricted environment as `ModuleNotFoundError: No module named 'mirrormind'`: the worker runs outside the checkout and intentionally does not inherit caller-controlled `PYTHONPATH`. The documented editable install was completed without dependencies; all three affected WorldKernel tests then passed. No product code or test was changed to mask the failure. Preserved receipt: `results/local-quality-gate-2a88d09fc16d07924576345b84d74026075e6789-g03-authorized-local.json`, SHA-256 `5EE6F87F003AD16EDBD091D86A0976AF49CF74272BD26DE88BA5B612891551A5`.
+
+A separate attempt forced `TEMP`/`TMP` under ignored `results/temp`, causing pytest's `tmp_path` fixtures for two gate tests to be created under the receipt directory. Their fake Git adapter does not implement `check-ignore` for that path. The failure was specific to this test-run configuration, not a verifier change; restoring the default system temporary directory made the affected five tests pass. Preserved receipt: `results/local-quality-gate-2a88d09fc16d07924576345b84d74026075e6789-g03-final.json`, SHA-256 `3979ADAE5FCFD3CB275E55F5424C0CF3D27DCE451FE3F37B885E6D0380F72368`.
+
+Do not set test `TEMP`/`TMP` under the ignored receipt directory. A restricted-sandbox attempt was interrupted after no pytest progress and emitted no receipt; its partial log is `results/local-quality-gate-2a88d09fc16d07924576345b84d74026075e6789-g03-retry1.log`; it is not counted as a result. The successful `g03-final2` run used the default system temporary directory and retained every verifier.
+
+## Historical integration checkpoint - main #127 merge / M4-01 integrated - 2026-12-01
 
 `main` is `eede530ce3bdf798bbd67047b8c436ed461d8dca`. Merge tree `f2e675cf56c5543c3043131e53b0fe30b7cb6a3a` matches exact PR #127 candidate `5eb59e9ea36d97706ad5494c49a32d05fd8928c4`. That exact candidate passed the schema-2 local gate with 1,810 tests, zero skips, ten checks and preserved integrity; receipt SHA-256 `3e5687cb73fea8ae822dd817dbd3f9e290d6046280dd6911641396707e9287c3` ([PR evidence](https://github.com/GustavoMFDS/MirrorMind/pull/127#issuecomment-7296958891)). The gate itself records installation provenance as unverified. A separate read of the installed WorldKernel `direct_url.json` in the local executor confirmed version `0.0.1` at reviewed source commit `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`.
 

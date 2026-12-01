@@ -1,16 +1,25 @@
 """Fictional atomic policy-gated publication: revocation and commit share one DB."""
+import http.server
 import json
 import shutil
+import socket
 import sqlite3
+import ssl
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from dataclasses import FrozenInstanceError, replace
 from datetime import UTC, date, datetime, timedelta
 from hashlib import sha256
-from threading import Barrier
+from threading import Barrier, Thread
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 
 import mirrormind.modules.evidence.remote_fence_head_client as remote_client
 from mirrormind.modules.evidence.atomic_governed_publisher import (
@@ -1664,6 +1673,158 @@ def remote_head_responder(bundle, store, **overrides):
     return RemoteFenceHeadResponder(**config)
 
 
+@contextmanager
+def _loopback_https_remote_head_server(tmp_path, monkeypatch, responder):
+    """Adapt the typed responder through real local TLS and HTTP framing only."""
+    hostname = urlsplit(REMOTE_FENCE_ENDPOINT).hostname
+    assert hostname == "head-authority.example.org"
+    now = datetime.now(UTC).replace(tzinfo=None)
+    ca_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    ca_name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "MirrorMind test CA")])
+    ca_certificate = (
+        x509.CertificateBuilder()
+        .subject_name(ca_name)
+        .issuer_name(ca_name)
+        .public_key(ca_key.public_key())
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(now - timedelta(days=1))
+        .not_valid_after(now + timedelta(days=30))
+        .add_extension(x509.BasicConstraints(ca=True, path_length=0), critical=True)
+        .add_extension(
+            x509.KeyUsage(
+                digital_signature=True,
+                content_commitment=False,
+                key_encipherment=False,
+                data_encipherment=False,
+                key_agreement=False,
+                key_cert_sign=True,
+                crl_sign=True,
+                encipher_only=False,
+                decipher_only=False,
+            ),
+            critical=True,
+        )
+        .add_extension(
+            x509.SubjectKeyIdentifier.from_public_key(ca_key.public_key()),
+            critical=False,
+        )
+        .sign(ca_key, hashes.SHA256())
+    )
+    server_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    server_name = x509.Name([
+        x509.NameAttribute(NameOID.COMMON_NAME, hostname),
+    ])
+    server_certificate = (
+        x509.CertificateBuilder()
+        .subject_name(server_name)
+        .issuer_name(ca_certificate.subject)
+        .public_key(server_key.public_key())
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(now - timedelta(days=1))
+        .not_valid_after(now + timedelta(days=7))
+        .add_extension(
+            x509.SubjectAlternativeName([x509.DNSName(hostname)]),
+            critical=False,
+        )
+        .add_extension(
+            x509.ExtendedKeyUsage([ExtendedKeyUsageOID.SERVER_AUTH]),
+            critical=False,
+        )
+        .add_extension(
+            x509.KeyUsage(
+                digital_signature=True,
+                content_commitment=False,
+                key_encipherment=True,
+                data_encipherment=False,
+                key_agreement=False,
+                key_cert_sign=False,
+                crl_sign=False,
+                encipher_only=False,
+                decipher_only=False,
+            ),
+            critical=True,
+        )
+        .add_extension(
+            x509.AuthorityKeyIdentifier.from_issuer_public_key(ca_key.public_key()),
+            critical=False,
+        )
+        .add_extension(
+            x509.SubjectKeyIdentifier.from_public_key(server_key.public_key()),
+            critical=False,
+        )
+        .sign(ca_key, hashes.SHA256())
+    )
+    ca_path = tmp_path / "remote-head-test-ca.pem"
+    certificate_path = tmp_path / "remote-head-test-server.pem"
+    key_path = tmp_path / "remote-head-test-server-key.pem"
+    ca_path.write_bytes(ca_certificate.public_bytes(Encoding.PEM))
+    certificate_path.write_bytes(server_certificate.public_bytes(Encoding.PEM))
+    key_path.write_bytes(server_key.private_bytes(
+        Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    ))
+
+    seen_paths = []
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            seen_paths.append(self.path)
+            parts = urlsplit(self.path)
+            request = RemoteFenceHeadRequest(
+                method=self.command,
+                path=parts.path,
+                query_string=parts.query,
+                accept=self.headers.get("Accept", ""),
+            )
+            response = responder.respond(request)
+            self.send_response(response.status_code)
+            for name, value in response.headers.items():
+                self.send_header(name, value)
+            self.end_headers()
+            if response.body:
+                self.wfile.write(response.body)
+            self.close_connection = True
+
+        def log_message(self, _format, *_args):
+            return
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    server.daemon_threads = True
+    server_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    server_context.minimum_version = ssl.TLSVersion.TLSv1_2
+    server_context.load_cert_chain(certificate_path, key_path)
+    server.socket = server_context.wrap_socket(server.socket, server_side=True)
+    port = server.server_address[1]
+    original_getaddrinfo = socket.getaddrinfo
+    original_create_default_context = ssl.create_default_context
+
+    def resolve_test_service(host, service_port, family=0, type=0, proto=0, flags=0):
+        if host == hostname and service_port == 443:
+            return original_getaddrinfo(
+                "127.0.0.1", port, family, type, proto, flags,
+            )
+        return original_getaddrinfo(
+            host, service_port, family, type, proto, flags,
+        )
+
+    def trust_test_ca(*args, **kwargs):
+        kwargs["cafile"] = str(ca_path)
+        return original_create_default_context(*args, **kwargs)
+
+    monkeypatch.setattr(socket, "getaddrinfo", resolve_test_service)
+    monkeypatch.setattr(ssl, "create_default_context", trust_test_ca)
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield seen_paths
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+        assert not thread.is_alive()
+
+
 def test_remote_head_service_response_round_trips_through_existing_client(tmp_path):
     bundle = prepared_remote_registry(tmp_path)
     store = _InMemoryRemoteHeadStore(remote_head_record(bundle))
@@ -1689,6 +1850,103 @@ def test_remote_head_service_response_round_trips_through_existing_client(tmp_pa
     assert result.receipt()["publication_authorized"] is False
     assert result.receipt()["ingestion_authorized"] is False
     assert result.receipt()["forecast_eligible"] is False
+
+
+def test_remote_head_client_completes_loopback_https_round_trip_without_grants(
+    tmp_path, monkeypatch,
+):
+    bundle = prepared_remote_registry(tmp_path)
+    store = _InMemoryRemoteHeadStore(remote_head_record(bundle))
+    responder = remote_head_responder(bundle, store)
+    before = bundle["registry"].compare_local(checked_on=NOW)
+    monkeypatch.setattr(remote_client, "_local_utc_now", lambda: REMOTE_TIME)
+
+    with _loopback_https_remote_head_server(tmp_path, monkeypatch, responder) as paths:
+        result = remote_client.fetch_and_compare_remote_head(
+            bundle["registry"],
+            endpoint=REMOTE_FENCE_ENDPOINT,
+            service_id=REMOTE_FENCE_SERVICE,
+            trusted_service_keys=bundle["service_roster"],
+        )
+
+    after = bundle["registry"].compare_local(checked_on=NOW)
+    query = parse_qs(urlsplit(paths[0]).query, strict_parsing=True)
+    receipt = result.receipt()
+    assert result.authority_sequence == before.authority_sequence == after.authority_sequence
+    assert result.current_fence_sha256 == before.fence_sha256 == after.fence_sha256
+    assert query["packet_sha256"] == [bundle["case"]["packet"].declaration_sha256]
+    assert len(query["nonce"][0]) == 64
+    assert store.requested_packets == [bundle["case"]["packet"].declaration_sha256]
+    assert receipt["publication_authorized"] is False
+    assert receipt["ingestion_authorized"] is False
+    assert receipt["forecast_eligible"] is False
+
+
+def test_remote_head_client_rejects_loopback_https_mismatch_expiry_and_outages(
+    tmp_path, monkeypatch,
+):
+    bundle = prepared_remote_registry(tmp_path)
+    valid_record = remote_head_record(bundle)
+    store = _InMemoryRemoteHeadStore(valid_record)
+    responder = remote_head_responder(bundle, store)
+    before = bundle["registry"].compare_local(checked_on=NOW)
+    monkeypatch.setattr(remote_client, "_local_utc_now", lambda: REMOTE_TIME)
+
+    with _loopback_https_remote_head_server(tmp_path, monkeypatch, responder) as paths:
+        store.record = remote_head_record(
+            bundle,
+            authority_sequence=valid_record.authority_sequence + 1,
+            fence_sha256="f" * 64,
+        )
+        with pytest.raises(ValueError, match="differs from local signed registry"):
+            remote_client.fetch_and_compare_remote_head(
+                bundle["registry"], endpoint=REMOTE_FENCE_ENDPOINT,
+                service_id=REMOTE_FENCE_SERVICE,
+                trusted_service_keys=bundle["service_roster"],
+            )
+
+        store.record = valid_record
+        monkeypatch.setattr(
+            remote_client,
+            "_local_utc_now",
+            lambda: REMOTE_TIME + timedelta(seconds=70),
+        )
+        with pytest.raises(ValueError, match="expired at checked UTC"):
+            remote_client.fetch_and_compare_remote_head(
+                bundle["registry"], endpoint=REMOTE_FENCE_ENDPOINT,
+                service_id=REMOTE_FENCE_SERVICE,
+                trusted_service_keys=bundle["service_roster"],
+            )
+
+        monkeypatch.setattr(remote_client, "_local_utc_now", lambda: REMOTE_TIME)
+        store.failure = RemoteFenceHeadStoreError("private synthetic store detail")
+        with pytest.raises(ValueError, match="HTTPS request failed closed") as store_outage:
+            remote_client.fetch_and_compare_remote_head(
+                bundle["registry"], endpoint=REMOTE_FENCE_ENDPOINT,
+                service_id=REMOTE_FENCE_SERVICE,
+                trusted_service_keys=bundle["service_roster"],
+            )
+        assert "private synthetic store detail" not in str(store_outage.value)
+
+    with pytest.raises(ValueError, match="HTTPS request failed closed"):
+        remote_client.fetch_and_compare_remote_head(
+            bundle["registry"], endpoint=REMOTE_FENCE_ENDPOINT,
+            service_id=REMOTE_FENCE_SERVICE,
+            trusted_service_keys=bundle["service_roster"],
+        )
+
+    after = bundle["registry"].compare_local(checked_on=NOW)
+    nonces = [
+        parse_qs(urlsplit(path).query, strict_parsing=True)["nonce"][0]
+        for path in paths
+    ]
+    assert len(paths) == 3
+    assert len(set(nonces)) == len(nonces)
+    assert before.authority_sequence == after.authority_sequence
+    assert before.fence_sha256 == after.fence_sha256
+    assert store.requested_packets == [
+        bundle["case"]["packet"].declaration_sha256,
+    ] * 3
 
 
 def test_remote_head_service_rejects_bad_wire_scope_and_store_failure(tmp_path):
