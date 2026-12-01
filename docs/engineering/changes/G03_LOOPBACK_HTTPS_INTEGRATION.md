@@ -1,9 +1,9 @@
 # Change request — G-03 isolated HTTPS client/server integration
 
-> **Status:** implementation in progress on `codex/g03-local-https-integration`.
-> This slice exercises the existing client and in-process responder through a
-> test-only TLS listener. It does not add a production listener or authorize
-> evidence publication, ingestion, forecasting or business actions.
+> **Status:** test-only integration is implemented. The code-bearing commit
+> passed its exact-head local gate. Any synchronized or documentation-inclusive
+> publication candidate must pass its own exact-head gate; the source receipt
+> below is not transferable to a descendant.
 
 ## 1. Goal in plain language
 
@@ -46,28 +46,28 @@ keys or source payloads or alter the production endpoint allowlist.
 
 ## 2. Acceptance criteria
 
-- [ ] The test calls `fetch_and_compare_remote_head` without replacing
+- [x] The test calls `fetch_and_compare_remote_head` without replacing
   `_https_read`, `_valid_endpoint` or the HTTP implementation.
-- [ ] A test-only HTTPS listener uses an ephemeral loopback port, a generated
+- [x] A test-only HTTPS listener uses an ephemeral loopback port, a generated
   certificate trusted only by the test client and a resolver shim limited to
   the fictional configured DNS name. Fixture teardown restores all process
   globals and closes the listener.
-- [ ] A matching signed response verifies the fresh nonce, exact packet and
+- [x] A matching signed response verifies the fresh nonce, exact packet and
   snapshot, service signer, local sequence and digest. Its receipt explicitly
   sets publication, ingestion and forecast permissions to false, and local
   registry state is unchanged.
-- [ ] Negative regressions cover signed sequence/digest mismatch, expired
+- [x] Negative regressions cover signed sequence/digest mismatch, expired
   response, typed store outage and a stopped listener. Failures do not mutate
   the local registry or grant permissions. Requests use distinct random
   challenges.
-- [ ] Existing supplied-fork, rollback and recovery regressions continue to
+- [x] Existing supplied-fork, rollback and recovery regressions continue to
   cover their existing claims; the new test does not reinterpret them as
   remote-authority evidence.
-- [ ] Update the service/client walkthroughs, system map, debugging and
+- [x] Update the service/client walkthroughs, system map, debugging and
   learning guides, evidence map, atlas and backlog. Do not promote a runtime
   capability or change the generated symbol catalog unless source symbols
   change.
-- [ ] Run the focused integration selectors, then the documented complete
+- [x] Run the focused integration selectors, then the documented complete
   local quality gate on the committed candidate. Record the exact SHA and
   distinguish local validation from official CI.
 
@@ -143,8 +143,10 @@ rejected.
 
 ## 6. Reproduction, tests and learning
 
-Run the focused selectors after installing the repository's public test
-dependencies:
+Follow the environment and exact-pin requirements in
+[`LOCAL_QUALITY_GATE.md`](../LOCAL_QUALITY_GATE.md). Install MirrorMind in
+editable mode for subprocess workers and use the reviewed optional WorldKernel
+pin when reproducing the complete gate. Then run the focused selectors:
 
 ```powershell
 $env:PYTHONPATH = "src"
@@ -174,10 +176,30 @@ contract and negative tests rather than adding a production test-only bypass.
 
 ## 7. Implementation evidence after completion
 
-- Commit / PR: pending.
-- Production symbols changed: none planned.
-- Tests and exact gate: pending.
-- Evidence IDs and limitations: pending exact selectors.
-- Documentation and atlas: pending.
-- Independent review / operational acceptance: separate; this test harness is
-  not a deployed service or a G-04 trust review.
+- Code-bearing commit: `2a88d09fc16d07924576345b84d74026075e6789`.
+  The branch was subsequently synchronized with main #128 by merge
+  `89b51d8cf75b6775bde1b846cfa4fa9bc134f07f`; the source-head gate below does
+  not validate that descendant. The final synchronized review head and its
+  receipt belong in the pull request description.
+- Production symbols changed: none. The change adds test-only transport
+  integration and documentation; `/v1/capabilities` and runtime behavior are
+  unchanged.
+- Focused selector: `tests/unit/test_atomic_governed_publisher.py::test_remote_head_client_completes_loopback_https_round_trip_without_grants`
+  and `::test_remote_head_client_rejects_loopback_https_mismatch_expiry_and_outages`
+  passed (2 passed, 51 deselected).
+- Complete schema-2 gate on code commit `2a88d09fc16d07924576345b84d74026075e6789`:
+  1,812 tests passed, zero skips, all ten checks passed and checkout integrity
+  preserved. Receipt:
+  `results/local-quality-gate-2a88d09fc16d07924576345b84d74026075e6789-g03-final2.json`,
+  SHA-256 `7519F68DB79A8E22CE345E1E3CA53ED3154702057B225A7CF63945CB8B1C0E41`.
+  One existing Starlette/httpx deprecation warning appeared. The receipt records
+  Actions as `not_checked_by_this_script` and package installation provenance
+  as `not_verified`; a separate PEP 610 read confirmed WorldKernel `0.0.1` at
+  `9b133ef873f2b6a7206c9c5742d40df4fccdb04a`.
+- Evidence selectors are recorded in `EVIDENCE_MAP.json`; local client/service
+  walkthroughs, system map, debugging guide, learning guide, atlas and backlog
+  were updated and passed the gate's reference guards.
+- Independent review and operational acceptance remain separate. This test
+  harness is not a deployed service, independent authority, or G-04 trust
+  review. It grants no publication, ingestion, forecast or business-action
+  permission.
