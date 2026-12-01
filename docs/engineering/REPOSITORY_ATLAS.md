@@ -1553,3 +1553,7 @@ forecast claims or cross-repository changes.
 
 - [`src/mirrormind/api/resource_authorization.py`](../../src/mirrormind/api/resource_authorization.py) - exact synthetic grant snapshot and scoped retrieval/tool composition.
 - [`tests/unit/test_resource_authorization.py`](../../tests/unit/test_resource_authorization.py) - local resource/tenant denials, actual handlers, corpus isolation and snapshot bounds.
+
+## M3-02 durable synthetic jobs proposal
+
+- [Durable synthetic jobs](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md): local storage, owner isolation, execution authority, fencing and failure criteria; no implementation yet.
