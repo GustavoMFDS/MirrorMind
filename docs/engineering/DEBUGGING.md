@@ -373,6 +373,35 @@ observations. Use the owner-approved exact-clean-head gate in an already
 authorized local environment and report its full commit. Do not call a local
 pass GitHub Actions success.
 
+## OIDC `TestClient` hangs in restricted Windows loopback context
+
+Reproduce the focused local case with the exact interpreter and dependency
+environment recorded in [the gate diagnosis](LOCAL_QUALITY_GATE.md#local-pytest-timeout-and-oidc-diagnostic-2026-12-01):
+
+```powershell
+python -X faulthandler -m pytest -vv -x -o faulthandler_timeout=10 `
+  tests/integration/test_api.py::test_oidc_rejects_invalid_access_token_profile
+```
+
+In the 2026-12-01 restricted Windows run, the test thread waited in
+Starlette/AnyIO `TestClient._portal_factory` while its worker blocked in
+`socket.accept` → `socket._fallback_socketpair` →
+`asyncio.proactor_events._make_self_pipe`. The test fixture uses an in-memory
+JWKS client; request handling and token validation are not reached. Python
+3.12 and 3.13 both reproduced the minimal background-thread event-loop stall.
+A separate read-only loopback TCP probe was denied by the restricted host,
+supporting an environment loopback boundary as the cause of this focused
+hang. Hosted Ubuntu checks do not validate this Windows-specific behavior.
+
+Treat this as a local runner limitation, not an OIDC authentication failure.
+The full pytest gate timed out without per-test progress, so do not claim that
+the focused case exclusively explains the full duration. Never increase the
+gate/test timeout, skip the test, weaken checks, or terminate unrelated
+processes. Inspect stale test processes by exact command and parent chain;
+stop only a confirmed stale process owned by the reproduction. Run the full
+gate only under the established authorized local procedure, and record its
+exact commit and receipt separately from hosted CI.
+
 ## Synthetic Census vintage evaluation abstains or rejects an origin
 
 Inspect the normalized selector, the evaluation walkthrough and
