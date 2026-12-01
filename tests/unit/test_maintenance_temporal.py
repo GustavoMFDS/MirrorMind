@@ -11,6 +11,7 @@ from mirrormind.domains.maintenance.temporal import (
     as_of_records,
     origin_state,
     target_label,
+    target_labels,
 )
 
 
@@ -72,3 +73,54 @@ def test_maintenance_rolling_origins_use_only_disjoint_future_windows() -> None:
 def test_maintenance_origin_rejects_invalid_bounds(origin: int) -> None:
     with pytest.raises(ValueError):
         as_of_records((), origin)
+
+
+def _with_age(row: DailyRecord, age: int) -> DailyRecord:
+    return DailyRecord.model_validate({**row.model_dump(), "start_age_days": age,
+                                       "end_age_days": age + 1 if row.operating else 0})
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_maintenance_target_conflict_before_failure_is_unknown(reverse: bool) -> None:
+    rows = (day_row(0), day_row(1), _with_age(day_row(2, failure=True), 9))
+    rows = rows[::-1] if reverse else rows
+    assert target_label(rows, 0, 1) is None
+    assert target_labels(rows, 1)[0] is None
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_maintenance_target_confirmed_failure_survives_later_conflict(reverse: bool) -> None:
+    rows = (day_row(0), day_row(1, failure=True), day_row(2))
+    rows = rows[::-1] if reverse else rows
+    assert target_label(rows, 0, 1) == 1
+    assert target_labels(rows, 1)[0] == 1
+
+
+def test_maintenance_target_conflicting_asset_does_not_poison_batch() -> None:
+    rows = (day_row(0), day_row(1), _with_age(day_row(2, failure=True), 9),
+            *(day_row(i, asset=1) for i in range(8)))
+    assert target_labels(rows, 1)[:2] == (None, 0)
+    assert target_label(rows, 1, 1) == 0
+
+
+def test_maintenance_target_conflict_without_failure_is_unknown() -> None:
+    rows = tuple(_with_age(day_row(i), 9) if i == 3 else day_row(i) for i in range(8))
+    assert target_label(rows, 0, 1) is None
+    assert target_labels(rows, 1)[0] is None
+
+
+def test_maintenance_target_still_rejects_duplicates_and_invalid_rows_after_failure() -> None:
+    prefix = (day_row(0), day_row(1, failure=True))
+    duplicate = prefix + (day_row(2), day_row(2))
+    invalid = prefix + (day_row(2).model_copy(update={"end_age_days": 999}),)
+    for rows in (duplicate, invalid):
+        with pytest.raises(ValueError):
+            target_label(rows, 0, 1)
+        with pytest.raises(ValueError):
+            target_labels(rows, 1)
+
+
+def test_maintenance_target_origin_boundary_conflict_is_unknown() -> None:
+    rows = (day_row(0), _with_age(day_row(1, failure=True), 9))
+    assert target_label(rows, 0, 1) is None
+    assert target_labels(rows, 1)[0] is None

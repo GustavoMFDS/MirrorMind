@@ -1,5 +1,9 @@
 # Task backlog - prioritized execution register
 
+## M4-02 post-result contract correction checkpoint - 2026-12-01
+
+PR #130 head `617f536083232e572dbd3e283c07aaf3ea72cccf` passed local and official CI, but merge remains held on the retrospective target-state conflict found after CI. A scoped local correction and new hand-authored regression tests are being validated; preserve all original results and frozen protocol bytes. No publication or merge of the correction is authorized by the previous exact-head approval. See [maintenance guide](M4_SYNTHETIC_MAINTENANCE.md#post-result-temporal-contract-correction). Earlier checkpoints are historical.
+
 ## Current checkpoint - G-03 integrated / M4-02 reconciliation - 2026-12-01
 
 Main `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` is the normal merge of PR #129 from exact head `ba264e53064e0de8e63e0e12199579f0b76b435a` and prior main `29c497158137438938f0f5ba4a0c3ea82c210f89`. Its tree `584aea6391633c2376293e1886341293cfa01e6b` matches the validated candidate. Exact-head local gate: 1812 tests, zero skips, ten checks; hosted PR: 12 successful checks, two expected conditional skips. The owner granted a scoped review exception for #129 only; post-merge CI was still pending at this checkpoint. G-03 is a test-only TLS loopback regression, not a deployed authority; G-04/B-03 remains blocked.
@@ -647,7 +651,7 @@ with each executable slice; M3 consolidates operational enforcement.
 | ID | Priority | Initial status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
 | M4-01 | P2 | integrated normally at main `eede530` from PR #127 head `5eb59e9`; documentation-only; independent review not recorded | M1F-02 | Source-based contract comparison and owner-selected domain proposal are recorded in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). Exact-head local and hosted evidence are recorded in the merged PR. No runtime behavior or M4 capability is delivered. |
-| M4-02 | P2 | draft PR #130; local reconciliation with #129 pending exact-head gate and publication | M4-01, M2-05 | [Maintenance workflow and evidence](M4_SYNTHETIC_MAINTENANCE.md); implementation review and merge approval pending. |
+| M4-02 | P2 | draft PR #130; scoped local target-label contract correction pending validation | M4-01, M2-05 | [Maintenance workflow and evidence](M4_SYNTHETIC_MAINTENANCE.md); preserve prior experiment; new exact-head publication, review and merge approval pending. |
 | M4-03 | P2 | planned | M4-02, M3-05 | Verify version compatibility, optional-engine separation, regression across domains and reproducible release acceptance; owner release decision remains separate. |
 
 ## Task claim and update format

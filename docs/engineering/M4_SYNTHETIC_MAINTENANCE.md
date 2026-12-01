@@ -46,6 +46,10 @@ Fixed test abstentions: 348 missing/late, 2 repair due; misspecified: 344 missin
 
 These results trade fewer failures for more total downtime and higher cost in the artificial cases. No winner selected. Model/data cards retain their frozen assumptions; this result addendum is not a protocol change.
 
+## Post-result temporal contract correction
+
+The official CI of reconciled head `617f536083232e572dbd3e283c07aaf3ea72cccf` passed 12 active checks (1880 public tests, three optional skips; local 1883 tests). A later hand-authored edge audit found that target-wide adjacency validation raised for conflicts before or after a confirmed failure. Audit SHA-256 `862000b5527419033bb85fe5de296b483948e08d375b6601df3e6f9131b9bafb`. The correction is narrowly scoped to retrospective labels: strict available-row validation and unique keys remain mandatory, forecast-prefix adjacency rejection is unchanged, and a target is interpreted sequentially until its first confirmed failure. Conflicts before that event yield unknown; later adjacency conflicts do not erase the event or poison another asset. Malformed or duplicate target rows still reject. New hand-authored tests reproduced six failures on the original implementation (11 passed) and all 17 passed after the fix. This is a post-result contract correction, not a preregistered new experiment or model tuning. Original reports and protocol/cards remain immutable. The original replay receipt records source hashes checked in memory before/after execution, but was persisted after execution, not an independently timestamped pre-run attestation. Preserve that provenance limitation. The corrected exact source must be frozen before a byte-equivalence replay; a mismatch must be reported, not tuned away. Independent implementation review, fresh validation and publication/merge acceptance remain separate.
+
 ## Evidence map and limitations
 
 - `MM-MAINT-001`: `tests/unit/test_maintenance_temporal.py::test_maintenance_future_mutation_does_not_affect_origin`. Future fictional rows cannot change the earlier as-of prefix in the controlled regression; no authenticated availability or operational-source claim.

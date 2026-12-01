@@ -1,5 +1,9 @@
 # Agent handoff - continuous engineering and documentation standard
 
+## M4-02 post-result contract correction checkpoint - 2026-12-01
+
+PR #130 head `617f536083232e572dbd3e283c07aaf3ea72cccf` passed local and official CI, but merge remains held on the retrospective target-state conflict found after CI. A scoped local correction and new hand-authored regression tests are being validated; preserve all original results and frozen protocol bytes. No publication or merge of the correction is authorized by the previous exact-head approval. See [maintenance guide](M4_SYNTHETIC_MAINTENANCE.md#post-result-temporal-contract-correction). Earlier checkpoints are historical.
+
 ## Current checkpoint - G-03 integrated / M4-02 reconciliation - 2026-12-01
 
 Main `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` is the normal merge of PR #129 from exact head `ba264e53064e0de8e63e0e12199579f0b76b435a` and prior main `29c497158137438938f0f5ba4a0c3ea82c210f89`. Its tree `584aea6391633c2376293e1886341293cfa01e6b` matches the validated candidate. Exact-head local gate: 1812 tests, zero skips, ten checks; hosted PR: 12 successful checks, two expected conditional skips. The owner granted a scoped review exception for #129 only; post-merge CI was still pending at this checkpoint. G-03 is a test-only TLS loopback regression, not a deployed authority; G-04/B-03 remains blocked.

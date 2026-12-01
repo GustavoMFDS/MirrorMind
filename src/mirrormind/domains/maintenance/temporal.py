@@ -37,7 +37,8 @@ def _bounded(records: tuple[DailyRecord, ...]) -> None:
         raise ValueError("invalid bounded record collection")
 
 
-def _index_available(records: tuple[DailyRecord, ...], cutoff: datetime) -> dict[tuple[int, int], DailyRecord]:
+def _index_observed_rows(records: tuple[DailyRecord, ...], cutoff: datetime) -> dict[tuple[int, int], DailyRecord]:
+    """Validate available individual rows and unique keys without interpreting transitions."""
     _bounded(records)
     indexed: dict[tuple[int, int], DailyRecord] = {}
     for row in records:
@@ -51,6 +52,12 @@ def _index_available(records: tuple[DailyRecord, ...], cutoff: datetime) -> dict
         # Revalidate the available record, including objects created with model_construct.
         row = DailyRecord.model_validate(row.model_dump())
         indexed[key] = row
+    return indexed
+
+
+def _index_available(records: tuple[DailyRecord, ...], cutoff: datetime) -> dict[tuple[int, int], DailyRecord]:
+    """Strict forecast prefix: reject any inconsistent available adjacent state."""
+    indexed = _index_observed_rows(records, cutoff)
     for (asset, day), row in indexed.items():
         prior = indexed.get((asset, day - 1))
         if prior is not None and (row.start_age_days != prior.end_age_days or row.repair_due_start != prior.repair_due_next):
@@ -97,13 +104,17 @@ def target_label(records: tuple[DailyRecord, ...], asset_index: int, origin_day:
     # Restrict retrospective validation to the target asset and window.
     _bounded(records)
     target = tuple(row for row in records if row.asset_index == asset_index and origin_day <= row.day_index < origin_day + 7)
-    indexed = _index_available(target, LABEL_CUTOFF)
+    indexed = _index_observed_rows(target, LABEL_CUTOFF)
     return _label_from_index(indexed, state)
 
 
 def _label_from_index(indexed: dict[tuple[int, int], DailyRecord], state: OriginState) -> int | None:
     if state.age_days is None:
         return None
+    # Before the first failure, each day must continue the known operating state.
+    # A gap or state conflict makes the label unknown; later transitions cannot
+    # invalidate a failure already confirmed. Row contracts and unique keys
+    # remain mandatory across the target window.
     age = state.age_days
     for day in range(state.origin_day, state.origin_day + 7):
         row = indexed.get((state.asset_index, day))
@@ -119,5 +130,5 @@ def target_labels(records: tuple[DailyRecord, ...], origin_day: int) -> tuple[in
     """Batch retrospective labels; never return label rows to the predictor."""
     states = origin_states(records, origin_day)
     target = tuple(row for row in records if origin_day <= row.day_index < origin_day + 7)
-    indexed = _index_available(target, LABEL_CUTOFF)
+    indexed = _index_observed_rows(target, LABEL_CUTOFF)
     return tuple(_label_from_index(indexed, state) for state in states)
