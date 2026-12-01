@@ -2392,5 +2392,40 @@
     "test": "tests/integration/test_maintenance_cli.py",
     "function": "test_maintenance_cli_produces_strict_local_report",
     "limitation": "Actual generated cohorts produce a strict local report with no operational authority; no external dataset, model promotion or release acceptance."
+  },
+  {
+    "id": "MM-RESOURCE-001",
+    "guide": "docs/engineering/changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md",
+    "test": "tests/unit/test_resource_authorization.py",
+    "function": "test_partition_precedes_index_and_preserves_document_acl",
+    "limitation": "Fictional partition and document filtering precede indexing; foreign corpus change preserves local result and scores. Not deployed tenant isolation."
+  },
+  {
+    "id": "MM-RESOURCE-002",
+    "guide": "docs/engineering/changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md",
+    "test": "tests/unit/test_resource_authorization.py",
+    "function": "test_denied_identity_or_scope_never_builds_index",
+    "limitation": "Selected wrong identity/scope fixtures deny before indexing; caller principal must come from trusted verified boundary."
+  },
+  {
+    "id": "MM-RESOURCE-003",
+    "guide": "docs/engineering/changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md",
+    "test": "tests/unit/test_resource_authorization.py",
+    "function": "test_requested_subset_of_granted_tools_never_reaches_other_handler",
+    "limitation": "Local test-double cannot invoke unrequested fixed tool or global demo identity; not a sandbox."
+  },
+  {
+    "id": "MM-RESOURCE-004",
+    "guide": "docs/engineering/changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md",
+    "test": "tests/unit/test_resource_authorization.py",
+    "function": "test_decision_tool_cannot_widen_existing_decision_scope",
+    "limitation": "Decision tool requires existing decision scope in addition to tool permission."
+  },
+  {
+    "id": "MM-RESOURCE-005",
+    "guide": "docs/engineering/changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md",
+    "test": "tests/integration/test_api.py",
+    "function": "test_local_resource_composition_consumes_verified_oidc_principal",
+    "limitation": "Generated-key test-only route composes real JWT verification with local ACL; no public route or real issuer."
   }
 ]

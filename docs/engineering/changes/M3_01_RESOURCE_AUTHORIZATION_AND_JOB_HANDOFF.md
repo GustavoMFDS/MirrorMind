@@ -1,6 +1,6 @@
 # M3-01 resource authorization and M3-02 handoff - proposal
 
-Status: proposed local synthetic increment; no owner acceptance or new runtime authorization yet. Based on protected main `68e7ce586e6f4182a597eee6671ad6b3dc28d4a2`. PR #132 is a separate validated preliminary M4-03 candidate, not a dependency of this proposal. Preserve MM-026, the existing authenticated-only routes, CLI behavior, B-01/B-02/B-04/B-05/B-06/B-08, Census option B, UCI #352 stop and separate G-04 trust acceptance.
+Status: owner approved local synthetic implementation at proposal `d09c5d770ef4d632a0960f84a3a6218702dd28e8`; implementation exists, targeted checks passed; exact-head full gate and integration pending. Based on protected main `68e7ce586e6f4182a597eee6671ad6b3dc28d4a2`. PR #132 is a separate validated preliminary M4-03 candidate, not a dependency of this proposal. Preserve MM-026, the existing authenticated-only routes, CLI behavior, B-01/B-02/B-04/B-05/B-06/B-08, Census option B, UCI #352 stop and separate G-04 trust acceptance.
 
 ## 1. Current behavior and concrete gap
 
@@ -48,3 +48,37 @@ After explicit design acceptance, implement the smallest local slice, add indepe
 ## 6. Baseline verification (2026-12-01)
 
 Local Python 3.13.5 on protected main 68e7ce5: tests/integration/test_api.py, tests/unit/test_evidence_retrieval.py and tests/unit/test_bounded_tool_orchestration.py: 64 passed, no skips, one existing Starlette/httpx deprecation warning in 9.22s. This confirms the existing narrow behavior, not the proposed resource authorization. No new runtime code or source data used.
+
+## 7. Implemented local boundary
+
+The owner accepted this exact proposal and authorized the local implementation only. [ResourceAuthorizer](../../../src/mirrormind/api/resource_authorization.py) owns a validated copy of an immutable, bounded snapshot: at most 64 grants, 16 issuer/tenant partitions, 100 fictional documents per partition, 16 collections and two fixed tools per grant. The strict models reject malformed or duplicated identities, opaque ACL IDs, partitions, unknown collections/tools, foreign ACL references, cross-partition document/source identifier collisions and non-`synthetic://` source references. Reused collection names are local to a partition. Opaque fixture IDs are not anonymization. Configured inputs are trusted operator values; fictional labels are not evidence of actual source rights.
+
+The `search` path matches the complete verified issuer/subject/tenant tuple and requires `evidence:read`; it rejects empty grants, invalid queries and any requested collection outside the grant before building the index. The existing per-document ACL further narrows visibility before BM25 statistics. The `run` path requires `tools:execute`, an explicit nonempty subset of granted fixed tools, plus `evidence:read` and nonempty collection grants for retrieval and `decisions:execute` for the existing synthetic retail decision handler. It rejects the entire requested set before invoking the provider. The scope names for the new local composition are code-owned; no new public route or token-profile modification. The selected registry uses a scoped evidence handler and the original typed decision handler, not the global demo corpus. Provider tool names and arguments cannot add handlers or tenant selectors. The default CLI registry remains behaviorally unchanged. No changes to core contracts, API schemas, package version, optional WorldKernel pin or capability ledger.
+
+```mermaid
+flowchart LR
+  P[Trusted verified request principal] --> A[Exact grant and scope check]
+  S[Operator-owned fictional snapshot] --> A
+  A --> T[Issuer and tenant partition]
+  T --> I[Collection and document ACL before indexing]
+  A --> R[Fixed requested permitted registry]
+  I --> R
+  R --> O[Existing untrusted results and review draft]
+  A --> D[Uniform forbidden on denial]
+```
+
+The [unit regressions](../../../tests/unit/test_resource_authorization.py) cover partition-specific citations and score equality under foreign-corpus changes, same-subject distinct issuers, same-tenant ACL denial, empty/malformed/duplicate grants, unapproved scopes and collection filters, invalid constructed values, copied snapshot input isolation, fixed requested-tool subset, and provider attempts to invoke unregistered tools or supply tenant fields. The [test-only OIDC route](../../../tests/integration/test_api.py) obtains its principal through the real signed-token dependency, denies ungranted subjects and signed-but-ungranted tenants, and confirms no public route is added. It uses generated keys and no network. This is real local composition, not a durable or deployed ACL system, authenticated private evidence, or proof that arbitrary Python code cannot forge a principal or mutate objects. The snapshot lifetime is the local request/run; there is no online revocation, provisioning, session persistence or cross-process authorization. M3-02 remains a separate design; do not persist request scopes as indefinite execution authority.
+
+Focused suite: 99 passed, zero skips, one existing Starlette/httpx deprecation warning (3.48s), Ruff clean across src/tests, mypy 119 source files clean. Initial red phase lacked the new module; initial 29 tests passed after implementation; import ordering and FastAPI test annotation lint issues were corrected, then the extended tests passed. Exact-head full gate remains pending at this checkpoint. No review exception, publication, merge, provider/network use, paid spend or operational release authorized.
+
+Rollback: normal revert of the isolated local composition, registry refactor, tests and docs; no stored state or public API migration.
+
+### Curated evidence selectors
+
+| Evidence ID | Regression | Limitation |
+| --- | --- | --- |
+| MM-RESOURCE-001 | `test_partition_precedes_index_and_preserves_document_acl` | Fictional partition and document filtering precede indexing; foreign corpus change preserves local result and scores. Not deployed tenant isolation. |
+| MM-RESOURCE-002 | `test_denied_identity_or_scope_never_builds_index` | Selected wrong identity/scope fixtures deny before indexing; caller principal must come from trusted verified boundary. |
+| MM-RESOURCE-003 | `test_requested_subset_of_granted_tools_never_reaches_other_handler` | Local test-double cannot invoke unrequested fixed tool or global demo identity; not a sandbox. |
+| MM-RESOURCE-004 | `test_decision_tool_cannot_widen_existing_decision_scope` | Decision tool requires existing decision scope in addition to tool permission. |
+| MM-RESOURCE-005 | `test_local_resource_composition_consumes_verified_oidc_principal` | Generated-key test-only route composes real JWT verification with local ACL; no public route or real issuer. |

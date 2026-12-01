@@ -61,6 +61,30 @@ Static imports (including inside functions): `__future__`, `collections.abc`, `d
 | `_numeric_date` | function | `def _numeric_date(value: Any) -> TypeGuard[int \| float]` | Accept finite numeric dates in the inclusive Unix range 0..253402300799. | [L326](../../../src/mirrormind/api/auth.py#L326) |
 | `require_tenant_scope` | function | `def require_tenant_scope(required_scope: str) -> Callable[..., AuthenticatedPrincipal]` | Create a route dependency that binds a tenant selector to signed claims. | [L337](../../../src/mirrormind/api/auth.py#L337) |
 
+## `mirrormind.api.resource_authorization`
+
+Source: [`src/mirrormind/api/resource_authorization.py`](../../../src/mirrormind/api/resource_authorization.py)
+
+Static imports (including inside functions): `.auth`, `__future__`, `dataclasses`, `mirrormind.modules.agents.contracts`, `mirrormind.modules.agents.orchestrator`, `mirrormind.modules.agents.synthetic_tools`, `mirrormind.modules.retrieval.contracts`, `mirrormind.modules.retrieval.index`, `pydantic`, `re`, `typing`
+
+| Symbol | Kind | Signature | Docstring first line | Source |
+| --- | --- | --- | --- | --- |
+| `ResourceDenied` | class | `class ResourceDenied` | Uniform denial independent of resource existence or identity details. | [L48](../../../src/mirrormind/api/resource_authorization.py#L48) |
+| `ResourceDenied.__init__` | method | `def __init__(self) -> None` | — | [L51](../../../src/mirrormind/api/resource_authorization.py#L51) |
+| `_Partition` | class | `class _Partition` | — | [L55](../../../src/mirrormind/api/resource_authorization.py#L55) |
+| `_Partition.validate_issuer` | method | `def validate_issuer(cls, value: str) -> str` | — | [L62](../../../src/mirrormind/api/resource_authorization.py#L62) |
+| `ResourceGrant` | class | `class ResourceGrant` | Exact synthetic grant keyed by issuer, subject and tenant, with opaque local ACL ID. | [L67](../../../src/mirrormind/api/resource_authorization.py#L67) |
+| `ResourceGrant.validate_subject` | method | `def validate_subject(cls, value: str) -> str` | — | [L77](../../../src/mirrormind/api/resource_authorization.py#L77) |
+| `ResourceGrant.unique_grants` | method | `def unique_grants(cls, value: tuple[str, ...]) -> tuple[str, ...]` | — | [L84](../../../src/mirrormind/api/resource_authorization.py#L84) |
+| `TenantCorpus` | class | `class TenantCorpus` | Operator-owned bounded fictional corpus for exactly one issuer/tenant partition. | [L90](../../../src/mirrormind/api/resource_authorization.py#L90) |
+| `TenantCorpus.validate_documents` | method | `def validate_documents(cls, value: tuple[EvidenceDocument, ...]) -> tuple[EvidenceDocument, ...]` | — | [L97](../../../src/mirrormind/api/resource_authorization.py#L97) |
+| `ResourceAuthorizer` | class | `class ResourceAuthorizer` | Immutable local grant snapshot. Principals must come from a trusted verified boundary. | [L107](../../../src/mirrormind/api/resource_authorization.py#L107) |
+| `ResourceAuthorizer.__init__` | method | `def __init__(self, grants: tuple[ResourceGrant, ...], corpora: tuple[TenantCorpus, ...]) -> None` | — | [L117](../../../src/mirrormind/api/resource_authorization.py#L117) |
+| `ResourceAuthorizer._grant` | method | `def _grant(self, principal: AuthenticatedPrincipal, scope: str) -> ResourceGrant` | — | [L153](../../../src/mirrormind/api/resource_authorization.py#L153) |
+| `ResourceAuthorizer._index` | method | `def _index(self, grant: ResourceGrant) -> InMemoryEvidenceIndex` | — | [L170](../../../src/mirrormind/api/resource_authorization.py#L170) |
+| `ResourceAuthorizer.search` | method | `def search(self, principal: AuthenticatedPrincipal, query: EvidenceQuery) -> EvidenceRetrievalResult` | Authorize before indexing; request filters may narrow but never enlarge access. | [L176](../../../src/mirrormind/api/resource_authorization.py#L176) |
+| `ResourceAuthorizer.run` | method | `def run(self, principal: AuthenticatedPrincipal, request: AgentRunRequest, provider: AgentProvider) -> AgentRunReport` | Authorize the entire requested tool set before any provider turn or indexing. | [L189](../../../src/mirrormind/api/resource_authorization.py#L189) |
+
 ## `mirrormind.api.routes.__init__`
 
 Source: [`src/mirrormind/api/routes/__init__.py`](../../../src/mirrormind/api/routes/__init__.py)
@@ -1293,40 +1317,42 @@ Static imports (including inside functions): `.contracts`, `__future__`, `collec
 
 Source: [`src/mirrormind/modules/agents/synthetic_tools.py`](../../../src/mirrormind/modules/agents/synthetic_tools.py)
 
-Static imports (including inside functions): `.registry`, `__future__`, `datetime`, `hashlib`, `json`, `mirrormind.core.decision_trace`, `mirrormind.domains.retail.synthetic_decision_workflow`, `mirrormind.modules.retrieval.contracts`, `mirrormind.modules.retrieval.fictional_fixture`, `pydantic`, `typing`
+Static imports (including inside functions): `.registry`, `__future__`, `collections.abc`, `datetime`, `hashlib`, `json`, `mirrormind.core.decision_trace`, `mirrormind.domains.retail.synthetic_decision_workflow`, `mirrormind.modules.retrieval.contracts`, `mirrormind.modules.retrieval.fictional_fixture`, `mirrormind.modules.retrieval.index`, `pydantic`, `typing`
 
 | Symbol | Kind | Signature | Docstring first line | Source |
 | --- | --- | --- | --- | --- |
-| `_WorkflowMeanMetrics` | class | `class _WorkflowMeanMetrics` | — | [L39](../../../src/mirrormind/modules/agents/synthetic_tools.py#L39) |
-| `_WorkflowReplication` | class | `class _WorkflowReplication` | — | [L48](../../../src/mirrormind/modules/agents/synthetic_tools.py#L48) |
-| `_WorkflowPolicy` | class | `class _WorkflowPolicy` | — | [L52](../../../src/mirrormind/modules/agents/synthetic_tools.py#L52) |
-| `_WorkflowScenario` | class | `class _WorkflowScenario` | — | [L63](../../../src/mirrormind/modules/agents/synthetic_tools.py#L63) |
-| `_WorkflowComparison` | class | `class _WorkflowComparison` | — | [L69](../../../src/mirrormind/modules/agents/synthetic_tools.py#L69) |
-| `_WorkflowReferenceParity` | class | `class _WorkflowReferenceParity` | — | [L85](../../../src/mirrormind/modules/agents/synthetic_tools.py#L85) |
-| `_WorkflowSimulation` | class | `class _WorkflowSimulation` | — | [L89](../../../src/mirrormind/modules/agents/synthetic_tools.py#L89) |
-| `_WorkflowForecast` | class | `class _WorkflowForecast` | — | [L96](../../../src/mirrormind/modules/agents/synthetic_tools.py#L96) |
-| `_SyntheticWorkflowResult` | class | `class _SyntheticWorkflowResult` | Static shape consumed from the existing M1F-02 workflow result. | [L108](../../../src/mirrormind/modules/agents/synthetic_tools.py#L108) |
-| `_ToolModel` | class | `class _ToolModel` | — | [L128](../../../src/mirrormind/modules/agents/synthetic_tools.py#L128) |
-| `EvidenceSearchInput` | class | `class EvidenceSearchInput` | — | [L132](../../../src/mirrormind/modules/agents/synthetic_tools.py#L132) |
-| `EvidenceSearchInput.reject_query_controls` | method | `def reject_query_controls(cls, value: str) -> str` | — | [L138](../../../src/mirrormind/modules/agents/synthetic_tools.py#L138) |
-| `EvidenceSearchHit` | class | `class EvidenceSearchHit` | — | [L144](../../../src/mirrormind/modules/agents/synthetic_tools.py#L144) |
-| `EvidenceSearchHit.match_citation_digest` | method | `def match_citation_digest(self) -> EvidenceSearchHit` | — | [L151](../../../src/mirrormind/modules/agents/synthetic_tools.py#L151) |
-| `EvidenceSearchOutput` | class | `class EvidenceSearchOutput` | — | [L157](../../../src/mirrormind/modules/agents/synthetic_tools.py#L157) |
-| `EvidenceSearchOutput.match_status` | method | `def match_status(self) -> EvidenceSearchOutput` | — | [L165](../../../src/mirrormind/modules/agents/synthetic_tools.py#L165) |
-| `SyntheticDecisionToolInput` | class | `class SyntheticDecisionToolInput` | — | [L171](../../../src/mirrormind/modules/agents/synthetic_tools.py#L171) |
-| `SyntheticDecisionToolInput.require_date` | method | `def require_date(cls, value: date) -> date` | — | [L178](../../../src/mirrormind/modules/agents/synthetic_tools.py#L178) |
-| `SyntheticForecastSummary` | class | `class SyntheticForecastSummary` | — | [L184](../../../src/mirrormind/modules/agents/synthetic_tools.py#L184) |
-| `SyntheticPolicyMeanMetrics` | class | `class SyntheticPolicyMeanMetrics` | — | [L194](../../../src/mirrormind/modules/agents/synthetic_tools.py#L194) |
-| `SyntheticPolicyMeanMetrics.require_nonnegative_metric` | method | `def require_nonnegative_metric(cls, value: float) -> float` | — | [L210](../../../src/mirrormind/modules/agents/synthetic_tools.py#L210) |
-| `SyntheticPolicySummary` | class | `class SyntheticPolicySummary` | — | [L216](../../../src/mirrormind/modules/agents/synthetic_tools.py#L216) |
-| `SyntheticPolicyScenario` | class | `class SyntheticPolicyScenario` | — | [L226](../../../src/mirrormind/modules/agents/synthetic_tools.py#L226) |
-| `SyntheticPolicyScenario.validate_pairing_and_policy_set` | method | `def validate_pairing_and_policy_set(self) -> SyntheticPolicyScenario` | — | [L233](../../../src/mirrormind/modules/agents/synthetic_tools.py#L233) |
-| `SyntheticSimulationSummary` | class | `class SyntheticSimulationSummary` | — | [L239](../../../src/mirrormind/modules/agents/synthetic_tools.py#L239) |
-| `SyntheticDecisionToolOutput` | class | `class SyntheticDecisionToolOutput` | — | [L256](../../../src/mirrormind/modules/agents/synthetic_tools.py#L256) |
-| `_citation_ref` | function | `def _citation_ref(citation: EvidenceCitation) -> str` | — | [L274](../../../src/mirrormind/modules/agents/synthetic_tools.py#L274) |
-| `_search_synthetic_evidence` | function | `def _search_synthetic_evidence(request: EvidenceSearchInput) -> EvidenceSearchOutput` | — | [L285](../../../src/mirrormind/modules/agents/synthetic_tools.py#L285) |
-| `_summarize_workflow` | function | `def _summarize_workflow(request: SyntheticDecisionToolInput) -> SyntheticDecisionToolOutput` | — | [L301](../../../src/mirrormind/modules/agents/synthetic_tools.py#L301) |
-| `build_synthetic_tool_registry` | function | `def build_synthetic_tool_registry() -> ToolRegistry` | Create only the fixed retrieval and composed M1 decision tools. | [L396](../../../src/mirrormind/modules/agents/synthetic_tools.py#L396) |
+| `_WorkflowMeanMetrics` | class | `class _WorkflowMeanMetrics` | — | [L41](../../../src/mirrormind/modules/agents/synthetic_tools.py#L41) |
+| `_WorkflowReplication` | class | `class _WorkflowReplication` | — | [L50](../../../src/mirrormind/modules/agents/synthetic_tools.py#L50) |
+| `_WorkflowPolicy` | class | `class _WorkflowPolicy` | — | [L54](../../../src/mirrormind/modules/agents/synthetic_tools.py#L54) |
+| `_WorkflowScenario` | class | `class _WorkflowScenario` | — | [L65](../../../src/mirrormind/modules/agents/synthetic_tools.py#L65) |
+| `_WorkflowComparison` | class | `class _WorkflowComparison` | — | [L71](../../../src/mirrormind/modules/agents/synthetic_tools.py#L71) |
+| `_WorkflowReferenceParity` | class | `class _WorkflowReferenceParity` | — | [L87](../../../src/mirrormind/modules/agents/synthetic_tools.py#L87) |
+| `_WorkflowSimulation` | class | `class _WorkflowSimulation` | — | [L91](../../../src/mirrormind/modules/agents/synthetic_tools.py#L91) |
+| `_WorkflowForecast` | class | `class _WorkflowForecast` | — | [L98](../../../src/mirrormind/modules/agents/synthetic_tools.py#L98) |
+| `_SyntheticWorkflowResult` | class | `class _SyntheticWorkflowResult` | Static shape consumed from the existing M1F-02 workflow result. | [L110](../../../src/mirrormind/modules/agents/synthetic_tools.py#L110) |
+| `_ToolModel` | class | `class _ToolModel` | — | [L130](../../../src/mirrormind/modules/agents/synthetic_tools.py#L130) |
+| `EvidenceSearchInput` | class | `class EvidenceSearchInput` | — | [L134](../../../src/mirrormind/modules/agents/synthetic_tools.py#L134) |
+| `EvidenceSearchInput.reject_query_controls` | method | `def reject_query_controls(cls, value: str) -> str` | — | [L140](../../../src/mirrormind/modules/agents/synthetic_tools.py#L140) |
+| `EvidenceSearchHit` | class | `class EvidenceSearchHit` | — | [L146](../../../src/mirrormind/modules/agents/synthetic_tools.py#L146) |
+| `EvidenceSearchHit.match_citation_digest` | method | `def match_citation_digest(self) -> EvidenceSearchHit` | — | [L153](../../../src/mirrormind/modules/agents/synthetic_tools.py#L153) |
+| `EvidenceSearchOutput` | class | `class EvidenceSearchOutput` | — | [L159](../../../src/mirrormind/modules/agents/synthetic_tools.py#L159) |
+| `EvidenceSearchOutput.match_status` | method | `def match_status(self) -> EvidenceSearchOutput` | — | [L167](../../../src/mirrormind/modules/agents/synthetic_tools.py#L167) |
+| `SyntheticDecisionToolInput` | class | `class SyntheticDecisionToolInput` | — | [L173](../../../src/mirrormind/modules/agents/synthetic_tools.py#L173) |
+| `SyntheticDecisionToolInput.require_date` | method | `def require_date(cls, value: date) -> date` | — | [L180](../../../src/mirrormind/modules/agents/synthetic_tools.py#L180) |
+| `SyntheticForecastSummary` | class | `class SyntheticForecastSummary` | — | [L186](../../../src/mirrormind/modules/agents/synthetic_tools.py#L186) |
+| `SyntheticPolicyMeanMetrics` | class | `class SyntheticPolicyMeanMetrics` | — | [L196](../../../src/mirrormind/modules/agents/synthetic_tools.py#L196) |
+| `SyntheticPolicyMeanMetrics.require_nonnegative_metric` | method | `def require_nonnegative_metric(cls, value: float) -> float` | — | [L212](../../../src/mirrormind/modules/agents/synthetic_tools.py#L212) |
+| `SyntheticPolicySummary` | class | `class SyntheticPolicySummary` | — | [L218](../../../src/mirrormind/modules/agents/synthetic_tools.py#L218) |
+| `SyntheticPolicyScenario` | class | `class SyntheticPolicyScenario` | — | [L228](../../../src/mirrormind/modules/agents/synthetic_tools.py#L228) |
+| `SyntheticPolicyScenario.validate_pairing_and_policy_set` | method | `def validate_pairing_and_policy_set(self) -> SyntheticPolicyScenario` | — | [L235](../../../src/mirrormind/modules/agents/synthetic_tools.py#L235) |
+| `SyntheticSimulationSummary` | class | `class SyntheticSimulationSummary` | — | [L241](../../../src/mirrormind/modules/agents/synthetic_tools.py#L241) |
+| `SyntheticDecisionToolOutput` | class | `class SyntheticDecisionToolOutput` | — | [L258](../../../src/mirrormind/modules/agents/synthetic_tools.py#L258) |
+| `_citation_ref` | function | `def _citation_ref(citation: EvidenceCitation) -> str` | — | [L276](../../../src/mirrormind/modules/agents/synthetic_tools.py#L276) |
+| `_search_synthetic_evidence` | function | `def _search_synthetic_evidence(request: EvidenceSearchInput) -> EvidenceSearchOutput` | — | [L287](../../../src/mirrormind/modules/agents/synthetic_tools.py#L287) |
+| `_search_evidence_index` | function | `def _search_evidence_index(request: EvidenceSearchInput, index: InMemoryEvidenceIndex) -> EvidenceSearchOutput` | — | [L291](../../../src/mirrormind/modules/agents/synthetic_tools.py#L291) |
+| `_summarize_workflow` | function | `def _summarize_workflow(request: SyntheticDecisionToolInput) -> SyntheticDecisionToolOutput` | — | [L307](../../../src/mirrormind/modules/agents/synthetic_tools.py#L307) |
+| `build_synthetic_tool_registry` | function | `def build_synthetic_tool_registry() -> ToolRegistry` | Create only the fixed retrieval and composed M1 decision tools. | [L402](../../../src/mirrormind/modules/agents/synthetic_tools.py#L402) |
+| `_compose_fixed_registry` | function | `def _compose_fixed_registry(names: tuple[str, ...], search: Callable[[EvidenceSearchInput], EvidenceSearchOutput]) -> ToolRegistry` | Trusted composition only; select fixed definitions, not provider-supplied handlers. | [L410](../../../src/mirrormind/modules/agents/synthetic_tools.py#L410) |
 
 ## `mirrormind.modules.evidence.__init__`
 

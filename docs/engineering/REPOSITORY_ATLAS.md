@@ -1547,6 +1547,9 @@ forecast claims or cross-repository changes.
 - [`tests/unit/test_maintenance_workflow.py`](../../tests/unit/test_maintenance_workflow.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
 - [`m4_02_protocol/.gitattributes`](changes/m4_02_protocol/.gitattributes) - scoped LF checkout for the frozen artifact digests.
 
-## M3-01 resource authorization proposal
+## M3-01 local resource authorization
 
 - [Resource authorization and job handoff](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md): source audit, proposed local exact-grant composition, denial tests and M3-02 prerequisites.
+
+- [`src/mirrormind/api/resource_authorization.py`](../../src/mirrormind/api/resource_authorization.py) - exact synthetic grant snapshot and scoped retrieval/tool composition.
+- [`tests/unit/test_resource_authorization.py`](../../tests/unit/test_resource_authorization.py) - local resource/tenant denials, actual handlers, corpus isolation and snapshot bounds.
