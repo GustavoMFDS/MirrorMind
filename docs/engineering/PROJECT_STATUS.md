@@ -4,10 +4,18 @@
 
 The current `main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133 integrated M3-01 resource
 authorization. The local branch `agent/m3-02-jobs-design-20261201` is based on
-that main. Its code checkpoint is `2ba24d0e2c1566881e5530d014b714b581a21ce8`; it adds B2 process supervision to
-the already-present A1/A2/B1 local job store. The preserved M3-02 design guide
-is being reconciled in this documentation-only continuation. No PR or remote
-branch was changed.
+that main. It preserves the M3-02 code checkpoint
+`2ba24d0e2c1566881e5530d014b714b581a21ce8` and documentation checkpoint
+`b25774ea64df0b68d1ef1696f52be4cfcc325b7b`. The exact documentation-inclusive
+gate on the latter passed 1,973 tests and all ten checks; see its SHA-keyed
+local receipt. The current local continuation implements M3-04 recovery and
+redacted operations, adds an M3-03 fail-closed budget regression and an M3-05
+synthetic measurement harness. Focused preflight passed 57 durable-job tests,
+7 harness tests, 2 WorldKernel budget tests and 2 live capability tests; Ruff,
+catalog, atlas, evidence, capabilities and typing checks passed. These are not
+the full ten-check gate. The current exact-head result is recorded only in its
+SHA-keyed local receipt under ignored `results/`; it is not hosted CI. No PR or
+remote branch was changed.
 
 The Windows `.venv` launcher/Python PID mismatch was reproduced: the launcher
 PID differed from `os.getpid()` in its Python child. The fixed worker now
@@ -17,15 +25,19 @@ so Windows Job Object ownership targets the actual worker. The regression tests
 `test_supervisor_crash_reaps_worker_and_restart_recovers_lease` cover command
 selection, worker reaping, stale-lease recovery and generation 2. The affected
 job, resource-authorization and API suites passed 105 tests; Ruff and targeted
-mypy passed. These are focused local results, not the exact full gate, hosted
-CI, independent review or operational acceptance.
+mypy passed at that code checkpoint. The current M3 focused suites and static
+preflight are recorded above. All are local results, not hosted CI,
+independent review or operational acceptance.
 
 The exact documentation-inclusive gate is candidate-specific; its SHA-keyed
 local receipt is the authority for test/check counts. Linux process validation is unverified: WSL lists only the Docker utility
 distribution, and Docker could not connect to its Linux engine. GitHub Actions
 remains unavailable under B-08 and zero authorized paid spend. No job route,
 background service, general worker API, OS network fence, memory quota,
-multi-host lease or production capability is delivered. Preserve PR #132,
+multi-host lease or production capability is delivered. M3-03 lacks actual
+provider token usage and owner-selected production quota scope/period/values;
+M3-04 lacks deployed monitoring, log destination, encryption and off-host
+recovery; M3-05 has no accepted target environment or SLO. Preserve PR #132,
 existing blockers, the M4-02 evidence and prior pytest timeout diagnostics.
 
 
@@ -47,6 +59,9 @@ Preserve existing blockers: B-01/B-02 source rights and temporal evaluation; Cen
 - **M2-05 offline decision report:** integrated experimental composition; no live provider, durable service route, reviewer identity or action authority.
 - **M3-01 identity/resource authorization:** experimental OIDC and local exact-grant resource authorization are integrated through PR #133; real issuer, provisioning, online revocation and deployment acceptance remain open.
 - **M3-02 jobs:** an internal fixed synthetic worker is implemented on the local branch at the checkpoint above; it is not a public or operational job service.
+- **M3-03 budgets:** WorldKernel run/transition/time limits are operator-owned and bounded; model usage remains fail-closed and test-double calls are not billed-token evidence. Full tenant usage accounting awaits owner policy and a provider contract.
+- **M3-04 operations:** local structured terminal events, aggregate job health with database schema version and validated SQLite backup/restore are implemented without routes or deployment. Filesystem privacy, external monitoring and recovery objectives remain under B-06.
+- **M3-05 measurement:** a bounded synthetic sequential harness is implemented; it requires a clean committed candidate and records local environment-specific timings only. Owner goals and production acceptance remain open.
 - **M4-01/M4-02:** M4-01 proposal is integrated as documentation. M4-02 is integrated only as the offline synthetic reference experiment in #130; see the current checkpoint and guide for exact evidence and limits.
 - **G-03:** test-only loopback HTTPS is integrated; runtime API and capability ledger remain unchanged. G-04 operational trust remains blocked by B-03.
 

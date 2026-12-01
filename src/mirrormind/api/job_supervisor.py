@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import ctypes
 import errno
+import logging
 import os
 import signal
 import subprocess
@@ -10,10 +11,10 @@ import sys
 import threading
 import time
 from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from pathlib import Path
 from queue import Empty, Queue
-from typing import IO
+from typing import IO, Literal
 
 from mirrormind.api import durable_jobs
 from mirrormind.api.durable_jobs import DispatchSnapshot, JobStore, _Claim, _digest
@@ -26,6 +27,7 @@ from mirrormind.api.job_worker_protocol import (
 )
 
 _SOURCE_ROOT = Path(__file__).resolve().parents[2]
+_LOGGER = logging.getLogger(__name__)
 _POLL_SECONDS = 0.25
 _AUTHORITY_CALLBACK_SECONDS = 2.0
 _TERMINATE_GRACE_SECONDS = 0.15
@@ -423,6 +425,8 @@ class LocalJobSupervisor:
         stderr: _BoundedReader | None = None
         timer: threading.Timer | None = None
         termination = _Termination()
+        outcome: Literal["succeeded", "completion_rejected", "worker_failed",
+                         "invalid_output", "timed_out", "fenced"] = "worker_failed"
 
         def terminate(reason: str) -> None:
             termination.set_once(reason)
@@ -447,6 +451,7 @@ class LocalJobSupervisor:
             )
             payload = encode_worker_request(request)
             if not self._store._check_claim(claim, self._source):
+                outcome = "fenced"
                 return True
             flags = 0
             if os.name == "nt":
@@ -522,34 +527,43 @@ class LocalJobSupervisor:
 
             reason = termination.reason
             if reason == "timeout":
+                outcome = "timed_out"
                 self._store._timeout_claim(claim)
                 return True
             if reason == "fenced":
+                outcome = "fenced"
                 return True
             if reason == "worker_failed":
+                outcome = "worker_failed"
                 self._store._fail_claim(claim, "worker_failed")
                 return True
             if reason == "invalid_output" or stdout.overflow.is_set():
+                outcome = "invalid_output"
                 self._store._fail_claim(claim, "invalid_output")
                 return True
             if not readers_done or process.returncode != 0 or stderr.data:
+                outcome = "worker_failed"
                 self._store._fail_claim(claim, "worker_failed")
                 return True
             try:
                 response = decode_worker_response(stdout.data)
             except (ValueError, TypeError, RecursionError, OverflowError):
+                outcome = "invalid_output"
                 self._store._fail_claim(claim, "invalid_output")
                 return True
             if (response.job_id != claim.job_id or response.generation != claim.generation
                     or response.input_sha256 != claim.input_sha256
                     or _digest(durable_jobs._canonical(claim.request)) != claim.input_sha256):
+                outcome = "invalid_output"
                 self._store._fail_claim(claim, "invalid_output")
                 return True
-            self._store._complete_claim(
+            completed = self._store._complete_claim(
                 claim, response.workflow, self._source, monotonic_started=started
             )
+            outcome = "succeeded" if completed else "completion_rejected"
             return True
         except Exception:  # noqa: BLE001 - failures are sanitized into the job receipt
+            outcome = "worker_failed"
             if timer is not None:
                 timer.cancel()
             if process is not None and process.poll() is None:
@@ -581,3 +595,17 @@ class LocalJobSupervisor:
                 for stream in (process.stdin, process.stdout, process.stderr):
                     if stream is not None and not stream.closed:
                         stream.close()
+            with suppress(Exception):
+                elapsed_ms = max(0, min(
+                    durable_jobs.EXECUTION_MS,
+                    int((time.monotonic() - started) * 1000),
+                ))
+                _LOGGER.info(
+                    "synthetic job execution",
+                    extra={
+                        "mirrormind_event_code": "job.execution",
+                        "mirrormind_outcome": outcome,
+                        "mirrormind_attempt": claim.attempt,
+                        "mirrormind_duration_ms": elapsed_ms,
+                    },
+                )

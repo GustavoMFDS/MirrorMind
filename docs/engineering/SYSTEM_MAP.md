@@ -1,6 +1,6 @@
 # MirrorMind — system map
 
-## Current M3-02 local execution path
+## Current M3-02/04 local execution and operations path
 
 The current `main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133. The bounded M3-02 job supervisor
 is a local branch experiment, not a public route or deployed service. It
@@ -751,3 +751,28 @@ model promotion or domain behavior changes.
 ## M3-02 B2 local checkpoint
 
 [M3-02](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) now covers a local fixed worker, bounded protocol, process-tree cleanup, monotonic deadline and fenced result persistence. The worker uses only the existing fictional M1 workflow. Read the candidate-bound receipt for exact local checks; Linux process validation and operational acceptance remain open.
+
+## M3-04 local operational boundary
+
+The same internal `JobStore` now exposes state counts plus the supported
+database schema version through `health_snapshot()`, a validated no-overwrite
+SQLite `backup_to()` operation and `restore_from()` to a new local path.
+`LocalJobSupervisor` emits one
+structured terminal event with a fixed outcome, attempt and bounded elapsed
+time. Logs contain no job ID, issuer, subject, tenant, idempotency key,
+payload, result, exception or secret. These methods have no HTTP route and do
+not make a deployed monitor, distributed trace, encrypted backup or production
+recovery guarantee. See [M3-04 operations and recovery](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md).
+
+## M3-03 budgets and M3-05 measurements
+
+WorldKernel compute limits remain operator-owned and are intersected with
+scenario run/timeout values. The current local simulator rejects nonzero model
+call/token budgets; the test-double orchestrator has per-run turn/tool/context
+caps but no real tokenizer or provider billing evidence. See the [M3-03
+budget proposal](changes/M3_03_SERVER_ENFORCED_BUDGETS.md).
+
+The [M3-05 measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md)
+measures the fixed worker sequentially with synthetic data and an ephemeral
+SQLite store. It records descriptive timings only; no environment target is
+accepted and no performance capability is promoted.

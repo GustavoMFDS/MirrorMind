@@ -9,6 +9,7 @@ import pytest
 
 from mirrormind.api.auth import AuthenticatedPrincipal
 from mirrormind.api.durable_jobs import (
+    MAX_BACKUP_BYTES,
     DispatchGrant,
     DispatchSnapshot,
     JobConflict,
@@ -563,6 +564,170 @@ def test_supervisor_runs_fixed_worker_and_persists_bound_result(store):
     assert result.input_sha256 == receipt.input_sha256
     assert result.workflow["status"] == "synthetic_comparison_ready_experimental"
     assert result.action_authorized is False and result.writes_performed is False
+
+
+def test_job_health_snapshot_is_aggregate_and_complete(store):
+    store.submit(A, "health-key", request())
+
+    health = store.health_snapshot()
+
+    assert health.queued == 1
+    assert health.running == health.cancelled == health.timed_out == 0
+    assert health.failed == health.succeeded == 0
+    assert health.total == 1
+    assert health.database_schema_version == 3
+    assert health.schema_status == "supported"
+    assert "alice" not in health.model_dump_json()
+    assert "tenant-a" not in health.model_dump_json()
+
+
+def test_job_health_snapshot_fails_closed_when_store_disappears(store):
+    store.path.unlink()
+
+    with pytest.raises(ValueError, match="job store unavailable"):
+        store.health_snapshot()
+
+
+def test_job_health_snapshot_fails_closed_on_unsupported_schema(store):
+    with sqlite3.connect(store.path) as con:
+        con.execute("PRAGMA user_version=99")
+
+    with pytest.raises(ValueError, match="unsupported job store schema"):
+        store.health_snapshot()
+
+
+def test_job_store_backup_and_restore_round_trip(store, tmp_path):
+    from mirrormind.api.job_supervisor import LocalJobSupervisor
+
+    job = store.submit(A, "backup-key", request())
+    assert LocalJobSupervisor(store, lambda: dispatch(A)).run_once()
+    receipt = store.get(A, job.job_id)
+    result = store.result(A, job.job_id)
+    backup_path = tmp_path / "jobs-backup.sqlite"
+
+    backup = store.backup_to(backup_path)
+    restored = JobStore.restore_from(
+        backup_path, tmp_path / "jobs-restored.sqlite", authority(A, B, C, D),
+        clock=lambda: 1000,
+    )
+
+    assert backup.job_count == 1
+    assert backup.database_schema_version == 3
+    assert len(backup.database_sha256) == 64
+    assert "alice" not in backup.model_dump_json()
+    assert restored.get(A, job.job_id) == receipt
+    assert restored.result(A, job.job_id) == result
+    assert restored.health_snapshot().succeeded == 1
+
+
+def test_job_store_backup_refuses_overwrite_and_corrupt_restore(store, tmp_path):
+    existing = tmp_path / "keep.sqlite"
+    existing.write_bytes(b"preserve existing bytes")
+
+    with pytest.raises(ValueError, match="backup destination already exists"):
+        store.backup_to(existing)
+    assert existing.read_bytes() == b"preserve existing bytes"
+
+    corrupt = tmp_path / "corrupt.sqlite"
+    corrupt.write_bytes(b"not a sqlite database")
+    restored_path = tmp_path / "must-not-install.sqlite"
+    with pytest.raises(ValueError, match="invalid local job database"):
+        JobStore.restore_from(corrupt, restored_path, authority(A), clock=lambda: 1000)
+    assert not restored_path.exists()
+
+
+def test_job_store_restore_rejects_oversized_and_unknown_schemas(tmp_path):
+    oversized = tmp_path / "oversized.sqlite"
+    with oversized.open("wb") as stream:
+        stream.truncate(MAX_BACKUP_BYTES + 1)
+    oversized_target = tmp_path / "oversized-restored.sqlite"
+    with pytest.raises(ValueError, match="invalid local job database"):
+        JobStore.restore_from(oversized, oversized_target, authority(A), clock=lambda: 1000)
+    assert not oversized_target.exists()
+
+    unknown_schema = tmp_path / "unknown-schema.sqlite"
+    with sqlite3.connect(unknown_schema) as con:
+        con.execute("CREATE TABLE jobs (unexpected TEXT)")
+        con.execute("PRAGMA user_version=99")
+    schema_target = tmp_path / "unknown-schema-restored.sqlite"
+    with pytest.raises(ValueError, match="unsupported or corrupt local job database"):
+        JobStore.restore_from(unknown_schema, schema_target, authority(A), clock=lambda: 1000)
+    assert not schema_target.exists()
+
+
+def test_job_store_restore_rejects_semantically_corrupt_rows(store, tmp_path):
+    store.submit(A, "corrupt-backup-key", request())
+    with sqlite3.connect(store.path) as con:
+        con.execute("UPDATE jobs SET input_json='{}'")
+    restored_path = tmp_path / "invalid-row-restored.sqlite"
+
+    with pytest.raises(ValueError, match="invalid persisted job"):
+        JobStore.restore_from(store.path, restored_path, authority(A), clock=lambda: 1000)
+    assert not restored_path.exists()
+
+
+def test_supervisor_emits_redacted_structured_event(store, caplog, monkeypatch):
+    import logging
+
+    from mirrormind.api.job_supervisor import LocalJobSupervisor
+
+    monkeypatch.setenv("MIRRORMIND_EVENT_SECRET", "event-secret-sentinel")
+    caplog.set_level(logging.INFO, logger="mirrormind.api.job_supervisor")
+    job = store.submit(A, "event-private-key", request())
+
+    assert LocalJobSupervisor(store, lambda: dispatch(A)).run_once()
+
+    records = [record for record in caplog.records
+               if getattr(record, "mirrormind_event_code", None) == "job.execution"]
+    assert len(records) == 1
+    event = records[0]
+    assert event.mirrormind_outcome == "succeeded"
+    assert event.mirrormind_attempt == 1
+    assert 0 <= event.mirrormind_duration_ms <= 30_000
+    for secret in ("alice", "tenant-a", ISSUER, "event-private-key",
+                   job.job_id, "event-secret-sentinel"):
+        assert secret not in caplog.text
+    assert not hasattr(event, "mirrormind_job_id")
+    assert not hasattr(event, "mirrormind_subject")
+
+
+def test_supervisor_logging_failure_does_not_change_job_outcome(store, monkeypatch):
+    from mirrormind.api import job_supervisor
+    from mirrormind.api.job_supervisor import LocalJobSupervisor
+
+    job = store.submit(A, "log-failure-key", request())
+
+    def fail_log(*args, **kwargs):
+        raise OSError("synthetic log sink failure")
+
+    monkeypatch.setattr(job_supervisor._LOGGER, "info", fail_log)
+    assert LocalJobSupervisor(store, lambda: dispatch(A)).run_once()
+    assert store.get(A, job.job_id).state == "succeeded"
+
+
+def test_supervisor_redacts_execution_exception_text_from_event(
+    store, caplog, monkeypatch,
+):
+    import logging
+
+    from mirrormind.api import job_supervisor
+    from mirrormind.api.job_supervisor import LocalJobSupervisor
+
+    secret = "exception-secret-sentinel"
+    caplog.set_level(logging.INFO, logger="mirrormind.api.job_supervisor")
+    job = store.submit(A, "exception-key", request())
+
+    def fail_launch(*_args, **_kwargs):
+        raise RuntimeError(secret)
+
+    monkeypatch.setattr(job_supervisor.subprocess, "Popen", fail_launch)
+    assert LocalJobSupervisor(store, lambda: dispatch(A)).run_once()
+
+    event = next(record for record in caplog.records
+                 if getattr(record, "mirrormind_event_code", None) == "job.execution")
+    assert event.mirrormind_outcome == "worker_failed"
+    assert store.get(A, job.job_id).failure_code == "worker_failed"
+    assert secret not in caplog.text
 
 
 def test_worker_argv_uses_direct_interpreter_process():

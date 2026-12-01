@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sqlite3
+import tempfile
 import time
 import uuid
 from collections.abc import Callable, Iterator
@@ -35,6 +37,7 @@ DEADLINE_MS = 120_000
 MAX_INPUT_BYTES = 4096
 SCHEMA_VERSION = 3
 MAX_RESULT_BYTES = 262_144
+MAX_BACKUP_BYTES = MAX_JOBS * (MAX_INPUT_BYTES + MAX_RESULT_BYTES + 16_384) + 1_048_576
 LEASE_MS = 45_000
 EXECUTION_MS = 30_000
 MAX_ATTEMPTS = 2
@@ -118,6 +121,43 @@ class JobResult(BaseModel):
     result_sha256: str
     action_authorized: Literal[False] = False
     writes_performed: Literal[False] = False
+
+
+class JobHealthSnapshot(BaseModel):
+    """Internal aggregate health only; no owner or job identifier is exposed."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+    schema_version: Literal["mirrormind.local_job_health.v1"] = (
+        "mirrormind.local_job_health.v1"
+    )
+    database_schema_version: StrictInt = Field(ge=SCHEMA_VERSION, le=SCHEMA_VERSION)
+    schema_status: Literal["supported"] = "supported"
+    queued: StrictInt = Field(ge=0, le=MAX_JOBS)
+    running: StrictInt = Field(ge=0, le=MAX_JOBS)
+    cancelled: StrictInt = Field(ge=0, le=MAX_JOBS)
+    timed_out: StrictInt = Field(ge=0, le=MAX_JOBS)
+    failed: StrictInt = Field(ge=0, le=MAX_JOBS)
+    succeeded: StrictInt = Field(ge=0, le=MAX_JOBS)
+    total: StrictInt = Field(ge=0, le=MAX_JOBS)
+
+    @model_validator(mode="after")
+    def totals_match_states(self) -> JobHealthSnapshot:
+        if self.total != sum((self.queued, self.running, self.cancelled,
+                              self.timed_out, self.failed, self.succeeded)):
+            raise ValueError("job health totals must match state counts")
+        return self
+
+
+class JobBackupReceipt(BaseModel):
+    """Non-identifying receipt for a validated local SQLite snapshot."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+    schema_version: Literal["mirrormind.local_job_backup.v1"] = (
+        "mirrormind.local_job_backup.v1"
+    )
+    database_schema_version: StrictInt = Field(ge=SCHEMA_VERSION, le=SCHEMA_VERSION)
+    job_count: StrictInt = Field(ge=0, le=MAX_JOBS)
+    database_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
 
 
 _WORKFLOW_FIELDS = frozenset(["action_authorized", "artifact_digests", "as_of", "decision_identity_sha256", "decision_status", "evaluation", "forecast", "forecast_evidence_receipt", "human_review", "ingestion_authorized", "schema_version", "simulation", "source_forecast_eligible", "source_status", "status", "trace", "trace_sha256", "uncertainty", "workflow_result_sha256", "worldkernel_execution", "writes_performed"])
@@ -320,6 +360,116 @@ def _receipt(row: sqlite3.Row) -> JobReceipt:
         raise ValueError("invalid persisted job") from None
 
 
+def _local_database_path(path: Path, *, must_exist: bool) -> bool:
+    if (not isinstance(path, Path) or not path.is_absolute() or path.is_symlink()
+            or not path.parent.is_dir() or path.parent.resolve() != path.parent):
+        return False
+    if os.name == "nt" and path.drive.startswith("\\\\"):
+        return False
+    if must_exist:
+        return path.is_file()
+    return not path.exists()
+
+
+def _validate_job_database(path: Path) -> int:
+    """Check exact schema, SQLite integrity and every canonical stored row."""
+    if (not _local_database_path(path, must_exist=True)
+            or path.stat().st_size > MAX_BACKUP_BYTES):
+        raise ValueError("invalid local job database")
+    try:
+        con = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, isolation_level=None)
+    except sqlite3.DatabaseError:
+        raise ValueError("invalid local job database") from None
+    con.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 1_048_576)
+    con.row_factory = sqlite3.Row
+    try:
+        con.execute("PRAGMA trusted_schema=OFF")
+        con.execute("BEGIN")
+        version = con.execute("PRAGMA user_version").fetchone()[0]
+        schema = con.execute(
+            "SELECT type,name,sql FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'"
+        ).fetchall()
+        integrity = con.execute("PRAGMA integrity_check").fetchone()[0]
+        if (version != SCHEMA_VERSION or len(schema) != 1
+                or tuple(schema[0]) != ("table", "jobs", _TABLE) or integrity != "ok"):
+            raise ValueError("unsupported or corrupt local job database")
+        rows = con.execute("SELECT * FROM jobs ORDER BY created_ms,job_id LIMIT ?",
+                           (MAX_JOBS + 1,)).fetchall()
+        if len(rows) > MAX_JOBS:
+            raise ValueError("local job database exceeds its row limit")
+        for row in rows:
+            _receipt(row)
+        con.commit()
+        return len(rows)
+    except sqlite3.DatabaseError:
+        con.rollback()
+        raise ValueError("invalid local job database") from None
+    except BaseException:
+        con.rollback()
+        raise
+    finally:
+        con.close()
+
+
+def _database_sha256(path: Path) -> str:
+    digest = sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(65_536), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _copy_job_database(source: Path, destination: Path) -> JobBackupReceipt:
+    if not _local_database_path(source, must_exist=True):
+        raise ValueError("invalid local job database path")
+    _validate_job_database(source)
+    if destination.exists():
+        raise ValueError("backup destination already exists")
+    if (not _local_database_path(destination, must_exist=False)
+            or source.resolve() == destination.resolve()):
+        raise ValueError("invalid local job database path")
+    temp_fd, temp_name = tempfile.mkstemp(
+        prefix=".mirrormind-job-copy-", suffix=".sqlite", dir=destination.parent
+    )
+    os.close(temp_fd)
+    temp_path = Path(temp_name)
+    try:
+        source_con = sqlite3.connect(
+            source.as_uri() + "?mode=ro", uri=True, timeout=2, isolation_level=None
+        )
+        target_con = sqlite3.connect(
+            temp_path.as_uri() + "?mode=rw", uri=True, timeout=2, isolation_level=None
+        )
+        try:
+            source_con.execute("PRAGMA trusted_schema=OFF")
+            source_con.backup(target_con, pages=256)
+        except sqlite3.DatabaseError:
+            raise ValueError("local job database copy failed") from None
+        finally:
+            target_con.close()
+            source_con.close()
+
+        count = _validate_job_database(temp_path)
+        receipt = JobBackupReceipt(
+            database_schema_version=SCHEMA_VERSION,
+            job_count=count,
+            database_sha256=_database_sha256(temp_path),
+        )
+        try:
+            # Hard-link installation is atomic and fails if destination appeared meanwhile.
+            os.link(temp_path, destination)
+        except FileExistsError:
+            raise ValueError("backup destination already exists") from None
+        except OSError:
+            raise ValueError("backup destination could not be installed") from None
+        return receipt
+    finally:
+        try:
+            temp_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
 class JobStore:
     """Separate explicit local SQLite store; trusted operator owns path, clock and authority.
 
@@ -354,6 +504,34 @@ class JobStore:
     @property
     def path(self) -> Path:
         return self._path
+
+    def health_snapshot(self) -> JobHealthSnapshot:
+        """Return state totals only; exceptions indicate an unavailable store."""
+        with self._connection() as con:
+            counts = {state: 0 for state in
+                      ("queued", "running", "cancelled", "timed_out", "failed", "succeeded")}
+            for row in con.execute("SELECT state,count(*) AS n FROM jobs GROUP BY state"):
+                counts[row["state"]] = row["n"]
+            return JobHealthSnapshot(
+                database_schema_version=SCHEMA_VERSION,
+                queued=counts["queued"], running=counts["running"],
+                cancelled=counts["cancelled"], timed_out=counts["timed_out"],
+                failed=counts["failed"], succeeded=counts["succeeded"],
+                total=sum(counts.values()),
+            )
+
+    def backup_to(self, destination: Path) -> JobBackupReceipt:
+        """Create a validated SQLite snapshot at a new local path without overwrite."""
+        return _copy_job_database(self._path, destination)
+
+    @classmethod
+    def restore_from(cls, source: Path, destination: Path, authority: ResourceAuthorizer,
+                     *, clock: Callable[[], int] | None = None) -> JobStore:
+        """Restore a validated snapshot to a new path; never replace a live store."""
+        if type(authority) is not ResourceAuthorizer:
+            raise ValueError("invalid local job store authority")
+        _copy_job_database(source, destination)
+        return cls(destination, authority, clock=clock)
 
     @contextmanager
     def _connection(self, *, check_schema: bool = True) -> Iterator[sqlite3.Connection]:

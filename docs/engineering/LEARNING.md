@@ -1517,3 +1517,37 @@ inspect `_worker_argv`, `_ProcessTree`, `LocalJobSupervisor.run_once`,
 These tests demonstrate a local fixed fictional workload and one Windows
 process path. They do not prove a network sandbox, hostile-code containment,
 Linux portability, multi-host lease semantics or operational readiness.
+
+## M3-03 budget boundary exercise
+
+Read the [M3-03 budget proposal](changes/M3_03_SERVER_ENFORCED_BUDGETS.md).
+Trace `ExecutionBudget` through the WorldKernel mapper and runner, then trace
+`max_provider_turns` through the test-double orchestrator. Explain which
+limits come from request data, which come from trusted operator composition,
+and which usage values are actually measured. Run
+`test_local_runner_rejects_nonzero_model_budgets_before_execution`; show why
+rejecting a nonzero token budget before `Popen` is a fail-closed simulator
+contract but does not implement a provider token ledger.
+
+## M3-04 operational metadata and recovery exercise
+
+Read the [operations and recovery walkthrough](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md).
+Use `test_supervisor_emits_redacted_structured_event` and
+`test_supervisor_redacts_execution_exception_text_from_event` to enumerate
+the event fields and prove an exception sentinel is reduced to a fixed
+outcome. Explain why adding job IDs or exception strings creates a privacy
+risk. Inspect the health schema and trace its supported database version,
+then follow `backup_to()` through SQLite's backup API and the integrity/schema/row
+validators, and `restore_from()` into a new `JobStore`. Explain why an online
+database copy is not an encrypted or tamper-proof backup, and why the restore
+test does not establish off-host recovery.
+
+## M3-05 measurement exercise
+
+Read the [local synthetic measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md).
+Run one iteration and then the documented 16-iteration sample on a clean
+committed candidate with distinct receipt names. The dirty-tree guard must
+reject before work is submitted. Verify the SHA and scope in each JSON file.
+Explain nearest-rank percentiles for small samples, why the test suite
+checks execution shape but asserts no latency threshold, and why the sequential
+single-worker result cannot be used as a production SLO.

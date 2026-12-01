@@ -3,11 +3,14 @@
 ## Current M3 implementation checkpoint - main #133 - 2026-12-01
 
 `main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. PR #133 integrates the experimental M3-01 resource
-authorization slice. M3-02 code checkpoint `2ba24d0e2c1566881e5530d014b714b581a21ce8` is local only and based
-on that main; A1/A2/B1 plus the fixed B2 worker/supervisor are present. The
-affected suites pass 105 tests and focused Ruff/mypy are clean. The exact-head full local gate result is governed by the SHA-keyed receipt for
-the documentation-inclusive candidate; no hosted Linux result or publication is claimed. Preserve PR #132 and all existing
-boundaries. M3-03/04/05 remain unstarted and depend on review of M3-02.
+authorization slice. M3-02 code checkpoint `2ba24d0e2c1566881e5530d014b714b581a21ce8` and documentation
+checkpoint `b25774ea64df0b68d1ef1696f52be4cfcc325b7b` are local only and based
+on that main. The exact b25774e candidate passed 1,973 tests and all ten local
+checks; later work requires a new exact-head receipt. Under the owner's local
+M3 authorization, M3-03/04/05 work is now in progress without publishing or
+changing PR #132. M3-03 remains partial pending a provider usage contract and
+owner-selected production quotas; M3-04 remains local-only; M3-05 has no
+accepted performance target. Preserve the B-06 and B-08 boundaries.
 
 
 ## Historical integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
@@ -651,10 +654,10 @@ with each executable slice; M3 consolidates operational enforcement.
 | ID | Priority | Initial status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
 | M3-01 | P1 | integrated experimentally in main PR #133; operational acceptance open | M1F-01 | [OIDC walkthrough](OIDC_API_AUTHENTICATION.md), [change request](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md) and [resource authorization handoff](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md). Configured OIDC protects the two sensitive POST routes; local exact-grant resource authorization is integrated. Real issuer, provisioning, online revocation, deployed tenant storage and service acceptance remain open. |
-| M3-02 | P1 | in progress, local-only code checkpoint `2ba24d0`; not published | M1F-02, M3-01 | [M3-02 walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) documents A1/A2/B1 durable admission and fencing plus B2's fixed bounded worker. Focused affected suites pass 105 tests; Windows direct-interpreter PID regression and supervisor-crash/restart recovery are covered. Use the exact-SHA documentation-inclusive gate receipt for local checks; independent review and Linux process evidence remain separate acceptance gates. No public route, arbitrary handler, operations or capability promotion. |
-| M3-03 | P1 | planned | M2-03, M3-02 | Enforced server budgets for model calls/tokens and separate compute/simulation work; concurrency, overspend and denial tests. |
-| M3-04 | P1 | planned | M3-01, M3-02 | Redacted logs/tracing, secret handling, health, operational metrics, recovery runbook and backup validation. |
-| M3-05 | P2 | planned | M3-03, M3-04, B-06 | Measured performance/load and failure/recovery, documented target environment, reviewed threat model and release readiness; no production guarantee from unit tests. |
+| M3-02 | P1 | in progress, local-only branch; not published | M1F-02, M3-01 | [M3-02 walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) documents A1/A2/B1 admission/fencing plus B2's fixed worker. The exact b25774e documentation-inclusive checkpoint passed 1,973 tests/all ten checks; subsequent M3 work needs a new receipt. Windows process and restart regressions are covered; Linux behavior and independent review remain open. No public route, arbitrary handler or capability promotion. |
+| M3-03 | P1 | partial; local fail-closed simulator budgets verified | M2-03, M3-02 | [Budget proposal](changes/M3_03_SERVER_ENFORCED_BUDGETS.md) records existing run/transition/time clamps, fixed test-double call caps and a regression rejecting nonzero model/token budgets before worker launch. Provider token measurement, aggregate tenant reservations, concurrency/overspend across workers and production quotas remain unimplemented pending provider contract and owner decisions. |
+| M3-04 | P1 | scoped local implementation present; operational acceptance open | M3-01, M3-02 | [Operations and recovery](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md) covers allowlisted terminal events, aggregate health with supported database schema version, SQLite backup/restore validation and synthetic regressions. Public monitoring, trace export, encryption, retention, off-host backups and operational acceptance remain B-06. |
+| M3-05 | P2 | local measurement harness implemented; owner target/SLO pending | M3-03, M3-04, B-06 | [Measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md) and `scripts/measure_local_synthetic_jobs.py` require a clean candidate and record SHA-bound local synthetic sequential latency/state/result-size evidence under ignored `results/`. No accepted target environment/SLO exists; local samples cannot establish production readiness. |
 
 ## E. M4 — generalization
 

@@ -2441,5 +2441,61 @@
     "test": "tests/unit/test_durable_jobs.py",
     "function": "test_supervisor_crash_reaps_worker_and_restart_recovers_lease",
     "limitation": "One local Windows subprocess test verifies worker reaping, expired-lease recovery and generation-2 completion for the fixed synthetic handler; it does not prove power-loss durability, multi-host safety or Linux process behavior."
+  },
+  {
+    "id": "MM-BUDGET-001",
+    "guide": "docs/engineering/changes/M3_03_SERVER_ENFORCED_BUDGETS.md",
+    "test": "tests/unit/test_worldkernel_runner.py",
+    "function": "test_local_runner_rejects_nonzero_model_budgets_before_execution",
+    "limitation": "Nonzero model-call and output-token budgets are rejected before the local fixed simulator starts; this does not implement provider token accounting, aggregate tenant quotas or production budgets."
+  },
+  {
+    "id": "MM-OPS-001",
+    "guide": "docs/engineering/changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md",
+    "test": "tests/unit/test_durable_jobs.py",
+    "function": "test_job_health_snapshot_is_aggregate_and_complete",
+    "limitation": "The local health snapshot reports counts from one SQLite store without owner or job identifiers; it is not a monitored public health endpoint or distributed health signal."
+  },
+  {
+    "id": "MM-OPS-002",
+    "guide": "docs/engineering/changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md",
+    "test": "tests/unit/test_durable_jobs.py",
+    "function": "test_job_store_backup_and_restore_round_trip",
+    "limitation": "A real temporary SQLite snapshot and restore preserve one successful synthetic result; this is not encrypted, off-host, tamper-proof or disaster-recovery acceptance."
+  },
+  {
+    "id": "MM-OPS-003",
+    "guide": "docs/engineering/changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md",
+    "test": "tests/unit/test_durable_jobs.py",
+    "function": "test_supervisor_emits_redacted_structured_event",
+    "limitation": "The local event contains only fixed outcome, attempt and elapsed-time metadata and excludes fixture identity/key/secret sentinels; it does not verify external log sinks, retention or deployed redaction."
+  },
+  {
+    "id": "MM-MEASURE-001",
+    "guide": "docs/engineering/changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md",
+    "test": "tests/unit/test_local_synthetic_job_measurement.py",
+    "function": "test_measurement_runs_one_fixed_synthetic_job_without_identity_output",
+    "limitation": "One local end-to-end synthetic sample checks measurement output and identity omission; it asserts no latency threshold and does not establish load capacity or a production service-level objective."
+  },
+  {
+    "id": "MM-OPS-004",
+    "guide": "docs/engineering/changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md",
+    "test": "tests/unit/test_durable_jobs.py",
+    "function": "test_supervisor_redacts_execution_exception_text_from_event",
+    "limitation": "A synthetic process-launch exception is reduced to the fixed worker_failed outcome locally; deployed handlers, external logging sinks and runtime exception paths are not covered."
+  },
+  {
+    "id": "MM-OPS-005",
+    "guide": "docs/engineering/changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md",
+    "test": "tests/unit/test_durable_jobs.py",
+    "function": "test_job_health_snapshot_fails_closed_on_unsupported_schema",
+    "limitation": "The local health read refuses one unsupported SQLite schema version; it does not validate schema migration, compatibility across running versions or deployed health monitoring."
+  },
+  {
+    "id": "MM-MEASURE-002",
+    "guide": "docs/engineering/changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md",
+    "test": "tests/unit/test_local_synthetic_job_measurement.py",
+    "function": "test_candidate_sha_rejects_dirty_worktree_before_measurement",
+    "limitation": "Unit tests mock git status output to prove tracked/untracked dirt is refused; they do not cover concurrent edits after preflight or ignored environment artifacts."
   }
 ]

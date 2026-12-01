@@ -1562,3 +1562,11 @@ forecast claims or cross-repository changes.
 - [Synthetic job worker](../../src/mirrormind/api/synthetic_job_worker.py) — fixed workflow entry point, parent-liveness guard and sanitized errors.
 - [Local job supervisor](../../src/mirrormind/api/job_supervisor.py) — fixed process creation, local locks, deadlines, bounded streams and process-tree cleanup.
 - [Job regressions](../../tests/unit/test_durable_jobs.py) — ownership, persistence, protocol, authority, timeout, process cleanup, crash recovery and restart generation.
+
+## M3-03/04/05 local engineering continuation
+
+- [Server-enforced budget proposal](changes/M3_03_SERVER_ENFORCED_BUDGETS.md) — existing compute clamps, fail-closed model boundary, missing usage ledger and owner decisions.
+- [Redacted operations and recovery](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md) — structured local events, aggregate health and validated SQLite backup/restore.
+- [Synthetic measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md) — bounded sequential local experiment and explicit limits.
+- [`scripts/measure_local_synthetic_jobs.py`](../../scripts/measure_local_synthetic_jobs.py) — local-only synthetic job measurement harness; writes ignored SHA-bound receipt.
+- [`tests/unit/test_local_synthetic_job_measurement.py`](../../tests/unit/test_local_synthetic_job_measurement.py) — percentile, iteration-bound and synthetic-run protocol regressions.

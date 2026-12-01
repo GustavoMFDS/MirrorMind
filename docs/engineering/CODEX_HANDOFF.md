@@ -19,6 +19,28 @@ is unavailable under B-08 and zero paid spend. Keep PR #132 separate, do not
 publish, and preserve the G-03 timeout/process evidence and all existing
 blockers. Keep local receipt evidence separate from hosted CI and operational acceptance.
 
+## Authorized local M3 continuation
+
+The owner authorized local M3-03/04/05 work while leaving review, publication
+and operational acceptance separate. The preserved documentation checkpoint
+`b25774ea64df0b68d1ef1696f52be4cfcc325b7b` passed 1,973 tests and all ten
+checks; that receipt does not transfer to later changes. M3-03 remains partial
+because no real provider usage contract or production quota values exist.
+M3-04 now includes internal redacted job events, aggregate health with schema
+version and validated SQLite backup/restore. M3-05 has a bounded sequential
+synthetic measurement harness and no accepted performance goal. Focused local
+preflight passed 57 durable-job tests, 7 measurement tests, 2 budget-boundary
+tests and 2 live capability tests; Ruff, catalog, atlas, evidence, capability
+and typing checks passed. These do not substitute for the ten-check exact-head
+gate. Its local-only SHA-keyed receipt under ignored `results/` is authoritative
+for the current commit; it is not hosted CI or operational acceptance. Read the corresponding [budget proposal](changes/M3_03_SERVER_ENFORCED_BUDGETS.md),
+[operations walkthrough](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md)
+and [measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md).
+
+Any current tracked change requires its own exact-SHA local gate. Do not push,
+publish, merge, alter PR #132 or change M4. Preserve the G-03 timeout evidence,
+M4-02 limits, B-06/B-08, zero paid spend and every repository protection.
+
 
 ## Historical integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
 

@@ -1,6 +1,6 @@
 # Living Engineering Knowledge
 
-## Current M3-02 local implementation checkpoint
+## Current M3 local continuation checkpoint
 
 `main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133 integrated M3-01 resource authorization.
 The local M3-02 branch includes the bounded internal synthetic job supervisor
@@ -9,6 +9,17 @@ interpreter directly so its PID is the process assigned to the Job Object.
 The focused job, authorization and API suites pass 105 tests; the exact
 full gate and Linux process validation remain separate. This is not a public
 job service or operational acceptance. See [M3-02 walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md).
+
+The local continuation implements scoped M3-04 operations and recovery and
+adds an M3-05 synthetic sequential measurement harness without changing main
+or PR #132. M3-03 remains partial: the fixed simulator rejects nonzero model
+budgets and clamps compute limits, while provider-token usage and production
+quota policy remain undefined. M3-04 includes redacted execution events,
+aggregate health with supported schema version and validated SQLite
+backup/restore. M3-05 has no accepted performance target. See the [budget
+proposal](changes/M3_03_SERVER_ENFORCED_BUDGETS.md), [operations and recovery
+walkthrough](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md) and [measurement
+protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md).
 
 ## Integrated M4-02 synthetic maintenance experiment
 

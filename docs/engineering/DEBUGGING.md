@@ -998,3 +998,36 @@ The Windows reproduction does not establish Linux behavior, power-loss
 durability, multi-host locking or hostile-code isolation. Do not reset a
 corrupt DB, extend the lease, enlarge deadlines or weaken the gate. See
 [M3-02](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md).
+
+## M3-03 budget rejection
+
+Run `python -m pytest -q tests/unit/test_worldkernel_runner.py::test_local_runner_rejects_nonzero_model_budgets_before_execution`.
+The parameterized cases set `max_model_calls` and `max_output_tokens` to
+nonzero values and fail before `Popen`. If the error moves past process
+creation, stop and inspect `run_worldkernel_scenario` before changing any
+limit. The agent orchestrator's three-turn cap is a test-double invocation
+count, not provider billing or token usage. See the [M3-03 budget proposal](changes/M3_03_SERVER_ENFORCED_BUDGETS.md).
+
+## M3-04 local events, health and restore
+
+Run `python -m pytest -q tests/unit/test_durable_jobs.py -k 'health_snapshot or backup or restore or redacted_structured_event or exception_text or logging_failure'`.
+Inspect event attributes, not worker stdout/stderr; only a fixed outcome,
+attempt and bounded elapsed milliseconds are emitted. Health errors are
+raised as unavailable-store failures; a successful snapshot reports
+`schema_status=supported` and database schema version `3`, without owners or
+job IDs. The exception-text regression injects a synthetic secret in a
+process-launch failure and verifies only the fixed failure code is logged.
+For restore failures, compare source and destination paths first: source
+must be a valid exact schema, destination must be a new local path, and any
+invalid row/digest prevents installation. Never overwrite or delete the live
+database to make a restore test pass. See the [M3-04 operations walkthrough](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md).
+
+## M3-05 synthetic job measurement
+
+Use a clean committed candidate, then run
+`uv run --no-sync --extra dev python scripts/measure_local_synthetic_jobs.py --iterations 16`.
+The receipt is written under ignored `results/` and names the current SHA. A
+nonzero exit is a recorded workload failure, not a timing outlier to discard.
+Report sample count and platform with every percentile. There is no accepted
+latency goal; do not infer production capacity, concurrency or Linux behavior
+from the local sequential sample. See the [M3-05 protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md).
