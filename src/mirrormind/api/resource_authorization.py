@@ -178,6 +178,11 @@ class ResourceAuthorizer:
         if operation == "submit":
             self._grant(principal, DECISION_SCOPE)
 
+    def permits_job_dispatch(self, owner: tuple[str, str, str]) -> bool:
+        """Check the current local resource grant; does not confer execution authority."""
+        return any((g.issuer, g.subject, g.tenant_id) == owner and DECISION_TOOL in g.tool_names
+                   for g in self._grants)
+
     def _index(self, grant: ResourceGrant) -> InMemoryEvidenceIndex:
         corpus = next(c for c in self._corpora if (c.issuer, c.tenant_id) == (grant.issuer, grant.tenant_id))
         return InMemoryEvidenceIndex.build(corpus.documents, EvidenceAccessContext(

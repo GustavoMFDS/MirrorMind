@@ -1133,3 +1133,7 @@ Owner-approved [resource authorization](changes/M3_01_RESOURCE_AUTHORIZATION_AND
 ## M3-02 A1 checkpoint
 
 [M3-02 A1](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) is owner-approved local admission only; 105 targeted tests passed. M3-01 postmerge 9/9 passed. Next A2/B implement fenced transitions and fresh dispatch authority before enabling execution.
+
+## M3-02 A2 checkpoint
+
+[Local fenced reservation](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) passed 118 targeted regressions. Schema 2 refuses unreleased schema 1. No worker launch or successful result transition; B must enforce actual process concurrency/reaping and final authority check before enabling execution.
