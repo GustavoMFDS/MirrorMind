@@ -2427,5 +2427,19 @@
     "test": "tests/integration/test_api.py",
     "function": "test_local_resource_composition_consumes_verified_oidc_principal",
     "limitation": "Generated-key test-only route composes real JWT verification with local ACL; no public route or real issuer."
+  },
+  {
+    "id": "MM-JOB-001",
+    "guide": "docs/engineering/changes/M3_02_DURABLE_SYNTHETIC_JOBS.md",
+    "test": "tests/unit/test_durable_jobs.py",
+    "function": "test_worker_argv_uses_direct_interpreter_process",
+    "limitation": "Verifies the fixed command selects the base interpreter on Windows and the fixed module command on POSIX; it does not prove network isolation, hostile-code containment or hosted Linux execution."
+  },
+  {
+    "id": "MM-JOB-002",
+    "guide": "docs/engineering/changes/M3_02_DURABLE_SYNTHETIC_JOBS.md",
+    "test": "tests/unit/test_durable_jobs.py",
+    "function": "test_supervisor_crash_reaps_worker_and_restart_recovers_lease",
+    "limitation": "One local Windows subprocess test verifies worker reaping, expired-lease recovery and generation-2 completion for the fixed synthetic handler; it does not prove power-loss durability, multi-host safety or Linux process behavior."
   }
 ]

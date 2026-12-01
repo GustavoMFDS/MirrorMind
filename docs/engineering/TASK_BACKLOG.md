@@ -1,6 +1,16 @@
 # Task backlog - prioritized execution register
 
-## Current integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
+## Current M3 implementation checkpoint - main #133 - 2026-12-01
+
+`main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. PR #133 integrates the experimental M3-01 resource
+authorization slice. M3-02 code checkpoint `2ba24d0e2c1566881e5530d014b714b581a21ce8` is local only and based
+on that main; A1/A2/B1 plus the fixed B2 worker/supervisor are present. The
+affected suites pass 105 tests and focused Ruff/mypy are clean. The exact-head full local gate result is governed by the SHA-keyed receipt for
+the documentation-inclusive candidate; no hosted Linux result or publication is claimed. Preserve PR #132 and all existing
+boundaries. M3-03/04/05 remain unstarted and depend on review of M3-02.
+
+
+## Historical integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
 
 `main` is `2b2e73f4e5e718c9e8e466e6a3859960da2a5955`, the normal merge of PR #130; parents are main #129 `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` and exact candidate head `36bce883cb4ae33cea41cb7aa71884195b5eecfa`. Integrated tree matches the validated candidate. The owner authorized a scoped exact-head implementation-review exception; do not claim independent review.
 
@@ -640,8 +650,8 @@ with each executable slice; M3 consolidates operational enforcement.
 
 | ID | Priority | Initial status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
-| M3-01 | P1 | in progress (experimental OIDC integrated in PR #122) | M1F-01 | [OIDC walkthrough](OIDC_API_AUTHENTICATION.md), [change request](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md). Signed tenant membership and route scopes protect the two existing sensitive POST routes. Resource ACL, retrieval/tool service boundaries, tenant provisioning, real issuer and deployment acceptance remain open; jobs remain M3-02. [Local resource authorization](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md) owner-approved implementation passes targeted tests; exact-head gate and integration pending. Public service boundaries and tenant provisioning remain open. |
-| M3-02 | P1 | planned | M1F-02, M3-01 | Durable bounded job execution, idempotency, cancellation, timeout, crash recovery and versioned persisted outcomes. [Local design proposal](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) owner-approved; A1/A2/B1 local admission, fenced reservation, lease recovery and validated result persistence implemented; real supervisor/worker and full validation pending. |
+| M3-01 | P1 | integrated experimentally in main PR #133; operational acceptance open | M1F-01 | [OIDC walkthrough](OIDC_API_AUTHENTICATION.md), [change request](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md) and [resource authorization handoff](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md). Configured OIDC protects the two sensitive POST routes; local exact-grant resource authorization is integrated. Real issuer, provisioning, online revocation, deployed tenant storage and service acceptance remain open. |
+| M3-02 | P1 | in progress, local-only code checkpoint `2ba24d0`; not published | M1F-02, M3-01 | [M3-02 walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) documents A1/A2/B1 durable admission and fencing plus B2's fixed bounded worker. Focused affected suites pass 105 tests; Windows direct-interpreter PID regression and supervisor-crash/restart recovery are covered. Use the exact-SHA documentation-inclusive gate receipt for local checks; independent review and Linux process evidence remain separate acceptance gates. No public route, arbitrary handler, operations or capability promotion. |
 | M3-03 | P1 | planned | M2-03, M3-02 | Enforced server budgets for model calls/tokens and separate compute/simulation work; concurrency, overspend and denial tests. |
 | M3-04 | P1 | planned | M3-01, M3-02 | Redacted logs/tracing, secret handling, health, operational metrics, recovery runbook and backup validation. |
 | M3-05 | P2 | planned | M3-03, M3-04, B-06 | Measured performance/load and failure/recovery, documented target environment, reviewed threat model and release readiness; no production guarantee from unit tests. |

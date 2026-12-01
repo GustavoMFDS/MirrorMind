@@ -1,8 +1,18 @@
 # Living Engineering Knowledge
 
-## Local M4-02 maintenance candidate
+## Current M3-02 local implementation checkpoint
 
-[Second-domain synthetic maintenance workflow](M4_SYNTHETIC_MAINTENANCE.md) documents frozen protocol, local evidence and limitations. Review/integration pending; no new public route or production capability.
+`main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133 integrated M3-01 resource authorization.
+The local M3-02 branch includes the bounded internal synthetic job supervisor
+and worker at code checkpoint `2ba24d0e2c1566881e5530d014b714b581a21ce8`. The Windows worker now uses the base
+interpreter directly so its PID is the process assigned to the Job Object.
+The focused job, authorization and API suites pass 105 tests; the exact
+full gate and Linux process validation remain separate. This is not a public
+job service or operational acceptance. See [M3-02 walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md).
+
+## Integrated M4-02 synthetic maintenance experiment
+
+[Second-domain synthetic maintenance workflow](M4_SYNTHETIC_MAINTENANCE.md) documents the frozen protocol, local evidence and limitations integrated through PR #130. It remains offline and synthetic; no empirical performance, public service or production capability is implied.
 
 
 This is the entry point for **understanding, changing, testing and maintaining** this repository. It is documentation for both engineers and AI coding agents, not a substitute for reading and validating the source.

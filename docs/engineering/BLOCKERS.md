@@ -1,6 +1,20 @@
 # Blocker and decision register
 
-## Current integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
+## Current M3 implementation checkpoint - main #133 - 2026-12-01
+
+`main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133. M3-02 code checkpoint `2ba24d0e2c1566881e5530d014b714b581a21ce8` is local
+and based on that main. The affected local suites pass 105 tests; focused
+Ruff and targeted mypy pass. The documentation-inclusive exact local gate is candidate-specific; use its
+SHA-keyed receipt for local results and keep those separate from hosted CI.
+Linux process validation is currently unavailable in the observed environment: WSL exposes only `docker-desktop`,
+and the Docker CLI cannot connect to the Linux engine. GitHub Actions remains
+blocked by owner-reported exhausted included allowance; no billing diagnosis,
+paid spend, runner registration or protection change is authorized. Record
+local evidence separately from hosted CI. Independent review and publication
+remain pending; no merge is authorized here.
+
+
+## Historical integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
 
 `main` is `2b2e73f4e5e718c9e8e466e6a3859960da2a5955`, the normal merge of PR #130. Its parents are prior main #129 `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` and exact PR head `36bce883cb4ae33cea41cb7aa71884195b5eecfa`; merged tree `e4f4248c8d1eeab5adb89d1216195c4a14bf9528` matches the validated candidate. The owner authorized a scoped exact-head implementation-review exception; do not call it independent review.
 

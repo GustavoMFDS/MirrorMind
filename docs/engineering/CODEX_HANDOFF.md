@@ -1,6 +1,26 @@
 # Agent handoff - continuous engineering and documentation standard
 
-## Current integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
+## Current M3 implementation checkpoint - main #133 - 2026-12-01
+
+`main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. PR #133 integrated the M3-01 local resource authorization
+slice. Continue on `agent/m3-02-jobs-design-20261201`, code checkpoint
+`2ba24d0e2c1566881e5530d014b714b581a21ce8`, based on that main. A1/A2/B1 durable admission/fencing and B2's fixed
+synthetic worker are present locally. The Windows launcher-PID mismatch is
+corrected by launching the base interpreter and explicitly adding the venv
+site-packages directory. The 105-test affected suite and focused Ruff/mypy
+passed. The current validation status must be read from the SHA-keyed local receipt; any tracked edit requires a fresh exact-head gate.
+
+Preserve the M3-02 scope: internal local composition only; no API route,
+background service, caller-selected worker, network namespace, memory quota,
+multi-host claim, operational acceptance or capability promotion. Linux
+process evidence is unavailable in this environment (WSL lists only the
+Docker utility distro and its Linux engine is not reachable); GitHub Actions
+is unavailable under B-08 and zero paid spend. Keep PR #132 separate, do not
+publish, and preserve the G-03 timeout/process evidence and all existing
+blockers. Keep local receipt evidence separate from hosted CI and operational acceptance.
+
+
+## Historical integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
 
 `main` is `2b2e73f4e5e718c9e8e466e6a3859960da2a5955`, the normal merge of PR #130. Its parents are prior main #129 `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` and exact PR head `36bce883cb4ae33cea41cb7aa71884195b5eecfa`; tree `e4f4248c8d1eeab5adb89d1216195c4a14bf9528` matches the validated candidate. The owner authorized a scoped exact-head implementation-review exception; this does not represent an independent review.
 

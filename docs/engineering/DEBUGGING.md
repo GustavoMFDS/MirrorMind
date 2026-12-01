@@ -970,6 +970,31 @@ A signed token with a malformed optional `nbf` previously passed the route becau
 
 Run `python -m pytest -q tests/unit/test_resource_authorization.py tests/integration/test_api.py`. Check exact issuer, subject, tenant, code-owned scope and grant; inspect trusted fictional partition configuration locally without logging identities or credentials. Unknown resources and malformed requests deny before indexing or provider entry; never widen permissions to make a fixture pass. See [scope and limits](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md).
 
-## M3-02 A1 checkpoint
+## M3-02 worker and lease recovery
 
-Run `python -m pytest -q tests/unit/test_durable_jobs.py`; check the explicit local DB path, current owner grant, schema version, canonical digest and clock. Do not reset a corrupt store or widen permission. See [M3-02](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md).
+Run the focused local regressions from the checkout root:
+
+    python -m pytest -q tests/unit/test_durable_jobs.py::test_worker_argv_uses_direct_interpreter_process
+    python -m pytest -q tests/unit/test_durable_jobs.py::test_supervisor_crash_reaps_worker_and_restart_recovers_lease
+
+For the Windows process-containment issue, compare the command selected by
+`job_supervisor._worker_argv()` with `sys._base_executable`. A virtualenv
+launcher may have a PID different from the Python child PID; if a child is
+started through that shim, a Job Object assigned to only the launcher may not
+own the workload process. The supported Windows command starts the base
+interpreter and adds the active venv `site-packages` path before running the
+fixed worker module. The regression checks the direct command and confirms the
+PID captured by `_ProcessTree` equals the child Python `os.getpid()`.
+
+After supervisor termination, expect the worker to be reaped by the OS process
+boundary/parent guard. A still-running SQLite row remains `running` until its
+lease expires; `JobStore.get()` then settles it back to `queued` (or fails it
+when attempts are exhausted). A restarted supervisor claims generation 2 and
+persists only a matching response. If it reports `invalid_output` or
+`worker_failed`, inspect fixed status codes and the test's bounded protocol;
+never print stdout, stderr, token values or the SQLite payload to logs.
+
+The Windows reproduction does not establish Linux behavior, power-loss
+durability, multi-host locking or hostile-code isolation. Do not reset a
+corrupt DB, extend the lease, enlarge deadlines or weaken the gate. See
+[M3-02](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md).

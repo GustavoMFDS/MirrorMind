@@ -1,6 +1,35 @@
 # Project status - current baseline, 2026-12-01
 
-## Current integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
+## Current M3 implementation checkpoint - main #133 - 2026-12-01
+
+The current `main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133 integrated M3-01 resource
+authorization. The local branch `agent/m3-02-jobs-design-20261201` is based on
+that main. Its code checkpoint is `2ba24d0e2c1566881e5530d014b714b581a21ce8`; it adds B2 process supervision to
+the already-present A1/A2/B1 local job store. The preserved M3-02 design guide
+is being reconciled in this documentation-only continuation. No PR or remote
+branch was changed.
+
+The Windows `.venv` launcher/Python PID mismatch was reproduced: the launcher
+PID differed from `os.getpid()` in its Python child. The fixed worker now
+starts the base interpreter with the venv package directory explicitly added,
+so Windows Job Object ownership targets the actual worker. The regression tests
+`test_worker_argv_uses_direct_interpreter_process` and
+`test_supervisor_crash_reaps_worker_and_restart_recovers_lease` cover command
+selection, worker reaping, stale-lease recovery and generation 2. The affected
+job, resource-authorization and API suites passed 105 tests; Ruff and targeted
+mypy passed. These are focused local results, not the exact full gate, hosted
+CI, independent review or operational acceptance.
+
+The exact documentation-inclusive gate is candidate-specific; its SHA-keyed
+local receipt is the authority for test/check counts. Linux process validation is unverified: WSL lists only the Docker utility
+distribution, and Docker could not connect to its Linux engine. GitHub Actions
+remains unavailable under B-08 and zero authorized paid spend. No job route,
+background service, general worker API, OS network fence, memory quota,
+multi-host lease or production capability is delivered. Preserve PR #132,
+existing blockers, the M4-02 evidence and prior pytest timeout diagnostics.
+
+
+## Historical integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
 
 `main` is `2b2e73f4e5e718c9e8e466e6a3859960da2a5955`, the normal merge of PR #130. Its parents are prior main #129 `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` and exact PR head `36bce883cb4ae33cea41cb7aa71884195b5eecfa`; integrated tree `e4f4248c8d1eeab5adb89d1216195c4a14bf9528` matches the validated candidate. The owner authorized a scoped exact-head implementation-review exception. No independent review is claimed.
 
@@ -16,7 +45,8 @@ Preserve existing blockers: B-01/B-02 source rights and temporal evaluation; Cen
 
 - **M1 synthetic path:** experimental, fictional-data composition exists across evidence, forecast diagnostics, policy comparison, optional pinned WorldKernel parity and DecisionTrace. It does not establish empirical accuracy, production readiness or action authority. M1 acceptance remains governed by the backlog.
 - **M2-05 offline decision report:** integrated experimental composition; no live provider, durable service route, reviewer identity or action authority.
-- **M3-01 identity:** partially implemented experimental OIDC on two existing sensitive POST routes; broader tenant/resource authorization remains open.
+- **M3-01 identity/resource authorization:** experimental OIDC and local exact-grant resource authorization are integrated through PR #133; real issuer, provisioning, online revocation and deployment acceptance remain open.
+- **M3-02 jobs:** an internal fixed synthetic worker is implemented on the local branch at the checkpoint above; it is not a public or operational job service.
 - **M4-01/M4-02:** M4-01 proposal is integrated as documentation. M4-02 is integrated only as the offline synthetic reference experiment in #130; see the current checkpoint and guide for exact evidence and limits.
 - **G-03:** test-only loopback HTTPS is integrated; runtime API and capability ledger remain unchanged. G-04 operational trust remains blocked by B-03.
 

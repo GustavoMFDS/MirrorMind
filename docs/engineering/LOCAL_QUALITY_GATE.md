@@ -4,6 +4,15 @@
 
 The ten-check gate below supersedes the six-check procedure. All receipts and checkpoint descriptions remain tied to their exact revisions. The local gate is not official CI.
 
+## M3-02 local candidate receipt rule
+
+Run the full unchanged schema-2 gate only after the code and documentation
+candidate is committed and clean. Its ignored JSON receipt is keyed to the
+exact commit SHA under `results/`; read that receipt for the actual result,
+counts and check integrity. A tracked documentation edit creates a new
+candidate and requires a fresh exact-head gate. This receipt is local evidence
+only; do not describe it as GitHub Actions or Linux validation.
+
 ## Current main #130 post-merge baseline - 2026-12-01
 
 `main` is `2b2e73f4e5e718c9e8e466e6a3859960da2a5955`, the normal merge of PR #130. Its parents are main #129 `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` and exact PR head `36bce883cb4ae33cea41cb7aa71884195b5eecfa`; integrated tree `e4f4248c8d1eeab5adb89d1216195c4a14bf9528` matches the validated candidate tree. The owner authorized a scoped exact-head implementation-review exception; this is not an independent-review claim.

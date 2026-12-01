@@ -1,8 +1,41 @@
 # MirrorMind — system map
 
-## Local M4-02 candidate path
+## Current M3-02 local execution path
 
-CLI -> generated daily records -> two-clock eligibility -> prequential risk and matched diagnostics -> origin-126 local paired policy simulation -> DecisionTraceV2 -> strict validated canonical JSON stdout. [Maintenance guide](M4_SYNTHETIC_MAINTENANCE.md). No HTTP route, external engine or shared-core dependency on the domain. Earlier system-map checkpoints below are historical.
+The current `main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133. The bounded M3-02 job supervisor
+is a local branch experiment, not a public route or deployed service. It
+extends the durable store and local exact-grant authorization already present
+in this checkout.
+
+```mermaid
+sequenceDiagram
+  participant C as Trusted local composition
+  participant S as LocalJobSupervisor
+  participant D as JobStore / SQLite
+  participant W as Fixed synthetic worker
+  participant F as Existing M1 workflow
+  C->>D: submit(owner, key, validated input)
+  S->>D: claim queued row and check dispatch grant
+  D-->>S: fenced generation, lease, digest
+  S->>W: bounded versioned canonical request
+  W->>F: run fixed synthetic workflow
+  F-->>W: non-authorizing workflow output
+  W-->>S: bounded versioned response
+  S->>D: validate, recheck authority and complete fenced claim
+  C->>D: owner-scoped status, cancel or result
+```
+
+The worker accepts no caller-selected command, code, path, model provider or
+real-data source. Windows uses the base interpreter rather than the venv
+launcher shim so the Job Object owns the actual Python process. The POSIX
+command remains a fixed module invocation with a new process group. These
+controls bound this trusted synthetic workload; they are not hostile-code
+isolation, an OS network fence, multi-host coordination or operational trust.
+
+
+## Integrated M4-02 offline synthetic path
+
+CLI -> generated daily records -> two-clock eligibility -> prequential risk and matched diagnostics -> origin-126 local paired policy simulation -> DecisionTraceV2 -> strict validated canonical JSON stdout. [Maintenance guide](M4_SYNTHETIC_MAINTENANCE.md). This synthetic experiment is integrated through PR #130; it has no HTTP route, external engine or shared-core dependency. It does not establish empirical or operational performance. Earlier system-map checkpoints below are historical.
 
 
 Updated against GitHub `main` `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85` on 2026-11-29. This merge integrates PR #121 from exact head `281e4937281cd0c37d0006fa75e0f65d3a9e90ea`; PR #119 and #120 are also integrated. PR #99's offline M2-05 workflow is integrated at `f94296f`. P3-C is a six-axis synthetic dependency-structure/intensity diagnostic with a negative comparison and no model promotion; the P4-D replay remains bound to core `4aa0e1813b06fac52c719d19af629b68e9780ce2`, and P4-E's synthetic recovery findings remain negative. Census option B awaits a release-specific archived artifact; no source acquisition or UCI reread is authorized. The integrated M1 path remains experimental and does not establish real-source performance or production readiness.
@@ -715,6 +748,6 @@ model promotion or domain behavior changes.
 
 [Resource authorization](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md) maps the trusted verified principal to an exact operator grant, tenant partition, filtered index and fixed permitted registry. Existing routes and offline CLI remain unchanged. No durable tenant authority or service exposure.
 
-## M3-02 A1 checkpoint
+## M3-02 B2 local checkpoint
 
-[M3-02 A1](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) adds a separate local SQLite admission store with owner-keyed transactional reads and cancellation. No execution path yet.
+[M3-02](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) now covers a local fixed worker, bounded protocol, process-tree cleanup, monotonic deadline and fenced result persistence. The worker uses only the existing fictional M1 workflow. Read the candidate-bound receipt for exact local checks; Linux process validation and operational acceptance remain open.

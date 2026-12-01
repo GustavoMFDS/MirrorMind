@@ -525,6 +525,18 @@ M4-01 selected synthetic maintenance; the exact v4 proposal received scoped owne
 | [`trace.py`](../../src/mirrormind/domains/maintenance/trace.py) | G | Local synthetic domain; [guide](M4_SYNTHETIC_MAINTENANCE.md). |
 | [`workflow.py`](../../src/mirrormind/domains/maintenance/workflow.py) | G | Local synthetic domain; [guide](M4_SYNTHETIC_MAINTENANCE.md). |
 
+## M3-02 internal durable synthetic jobs
+
+These modules implement a local internal path only; there is no public job route, capability promotion or operational acceptance. See the [M3-02 walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) for component ownership, flow, limits and reproducible exercises.
+
+| Source module | Level | Current behavior and learning guide |
+| --- | :---: | --- |
+| [`durable_jobs.py`](../../src/mirrormind/api/durable_jobs.py) | G | Owner-keyed SQLite state machine, idempotent admission, fenced lease/recovery and validated non-authorizing result persistence; local-only. |
+| [`job_worker_protocol.py`](../../src/mirrormind/api/job_worker_protocol.py) | G | Strict bounded canonical request/response schemas bind job, generation and input digest. |
+| [`synthetic_job_worker.py`](../../src/mirrormind/api/synthetic_job_worker.py) | G | Fixed synthetic M1 workflow subprocess with parent-liveness guard and sanitized failure output. |
+| [`job_supervisor.py`](../../src/mirrormind/api/job_supervisor.py) | G | Fixed worker command, fresh environment, local authority rechecks, monotonic deadline, bounded streams and process-tree cleanup. Windows direct-interpreter behavior is regression-tested; Linux process evidence remains pending. |
+| [`test_durable_jobs.py`](../../tests/unit/test_durable_jobs.py) | G | Local SQLite, authority, protocol, process, cancellation, timeout, crash/restart and generation-fencing regressions; not production isolation evidence. |
+
 ## Shared binary types and temporal internals
 
 [Binary type aliases](../../src/mirrormind/core/binary_types.py) are

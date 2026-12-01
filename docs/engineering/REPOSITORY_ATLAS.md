@@ -1549,14 +1549,16 @@ forecast claims or cross-repository changes.
 
 ## M3-01 local resource authorization
 
-- [Resource authorization and job handoff](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md): source audit, proposed local exact-grant composition, denial tests and M3-02 prerequisites.
+- [Resource authorization and job handoff](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md): integrated experimental exact-grant resource authorization, source audit, test evidence and M3-02 design history.
 
 - [`src/mirrormind/api/resource_authorization.py`](../../src/mirrormind/api/resource_authorization.py) - exact synthetic grant snapshot and scoped retrieval/tool composition.
 - [`tests/unit/test_resource_authorization.py`](../../tests/unit/test_resource_authorization.py) - local resource/tenant denials, actual handlers, corpus isolation and snapshot bounds.
 
-## M3-02 durable synthetic jobs proposal
+## M3-02 internal durable synthetic jobs
 
-- [Durable synthetic jobs](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md): local storage, owner isolation, execution authority, fencing and failure criteria; no implementation yet.
-
-- [Job admission and queued persistence](../../src/mirrormind/api/durable_jobs.py) - A1 non-dispatching local store.
-- [Job store regressions](../../tests/unit/test_durable_jobs.py) - actual SQLite owner, restart, quota and idempotency tests.
+- [Durable synthetic jobs](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md): local storage, owner isolation, dispatch authority, fencing, worker process containment, failure criteria and acceptance limitations.
+- [Job admission and queued persistence](../../src/mirrormind/api/durable_jobs.py) — SQLite state machine, authorization rechecks, leases and fenced completion.
+- [Versioned worker protocol](../../src/mirrormind/api/job_worker_protocol.py) — canonical bounded JSON requests and responses.
+- [Synthetic job worker](../../src/mirrormind/api/synthetic_job_worker.py) — fixed workflow entry point, parent-liveness guard and sanitized errors.
+- [Local job supervisor](../../src/mirrormind/api/job_supervisor.py) — fixed process creation, local locks, deadlines, bounded streams and process-tree cleanup.
+- [Job regressions](../../tests/unit/test_durable_jobs.py) — ownership, persistence, protocol, authority, timeout, process cleanup, crash recovery and restart generation.

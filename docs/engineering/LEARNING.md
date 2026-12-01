@@ -1496,6 +1496,24 @@ Inspect `_identity_from_claims` in `src/mirrormind/api/auth.py` and `test_oidc_r
 
 Read [the scoped local composition](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md). Trace a signed principal through the test-only route, the explicit grant and filtered BM25 index. Explain why tenant membership and a route scope alone do not imply collection access, and why queued work will need separate execution authority.
 
-## M3-02 A1 checkpoint
+## M3-02 worker-containment and recovery exercise
 
-Read [M3-02 A1](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) and trace two concurrent submissions with the same owner/key through BEGIN IMMEDIATE. Explain why a queued row does not authorize a worker and why cancellation is not proof of process termination.
+Read the [M3-02 walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md), then
+inspect `_worker_argv`, `_ProcessTree`, `LocalJobSupervisor.run_once`,
+`synthetic_job_worker.main`, `JobStore._claim` and `_complete_claim`.
+
+1. Compare `sys.executable`, `sys._base_executable`, the `Popen.pid` and
+   `os.getpid()` in a Windows venv. Explain how a launcher PID mismatch could
+   leave the Python child outside a Job Object assigned after launch.
+2. Run `test_worker_argv_uses_direct_interpreter_process` and explain why its
+   Windows assertion would fail with the old venv-shim command.
+3. Run `test_supervisor_crash_reaps_worker_and_restart_recovers_lease`. Trace
+   the parent guard, exact child PID, process termination, lease expiry,
+   queued transition, second claim and generation-2 completion.
+4. Change the response's job ID or generation in a disposable test and predict
+   which protocol/fencing check rejects it. Do not add a command parameter to
+   production composition.
+
+These tests demonstrate a local fixed fictional workload and one Windows
+process path. They do not prove a network sandbox, hostile-code containment,
+Linux portability, multi-host lease semantics or operational readiness.
