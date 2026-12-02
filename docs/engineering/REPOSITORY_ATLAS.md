@@ -1592,3 +1592,7 @@ forecast claims or cross-repository changes.
 ## B-06 context validation (preparation only)
 
 - [B-06 staged-context validator](../../scripts/validate_b06_build_context.py) and [static context regressions](../../tests/unit/test_b06_build_context.py): exact Git-byte and bounded wheel/RECORD inspection, no artifact admission.
+
+## B-06 builder isolation preparation
+
+- [B-06 reversible isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md), [inert planner](../../scripts/prepare_b06_builder_isolation.py), [synthetic tests](../../tests/unit/test_b06_builder_isolation.py): no firewall mutation, actual watchdog or isolation attestation.

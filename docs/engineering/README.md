@@ -185,3 +185,7 @@ These conventions are shared across WorldKernel, MirrorMind and NeuroShift, but 
 ## B-06 offline image preparation
 
 [B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md) defines the unapproved dedicated Linux preparation image and exact-input offline construction protocol. No image is built or authorized.
+
+## B-06 builder isolation preparation
+
+[B-06 builder isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md) documents the inert plan, recovery requirements and unresolved daemon-level isolation.

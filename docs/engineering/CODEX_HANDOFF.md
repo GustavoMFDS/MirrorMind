@@ -1171,3 +1171,7 @@ B-06 owner authorized image specification only. [Offline image protocol](changes
 B-06 static context and wheel-byte validation prepared. No real artifacts admitted, no downloads, builds, container execution or campaigns. See [offline image protocol](changes/B06_OFFLINE_IMAGE_PREPARATION.md) for remaining independent review and explicit approvals.
 
 Exact image and all 38 wheels acquired under separate owner authority, no install/build/run. Literal-parentheses archive compatibility fixed and 38/38 structural checks passed. Preserve the frozen receipts and require provenance, license, startup and ABI review before any build authorization.
+
+## B-06 builder isolation preparation
+
+B-06 owner authorized preparation only. [Reversible isolation planner and protocol](changes/B06_BUILDER_ISOLATION_PREPARATION.md) are inert; no rule executor or watchdog is implemented. Do not apply rules, change host settings, run probes/builds or promote REV-05.

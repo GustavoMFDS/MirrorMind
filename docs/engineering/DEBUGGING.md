@@ -1068,3 +1068,7 @@ Run `python scripts/check_b06_build_inputs.py` and `python -m pytest -q -rs test
 Use `python -m pytest -q -rs tests/unit/test_b06_build_context.py` to exercise the static context validator. A matching wheel hash/RECORD or source manifest is not an ABI, provenance or build authorization.
 
 The exact setuptools wheel contains `setuptools/script (dev).tmpl`. Only archive members accept literal parentheses; staged paths retain the original stricter alphabet. See the offline image protocol for the preserved acquisition and reinspection limitations.
+
+## B-06 builder isolation preparation
+
+Read [B-06 reversible isolation procedure](changes/B06_BUILDER_ISOLATION_PREPARATION.md) before any future firewall work. The pure planner refuses remote-only operation, unrelated WSL work, name collisions and ambiguous rollback. A local recovery operator and separately reviewed watchdog are mandatory.

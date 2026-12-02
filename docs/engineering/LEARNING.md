@@ -1569,3 +1569,7 @@ Read [B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md
 ## B-06 context validation (preparation only)
 
 [B-06 staged-context validator](../../scripts/validate_b06_build_context.py) illustrates the difference between a trusted Git blob, staged byte equivalence, wheel internal integrity and provenance.
+
+## B-06 builder isolation preparation
+
+[B-06 isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md) distinguishes a rule plan, a journaled mutation, actual network enforcement and independently verified restoration. A simulated rollback is not host evidence.

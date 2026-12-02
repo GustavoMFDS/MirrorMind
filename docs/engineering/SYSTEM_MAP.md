@@ -785,3 +785,7 @@ The [B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md)
 ## B-06 context validation (preparation only)
 
 [B-06 context validator](../../scripts/validate_b06_build_context.py) is a read-only local preparation utility; source Git object and ZIP/RECORD checks emit a manifest with no build or campaign authority.
+
+## B-06 builder isolation preparation
+
+The [B-06 builder isolation planner](../../scripts/prepare_b06_builder_isolation.py) is a pure preparation utility. It models exact rule scope and rollback observations; no OS adapter, host settings change or build is available.
