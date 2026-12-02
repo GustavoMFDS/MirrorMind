@@ -1,15 +1,19 @@
 """Fictional atomic policy-gated publication: revocation and commit share one DB."""
 import http.server
 import json
+import os
 import shutil
 import socket
 import sqlite3
 import ssl
+import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from dataclasses import FrozenInstanceError, replace
 from datetime import UTC, date, datetime, timedelta
 from hashlib import sha256
+from pathlib import Path
 from threading import Barrier, Thread
 from urllib.parse import parse_qs, urlsplit
 
@@ -61,6 +65,8 @@ from mirrormind.modules.evidence.local_checkpoint_publisher import (
 )
 from mirrormind.modules.evidence.local_integrated_fence_registry import (
     LocalIntegratedFenceRegistry,
+    _dump_link,
+    _load_link,
 )
 from mirrormind.modules.evidence.operator_governance import (
     GENESIS_POLICY_HEAD,
@@ -1439,6 +1445,113 @@ def test_registry_commit_denial_rolls_back_insert_and_reopens(tmp_path, monkeypa
     assert reopened.head(checked_on=NOW) == empty
     with sqlite3.connect(registry._path) as db:
         assert db.execute("SELECT COUNT(*) FROM signed_transitions").fetchone()[0] == 0
+
+
+def _registry_process_exit_probe(directory):
+    """Child-only fixture: exit at the real append's pre-COMMIT boundary."""
+    case = fixture(directory)
+    enrolled = enroll(case)
+    authority, roster, first, second, witnesses = dual_fence_keys()
+    registry = local_fence_registry(case, roster, witnesses, create=True)
+    f1 = signed_integrated_fence(case, authority, authority_sequence=1)
+    link1 = dual_fence_link(f1, 0, "0" * 64, first, second)
+    committed = registry.append(
+        link1, expected_authority_sequence=0,
+        expected_fence_sha256="0" * 64, checked_on=NOW,
+    )
+    assert registry.compare_local(checked_on=NOW) == committed
+    assert revoke(case, enrolled).revision == 2
+    f2 = signed_integrated_fence(case, authority, authority_sequence=2)
+    link2 = dual_fence_link(f2, 1, committed.fence_sha256, first, second)
+    # Export only public keys and fully signed fictional transitions, never private keys.
+    public = {name: {k: v.hex() for k, v in keys.items()} for name, keys in (
+        ("admins", case["admins"]), ("checkpoint_keys", case["checkpoint_keys"]),
+        ("witness_keys", case["witness_keys"]), ("roster", roster),
+        ("witnesses", witnesses),
+    )}
+    public.update({"first_link": _dump_link(link1), "second_link": _dump_link(link2),
+                   "publisher_sha256": sha256(case["path"].read_bytes()).hexdigest()})
+    with (directory / "public-probe.json").open("x", encoding="utf-8") as stream:
+        json.dump(public, stream)
+
+    class ExitBeforeCommit(sqlite3.Connection):
+        def execute(self, sql, parameters=()):
+            if sql == "COMMIT":
+                assert self.in_transaction
+                assert super().execute(
+                    "SELECT seq,signed_json FROM signed_transitions ORDER BY seq"
+                ).fetchall() == [(1, _dump_link(link1)), (2, _dump_link(link2))]
+                print("verified successor inserted; COMMIT not executed", flush=True)
+                # No Python finally, rollback, connection.close or normal interpreter exit.
+                os._exit(73)
+            return super().execute(sql, parameters)
+
+    registry._connect = lambda: sqlite3.connect(
+        registry._path, timeout=5, isolation_level=None, factory=ExitBeforeCommit,
+    )
+    registry.append(link2, expected_authority_sequence=1,
+                    expected_fence_sha256=committed.fence_sha256, checked_on=NOW)
+    raise AssertionError("append unexpectedly returned without interruption")
+
+
+def test_registry_process_exit_before_commit_preserves_signed_predecessor(tmp_path):
+    probe = tmp_path / "registry-crash-probe"
+    probe.mkdir()
+    test_module = Path(__file__).resolve()
+    root = test_module.parents[2]
+    result = subprocess.run(
+        [sys.executable, "-c", ("import runpy, sys; from pathlib import Path; "
+         "runpy.run_path(sys.argv[1])['_registry_process_exit_probe'](Path(sys.argv[2]))"),
+         str(test_module), str(probe)],
+        cwd=root, env={**os.environ, "PYTHONPATH": str(root / "src")},
+        capture_output=True, text=True, timeout=30, check=False,
+    )
+    assert result.returncode == 73, result.stderr
+    assert result.stdout.strip() == "verified successor inserted; COMMIT not executed"
+    metadata = probe / "public-probe.json"
+    assert metadata.stat().st_size < 32_768
+    public = json.loads(metadata.read_text(encoding="utf-8"))
+    assert set(public) == {"admins", "checkpoint_keys", "witness_keys", "roster",
+                           "witnesses", "first_link", "second_link", "publisher_sha256"}
+    keys = {name: {k: bytes.fromhex(v) for k, v in public[name].items()} for name in (
+        "admins", "checkpoint_keys", "witness_keys", "roster", "witnesses",
+    )}
+    case = {"path": probe / "atomic-publications.db", "packet": synthetic_packet(),
+            **keys}
+    assert sha256(case["path"].read_bytes()).hexdigest() == public["publisher_sha256"]
+    case["gate"] = reopen(case)
+    registry = local_fence_registry(case, keys["roster"], keys["witnesses"])
+    first, second = (_load_link(public[name]) for name in ("first_link", "second_link"))
+    head = registry.head(checked_on=NOW)
+    assert head.authority_sequence == 1
+    assert head.fence_sha256 == _fence_sha256(first.fence)
+    assert head.policy_revision == 1
+    with closing(sqlite3.connect(registry._path)) as db:
+        assert db.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
+        assert db.execute(
+            "SELECT seq,signed_json FROM signed_transitions ORDER BY seq"
+        ).fetchall() == [(1, public["first_link"])]
+    assert case["gate"].snapshot(case["packet"], checked_on=NOW).policy_revision == 2
+    with pytest.raises(ValueError, match="SQLite heads differ"):
+        registry.compare_local(checked_on=NOW)
+    recovered = registry.append(second, expected_authority_sequence=1,
+                                expected_fence_sha256=head.fence_sha256, checked_on=NOW)
+    reopened = local_fence_registry(case, keys["roster"], keys["witnesses"])
+    assert reopened.compare_local(checked_on=NOW) == recovered
+    assert recovered.authority_sequence == recovered.policy_revision == 2
+    assert recovered.fence_sha256 == _fence_sha256(second.fence)
+    for flag in ("publication_authorized", "ingestion_authorized", "forecast_eligible"):
+        assert recovered.receipt()[flag] is False
+    with closing(sqlite3.connect(reopened._path)) as db:
+        assert db.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
+        assert db.execute(
+            "SELECT seq,signed_json FROM signed_transitions ORDER BY seq"
+        ).fetchall() == [(1, public["first_link"]), (2, public["second_link"])]
+    with pytest.raises(ValueError, match="stale signed registry"):
+        reopened.append(second, expected_authority_sequence=1,
+                        expected_fence_sha256=head.fence_sha256, checked_on=NOW)
+    assert reopened.head(checked_on=NOW) == recovered
+    assert sha256(case["path"].read_bytes()).hexdigest() == public["publisher_sha256"]
 
 
 def test_separate_registry_replay_catches_corruption_missing_link_and_bad_roster(tmp_path):

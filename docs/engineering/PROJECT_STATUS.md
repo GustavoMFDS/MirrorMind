@@ -1,6 +1,12 @@
 # Project status - current baseline, 2026-12-02
 
-## Current integrated M3 baseline and preliminary M4-03 reconciliation - 2026-12-02
+## Integrated M3/M4 baseline and local G-02 continuation - 2026-12-02
+
+Main `39a48d9b31bc14b8616f4e152cdf781ba1bc9443` is the normal merge of PR #132 exact head `8be0efe1cda2a06f362351d4ba9d95251692ea26`, with prior main `996c44b223cc4b2b5143cfbca7839388f5c2ca38` as first parent and exact validated tree `a8de6304ca0bbb702033d7c689e6d8bc080a3e04`. All 12 active PR checks and nine post-merge checks passed; hosted Python 3.11/3.12/3.13 each reported 2013 passes, three optional engine skips and one existing warning. Post-merge combined coverage returned to 86.4880059970015%, with the exact three lines and two branches missing from the PR run recovered; the cause of variability is not established. Post-merge receipt SHA-256 `effb114698ed40eb5b08730469681bacf375f509a914eab562629eb40242a0cc`. The local PR gate passed 2016 tests and all ten checks; earlier receipts remain SHA-bound. The scoped owner review exception is not independent review. No open PRs were observed at this checkpoint. M3 engineering and preliminary M4-03 compatibility are integrated, not operational acceptance or release.
+
+Continue locally with [G-02 process interruption regression](changes/G02_PROCESS_CRASH_RECOVERY.md): test-only synthetic signed SQLite registry recovery before COMMIT, with exact predecessor preservation and successful retry. Focused pre-commit suite: 54 passed, no skips. Fresh exact-head local gate and separate publication decision remain pending. No runtime, dependency, workflow or capability changes. Keep M3-05/B-06, G-04/B-03, B-01/B-02, B-04/B-05/B-08 and all existing source, spend and release restrictions. Earlier checkpoints are historical.
+
+## Historical integrated M3 baseline and preliminary M4-03 reconciliation - 2026-12-02
 
 Main `996c44b223cc4b2b5143cfbca7839388f5c2ca38` is the normal merge of PR #134 exact head `26872c8ce16239c12fa11e59faa887b1d08a8977`; tree `1cf03de5fcbf821665bfe278cefec1ccb2864985` matches the validated PR tree. All 9 post-merge checks and 4 workflows passed. Hosted Python 3.11/3.12/3.13 each passed 2011 tests, with 3 optional WorldKernel skips and one existing warning. Global coverage 86.4880059970015% and per-file summaries exactly match the PR. Post-merge receipt SHA-256 `f646bf79f137447e5ec2ca63029862b94f2f088700343e3860da8bafc5823bbc`. The scoped owner review exception is not independent review. M3 local synthetic engineering is integrated; M3-05 operational acceptance and B-06 remain open. Prior checkpoints are historical, not current remote state.
 
