@@ -1056,3 +1056,5 @@ Run `python -m pytest -q -rs tests/integration/test_maintenance_cli.py tests/uni
 ## B-06 local preparation (unpublished)
 
 Run `python -m pytest -q -rs tests/unit/test_b06_qualification_preparation.py` for preparation regressions. The preparation CLI prints status only; do not interpret missing aggregate memory or fault-recovery evidence as a pass. See [B-06 proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md).
+
+The cgroup snapshot decoder is deliberately pure; missing or invalid counters must not become zero. The interrupted-claim test uses a six-second test-only lease and real elapsed time, not the production lease or an active-worker failure.

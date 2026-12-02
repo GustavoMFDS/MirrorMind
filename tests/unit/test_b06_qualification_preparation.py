@@ -95,3 +95,113 @@ def test_preparation_denies_shared_tenant_budget_before_extra_dispatch(tmp_path)
     assert proposed != policy
     with pytest.raises(ValueError, match="matching ledger"):
         prep.budget_snapshot(store, proposed)
+
+
+def _cgroup_fixture():
+    return {"memory.peak": "104857600\n", "memory.max": "536870912\n",
+            "cpu.max": "100000 100000\n", "pids.max": "32\n",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\n"}
+
+
+def test_cgroup_decoder_distinguishes_accounted_memory_from_rss_and_attestation():
+    report = prep.linux_cgroup_observation(_cgroup_fixture())
+    assert report["memory_peak_bytes"] == 104857600
+    assert report["memory_max_bytes"] == 536870912
+    assert report["memory_metric"] == "cgroup_charged_memory_peak_bytes_not_rss"
+    for flag in ("membership_verified", "enforcement_verified", "egress_verified",
+                 "acl_verified", "eligible_for_acceptance"):
+        assert report[flag] is False
+    unlimited = prep.linux_cgroup_observation({**_cgroup_fixture(), "memory.max": "max",
+                                                "cpu.max": "max 100000", "pids.max": "max"})
+    assert unlimited["memory_max_bytes"] is None
+    assert unlimited["cpu_quota_us"] is None and unlimited["pids_max"] is None
+    assert prep.preparation_status()["metric_status"]["aggregate_peak_memory_bytes"] == "NOT_MEASURED"
+
+
+@pytest.mark.parametrize("field,value", [
+    ("memory.peak", "-1"), ("memory.peak", "9" * 30), ("memory.max", "0"),
+    ("memory.events", "oom 0\noom 1\n"), ("memory.events", "oom 0\n"),
+    ("cpu.max", "100 0"), ("pids.max", "0"), ("memory.max", "1" * 4097),
+])
+def test_cgroup_decoder_rejects_invalid_snapshots(field, value):
+    with pytest.raises(ValueError):
+        prep.linux_cgroup_observation({**_cgroup_fixture(), field: value})
+
+
+def test_recovery_interval_rejects_invalid_monotonic_order():
+    assert prep.recovery_interval_ms(1000000, 3500000) == 2.5
+    for start, end in ((True, 5), (5, 4), (-1, 5), (0, 1 << 63)):
+        with pytest.raises(ValueError, match="invalid monotonic"):
+            prep.recovery_interval_ms(start, end)
+
+
+def test_preparation_worker_environment_does_not_inherit_synthetic_secret(monkeypatch):
+    from mirrormind.api.job_supervisor import _worker_environment
+
+    monkeypatch.setenv("B06_SYNTHETIC_SECRET_SENTINEL", "fictional-only")
+    monkeypatch.setenv("HTTPS_PROXY", "http://synthetic.invalid:9999")
+    env = _worker_environment()
+    assert "B06_SYNTHETIC_SECRET_SENTINEL" not in env
+    assert "HTTPS_PROXY" not in env
+    assert env["PYTHONNOUSERSITE"] == "1"
+
+
+def test_preparation_claim_process_exit_recovery_with_explicit_ledger(tmp_path, monkeypatch):
+    import subprocess
+    import sys
+    import time
+    from pathlib import Path
+
+    from mirrormind.api import durable_jobs, job_supervisor
+
+    # Shortened lease is explicitly test-only in both processes. No accepted
+    # protocol timing or active-worker crash claim follows from this probe.
+    lease_ms = 6000
+    monkeypatch.setattr(durable_jobs, "LEASE_MS", lease_ms)
+    principals, authority = prep.composition()
+    policy = prep.proposal_policy()
+    store = JobStore(tmp_path / "claim-loss.db", authority, create=True, budget_policy=policy)
+    job = store.submit(principals[0], "claim-loss", request())
+    root = Path(__file__).resolve().parents[2]
+    code = """import os, sys
+from pathlib import Path
+from mirrormind.api import durable_jobs
+from mirrormind.api.durable_jobs import JobStore
+from scripts import prepare_b06_qualification as prep
+from scripts.measure_local_synthetic_jobs import _fresh_dispatch
+durable_jobs.LEASE_MS = int(sys.argv[2])
+principals, authority = prep.composition()
+store = JobStore(Path(sys.argv[1]), authority, budget_policy=prep.proposal_policy())
+claim = store._claim(lambda: _fresh_dispatch(principals))
+assert claim is not None and claim.generation == 1
+assert store.get(principals[0], claim.job_id).state == 'running'
+print('claim committed before dispatch', flush=True)
+os._exit(73)
+"""
+    child = subprocess.run([sys.executable, "-c", code, str(store.path), str(lease_ms)],
+                           cwd=root, env=job_supervisor._worker_environment(),
+                           capture_output=True, text=True, timeout=15, check=False)
+    loss = time.monotonic_ns()
+    assert child.returncode == 73, child.stderr
+    assert child.stdout.strip() == "claim committed before dispatch"
+    reopened = JobStore(store.path, authority, budget_policy=policy)
+    assert reopened.get(principals[0], job.job_id).state == "running"
+    assert prep.budget_snapshot(reopened, policy)["reservation_counts"]["reserved"] == 1
+    deadline = time.monotonic() + 10
+    while reopened.get(principals[0], job.job_id).state == "running" and time.monotonic() < deadline:
+        time.sleep(0.05)
+    assert reopened.get(principals[0], job.job_id).state == "queued"
+    assert prep.budget_snapshot(reopened, policy)["reservation_counts"]["forfeited"] == 1
+    from scripts.measure_local_synthetic_jobs import _fresh_dispatch
+    assert LocalJobSupervisor(reopened, lambda: _fresh_dispatch(principals)).run_once()
+    receipt = reopened.get(principals[0], job.job_id)
+    result = reopened.result(principals[0], job.job_id)
+    elapsed_ms = prep.recovery_interval_ms(loss, time.monotonic_ns())
+    assert receipt.state == "succeeded" and receipt.attempt == receipt.generation == 2
+    assert result.generation == 2 and result.action_authorized is False
+    after = prep.budget_snapshot(reopened, policy)
+    assert after["reservation_counts"] == {"reserved": 0, "settled": 1, "forfeited": 1, "released": 0}
+    assert after["charged_totals"]["simulation_runs"] == 18
+    assert after["charged_totals"]["transitions"] == 504
+    assert elapsed_ms > 0
+    assert prep.preparation_status()["metric_status"]["actual_fault_recovery_ms"] == "NOT_MEASURED"

@@ -1559,3 +1559,5 @@ Read the [M4-03 acceptance record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md). T
 ## B-06 local preparation (unpublished)
 
 Read [B-06 preparation instrumentation](../../scripts/prepare_b06_qualification.py): distinguish a validated charged reservation from billing, a numerical comparison from acceptance, and an unavailable host metric from zero.
+
+Compare cgroup-charged memory with process RSS and distinguish parsed limits from verified enforcement. Explain why interruption after a committed claim but before dispatch is different from termination of an active worker.
