@@ -1,24 +1,10 @@
 # Blocker and decision register
 
-## Current M3 implementation checkpoint - main #133 - 2026-12-01
+## Current local M3 consolidation checkpoint - 2026-12-01
 
-`main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133. M3-02
-code checkpoint `2ba24d0e2c1566881e5530d014b714b581a21ce8` and documentation
-checkpoint `b25774ea64df0b68d1ef1696f52be4cfcc325b7b` are local and based on
-that main. The exact b25774e candidate passed 1,973 tests and all ten checks;
-later changes require their own SHA-keyed receipt. M3 code candidate
-`3ee7bbd` passed 1,991 tests, zero skips and all ten local checks; the corrected
-16-job synthetic sample completed with no failures. The receipts are not CI.
-M3-03/04/05 work continues locally under owner authorization, with no
-publication or change to PR #132. Consult the backlog for partial versus
-implemented boundaries; keep local results separate from hosted CI.
-Linux process validation is currently unavailable in the observed environment: WSL exposes only `docker-desktop`,
-and the Docker CLI cannot connect to the Linux engine. GitHub Actions remains
-blocked by owner-reported exhausted included allowance; no billing diagnosis,
-paid spend, runner registration or protection change is authorized. Record
-local evidence separately from hosted CI. Independent review and publication
-remain pending; no merge is authorized here.
+Integrated `main` remains `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. The local continuation starts from preserved `c6a4542`; the current consolidation is unpublished, and PR #132 remains untouched. The first focused M3 job/measurement run passed 81 tests and the final focused rerun passed 82 after adding the SQLite uniqueness regression. The exact-SHA local Quality Gate receipt records full validation; this note does not close, replace or weaken any blocker below.
 
+M3-03's local synthetic transactional ledger is an engineering experiment only. It supplies no provider, live token telemetry, commercial contract, production scope/period/limits, cross-host accounting or release evidence. M3-04's schema-v4 validation and two-second backup contention bound do not establish encrypted/off-host backup, RPO/RTO, or operations. M3-05 measurements are descriptive and have no accepted SLO. Keep B-01/B-02, B-04/B-05/B-06/B-08, Linux validation, G-04 and operational acceptance unchanged; no push, merge, spend, runner registration or protection change is authorized by this work.
 
 ## Historical integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
 

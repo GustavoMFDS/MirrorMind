@@ -33,11 +33,20 @@ def test_measurement_runs_one_fixed_synthetic_job_without_identity_output(
     monkeypatch.setattr(benchmark, "_candidate_sha", lambda: "a" * 40)
     report = benchmark.measure(1)
 
+    assert report["schema_version"] == "mirrormind.local_synthetic_job_measurement.v2"
     assert report["scope"]["synthetic_only"] is True
     assert report["scope"]["external_data_used"] is False
     assert report["scope"]["external_services_used"] is False
     assert report["metrics"]["completed_jobs"] == 1
     assert report["metrics"]["failed_jobs"] == 0
+    assert report["metrics"]["concurrent_submission_latency_ms"]["sample_count"] == 1
+    assert report["metrics"]["sqlite_storage"]["total_bytes"] > 0
+    assert report["metrics"]["sqlite_backup_contention"]["outcome"] == "bounded_lock_refusal"
+    assert report["metrics"]["sqlite_backup_contention"]["source_unchanged"] is True
+    assert report["metrics"]["sqlite_backup_contention"]["destination_installed"] is False
+    assert report["metrics"]["lease_recovery"]["recovered"] is True
+    assert report["metrics"]["lease_recovery"]["generation"] == 2
+    assert isinstance(report["metrics"]["worker_cpu_ms"]["sample_count"], int)
     assert set(report["metrics"]["job_state_counts"]) == {
         "queued", "running", "cancelled", "timed_out", "failed", "succeeded"
     }

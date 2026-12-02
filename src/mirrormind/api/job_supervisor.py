@@ -12,9 +12,10 @@ import threading
 import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager, suppress
+from importlib import import_module
 from pathlib import Path
 from queue import Empty, Queue
-from typing import IO, Literal
+from typing import IO, Any, Literal, cast
 
 from mirrormind.api import durable_jobs
 from mirrormind.api.durable_jobs import DispatchSnapshot, JobStore, _Claim, _digest
@@ -238,6 +239,97 @@ def _signal_process_group(pid: int, signal_name: str) -> None:
     killpg(pid, signal_number)
 
 
+def _child_resource_baseline() -> tuple[float, float] | None:
+    if os.name == "nt":
+        return None
+    try:
+        resource_api = cast(Any, import_module("resource"))
+        usage = resource_api.getrusage(resource_api.RUSAGE_CHILDREN)
+        return usage.ru_utime, usage.ru_stime
+    except (ImportError, OSError, AttributeError):
+        return None
+
+
+def _child_resource_usage(
+    process: subprocess.Popen[bytes], baseline: tuple[float, float] | None,
+) -> dict[str, int | None] | None:
+    """Collect process CPU and peak working set where the host exposes them."""
+    if os.name == "nt":
+        try:
+            from ctypes import wintypes
+
+            class FileTime(ctypes.Structure):
+                _fields_ = [("low", wintypes.DWORD), ("high", wintypes.DWORD)]
+
+            class ProcessMemoryCounters(ctypes.Structure):
+                _fields_ = [
+                    ("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD),
+                    ("PeakWorkingSetSize", ctypes.c_size_t),
+                    ("WorkingSetSize", ctypes.c_size_t),
+                    ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                    ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                    ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                    ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                    ("PagefileUsage", ctypes.c_size_t),
+                    ("PeakPagefileUsage", ctypes.c_size_t),
+                ]
+
+            handle_value = getattr(process, "_handle", None)
+            if handle_value is None:
+                return None
+            handle = wintypes.HANDLE(int(handle_value))
+            win_dll = ctypes.WinDLL
+            kernel32 = win_dll("kernel32", use_last_error=True)
+            kernel32.GetProcessTimes.argtypes = [
+                wintypes.HANDLE, ctypes.POINTER(FileTime), ctypes.POINTER(FileTime),
+                ctypes.POINTER(FileTime), ctypes.POINTER(FileTime),
+            ]
+            kernel32.GetProcessTimes.restype = wintypes.BOOL
+            creation, exited, kernel, user = FileTime(), FileTime(), FileTime(), FileTime()
+            cpu_ms: int | None = None
+            if kernel32.GetProcessTimes(
+                handle, ctypes.byref(creation), ctypes.byref(exited),
+                ctypes.byref(kernel), ctypes.byref(user),
+            ):
+                kernel_ticks = (kernel.high << 32) | kernel.low
+                user_ticks = (user.high << 32) | user.low
+                cpu_ms = (kernel_ticks + user_ticks) // 10_000
+
+            memory = ProcessMemoryCounters()
+            memory.cb = ctypes.sizeof(memory)
+            psapi = win_dll("psapi", use_last_error=True)
+            psapi.GetProcessMemoryInfo.argtypes = [
+                wintypes.HANDLE, ctypes.POINTER(ProcessMemoryCounters), wintypes.DWORD,
+            ]
+            psapi.GetProcessMemoryInfo.restype = wintypes.BOOL
+            peak_memory = None
+            if psapi.GetProcessMemoryInfo(
+                handle, ctypes.byref(memory), memory.cb,
+            ):
+                peak_memory = int(memory.PeakWorkingSetSize)
+            if cpu_ms is None and peak_memory is None:
+                return None
+            return {
+                "worker_cpu_ms": cpu_ms,
+                "worker_peak_memory_bytes": peak_memory,
+            }
+        except (AttributeError, OSError, TypeError, ValueError):
+            return None
+
+    if baseline is None:
+        return None
+    try:
+        resource_api = cast(Any, import_module("resource"))
+        usage = resource_api.getrusage(resource_api.RUSAGE_CHILDREN)
+        return {
+            "worker_cpu_ms": max(0, int((usage.ru_utime + usage.ru_stime
+                                          - baseline[0] - baseline[1]) * 1000)),
+            "worker_peak_memory_bytes": None,
+        }
+    except (ImportError, OSError, AttributeError, ValueError):
+        return None
+
+
 class _ProcessTree:
     """Own a new process group and, on Windows, a kill-on-close job object."""
 
@@ -405,9 +497,16 @@ class LocalJobSupervisor:
             raise TypeError("dispatch source must be callable")
         self._store = store
         self._source = _BoundedDispatchSource(dispatch_source)
+        self._last_worker_metrics: dict[str, int | None] | None = None
+
+    @property
+    def last_worker_metrics(self) -> dict[str, int | None] | None:
+        """Return CPU/peak-memory observations for the most recent child, if available."""
+        return None if self._last_worker_metrics is None else dict(self._last_worker_metrics)
 
     def run_once(self) -> bool:
         """Claim and handle at most one job; False means busy or no executable claim."""
+        self._last_worker_metrics = None
         with _exclusive_worker_lock(self._store.path) as acquired:
             if not acquired:
                 return False
@@ -425,6 +524,7 @@ class LocalJobSupervisor:
         stderr: _BoundedReader | None = None
         timer: threading.Timer | None = None
         termination = _Termination()
+        child_usage_baseline = _child_resource_baseline()
         outcome: Literal["succeeded", "completion_rejected", "worker_failed",
                          "invalid_output", "timed_out", "fenced"] = "worker_failed"
 
@@ -595,6 +695,12 @@ class LocalJobSupervisor:
                 for stream in (process.stdin, process.stdout, process.stderr):
                     if stream is not None and not stream.closed:
                         stream.close()
+                # Metrics are observational: failure to collect them must never
+                # change the already-decided job outcome.
+                with suppress(Exception):
+                    self._last_worker_metrics = _child_resource_usage(
+                        process, child_usage_baseline
+                    )
             with suppress(Exception):
                 elapsed_ms = max(0, min(
                     durable_jobs.EXECUTION_MS,

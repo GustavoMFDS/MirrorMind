@@ -1,55 +1,12 @@
 # Agent handoff - continuous engineering and documentation standard
 
-## Current M3 implementation checkpoint - main #133 - 2026-12-01
+## Current local M3 consolidation checkpoint - 2026-12-01
 
-`main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. PR #133 integrated the M3-01 local resource authorization
-slice. Continue on `agent/m3-02-jobs-design-20261201`, based on that main.
-Its preserved M3-02 code checkpoint is
-`2ba24d0e2c1566881e5530d014b714b581a21ce8`; current local M3 code candidate
-`3ee7bbda2055afb29ff9f12367329d9a61d1a1fb` adds M3-04 operations and M3-05
-measurement plus M3-03 regression coverage. A1/A2/B1 durable admission/fencing
-and B2's fixed synthetic worker remain present. The Windows launcher-PID mismatch is
-corrected by launching the base interpreter and explicitly adding the venv
-site-packages directory. The 105-test affected suite and focused Ruff/mypy
-passed at the M3-02 checkpoint. The M3 code candidate passed its ten-check
-gate; the current documentation-only descendant has its own exact-head receipt
-under ignored `results/`. Read the SHA-keyed receipt for its exact status; any
-tracked edit requires another exact-head gate.
+Integrated `main` remains `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133. Continue on `agent/m3-02-jobs-design-20261201` from preserved candidate `c6a4542935d95f5216f115051f8c915d2c054715`. The owner authorized local M3-03/04/05 work only; no push, merge, paid service or operational release. Preserve PR #132, M4-02/G-03 evidence and every external blocker.
 
-Preserve the M3-02 scope: internal local composition only; no API route,
-background service, caller-selected worker, network namespace, memory quota,
-multi-host claim, operational acceptance or capability promotion. Linux
-process evidence is unavailable in this environment (WSL lists only the
-Docker utility distro and its Linux engine is not reachable); GitHub Actions
-is unavailable under B-08 and zero paid spend. Keep PR #132 separate, do not
-publish, and preserve the G-03 timeout/process evidence and all existing
-blockers. Keep local receipt evidence separate from hosted CI and operational acceptance.
+The local increment implements complete schema-v4 job and budget-ledger validation, explicit non-destructive v3-to-v4 copy migration, finite SQLite backup lock handling, an opt-in local synthetic budget ledger and measurement v2. The initial focused run passed 81 tests; the SQLite uniqueness regression brought the total to 82 and budget lifecycle regressions brought the consolidated focused rerun to 86. Read the ignored exact-SHA full-gate receipt for the final local result. The receipt is local evidence only. Do not claim Actions, hosted Linux, production budgets, paid-token use, deployment or operational acceptance. G-04 and service release remain separate gates.
 
-## Authorized local M3 continuation
-
-The owner authorized local M3-03/04/05 work while leaving review, publication
-and operational acceptance separate. The preserved documentation checkpoint
-`b25774ea64df0b68d1ef1696f52be4cfcc325b7b` passed 1,973 tests and all ten
-checks; that receipt does not transfer to later changes. M3-03 remains partial
-because no real provider usage contract or production quota values exist.
-M3-04 now includes internal redacted job events, aggregate health with schema
-version and validated SQLite backup/restore. M3-05 has a bounded sequential
-synthetic measurement harness and no accepted performance goal. Code candidate
-`3ee7bbda2055afb29ff9f12367329d9a61d1a1fb` passed the full local schema-2 gate:
-1,991 tests, zero skips, ten checks. Receipt SHA-256 is
-`F3CE5BE6BF124C2DA59F4F590DBF1EE310DF99F3CA2E5739E1317350ABB8B369`;
-Actions were not checked. Its corrected 16-job sample had zero failures and
-reported p50 1,295.758 ms, p95/max 1,375.030 ms and 0.769193 sequential jobs/s;
-receipt SHA-256 `BBFBDCBD1A1D38C8D675734C96DAF75DFE742AD30AFFE945AF7D6AAB57E03C06`.
-Both are local exact-SHA evidence only, not hosted CI, service-level evidence
-or operational acceptance. Read the corresponding [budget proposal](changes/M3_03_SERVER_ENFORCED_BUDGETS.md),
-[operations walkthrough](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md)
-and [measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md).
-
-Any current tracked change requires its own exact-SHA local gate. Do not push,
-publish, merge, alter PR #132 or change M4. Preserve the G-03 timeout evidence,
-M4-02 limits, B-06/B-08, zero paid spend and every repository protection.
-
+For implementation details, read the [M3-02 storage walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md), [M3-03 budget ledger](changes/M3_03_SERVER_ENFORCED_BUDGETS.md), [M3-04 operations walkthrough](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md), [M3-05 measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md), and the local [change request](changes/M3_03_LOCAL_SYNTHETIC_BUDGET_AND_STORAGE_INVARIANTS.md).
 
 ## Historical integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
 
@@ -1177,18 +1134,18 @@ $env:PYTHONPATH = (Resolve-Path src).Path
 
 The default path selects the policy test double; explicit WorldKernel mode selects the pinned local handler and matches its reference simulator exactly; the late-publication case abstains before forecast/simulation. These fictional in-memory smoke results are not empirical evidence or an additional gate.
 
-## M3-01 local resource checkpoint - 2026-12-01
+## Historical M3-01 local resource checkpoint - 2026-12-01
 
-Owner-approved [resource authorization](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md) exists on a separate local branch based on `68e7ce5`. Targeted 99 tests passed; full gate and publication/integration remain separate. PR #132 candidate untouched. M3-02 durable jobs still require design.
+Owner-approved [resource authorization](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md) exists on a separate local branch based on `68e7ce5`. Targeted 99 tests passed; full gate and publication/integration remain separate. PR #132 candidate untouched. At that checkpoint, M3-02 durable jobs still required design.
 
-## M3-02 A1 checkpoint
+## Historical M3-02 A1 checkpoint
 
 [M3-02 A1](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) is owner-approved local admission only; 105 targeted tests passed. M3-01 postmerge 9/9 passed. Next A2/B implement fenced transitions and fresh dispatch authority before enabling execution.
 
-## M3-02 A2 checkpoint
+## Historical M3-02 A2 checkpoint
 
 [Local fenced reservation](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) passed 118 targeted regressions. Schema 2 refuses unreleased schema 1. No worker launch or successful result transition; B must enforce actual process concurrency/reaping and final authority check before enabling execution.
 
-## M3-02 B1 checkpoint
+## Historical M3-02 B1 checkpoint
 
 [Local fenced result persistence](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) passes 131 targeted regressions. Schema 3 rejects prior unreleased schemas; completion and owner read validate canonical versioned result. No actual worker launch; next B2 must implement the supervisor and process lifecycle with bounded output and real cancellation/reaping.

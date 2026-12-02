@@ -4,6 +4,10 @@
 
 The ten-check gate below supersedes the six-check procedure. All receipts and checkpoint descriptions remain tied to their exact revisions. The local gate is not official CI.
 
+## Current consolidated local M3 candidate
+
+The unpublished continuation starts from preserved candidate `c6a4542935d95f5216f115051f8c915d2c054715`. It consolidates storage-invariant regressions, schema-v4 explicit migration, bounded SQLite backup, the local synthetic budget ledger, measurement v2 and documentation/evidence updates. The first focused job and measurement run passed 81 tests; after the last SQLite uniqueness regression, the consolidated focused rerun passed 82. The final clean documentation-inclusive commit is the key for its ten-check ignored JSON receipt under `results/`; inspect that artifact for full test/check counts and integrity. Prior receipts below are historical and remain unchanged. This receipt is local evidence only, not official CI, hosted Linux or operational acceptance.
+
 ## M3-02 local candidate receipt rule
 
 Run the full unchanged schema-2 gate only after the code and documentation

@@ -1,49 +1,19 @@
 # Project status - current baseline, 2026-12-01
 
-## Current M3 implementation checkpoint - main #133 - 2026-12-01
+## Current local M3 continuation - unpublished candidate - 2026-12-01
 
-The current `main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133 integrated M3-01 resource
-authorization. The local branch `agent/m3-02-jobs-design-20261201` is based on
-that main. It preserves the M3-02 code checkpoint
-`2ba24d0e2c1566881e5530d014b714b581a21ce8` and documentation checkpoint
-`b25774ea64df0b68d1ef1696f52be4cfcc325b7b`. The exact documentation-inclusive
-gate on the latter passed 1,973 tests and all ten checks; see its SHA-keyed
-local receipt. The code-bearing M3 candidate
-`3ee7bbda2055afb29ff9f12367329d9a61d1a1fb` passed the unchanged schema-2 local
-gate with 1,991 tests, zero skips and all ten checks (receipt SHA-256
-`F3CE5BE6BF124C2DA59F4F590DBF1EE310DF99F3CA2E5739E1317350ABB8B369`). The
-only warning was the existing Starlette/httpx deprecation. Its corrected
-16-job synthetic measurement completed 16/16 with no failures: p50 1,295.758
-ms, p95/max 1,375.030 ms, 0.769193 sequential jobs/s and verified-result
-sizes p50 64,595 / p95-max 64,611 bytes (receipt SHA-256
-`BBFBDCBD1A1D38C8D675734C96DAF75DFE742AD30AFFE945AF7D6AAB57E03C06`). The
-receipts are local, synthetic and bound to that exact code SHA; they are not
-CI or performance acceptance. A separate receipt is required for the current
-documentation descendant. No PR or remote branch was changed.
+The current integrated `main` remains `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133. The local branch `agent/m3-02-jobs-design-20261201` continues from the preserved candidate checkpoint `c6a4542935d95f5216f115051f8c915d2c054715`; the current worktree contains a local-only M3 consolidation and has not been published. PR #132 and all external blockers remain unchanged.
 
-The Windows `.venv` launcher/Python PID mismatch was reproduced: the launcher
-PID differed from `os.getpid()` in its Python child. The fixed worker now
-starts the base interpreter with the venv package directory explicitly added,
-so Windows Job Object ownership targets the actual worker. The regression tests
-`test_worker_argv_uses_direct_interpreter_process` and
-`test_supervisor_crash_reaps_worker_and_restart_recovers_lease` cover command
-selection, worker reaping, stale-lease recovery and generation 2. The affected
-job, resource-authorization and API suites passed 105 tests; Ruff and targeted
-mypy passed at that code checkpoint. The current M3 focused suites and static
-preflight are recorded above. All are local results, not hosted CI,
-independent review or operational acceptance.
+The consolidated implementation adds schema-v4 full-store invariant validation, an explicitly copied v3-to-v4 migration, a bounded SQLite backup path, an opt-in local synthetic transactional budget ledger, and M3-05 measurement v2. The new tests exercise quota, identity/idempotency, state/fence, budget scope/overspend/recovery, lock contention and measurement metrics. The initial focused job/measurement run passed 81 tests; after adding the SQLite uniqueness and budget lifecycle regressions the consolidated focused suites passed 86 tests. The ten-check documentation-inclusive gate result is recorded under ignored `results/` against its exact commit SHA. These are local results, not GitHub Actions or operational acceptance.
 
-The exact documentation-inclusive gate is candidate-specific; its SHA-keyed
-local receipt is the authority for test/check counts. Linux process validation is unverified: WSL lists only the Docker utility
-distribution, and Docker could not connect to its Linux engine. GitHub Actions
-remains unavailable under B-08 and zero authorized paid spend. No job route,
-background service, general worker API, OS network fence, memory quota,
-multi-host lease or production capability is delivered. M3-03 lacks actual
-provider token usage and owner-selected production quota scope/period/values;
-M3-04 lacks deployed monitoring, log destination, encryption and off-host
-recovery; M3-05 has no accepted target environment or SLO. Preserve PR #132,
-existing blockers, the M4-02 evidence and prior pytest timeout diagnostics.
+### Current capability boundaries
 
+- **M3-02 jobs:** internal local fixed worker, durable state, owner checks, retries/fencing and result persistence are implemented experimentally. Full row/collection/budget invariants are checked on store operations, health, backup and restore. Schema-v3 stores require the explicit copy migration; sources are preserved. No public job API, arbitrary handler, Linux portability evidence, network sandbox or production service is claimed.
+- **M3-03 budgets:** an opt-in local SQLite ledger reserves synthetic simulation/transition/time counters and fake model-call/token allowances in the job transaction. It enforces supplied lifetime caps per exact owner and tenant and settles, forfeits or releases reservations under generation fencing. No provider is called; reported tokens are synthetic. Production quotas, periods, provider billing contracts and service-wide accounting remain open under B-05/B-06.
+- **M3-04 operations:** internal aggregate health validates the complete semantic store; backup/restore validate schema, integrity, jobs and budget history, reject lock contention within the configured two-second copy deadline, and install only to a new path. Schema version is 4. This is not encrypted/off-host backup, deployed monitoring or recovery acceptance.
+- **M3-05 measurement:** local measurement v2 records concurrent admission latency (up to four submitters), sequential worker round-trip, CPU and available memory observations, SQLite file/WAL/SHM sizes, bounded backup contention and synthetic lease-recovery elapsed time. It sets no SLO, does not expand limits and does not establish production capacity.
+
+The exact final-SHA local receipt is the source for gate counts and integrity. GitHub Actions is unavailable under B-08 and zero paid spend. Linux process validation remains unverified. Preserve M4-02 evidence, the prior pytest timeout diagnosis, PR #132 and all external blockers. G-04 operational acceptance and release remain separate gates.
 
 ## Historical integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
 
@@ -62,10 +32,10 @@ Preserve existing blockers: B-01/B-02 source rights and temporal evaluation; Cen
 - **M1 synthetic path:** experimental, fictional-data composition exists across evidence, forecast diagnostics, policy comparison, optional pinned WorldKernel parity and DecisionTrace. It does not establish empirical accuracy, production readiness or action authority. M1 acceptance remains governed by the backlog.
 - **M2-05 offline decision report:** integrated experimental composition; no live provider, durable service route, reviewer identity or action authority.
 - **M3-01 identity/resource authorization:** experimental OIDC and local exact-grant resource authorization are integrated through PR #133; real issuer, provisioning, online revocation and deployment acceptance remain open.
-- **M3-02 jobs:** an internal fixed synthetic worker is implemented on the local branch at the checkpoint above; it is not a public or operational job service.
-- **M3-03 budgets:** WorldKernel run/transition/time limits are operator-owned and bounded; model usage remains fail-closed and test-double calls are not billed-token evidence. Full tenant usage accounting awaits owner policy and a provider contract.
-- **M3-04 operations:** local structured terminal events, aggregate job health with database schema version and validated SQLite backup/restore passed local tests and the code-candidate gate, without routes or deployment. Filesystem privacy, external monitoring and recovery objectives remain under B-06.
-- **M3-05 measurement:** a bounded synthetic sequential harness produced a SHA-bound local 16-job receipt on the code candidate; it records host-specific timings only. Owner goals and production acceptance remain open.
+- **M3-02 jobs:** internal fixed synthetic worker and persistent store are experimental and local. Current schema-v4 work validates all row/collection/budget invariants across operations, health, backup and restore; no public/operational service or Linux process evidence is claimed.
+- **M3-03 budgets:** opt-in local SQLite ledger enforces explicit synthetic owner/tenant lifetime caps and generation-fenced reservation/settlement with fake counters only. Production limits, periods, provider usage and billing remain open.
+- **M3-04 operations:** local structured events, full semantic schema-v4 health checks, bounded backup and restore-to-new-path are implemented; the current consolidated full gate is pending. No public route, encryption/off-host recovery or B-06 operations acceptance.
+- **M3-05 measurement:** local harness v2 measures up to four concurrent submissions, one sequential worker, available CPU/memory, storage, SQLite lock contention and synthetic lease-recovery time. A separate 16-iteration sample receipt is bound to the clean candidate SHA under ignored results/; no SLO or production-capacity claim.
 - **M4-01/M4-02:** M4-01 proposal is integrated as documentation. M4-02 is integrated only as the offline synthetic reference experiment in #130; see the current checkpoint and guide for exact evidence and limits.
 - **G-03:** test-only loopback HTTPS is integrated; runtime API and capability ledger remain unchanged. G-04 operational trust remains blocked by B-03.
 

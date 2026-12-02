@@ -1,25 +1,8 @@
 # Living Engineering Knowledge
 
-## Current M3 local continuation checkpoint
+## Current local M3 consolidation checkpoint
 
-`main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133 integrated M3-01 resource authorization.
-The local M3-02 branch includes the bounded internal synthetic job supervisor
-and worker at code checkpoint `2ba24d0e2c1566881e5530d014b714b581a21ce8`. The Windows worker now uses the base
-interpreter directly so its PID is the process assigned to the Job Object.
-The focused job, authorization and API suites pass 105 tests; the exact
-full gate and Linux process validation remain separate. This is not a public
-job service or operational acceptance. See [M3-02 walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md).
-
-The local continuation implements scoped M3-04 operations and recovery and
-adds an M3-05 synthetic sequential measurement harness without changing main
-or PR #132. M3-03 remains partial: the fixed simulator rejects nonzero model
-budgets and clamps compute limits, while provider-token usage and production
-quota policy remain undefined. M3-04 includes redacted execution events,
-aggregate health with supported schema version and validated SQLite
-backup/restore. M3-05 has no accepted performance target. See the [budget
-proposal](changes/M3_03_SERVER_ENFORCED_BUDGETS.md), [operations and recovery
-walkthrough](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md) and [measurement
-protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md).
+Integrated `main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`; the local M3 branch continues from preserved candidate `c6a4542` and has not been published. M3-02's fixed synthetic worker/store are implemented experimentally. The current local increment adds schema-v4 semantic validation and explicit v3 copy migration, a bounded backup, an opt-in transactional synthetic budget ledger, and a broader M3-05 measurement protocol. Focused storage, budget, worker and measurement suites passed 86 tests. The exact-head gate and 16-iteration M3-05 receipt are bound to the clean consolidation SHA under ignored results/. No external provider, real dataset, new API route, production quota, paid spend or operational acceptance is included. Preserve PR #132 and all blockers. See the [dated project status](PROJECT_STATUS.md), [handoff](CODEX_HANDOFF.md), and M3-02/03/04/05 walkthroughs.
 
 ## Integrated M4-02 synthetic maintenance experiment
 

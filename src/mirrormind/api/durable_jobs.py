@@ -6,6 +6,7 @@ import os
 import re
 import sqlite3
 import tempfile
+import threading
 import time
 import uuid
 from collections.abc import Callable, Iterator
@@ -13,13 +14,14 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date
 from hashlib import sha256
-from math import isfinite
+from math import ceil, isfinite
 from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, model_validator
 
 from mirrormind.core.decision_trace import DecisionTraceV2
+from mirrormind.domains.retail.policy_simulation import HORIZON_DAYS, POLICY_IDS
 from mirrormind.domains.retail.synthetic_decision_workflow import (
     WORKFLOW_SCHEMA_VERSION,
     SyntheticDecisionWorkflowRequest,
@@ -29,24 +31,63 @@ from mirrormind.domains.retail.synthetic_decision_workflow import (
 )
 
 from .auth import AuthenticatedPrincipal
+from .local_budgets import (
+    BUDGET_POLICY_TABLE,
+    BUDGET_RESERVATIONS_TABLE,
+    BudgetLimit,
+    LocalBudgetPolicy,
+    LocalBudgetUsage,
+    close_budget_for_transition,
+    install_budget_schema,
+    prepare_attempt_budget,
+    reserve_initial_budget,
+    reserve_model_allowance,
+    settle_budget,
+    validate_budget_storage,
+)
 from .resource_authorization import ResourceAuthorizer, ResourceDenied, ResourceGrant
 
 MAX_JOBS = 32
 MAX_OWNER_JOBS = 8
 DEADLINE_MS = 120_000
 MAX_INPUT_BYTES = 4096
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 MAX_RESULT_BYTES = 262_144
 MAX_BACKUP_BYTES = MAX_JOBS * (MAX_INPUT_BYTES + MAX_RESULT_BYTES + 16_384) + 1_048_576
+BACKUP_TIMEOUT_SECONDS = 2.0
 LEASE_MS = 45_000
 EXECUTION_MS = 30_000
 MAX_ATTEMPTS = 2
 _MAX_CLOCK = 253402300799999
-FailureCode = Literal["authority_denied", "attempts_exhausted", "worker_failed", "invalid_output"]
+FailureCode = Literal[
+    "authority_denied", "attempts_exhausted", "worker_failed", "invalid_output",
+    "invalid_usage", "budget_exhausted",
+]
 _KEY = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}")
 _ID = re.compile(r"[0-9a-f]{32}")
 _KIND: Literal["retail.synthetic_decision.v1"] = "retail.synthetic_decision.v1"
+_DEMAND_SCENARIO_COUNT = 3
 _TABLE = """CREATE TABLE jobs (
+    job_id TEXT PRIMARY KEY NOT NULL,
+    issuer TEXT NOT NULL, subject TEXT NOT NULL, tenant TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK(kind = 'retail.synthetic_decision.v1'),
+    idem TEXT NOT NULL, input_json TEXT NOT NULL, input_sha256 TEXT NOT NULL,
+    created_ms INTEGER NOT NULL, deadline_ms INTEGER NOT NULL,
+    state TEXT NOT NULL CHECK(state IN ('queued','running','cancelled','timed_out','failed','succeeded')),
+    attempt INTEGER NOT NULL DEFAULT 0 CHECK(attempt BETWEEN 0 AND 2),
+    generation INTEGER NOT NULL DEFAULT 0 CHECK(generation = attempt),
+    started_ms INTEGER, lease_until_ms INTEGER,
+    result_json TEXT, result_sha256 TEXT,
+    failure_code TEXT CHECK(failure_code IN ('authority_denied','attempts_exhausted','worker_failed','invalid_output','invalid_usage','budget_exhausted')),
+    CHECK((state = 'succeeded' AND attempt > 0 AND result_json IS NOT NULL AND result_sha256 IS NOT NULL)
+          OR (state <> 'succeeded' AND result_json IS NULL AND result_sha256 IS NULL)),
+    CHECK((state = 'running' AND attempt > 0 AND started_ms IS NOT NULL AND lease_until_ms IS NOT NULL)
+          OR (state <> 'running' AND started_ms IS NULL AND lease_until_ms IS NULL)),
+    CHECK((state = 'failed' AND failure_code IS NOT NULL) OR (state <> 'failed' AND failure_code IS NULL)),
+    UNIQUE(issuer, subject, tenant, kind, idem),
+    CHECK(deadline_ms = created_ms + 120000)
+) STRICT"""
+_SCHEMA_V3_TABLE = """CREATE TABLE jobs (
     job_id TEXT PRIMARY KEY NOT NULL,
     issuer TEXT NOT NULL, subject TEXT NOT NULL, tenant TEXT NOT NULL,
     kind TEXT NOT NULL CHECK(kind = 'retail.synthetic_decision.v1'),
@@ -319,6 +360,36 @@ def _digest(payload: str) -> str:
     return sha256(payload.encode("utf-8")).hexdigest()
 
 
+def _job_budget_reservation(request: JobInput) -> LocalBudgetUsage:
+    """Reserve the fixed retail experiment's reviewed run and step counts."""
+    simulation_runs = request.replications * len(POLICY_IDS) * _DEMAND_SCENARIO_COUNT
+    return LocalBudgetUsage(
+        simulation_runs=simulation_runs,
+        transitions=simulation_runs * HORIZON_DAYS,
+        model_calls=0,
+        input_tokens=0,
+        output_tokens=0,
+        wall_ms=EXECUTION_MS,
+    )
+
+
+def _job_budget_actual(
+    request: JobInput,
+    *,
+    wall_ms: int,
+    model_usage: LocalBudgetUsage,
+) -> LocalBudgetUsage:
+    reserved_compute = _job_budget_reservation(request)
+    return LocalBudgetUsage(
+        simulation_runs=reserved_compute.simulation_runs,
+        transitions=reserved_compute.transitions,
+        model_calls=model_usage.model_calls,
+        input_tokens=model_usage.input_tokens,
+        output_tokens=model_usage.output_tokens,
+        wall_ms=wall_ms,
+    )
+
+
 def _receipt(row: sqlite3.Row) -> JobReceipt:
     try:
         payload = row["input_json"]
@@ -329,6 +400,14 @@ def _receipt(row: sqlite3.Row) -> JobReceipt:
             raise ValueError
         if not _ID.fullmatch(row["job_id"]) or row["kind"] != _KIND:
             raise ValueError
+        if type(row["idem"]) is not str or not _KEY.fullmatch(row["idem"]):
+            raise ValueError
+        ResourceGrant(
+            issuer=row["issuer"],
+            subject=row["subject"],
+            tenant_id=row["tenant"],
+            fixture_principal_id="persisted-job-validation",
+        )
         if not 0 <= row["created_ms"] <= row["deadline_ms"] <= 253402300799999:
             raise ValueError
         if row["deadline_ms"] != row["created_ms"] + DEADLINE_MS:
@@ -371,36 +450,91 @@ def _local_database_path(path: Path, *, must_exist: bool) -> bool:
     return not path.exists()
 
 
-def _validate_job_database(path: Path) -> int:
-    """Check exact schema, SQLite integrity and every canonical stored row."""
+def _validate_job_schema(con: sqlite3.Connection) -> None:
+    version = con.execute("PRAGMA user_version").fetchone()[0]
+    schema = con.execute(
+        "SELECT type,name,sql FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%' ORDER BY name"
+    ).fetchall()
+    expected = (
+        ("table", "budget_policy", BUDGET_POLICY_TABLE),
+        ("table", "budget_reservations", BUDGET_RESERVATIONS_TABLE),
+        ("table", "jobs", _TABLE),
+    )
+    if version != SCHEMA_VERSION or tuple(tuple(row) for row in schema) != expected:
+        raise ValueError("unsupported or corrupt local job database")
+
+
+def _validate_job_collection(rows: list[sqlite3.Row]) -> int:
+    """Check canonical row contracts, quotas, idempotency and global execution count."""
+    if len(rows) > MAX_JOBS:
+        raise ValueError("local job database exceeds its row limit")
+
+    owner_counts: dict[tuple[str, str, str], int] = {}
+    idempotency_keys: set[tuple[str, str, str, str, str]] = set()
+    running_count = 0
+    for row in rows:
+        receipt = _receipt(row)
+        owner = (row["issuer"], row["subject"], row["tenant"])
+        owner_counts[owner] = owner_counts.get(owner, 0) + 1
+        if owner_counts[owner] > MAX_OWNER_JOBS:
+            raise ValueError("local job database exceeds owner quota")
+        key = (*owner, row["kind"], row["idem"])
+        if key in idempotency_keys:
+            raise ValueError("duplicate persisted idempotency key")
+        idempotency_keys.add(key)
+        running_count += int(receipt.state == "running")
+    if running_count > 1:
+        raise ValueError("local job database exceeds running job limit")
+    return len(rows)
+
+
+def _validate_job_rows(con: sqlite3.Connection) -> tuple[int, LocalBudgetPolicy | None]:
+    """Validate every canonical row, collection invariant and budget reservation."""
+    rows = con.execute(
+        "SELECT * FROM jobs ORDER BY created_ms,job_id LIMIT ?", (MAX_JOBS + 1,)
+    ).fetchall()
+    count = _validate_job_collection(rows)
+    policy = validate_budget_storage(con, rows)
+    return count, policy
+
+
+def _connect_job_database_readonly(path: Path, *, timeout: float = 0.25) -> sqlite3.Connection:
+    con = sqlite3.connect(
+        path.as_uri() + "?mode=ro", uri=True, timeout=timeout, isolation_level=None
+    )
+    con.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 1_048_576)
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA trusted_schema=OFF")
+    return con
+
+
+_NO_EXPECTED_POLICY = object()
+
+
+def _validate_job_database(
+    path: Path,
+    *,
+    expected_budget_policy: LocalBudgetPolicy | None | object = _NO_EXPECTED_POLICY,
+) -> int:
+    """Check exact schema, SQLite integrity and every semantic invariant."""
     if (not _local_database_path(path, must_exist=True)
             or path.stat().st_size > MAX_BACKUP_BYTES):
         raise ValueError("invalid local job database")
     try:
-        con = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, isolation_level=None)
+        con = _connect_job_database_readonly(path)
     except sqlite3.DatabaseError:
         raise ValueError("invalid local job database") from None
-    con.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 1_048_576)
-    con.row_factory = sqlite3.Row
     try:
-        con.execute("PRAGMA trusted_schema=OFF")
         con.execute("BEGIN")
-        version = con.execute("PRAGMA user_version").fetchone()[0]
-        schema = con.execute(
-            "SELECT type,name,sql FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'"
-        ).fetchall()
+        _validate_job_schema(con)
         integrity = con.execute("PRAGMA integrity_check").fetchone()[0]
-        if (version != SCHEMA_VERSION or len(schema) != 1
-                or tuple(schema[0]) != ("table", "jobs", _TABLE) or integrity != "ok"):
+        if integrity != "ok":
             raise ValueError("unsupported or corrupt local job database")
-        rows = con.execute("SELECT * FROM jobs ORDER BY created_ms,job_id LIMIT ?",
-                           (MAX_JOBS + 1,)).fetchall()
-        if len(rows) > MAX_JOBS:
-            raise ValueError("local job database exceeds its row limit")
-        for row in rows:
-            _receipt(row)
+        count, policy = _validate_job_rows(con)
+        if expected_budget_policy is not _NO_EXPECTED_POLICY and policy != expected_budget_policy:
+            raise ValueError("local budget policy does not match the persisted store")
         con.commit()
-        return len(rows)
+        return count
     except sqlite3.DatabaseError:
         con.rollback()
         raise ValueError("invalid local job database") from None
@@ -419,10 +553,15 @@ def _database_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _copy_job_database(source: Path, destination: Path) -> JobBackupReceipt:
-    if not _local_database_path(source, must_exist=True):
+def _copy_job_database(
+    source: Path,
+    destination: Path,
+    *,
+    expected_budget_policy: LocalBudgetPolicy | None | object = _NO_EXPECTED_POLICY,
+) -> JobBackupReceipt:
+    if (not _local_database_path(source, must_exist=True)
+            or source.stat().st_size > MAX_BACKUP_BYTES):
         raise ValueError("invalid local job database path")
-    _validate_job_database(source)
     if destination.exists():
         raise ValueError("backup destination already exists")
     if (not _local_database_path(destination, must_exist=False)
@@ -433,23 +572,54 @@ def _copy_job_database(source: Path, destination: Path) -> JobBackupReceipt:
     )
     os.close(temp_fd)
     temp_path = Path(temp_name)
+    deadline = time.monotonic() + BACKUP_TIMEOUT_SECONDS
+    source_con: sqlite3.Connection | None = None
+    target_con: sqlite3.Connection | None = None
     try:
-        source_con = sqlite3.connect(
-            source.as_uri() + "?mode=ro", uri=True, timeout=2, isolation_level=None
-        )
-        target_con = sqlite3.connect(
-            temp_path.as_uri() + "?mode=rw", uri=True, timeout=2, isolation_level=None
-        )
         try:
-            source_con.execute("PRAGMA trusted_schema=OFF")
-            source_con.backup(target_con, pages=256)
-        except sqlite3.DatabaseError:
-            raise ValueError("local job database copy failed") from None
-        finally:
-            target_con.close()
-            source_con.close()
+            source_con = _connect_job_database_readonly(source, timeout=0.1)
+            target_con = sqlite3.connect(
+                temp_path.as_uri() + "?mode=rw", uri=True, timeout=0.1, isolation_level=None
+            )
+            source_con.execute("BEGIN")
+            _validate_job_schema(source_con)
+            if source_con.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+                raise ValueError("unsupported or corrupt local job database")
+            _count, source_policy = _validate_job_rows(source_con)
+            if (expected_budget_policy is not _NO_EXPECTED_POLICY
+                    and source_policy != expected_budget_policy):
+                raise ValueError("local budget policy does not match the persisted store")
 
-        count = _validate_job_database(temp_path)
+            def check_backup_deadline(_status: int, _remaining: int, _total: int) -> None:
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("local job backup deadline exceeded")
+
+            source_con.backup(
+                target_con, pages=256, progress=check_backup_deadline, sleep=0.01
+            )
+            if time.monotonic() >= deadline:
+                raise TimeoutError("local job backup deadline exceeded")
+        except TimeoutError:
+            raise ValueError("local job database backup timed out") from None
+        except sqlite3.OperationalError as exc:
+            if getattr(exc, "sqlite_errorcode", None) in {
+                sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED,
+            } or "locked" in str(exc).lower() or "busy" in str(exc).lower():
+                raise ValueError("local job database backup timed out") from None
+            raise ValueError("invalid local job database") from None
+        except sqlite3.DatabaseError:
+            raise ValueError("invalid local job database") from None
+        finally:
+            if target_con is not None:
+                target_con.close()
+            if source_con is not None:
+                source_con.close()
+
+        count = _validate_job_database(
+            temp_path, expected_budget_policy=expected_budget_policy
+        )
+        if time.monotonic() >= deadline:
+            raise ValueError("local job database backup timed out")
         receipt = JobBackupReceipt(
             database_schema_version=SCHEMA_VERSION,
             job_count=count,
@@ -470,23 +640,116 @@ def _copy_job_database(source: Path, destination: Path) -> JobBackupReceipt:
             pass
 
 
-class JobStore:
-    """Separate explicit local SQLite store; trusted operator owns path, clock and authority.
+def _migrate_v3_job_database(source: Path, destination: Path) -> None:
+    """Copy a valid schema-3 store to schema 4 without changing the source file."""
+    if (not _local_database_path(source, must_exist=True)
+            or source.stat().st_size > MAX_BACKUP_BYTES):
+        raise ValueError("invalid local job database path")
+    if destination.exists():
+        raise ValueError("migration destination already exists")
+    if not _local_database_path(destination, must_exist=False):
+        raise ValueError("invalid local job database path")
+    temp_fd, temp_name = tempfile.mkstemp(
+        prefix=".mirrormind-job-migration-", suffix=".sqlite", dir=destination.parent
+    )
+    os.close(temp_fd)
+    temp_path = Path(temp_name)
+    deadline = time.monotonic() + BACKUP_TIMEOUT_SECONDS
+    source_con: sqlite3.Connection | None = None
+    target_con: sqlite3.Connection | None = None
+    try:
+        try:
+            source_con = _connect_job_database_readonly(source, timeout=0.1)
+            source_con.execute("BEGIN")
+            version = source_con.execute("PRAGMA user_version").fetchone()[0]
+            schema = source_con.execute(
+                "SELECT type,name,sql FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'"
+            ).fetchall()
+            if version != 3 or len(schema) != 1 or tuple(schema[0]) != (
+                "table", "jobs", _SCHEMA_V3_TABLE,
+            ):
+                raise ValueError("unsupported or corrupt schema-3 local job database")
+            if source_con.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+                raise ValueError("unsupported or corrupt schema-3 local job database")
+            rows = source_con.execute(
+                "SELECT * FROM jobs ORDER BY created_ms,job_id LIMIT ?", (MAX_JOBS + 1,)
+            ).fetchall()
+            _validate_job_collection(rows)
+            target_con = sqlite3.connect(
+                temp_path.as_uri() + "?mode=rw", uri=True, timeout=0.1, isolation_level=None
+            )
 
-    This increment reserves fenced claims but deliberately cannot launch work. Current grants are
-    rechecked at each owner operation; a persisted row is not execution authority.
+            def check_migration_deadline(_status: int, _remaining: int, _total: int) -> None:
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("local job migration deadline exceeded")
+
+            source_con.backup(
+                target_con, pages=256, progress=check_migration_deadline, sleep=0.01
+            )
+            if time.monotonic() >= deadline:
+                raise TimeoutError("local job migration deadline exceeded")
+            target_con.execute("BEGIN IMMEDIATE")
+            target_con.execute("ALTER TABLE jobs RENAME TO jobs_legacy_v3")
+            target_con.execute(_TABLE)
+            target_con.execute("INSERT INTO jobs SELECT * FROM jobs_legacy_v3")
+            target_con.execute("DROP TABLE jobs_legacy_v3")
+            install_budget_schema(target_con, None)
+            target_con.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
+            target_con.commit()
+        except TimeoutError:
+            raise ValueError("local job schema migration timed out") from None
+        except sqlite3.OperationalError as exc:
+            if getattr(exc, "sqlite_errorcode", None) in {
+                sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED,
+            } or "locked" in str(exc).lower() or "busy" in str(exc).lower():
+                raise ValueError("local job schema migration timed out") from None
+            raise ValueError("invalid local job schema migration source") from None
+        except sqlite3.DatabaseError:
+            raise ValueError("invalid local job schema migration source") from None
+        finally:
+            if target_con is not None:
+                target_con.close()
+            if source_con is not None:
+                source_con.close()
+
+        _validate_job_database(temp_path, expected_budget_policy=None)
+        if time.monotonic() >= deadline:
+            raise ValueError("local job schema migration timed out")
+        try:
+            os.link(temp_path, destination)
+        except FileExistsError:
+            raise ValueError("migration destination already exists") from None
+        except OSError:
+            raise ValueError("migration destination could not be installed") from None
+    finally:
+        try:
+            temp_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
+class JobStore:
+    """Local SQLite state, owner admission, quota accounting and fenced job transitions.
+
+    `LocalJobSupervisor` owns process creation. Current grants are rechecked at
+    each owner operation; persisted identity and a claim alone are not execution
+    authority.
     """
 
     def __init__(self, path: Path, authority: ResourceAuthorizer, *, create: bool = False,
-                 clock: Callable[[], int] | None = None) -> None:
+                 clock: Callable[[], int] | None = None,
+                 budget_policy: LocalBudgetPolicy | None = None) -> None:
         if (not isinstance(path, Path) or not path.is_absolute() or path.is_symlink()
                 or not path.parent.is_dir() or path.parent.resolve() != path.parent
-                or type(authority) is not ResourceAuthorizer):
+                or type(authority) is not ResourceAuthorizer
+                or (budget_policy is not None and type(budget_policy) is not LocalBudgetPolicy)):
             raise ValueError("invalid local job store configuration")
         self._path = path
         self._authority = authority
+        self._budget_policy = budget_policy
         self._clock = clock if clock is not None else lambda: time.time_ns() // 1_000_000
         self._last_now: int | None = None
+        self._clock_lock = threading.Lock()
         if create:
             try:
                 with path.open("xb"):
@@ -495,6 +758,7 @@ class JobStore:
                 raise ValueError("job store already exists") from None
             with self._connection(check_schema=False) as con:
                 con.execute(_TABLE)
+                install_budget_schema(con, budget_policy)
                 con.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
         elif not path.is_file():
             raise ValueError("job store does not exist")
@@ -525,13 +789,33 @@ class JobStore:
         return _copy_job_database(self._path, destination)
 
     @classmethod
+    def migrate_schema_v3(
+        cls,
+        source: Path,
+        destination: Path,
+        authority: ResourceAuthorizer,
+        *,
+        clock: Callable[[], int] | None = None,
+    ) -> JobStore:
+        """Copy a valid v3 database to v4; preserve the source and add no budget policy."""
+        if type(authority) is not ResourceAuthorizer:
+            raise ValueError("invalid local job store authority")
+        _migrate_v3_job_database(source, destination)
+        return cls(destination, authority, clock=clock)
+
+    @classmethod
     def restore_from(cls, source: Path, destination: Path, authority: ResourceAuthorizer,
-                     *, clock: Callable[[], int] | None = None) -> JobStore:
+                     *, clock: Callable[[], int] | None = None,
+                     budget_policy: LocalBudgetPolicy | None = None) -> JobStore:
         """Restore a validated snapshot to a new path; never replace a live store."""
         if type(authority) is not ResourceAuthorizer:
             raise ValueError("invalid local job store authority")
-        _copy_job_database(source, destination)
-        return cls(destination, authority, clock=clock)
+        if budget_policy is not None and type(budget_policy) is not LocalBudgetPolicy:
+            raise ValueError("invalid local job store budget policy")
+        _copy_job_database(
+            source, destination, expected_budget_policy=budget_policy
+        )
+        return cls(destination, authority, clock=clock, budget_policy=budget_policy)
 
     @contextmanager
     def _connection(self, *, check_schema: bool = True) -> Iterator[sqlite3.Connection]:
@@ -545,10 +829,13 @@ class JobStore:
             con.execute("PRAGMA trusted_schema=OFF")
             con.execute("BEGIN IMMEDIATE")
             if check_schema:
-                version = con.execute("PRAGMA user_version").fetchone()[0]
-                schema = con.execute("SELECT type,name,sql FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'").fetchall()
-                if (version != SCHEMA_VERSION or len(schema) != 1 or tuple(schema[0]) != ("table", "jobs", _TABLE)):
-                    raise ValueError("unsupported job store schema")
+                try:
+                    _validate_job_schema(con)
+                except ValueError:
+                    raise ValueError("unsupported job store schema") from None
+                _row_count, stored_policy = _validate_job_rows(con)
+                if stored_policy != self._budget_policy:
+                    raise ValueError("local budget policy does not match the persisted store")
             yield con
             con.commit()
         except BaseException:
@@ -558,13 +845,14 @@ class JobStore:
             con.close()
 
     def _now(self) -> int:
-        value = self._clock()
-        if type(value) is not int or not 0 <= value <= 253402300799999 - DEADLINE_MS:
-            raise ValueError("invalid job clock")
-        if self._last_now is not None and value < self._last_now:
-            raise ValueError("job clock moved backwards")
-        self._last_now = value
-        return value
+        with self._clock_lock:
+            value = self._clock()
+            if type(value) is not int or not 0 <= value <= 253402300799999 - DEADLINE_MS:
+                raise ValueError("invalid job clock")
+            if self._last_now is not None and value < self._last_now:
+                raise ValueError("job clock moved backwards")
+            self._last_now = value
+            return value
 
     def _owner(self, principal: AuthenticatedPrincipal,
                operation: Literal["submit", "read", "cancel"]) -> tuple[str, str, str]:
@@ -589,6 +877,7 @@ class JobStore:
                              (state, failure, row["job_id"], row["state"], row["generation"]))
         if cursor.rowcount != 1:
             raise ValueError("job transition conflict")
+        close_budget_for_transition(con, row=row, next_state=state)
         updated = con.execute("SELECT * FROM jobs WHERE job_id=?", (row["job_id"],)).fetchone()
         return _receipt(updated)
 
@@ -630,6 +919,14 @@ class JobStore:
             job_id = uuid.uuid4().hex
             con.execute("INSERT INTO jobs(job_id,issuer,subject,tenant,kind,idem,input_json,input_sha256,created_ms,deadline_ms,state) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
                         (job_id, *owner, _KIND, idem, payload, digest, now, now + DEADLINE_MS, "queued"))
+            if self._budget_policy is not None:
+                reserve_initial_budget(
+                    con,
+                    job_id=job_id,
+                    owner=owner,
+                    policy=self._budget_policy,
+                    reserved=_job_budget_reservation(request),
+                )
             return _receipt(self._find(con, owner, job_id))
 
     def get(self, principal: AuthenticatedPrincipal, job_id: str) -> JobReceipt:
@@ -672,6 +969,7 @@ class JobStore:
             candidates = con.execute("SELECT * FROM jobs WHERE state='queued' ORDER BY created_ms,job_id").fetchall()
             for row in candidates:
                 receipt = _receipt(row)
+                request = JobInput.model_validate_json(row["input_json"])
                 allowed = self._dispatch_allowed(row, source)
                 now = self._now()
                 if self._settle(con, row, now).state != "queued":
@@ -679,6 +977,21 @@ class JobStore:
                 if not allowed:
                     self._transition(con, row, "failed", "authority_denied")
                     continue
+                next_generation = receipt.generation + 1
+                if self._budget_policy is not None:
+                    try:
+                        prepare_attempt_budget(
+                            con,
+                            job_id=receipt.job_id,
+                            previous_generation=receipt.generation,
+                            generation=next_generation,
+                            owner=(row["issuer"], row["subject"], row["tenant"]),
+                            policy=self._budget_policy,
+                            reserved=_job_budget_reservation(request),
+                        )
+                    except BudgetLimit:
+                        self._transition(con, row, "failed", "budget_exhausted")
+                        continue
                 lease = min(now + LEASE_MS, receipt.deadline_ms)
                 cursor = con.execute("UPDATE jobs SET state='running', attempt=attempt+1, generation=generation+1, "
                                      "started_ms=?, lease_until_ms=? WHERE job_id=? AND state='queued' AND generation=?",
@@ -686,7 +999,7 @@ class JobStore:
                 if cursor.rowcount != 1:
                     raise ValueError("claim conflict")
                 return _Claim(receipt.job_id, receipt.attempt + 1, receipt.generation + 1,
-                              now, lease, receipt.input_sha256, JobInput.model_validate_json(row["input_json"]))
+                              now, lease, receipt.input_sha256, request)
             return None
 
     @staticmethod
@@ -727,6 +1040,32 @@ class JobStore:
                 return False
             return True
 
+    def reserve_model_allowance(
+        self,
+        claim: _Claim,
+        additional: LocalBudgetUsage,
+        source: Callable[[], DispatchSnapshot | None],
+    ) -> LocalBudgetUsage | None:
+        """Reserve synthetic model counters before a local provider adapter is invoked."""
+        if self._budget_policy is None:
+            raise ValueError("local budget policy is not configured")
+        if type(additional) is not LocalBudgetUsage:
+            raise ValueError("invalid synthetic model allowance")
+        if not self._check_claim(claim, source):
+            return None
+        with self._connection() as con:
+            row = self._matching_claim(con, claim)
+            if row is None or self._settle(con, row, self._now()).state != "running":
+                return None
+            return reserve_model_allowance(
+                con,
+                job_id=claim.job_id,
+                generation=claim.generation,
+                owner=(row["issuer"], row["subject"], row["tenant"]),
+                policy=self._budget_policy,
+                additional=additional,
+            )
+
     def _timeout_claim(self, claim: _Claim) -> bool:
         """Persist the supervisor's monotonic hard deadline for the exact live fence."""
         with self._connection() as con:
@@ -756,7 +1095,8 @@ class JobStore:
 
     def _complete_claim(self, claim: _Claim, output: object,
                         source: Callable[[], DispatchSnapshot | None], *,
-                        monotonic_started: float | None = None) -> bool:
+                        monotonic_started: float | None = None,
+                        model_usage: LocalBudgetUsage | None = None) -> bool:
         """Commit only a validated result under current authority and the exact live fence."""
         if monotonic_started is not None and (
             type(monotonic_started) is not float or not isfinite(monotonic_started)
@@ -798,6 +1138,45 @@ class JobStore:
             if not allowed:
                 self._transition(con, row, "failed", "authority_denied")
                 return False
+            if self._budget_policy is not None:
+                reservation = con.execute(
+                    "SELECT * FROM budget_reservations WHERE job_id=? AND generation=?",
+                    (claim.job_id, claim.generation),
+                ).fetchone()
+                if reservation is None or reservation["status"] != "reserved":
+                    self._transition(con, row, "failed", "invalid_usage")
+                    return False
+                reserved_model_calls = reservation["reserved_model_calls"]
+                reserved_input_tokens = reservation["reserved_input_tokens"]
+                reserved_output_tokens = reservation["reserved_output_tokens"]
+                if (model_usage is None and any((reserved_model_calls,
+                        reserved_input_tokens, reserved_output_tokens))):
+                    self._transition(con, row, "failed", "invalid_usage")
+                    return False
+                reported = model_usage or LocalBudgetUsage(**{
+                    field: 0 for field in ("simulation_runs", "transitions", "model_calls",
+                                           "input_tokens", "output_tokens", "wall_ms")
+                })
+                if (type(reported) is not LocalBudgetUsage or reported.simulation_runs
+                        or reported.transitions or reported.wall_ms):
+                    self._transition(con, row, "failed", "invalid_usage")
+                    return False
+                elapsed_ms = (EXECUTION_MS if monotonic_started is None else
+                              max(0, ceil((time.monotonic() - monotonic_started) * 1000)))
+                try:
+                    settle_budget(
+                        con,
+                        job_id=claim.job_id,
+                        generation=claim.generation,
+                        actual=_job_budget_actual(
+                            claim.request, wall_ms=elapsed_ms, model_usage=reported
+                        ),
+                    )
+                except (BudgetLimit, ValueError):
+                    self._transition(con, row, "failed", "invalid_usage")
+                    return False
+            elif model_usage is not None:
+                raise ValueError("local budget policy is not configured")
             cursor = con.execute("UPDATE jobs SET state='succeeded',started_ms=NULL,lease_until_ms=NULL,"
                 "result_json=?,result_sha256=? WHERE job_id=? AND state='running' AND generation=?",
                 (_json_bytes(result.model_dump(mode="json")).decode("utf-8"), result.result_sha256,

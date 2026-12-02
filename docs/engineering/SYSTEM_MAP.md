@@ -1,8 +1,8 @@
 # MirrorMind — system map
 
-## Current M3-02/04 local execution and operations path
+## Current M3-02/03/04/05 local execution and operations path
 
-The current `main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133. The bounded M3-02 job supervisor
+The current `main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133. The unpublished local continuation from `c6a4542` adds schema-v4 invariant validation, an opt-in synthetic budget ledger and measurement v2. The first focused job/measurement run passed 81 tests; after the uniqueness and budget lifecycle regressions the consolidated focused suites passed 86. Read the final exact-SHA gate receipt under ignored `results/` for complete checks. The bounded M3-02 job supervisor
 is a local branch experiment, not a public route or deployed service. It
 extends the durable store and local exact-grant authorization already present
 in this checkout.
@@ -750,13 +750,11 @@ model promotion or domain behavior changes.
 
 ## M3-02 B2 local checkpoint
 
-[M3-02](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) now covers a local fixed worker, bounded protocol, process-tree cleanup, monotonic deadline and fenced result persistence. The worker uses only the existing fictional M1 workflow. Read the candidate-bound receipt for exact local checks; Linux process validation and operational acceptance remain open.
+[M3-02](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) covers local fixed worker execution, bounded protocol, process-tree cleanup, monotonic deadline and fenced result persistence. The current local schema-v4 continuation validates every row and collection invariant—identity, idempotency, global/per-owner quotas, one-running limit and state/result/fence consistency—before store use, health, backup or restore. It provides a copy-only v3 migration, preserves source files and bounds SQLite backup lock handling to two seconds. No public route, arbitrary handler or operational acceptance is claimed; Linux process validation remains open.
 
 ## M3-04 local operational boundary
 
-The same internal `JobStore` now exposes state counts plus the supported
-database schema version through `health_snapshot()`, a validated no-overwrite
-SQLite `backup_to()` operation and `restore_from()` to a new local path.
+The same internal `JobStore` validates the complete schema-v4 job and optional budget state before exposing aggregate counts through `health_snapshot()`, a bounded no-overwrite SQLite `backup_to()` operation or `restore_from()` to a new local path.
 `LocalJobSupervisor` emits one
 structured terminal event with a fixed outcome, attempt and bounded elapsed
 time. Logs contain no job ID, issuer, subject, tenant, idempotency key,
@@ -766,13 +764,7 @@ recovery guarantee. See [M3-04 operations and recovery](changes/M3_04_REDACTED_O
 
 ## M3-03 budgets and M3-05 measurements
 
-WorldKernel compute limits remain operator-owned and are intersected with
-scenario run/timeout values. The current local simulator rejects nonzero model
-call/token budgets; the test-double orchestrator has per-run turn/tool/context
-caps but no real tokenizer or provider billing evidence. See the [M3-03
-budget proposal](changes/M3_03_SERVER_ENFORCED_BUDGETS.md).
+WorldKernel compute limits remain operator-owned and intersect with scenario run/timeout values. Separately, [`local_budgets.py`](../../src/mirrormind/api/local_budgets.py) and `JobStore` implement an opt-in schema-v4 local ledger for synthetic run/transition/time counters and explicitly supplied fake model-call/token usage. Reservations, retries, settlement, forfeiture, release and owner `(issuer, subject, tenant)`/tenant `(issuer, tenant)` lifetime caps share fenced SQLite transactions. The fixed worker makes no provider call; no billing evidence or production quota exists. See the [M3-03 ledger](changes/M3_03_SERVER_ENFORCED_BUDGETS.md).
 
 The [M3-05 measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md)
-measures the fixed worker sequentially with synthetic data and an ephemeral
-SQLite store. It records descriptive timings only; no environment target is
-accepted and no performance capability is promoted.
+uses synthetic data and an ephemeral SQLite store. Measurement v2 reports concurrent submissions (up to four submitters), sequential worker latency/CPU and available memory, SQLite file/WAL/SHM bytes, exclusive-lock backup refusal, and synthetic lease-recovery elapsed time. The observations have no thresholds or SLO and do not expand approved limits or establish production capacity.

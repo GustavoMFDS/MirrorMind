@@ -1,6 +1,12 @@
 # M3-02 durable bounded synthetic jobs - design proposal
 
-Status: owner-approved local design; A1/A2/B1 and fixed B2 supervisor/worker are implemented on a local branch. Code checkpoint `2ba24d0e2c1566881e5530d014b714b581a21ce8` is based on main `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. The affected suites pass 105 tests, Ruff passes on the changed modules and job tests, and targeted mypy passes on all four job modules. The exact documentation-inclusive gate result is bound to the candidate SHA; Linux process validation remains unverified. This is not a public job service or M3 operational acceptance.
+Status: owner-authorized local experimental implementation. The preserved starting candidate is `c6a4542935d95f5216f115051f8c915d2c054715`, based on main `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. The current local continuation hardens collection-wide validation, advances the SQLite schema to v4 with explicit copy migration, and bounds backup contention; focused tests pass. The final consolidated exact-SHA receipt records the local gate checks. Linux process validation, independent review, public service and operational acceptance remain open.
+
+## Latest local storage-hardening continuation (schema v4)
+
+The earlier A1/A2/B1/B2 checkpoints below are preserved historical receipts, not the latest schema or validation scope. Current code still includes the fixed local supervisor and worker; the worker is implemented. The current continuation makes `_validate_job_rows()` the shared semantic boundary for normal store operations, `health_snapshot()`, backup and restore. It validates every canonical row, global/per-owner quotas, idempotency uniqueness, at-most-one running row and the persisted synthetic budget ledger. `backup_to()` uses a read transaction for the validated snapshot and a monotonic two-second copy deadline; source and pre-existing destination bytes remain untouched. Schema-v3 data is not opened as v4 automatically; use the explicit copy-to-new-path migration, which preserves the v3 source and adds no budget policy.
+
+See [the local storage and budget change request](M3_03_LOCAL_SYNTHETIC_BUDGET_AND_STORAGE_INVARIANTS.md) and [M3-04 operations walkthrough](M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md) for the detailed invariants, reproduction commands and limits. This remains local experimental engineering: no route, arbitrary worker or operational recovery guarantee is added.
 
 ## 1. Goal and current behavior
 
@@ -8,7 +14,7 @@ Status: owner-approved local design; A1/A2/B1 and fixed B2 supervisor/worker are
 
 Desired behavior: a local experimental job can be submitted, reopened after restart, claimed atomically, completed with validated nonauthorizing output, cancelled, timed out or recovered from a crashed worker. No new HTTP route, live provider, arbitrary worker, real source, external queue, deployment or operational claim. Existing synchronous routes, CLI, contracts and dependencies remain unchanged. M3-02 depends on M1F-02 and M3-01; this proposal advances the synthetic increment only, not the full operational gate.
 
-## 2. Proposed decisions (owner approval required)
+## 2. Approved local design boundaries (production decisions remain open)
 
 Use Python stdlib SQLite on an explicitly supplied absolute local path, separate from all review/evidence registries. Prefer a bounded local database over Redis/Celery or a managed queue: no additional dependency, infrastructure or expense; transactions make ownership, idempotency and claim fencing testable. Use explicit create/open and schema-version checks; refuse incompatible schema, invalid path or missing store; no implicit reset/migration. Operator-controlled test directory only, not a shared/network filesystem. SQLite transactional consistency is not tamper resistance, independent freshness, encrypted storage or backup certification. Trusted operator owns local OS access and clock.
 
@@ -16,7 +22,7 @@ One code-owned kind `retail.synthetic_decision.v1`, using the existing fictional
 
 Ownership: a job belongs to exact `(issuer, subject, tenant)` derived only from a trusted verified principal at local entry. Use parameterized queries with all owner columns, not client-supplied identity; opaque random job IDs; idempotency unique per owner and kind. Identical normalized input/key returns the same job, differing digest yields conflict without mutation. No cross-owner enumeration; unknown and foreign job IDs receive the same sanitized denial. Proposed code-owned scopes `jobs:submit`, `jobs:read`, `jobs:cancel`, plus `decisions:execute` on submission and explicit existing decision-tool grant. Recheck current local authorization on every owner operation. No token, raw claims, free text, secret, request scope snapshot or user-supplied owner in persisted job metadata. Owner IDs are fictional test identifiers, not anonymization.
 
-Execution authority: a queued job is not an indefinite grant. Require a fresh, operator-owned, immutable per-dispatch local execution permission for the exact owner/job kind, explicit short expiry and revocation by removal from the current local allowlist. Validate current grant/expiry before launching and before committing a result; missing/unavailable/expired authority denies without launching, or discards the result and terminates the job with sanitized authority-denied status. Recheck under the trusted supervisor's control; no asynchronous permission based solely on stored scopes, token or queue row. No claim of live issuer revocation, durable cross-process policy consistency or authorization of arbitrary Python. Define local grant replacement and failure tests before source changes. No operational worker or issuer setup.
+Execution authority: a queued job is not an indefinite grant. Require a fresh, operator-owned, immutable per-dispatch local execution permission for the exact owner/job kind, explicit short expiry and revocation by removal from the current local allowlist. Validate current grant/expiry before launching and before committing a result; missing/unavailable/expired authority denies without launching, or discards the result and terminates the job with sanitized authority-denied status. Recheck under the trusted supervisor's control; no asynchronous permission based solely on stored scopes, token or queue row. No claim of live issuer revocation, durable cross-process policy consistency or authorization of arbitrary Python. Define local grant replacement and failure tests before source changes. Owner authorization covers this local fixed worker only; no hosted operational worker or real issuer setup is included.
 
 ## 3. State machine and transaction contract
 
@@ -39,15 +45,19 @@ Every transition is transactional; terminal states immutable. Atomic claim selec
 
 Initial proposed engineering caps (not measured production targets): 32 total stored jobs (terminal rows count until explicit retention/deletion), 8 per owner, at most one claimed running job globally, 2 attempts per job, 120s total wall deadline from submit, 30s execution limit per attempt, 45s lease, 2s bounded database busy timeout, 4 KiB normalized request, 256 KiB output. Single fixed local child with bounded streaming stdout/stderr, no shell, no caller-selected executable, no inherited secrets, no network or WorldKernel. No automatic deletion/reuse of idempotency keys: when full, deny new jobs rather than silently evict; explicit retention/reset proposal separate. Verify caps against actual synthetic workflow size and duration prior to implementation; if incompatible, report and review rather than silently relax. Bound read and parse operations too. Use integer UTC milliseconds, injected trusted test clock and monotonic timeout; fail closed on backwards time detected within a supervisor session. No claim of external time integrity. SQLite process/restart tests must use actual local DB files and independent connections; failure tests must not rely only on mocks.
 
-## 4. Acceptance criteria
+## 4. Local acceptance and separate gates
 
-- [ ] Strict contracts reject malformed/oversized input, unknown kind, invalid owner or scope, unknown schema and unauthorized resources; persisted canonical bytes/digests revalidated before dispatch and result read. No raw token/claims in DB or errors.
-- [ ] Two tenants, two subjects within a tenant, same subject under different issuers, and idempotency namespaces demonstrably isolated. Denied owner cannot learn whether a foreign job exists. A request cannot choose the owner or handler.
-- [ ] Concurrent submit of identical key creates one job; conflicting payload loses without changing row; quota enforced transactionally. Concurrent independent connections cannot double-claim. State/generation/attempt/deadline invariants survive restart.
-- [x] The fixed worker executes the existing synthetic workflow and binds its response to job ID, generation and input digest. Its code has no network client, engine, real-data connector or action-authority path; this is not OS-level network isolation. Existing workflow output is unchanged.
-- [ ] Cancel before claim and during running; deterministic cancellation/completion race; deadline and timeout; worker crash/no output/malformed/oversized result; exhausted lease recovery; stale worker commit refusal; busy/corrupt DB and missing/expired/revoked execution authority; no new launch on denial and no terminal overwrite. Test actual subprocess termination/reaping on Windows and hosted Linux before accepting portability.
-- [ ] Storage, input, attempt, runtime and output bounds fail closed. Tests demonstrate only local correctness; load, multi-host leases, backup/restore, monitoring, real identity and production targets remain M3-03/04/05 and B-06.
-- [ ] Existing API/CLI, resource authorizer, review registry, WorldKernel optional separation and capability ledger regressions remain green; full exact-head gate and independent review/publication/integration decisions separate.
+The fixed local experiment meets the checked implementation criteria below; the exact-SHA receipt records repository-wide verification. Hosted Linux process validation, independent review, publication and operational acceptance remain separate.
+
+- [x] Strict local contracts reject malformed or oversized input, unknown kind, invalid owner or scope, unknown schema and unauthorized resources; persisted canonical bytes and digests are revalidated before dispatch and result read, and raw tokens or claims are not stored.
+- [x] Owner identity, tenant, issuer and idempotency namespaces are isolated; denied owners receive uniform refusal, request fields do not choose identity or handler, and exact-grant checks apply at each boundary.
+- [x] Concurrent identical submissions are idempotent; conflicting payloads do not mutate rows; quotas and claims are transactional; state, generation, attempt and deadlines survive reopen and recovery.
+- [x] The fixed worker executes the existing synthetic workflow and binds its response to job ID, generation and input digest. It has no network client, real-data connector or action-authority path; this is not OS-level network isolation.
+- [x] Local cancellation, timeout, worker failure, crash/reap, bounded output, lease recovery, stale-fence refusal, database contention and authority loss have real local process and SQLite regressions.
+- [x] Local storage, input, attempt, runtime and output bounds fail closed; backup and restore use actual SQLite files and reject semantic corruption without replacing source or destination.
+- [x] Existing API/CLI, resource-authorizer, review-registry and optional WorldKernel regressions are included in the exact-head local gate.
+- [ ] Hosted Linux process termination/reaping and cross-platform portability acceptance.
+- [ ] Independent review, publication/integration decisions, public service, production identity, load/multi-host behavior and operational targets.
 
 ## 5. Impact map and sequence
 
@@ -86,7 +96,7 @@ Tests cover concurrent independent connections, exclusive claim, reopening and r
 
 ## 9. B1 local result persistence checkpoint
 
-Schema version 3 adds `succeeded` and result columns; unreleased schemas 1/2 remain incompatible and are never silently migrated. `JobResult` binds version, job ID, generation, canonical request digest, workflow JSON, and result digest. `_validate_workflow` normalizes JSON, checks bounded size, exact top-level workflow fields, known schema/status, fictional/non-authorizing flags, workflow/artifact digests, local test-double engine selection, decision identity and typed DecisionTraceV2 for comparisons, and explicit abstention structure. The comparison is bound to the request seed and replication count; an abstaining workflow does not use either and therefore has no independent seed/replication evidence. The envelope still binds the submitted request. This validates selected contracts and consistency of trusted fixed code output, not all nested scientific semantics or adversarially forged data with recomputed digests. No real data or operational authority.
+At the B1 checkpoint, schema version 3 added `succeeded` and result columns; schemas 1/2 remained incompatible and were never silently migrated. The current local continuation is schema 4; v3 migration is explicit and copy-only (see the latest section above). `JobResult` binds version, job ID, generation, canonical request digest, workflow JSON, and result digest. `_validate_workflow` normalizes JSON, checks bounded size, exact top-level workflow fields, known schema/status, fictional/non-authorizing flags, workflow/artifact digests, local test-double engine selection, decision identity and typed DecisionTraceV2 for comparisons, and explicit abstention structure. The comparison is bound to the request seed and replication count; an abstaining workflow does not use either and therefore has no independent seed/replication evidence. The envelope still binds the submitted request. This validates selected contracts and consistency of trusted fixed code output, not all nested scientific semantics or adversarially forged data with recomputed digests. No real data or operational authority.
 
 `_complete_claim` validates the result, then rechecks current local dispatch authority and wall-clock bounds inside the fenced SQLite transaction. Only the matching running generation may transition to success; terminal rows cannot be overwritten. `result` requires current owner read permission and revalidates canonical stored bytes, digests and workflow contract. Cancellation and completion races serialize at the transaction boundary. An abstaining workflow is a successful execution with a nonauthorizing business result, not a failure or recommendation. Local persistence is a real metadata write; workflow flags describe business writes, not the SQLite operation.
 
@@ -137,4 +147,53 @@ Trace the success test through _claim, SyntheticWorkerRequest, encode_worker_req
 
 ### Recovery and next gate
 
-Rollback is a code revert, not a database reset; schema 3 remains an unreleased local schema and earlier intermediate versions are refused. Preserve a local database for inspection; never silently migrate or delete it. The exact local receipt must match the final documentation candidate and must be refreshed after any tracked change. Independent review, publication authorization, Linux process evidence, M3-03 budgets, M3-04 operational recovery/observability, M3-05 acceptance and B-06 remain separate.
+Rollback is a code revert, not a database reset. The schema-3 checkpoint is historical; schema 4 is the current local format. Schema 3 may be copied through `JobStore.migrate_schema_v3(source, new_path, authority)` only after strict v3 validation. The source is never modified, the new destination must not exist, and the resulting v4 store has no budget policy until explicitly created under the local policy contract. Other incompatible schemas are refused. Preserve source files for inspection; do not silently migrate, overwrite or delete them. The consolidated candidate requires a clean exact-SHA local receipt. Independent review, publication authorization, Linux process evidence, operational M3-04 acceptance, production M3-03 policy, M3-05 SLO acceptance and B-06 remain separate.
+
+
+## 11. Current local invariant validation and bounded backup
+
+### Why collection validation is separate from row validation
+
+A valid individual row does not prove the database is valid as a whole. Nine rows can each pass the identity, digest and state contracts while violating the eight-job owner quota. Two individually valid `running` rows violate the single-worker limit. Duplicate idempotency keys can exist in a hand-edited SQLite file even though normal submissions avoid them. The validator therefore loads the bounded collection (`MAX_JOBS + 1`), calls `_receipt()` on every row and then checks cross-row properties before any store operation reports success.
+
+The current invariant set is:
+
+| Invariant | Enforced by | Failure example |
+| --- | --- | --- |
+| Exact schema v4 and supported tables | `_validate_job_schema` | Missing or reordered budget table/schema version mismatch |
+| Canonical job input, digest, kind, opaque ID, owner identity and key syntax | `_receipt` | Invalid issuer/tenant or malformed idempotency key |
+| State/result/failure/fence/time consistency | `_receipt`, `_stored_result` | Failed row without a fixed failure code; running row without a valid lease; invalid terminal result |
+| At most 32 rows and 8 per `(issuer, subject, tenant)` | `_validate_job_collection` | Direct SQL inserts beyond either quota |
+| Unique `(issuer, subject, tenant, kind, idem)` | `_validate_job_collection` | Duplicate persisted key even when inserted outside `JobStore.submit` |
+| At most one running job | `_validate_job_collection` | Two state-valid running rows |
+| Reservation generations, statuses, usage counters and owner/tenant totals | `validate_budget_storage` | Missing fence history, settled usage above reservation, stale live reservation, or quota overflow |
+
+`JobStore._connection()` invokes this chain before yielding a transaction. `health_snapshot()` uses that same connection, so it cannot report healthy counts for a semantically corrupt database. `_copy_job_database()` performs the same checks against the source snapshot before copying, validates SQLite integrity and the full v4 contract on the temporary copy, then installs with an atomic hard link that refuses overwrite. `restore_from()` validates the source and policy before installation and validates the opened destination again. A corrupt source cannot create a successful health, backup or restore receipt.
+
+### Backup contention and source preservation
+
+`BACKUP_TIMEOUT_SECONDS` remains a fixed code-owned two seconds. SQLite connections for backup use a 100 ms busy timeout; the SQLite online-backup callback checks a monotonic deadline. Busy/locked errors are normalized to `ValueError("local job database backup timed out")`. A temporary copy is removed on failure. The source is opened read-only and is never rewritten. The target must be a new local path; final installation is atomic and cannot replace a path that appeared concurrently. The bound governs the copy/lock path; it is not an SLO for filesystem hashing, host scheduling, or a large hostile storage device.
+
+### Explicit v3-to-v4 copy migration
+
+`JobStore.migrate_schema_v3(source, destination, authority)` is a separate explicit migration function. It checks the exact v3 schema, integrity and all v3 row/collection invariants, copies to a new temporary file, changes the user version to 4 and installs only if the destination is absent. It does not attach a policy or invent historical budget usage. Existing schema-v3 data remains usable only as an unbudgeted v4 local store unless a new experimental store is created with a policy; no retrospective usage is inferred. Other schemas are refused.
+
+Reproduce the independent-review failures and their fixes:
+
+```powershell
+uv run --no-sync --extra dev python -m pytest -q `
+  tests/unit/test_durable_jobs.py::test_health_backup_and_restore_reject_owner_quota_overflow `
+  tests/unit/test_durable_jobs.py::test_health_backup_and_restore_reject_multiple_running_jobs `
+  tests/unit/test_durable_jobs.py::test_job_health_and_backup_reject_invalid_identity_or_idempotency `
+  tests/unit/test_durable_jobs.py::test_health_backup_and_restore_reject_invalid_terminal_state `
+  tests/unit/test_durable_jobs.py::test_backup_contention_is_bounded_and_preserves_source_and_destination `
+  tests/unit/test_global_quota_is_revalidated_on_health_backup_and_restore `
+  tests/unit/test_durable_jobs.py::test_schema_v3_explicit_copy_migration_preserves_original_and_jobs
+```
+
+The actual SQL fixtures exceed the owner/global limits, create multiple running jobs, or corrupt identity, idempotency and state data; each asserts all three surfaces refuse the invalid file and that destinations stay absent. The lock regression holds `BEGIN EXCLUSIVE`, checks a finite refusal, hashes the source before/after and confirms no destination is installed. These are single-host local file tests, not power-loss, multi-process-host or off-host recovery evidence.
+
+### Evidence map selectors
+
+- `MM-JOB-003` — `tests/unit/test_durable_jobs.py::test_health_backup_and_restore_reject_owner_quota_overflow`.
+- `MM-JOB-004` — `tests/unit/test_durable_jobs.py::test_schema_v3_explicit_copy_migration_preserves_original_and_jobs`.

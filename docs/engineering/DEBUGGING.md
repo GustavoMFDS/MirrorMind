@@ -1001,21 +1001,26 @@ corrupt DB, extend the lease, enlarge deadlines or weaken the gate. See
 
 ## M3-03 budget rejection
 
-Run `python -m pytest -q tests/unit/test_worldkernel_runner.py::test_local_runner_rejects_nonzero_model_budgets_before_execution`.
-The parameterized cases set `max_model_calls` and `max_output_tokens` to
-nonzero values and fail before `Popen`. If the error moves past process
-creation, stop and inspect `run_worldkernel_scenario` before changing any
-limit. The agent orchestrator's three-turn cap is a test-double invocation
-count, not provider billing or token usage. See the [M3-03 budget proposal](changes/M3_03_SERVER_ENFORCED_BUDGETS.md).
+Run the simulator fail-closed regression and local ledger regressions:
+
+    python -m pytest -q tests/unit/test_worldkernel_runner.py::test_local_runner_rejects_nonzero_model_budgets_before_execution
+    python -m pytest -q tests/unit/test_durable_jobs.py -k 'budget'
+
+The first parameterized test proves nonzero `max_model_calls` and
+`max_output_tokens` are refused before `Popen`. The ledger tests use an explicit
+`LocalBudgetPolicy` and fake counters to verify owner/tenant scopes, concurrent
+reservation, settlement, recovery and fencing. If a budget test reports
+`local synthetic budget exhausted`, inspect the supplied policy, exact scope
+key and persisted generation charges before changing a limit. A zero or absent
+policy does not imply production capacity. The agent orchestrator's three-turn
+cap remains a test-double invocation count, not provider billing/token usage;
+no commercial provider is called. See [M3-03](changes/M3_03_SERVER_ENFORCED_BUDGETS.md).
 
 ## M3-04 local events, health and restore
 
 Run `python -m pytest -q tests/unit/test_durable_jobs.py -k 'health_snapshot or backup or restore or redacted_structured_event or exception_text or logging_failure'`.
 Inspect event attributes, not worker stdout/stderr; only a fixed outcome,
-attempt and bounded elapsed milliseconds are emitted. Health errors are
-raised as unavailable-store failures; a successful snapshot reports
-`schema_status=supported` and database schema version `3`, without owners or
-job IDs. The exception-text regression injects a synthetic secret in a
+attempt and bounded elapsed milliseconds are emitted. Health errors are raised as unavailable or semantically invalid store failures; a successful snapshot reports `schema_status=supported` and schema v4 without owners or job IDs. A direct SQL file that violates quotas, idempotency, state/fence or ledger invariants must fail closed. Backup uses a two-second lock deadline; run `test_backup_contention_is_bounded_and_preserves_source_and_destination` to verify source bytes remain identical and no partial destination is installed. The exception-text regression injects a synthetic secret in a
 process-launch failure and verifies only the fixed failure code is logged.
 For restore failures, compare source and destination paths first: source
 must be a valid exact schema, destination must be a new local path, and any
@@ -1028,6 +1033,4 @@ Use a clean committed candidate, then run
 `uv run --no-sync --extra dev python scripts/measure_local_synthetic_jobs.py --iterations 16`.
 The receipt is written under ignored `results/` and names the current SHA. A
 nonzero exit is a recorded workload failure, not a timing outlier to discard.
-Report sample count and platform with every percentile. There is no accepted
-latency goal; do not infer production capacity, concurrency or Linux behavior
-from the local sequential sample. See the [M3-05 protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md).
+Report sample count and platform with every percentile. v2 measures up to four concurrent submitters but retains one sequential worker; it also records CPU/available memory, database/WAL/SHM bytes, backup lock refusal and synthetic lease-recovery time. No accepted latency goal exists; do not infer multi-worker capacity, SLO or Linux behavior. See the [M3-05 protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md).
