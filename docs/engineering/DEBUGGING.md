@@ -1062,3 +1062,7 @@ The cgroup snapshot decoder is deliberately pure; missing or invalid counters mu
 ## B-06 offline image preparation
 
 Run `python scripts/check_b06_build_inputs.py` and `python -m pytest -q -rs tests/unit/test_b06_build_inputs.py` for static preparation only. No command invokes Docker. A missing image or wheel is a blocker, not permission to download.
+
+## B-06 context validation (preparation only)
+
+Use `python -m pytest -q -rs tests/unit/test_b06_build_context.py` to exercise the static context validator. A matching wheel hash/RECORD or source manifest is not an ABI, provenance or build authorization.

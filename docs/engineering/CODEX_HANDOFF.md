@@ -1165,3 +1165,7 @@ Owner approved B-06 local preparation only. See [proposal and evidence](changes/
 ## B-06 offline image preparation
 
 B-06 owner authorized image specification only. [Offline image protocol](changes/B06_OFFLINE_IMAGE_PREPARATION.md) is not build authorization. Preserve exact input review and all blockers; do not download, build or execute containers.
+
+## B-06 context validation (preparation only)
+
+B-06 static context and wheel-byte validation prepared. No real artifacts admitted, no downloads, builds, container execution or campaigns. See [offline image protocol](changes/B06_OFFLINE_IMAGE_PREPARATION.md) for remaining independent review and explicit approvals.

@@ -1588,3 +1588,7 @@ forecast claims or cross-repository changes.
 ## B-06 offline image preparation
 
 - [B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md), [dedicated recipe](../../docker/b06/Dockerfile), [input inventory](../../scripts/check_b06_build_inputs.py) and [static tests](../../tests/unit/test_b06_build_inputs.py): preparation-only recipe and lock inventory; no build or campaign executor.
+
+## B-06 context validation (preparation only)
+
+- [B-06 staged-context validator](../../scripts/validate_b06_build_context.py) and [static context regressions](../../tests/unit/test_b06_build_context.py): exact Git-byte and bounded wheel/RECORD inspection, no artifact admission.

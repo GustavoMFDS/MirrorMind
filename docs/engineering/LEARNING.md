@@ -1565,3 +1565,7 @@ Compare cgroup-charged memory with process RSS and distinguish parsed limits fro
 ## B-06 offline image preparation
 
 Read [B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md): distinguish a lock hash, actual artifact hash, target ABI, provenance and executed build evidence.
+
+## B-06 context validation (preparation only)
+
+[B-06 staged-context validator](../../scripts/validate_b06_build_context.py) illustrates the difference between a trusted Git blob, staged byte equivalence, wheel internal integrity and provenance.

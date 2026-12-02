@@ -781,3 +781,7 @@ The preparation module now includes a bounded cgroup v2 snapshot decoder and mon
 ## B-06 offline image preparation
 
 The [B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md) separates build inputs from runtime evidence; its recipe has no API or campaign entrypoint.
+
+## B-06 context validation (preparation only)
+
+[B-06 context validator](../../scripts/validate_b06_build_context.py) is a read-only local preparation utility; source Git object and ZIP/RECORD checks emit a manifest with no build or campaign authority.
