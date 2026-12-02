@@ -767,3 +767,7 @@ WorldKernel compute limits remain operator-owned and intersect with scenario run
 
 The [M3-05 measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md)
 uses synthetic data and an ephemeral SQLite store. Measurement v2 reports concurrent submissions (up to four submitters), sequential worker latency/CPU and available memory, SQLite file/WAL/SHM bytes, exclusive-lock backup refusal, and synthetic lease-recovery elapsed time. The observations have no thresholds or SLO and do not expand approved limits or establish production capacity.
+
+## M4-03 compatibility boundary
+
+The [compatibility acceptance record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md) verifies the two default synthetic CLI paths independently of the opposite domain and optional engine; shared contracts remain unchanged. Only explicit retail mappings use the pinned worker. M3-05 and release acceptance remain separate.

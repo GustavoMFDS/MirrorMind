@@ -357,3 +357,14 @@ assert app is not None
         timeout=20,
     )
     assert result.returncode == 0, result.stderr
+
+
+def test_maintenance_world_rejected_before_worker_launch(monkeypatch: pytest.MonkeyPatch) -> None:
+    def deny_worker(*args, **kwargs):
+        pytest.fail('unsupported maintenance world reached optional worker')
+
+    monkeypatch.setattr(worldkernel_runner, '_run_worker', deny_worker)
+    scenario = _scenario(world_type='maintenance.synthetic', world_version='v1',
+                         initial_state={'age_days': 10}, parameters={'failure_ppm': 2000})
+    with pytest.raises(WorldKernelMappingError, match='unsupported MirrorMind world mapping'):
+        run_worldkernel_scenario(scenario, operator_limits=_limits(), unit_context=_units())

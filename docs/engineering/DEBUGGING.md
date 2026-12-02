@@ -1048,3 +1048,7 @@ Use a clean committed candidate, then run
 The receipt is written under ignored `results/` and names the current SHA. A
 nonzero exit is a recorded workload failure, not a timing outlier to discard.
 Report sample count and platform with every percentile. v2 measures up to four concurrent submitters but retains one sequential worker; it also records CPU/available memory, database/WAL/SHM bytes, backup lock refusal and synthetic lease-recovery time. No accepted latency goal exists; do not infer multi-worker capacity, SLO or Linux behavior. See the [M3-05 protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md).
+
+## M4-03 compatibility regressions
+
+Run `python -m pytest -q -rs tests/integration/test_maintenance_cli.py tests/unit/test_worldkernel_runner.py` to investigate cross-domain or worker launch regressions. Inspect unexpected import errors and distinguish absent engine skips from actual pinned-engine execution. A maintenance mapping must reject before worker launch; do not relax the allowlist. See [M4-03 acceptance](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md).

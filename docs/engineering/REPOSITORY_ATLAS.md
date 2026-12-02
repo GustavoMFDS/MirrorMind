@@ -1572,3 +1572,7 @@ forecast claims or cross-repository changes.
 - [Synthetic measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md) — local v2 CPU/memory, storage, submission concurrency, backup contention and recovery observations with no SLO.
 - [`scripts/measure_local_synthetic_jobs.py`](../../scripts/measure_local_synthetic_jobs.py) — local-only synthetic job measurement harness; writes ignored SHA-bound receipt.
 - [`tests/unit/test_local_synthetic_job_measurement.py`](../../tests/unit/test_local_synthetic_job_measurement.py) — percentile, iteration-bound and synthetic-run protocol regressions.
+
+## M4-03 compatibility work
+
+- [Compatibility acceptance and dependency record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md): baseline, proposed tests and release boundary.

@@ -1551,3 +1551,7 @@ Run one iteration and then the documented 16-iteration sample on a clean
 committed candidate with distinct receipt names. The dirty-tree guard must
 reject before work is submitted. Verify the SHA and scope in each JSON file.
 Explain nearest-rank percentiles for small samples and inspect the sample counts/scope for CPU and memory. Sum database, WAL and SHM bytes. Verify the bounded contention outcome preserves source and leaves no destination; trace the recovery time to generation-2 success. Explain why four concurrent submitters do not mean four workers and why a sequential worker sample cannot be a production SLO.
+
+## M4-03 compatibility exercise
+
+Read the [M4-03 acceptance record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md). Trace both CLI entrypoints and the denial sentinel in the runner regression. Explain why a valid ScenarioSpec is not an authorized engine mapping and why PEP 610 pin metadata, source release byte equality and installed-wheel compatibility are distinct claims.
