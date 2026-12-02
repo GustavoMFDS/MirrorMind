@@ -1,10 +1,12 @@
 # Agent handoff - continuous engineering and documentation standard
 
-## Current local M3 consolidation checkpoint - 2026-12-01
+## Current PR #134 CI correction checkpoint - 2026-12-02
 
-Integrated `main` remains `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133. Continue on `agent/m3-02-jobs-design-20261201` from preserved candidate `c6a4542935d95f5216f115051f8c915d2c054715`. The owner authorized local M3-03/04/05 work only; no push, merge, paid service or operational release. Preserve PR #132, M4-02/G-03 evidence and every external blocker.
+Integrated main remains 334dbcbe25a3a48057230f3b29cff0b2228a0bd3 after PR #133. Continue on agent/m3-02-jobs-design-20261201. PR #134's published head remains 90d68352f7e8904134c6520d91407c4f05f9ff73; this worktree contains an unpublished local descendant. Do not push, edit the PR, retry hosted workflows, merge, or touch PR #132. Preserve M4-02/G-03 evidence and every external blocker.
 
-The local increment implements complete schema-v4 job and budget-ledger validation, explicit non-destructive v3-to-v4 copy migration, finite SQLite backup lock handling, an opt-in local synthetic budget ledger and measurement v2. The initial focused run passed 81 tests; the SQLite uniqueness regression brought the total to 82 and budget lifecycle regressions brought the consolidated focused rerun to 86. Read the ignored exact-SHA full-gate receipt for the final local result. The receipt is local evidence only. Do not claim Actions, hosted Linux, production budgets, paid-token use, deployment or operational acceptance. G-04 and service release remain separate gates.
+Repository Quality run 46799110467, job 143180673916, failed at python -m mypy --warn-unused-ignores src/mirrormind with eight Linux-stub attr-defined errors in job_supervisor.py. The Python API run 46799110599 passed on the prior published head, including its Python 3.11 Ubuntu test job; it is not validation of this correction. Two narrow runtime-guarded protocols now describe the Windows-only ctypes and msvcrt APIs. On this Windows host, the adapter regression and composed jobs/authorization/API suite passed; whole-package mypy passed Python 3.11 linux and win32 targets. These static checks do not execute Linux subprocess behavior. The final SHA-bound local-gate receipt records exact local validation; no hosted result is claimed for the descendant.
+
+No execution algorithm, quota, worker protocol, database schema, measurement method or external capability changed. Preserve the prior M3-05 measurement receipt at its original SHA; no benchmark is reattributed. Preserve PR #132, all M3 operational gates, the previous pytest-timeout evidence, M4-02 evidence and every blocker.
 
 For implementation details, read the [M3-02 storage walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md), [M3-03 budget ledger](changes/M3_03_SERVER_ENFORCED_BUDGETS.md), [M3-04 operations walkthrough](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md), [M3-05 measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md), and the local [change request](changes/M3_03_LOCAL_SYNTHETIC_BUDGET_AND_STORAGE_INVARIANTS.md).
 

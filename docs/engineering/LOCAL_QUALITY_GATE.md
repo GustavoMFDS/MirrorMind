@@ -12,6 +12,22 @@ The code-bearing candidate a2a254e9bd1dab51f801b10e8c773d6fb6c793a4 passed the c
 
 The final documentation descendant uses results/local-quality-gate-m3-consolidated-final.json for its own exact-SHA receipt. The 16-iteration M3-05 receipt is separately SHA-keyed as results/m3-05-synthetic-jobs-{candidate-sha}.json. Inspect each JSON for its exact head, pass/result fields, integrity and host-specific scope. Both are local evidence only, not hosted CI or operational acceptance. Preserve prior receipts unchanged.
 
+## PR #134 official CI diagnosis and local correction - 2026-12-02
+
+Published PR #134 head `90d68352f7e8904134c6520d91407c4f05f9ff73` is an open draft. The exact pre-fix hosted runs were inspected; no workflow was retried:
+
+| Workflow | Run / observed result |
+| --- | --- |
+| [Repository Quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110467), quality job [143180673916](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110467/job/143180673916) | Failed only at whole-package typing after setup, locked dependency installation, package install and `pip check` passed. Container smoke and package jobs succeeded. |
+| [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110599) | All jobs succeeded. Ubuntu/Python 3.11 test job: 2,010 passed, three optional WorldKernel skips and one existing warning. Python 3.12 and 3.13 compatibility jobs passed. This is runtime evidence for the published head only. |
+| [Engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110541), [Public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110572), [Research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110629) | Succeeded on the published head. |
+
+The failed command was `python -m mypy --warn-unused-ignores src/mirrormind` under Python 3.11 on Ubuntu. Its eight `attr-defined` errors were three references to `ctypes.get_last_error` (pre-fix lines 214, 220, 227), one `ctypes.WinDLL` (281), `msvcrt.locking` and `msvcrt.LK_NBLCK` (419), and `msvcrt.locking` and `msvcrt.LK_UNLCK` (449). These are Windows-only attributes absent from Linux typeshed. Runtime OS branches had already restricted their execution; the static adapter boundary was missing.
+
+The local correction uses narrow `Protocol` types and runtime guards. It adds no ignore, permissive configuration, skip or workflow change. Reproduction on the old published head produced the same eight errors; after correction, mypy 1.20.2 reports `Success: no issues found in 124 source files` for both `--python-version 3.11 --platform linux` and `--python-version 3.11 --platform win32`. The Windows adapter regression and composed job/authorization/API suite passed locally (138 tests, one existing deprecation warning). These checks do not represent CI for the descendant. Linux mypy checks static compatibility; they do not execute subprocess cleanup. The prior Ubuntu API workflow executed the old head's tests, not this correction.
+
+The final full local gate is recorded in a fresh receipt bound to the exact descendant SHA under ignored `results/`. Read its `head`, checks, counts and integrity fields; do not transfer the earlier 2,013-test receipt, the official 2,010-test count or any workflow conclusion to that SHA. M3-05 performance evidence remains bound to its previous exact SHA because this correction changes no workload, execution algorithm, limits or measurement method. No new performance claim is made.
+
 ## M3-02 local candidate receipt rule
 
 Run the full unchanged schema-2 gate only after the code and documentation

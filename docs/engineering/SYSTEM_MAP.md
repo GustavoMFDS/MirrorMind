@@ -2,10 +2,7 @@
 
 ## Current M3-02/03/04/05 local execution and operations path
 
-The current `main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133. The unpublished local continuation from `c6a4542` adds schema-v4 invariant validation, an opt-in synthetic budget ledger and measurement v2. The first focused job/measurement run passed 81 tests; after the uniqueness and budget lifecycle regressions the consolidated focused suites passed 86. Read the final exact-SHA gate receipt under ignored `results/` for complete checks. The bounded M3-02 job supervisor
-is a local branch experiment, not a public route or deployed service. It
-extends the durable store and local exact-grant authorization already present
-in this checkout.
+The integrated `main` baseline is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133. PR #134 is a draft at published head `90d68352f7e8904134c6520d91407c4f05f9ff73`; its local descendant corrects whole-package Linux typing for Windows-only native APIs. `job_supervisor.py` now describes the narrow `ctypes` and `msvcrt` surfaces with protocols and guards their access by platform. Local mypy checks cover Python 3.11 `linux` and `win32`; the Windows focused suite exercises actual Job Object and CRT lock paths. The candidate remains unpublished; its SHA-bound local receipt, not earlier M3 receipts, records the exact full-gate result. This type correction does not add a public route, deployed service or operational acceptance.
 
 ```mermaid
 sequenceDiagram
@@ -750,7 +747,9 @@ model promotion or domain behavior changes.
 
 ## M3-02 B2 local checkpoint
 
-[M3-02](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) covers local fixed worker execution, bounded protocol, process-tree cleanup, monotonic deadline and fenced result persistence. The current local schema-v4 continuation validates every row and collection invariant—identity, idempotency, global/per-owner quotas, one-running limit and state/result/fence consistency—before store use, health, backup or restore. It provides a copy-only v3 migration, preserves source files and bounds SQLite backup lock handling to two seconds. No public route, arbitrary handler or operational acceptance is claimed; Linux process validation remains open.
+[M3-02](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) covers local fixed worker execution, bounded protocol, process-tree cleanup, monotonic deadline and fenced result persistence. The current local schema-v4 continuation validates every row and collection invariant—identity, idempotency, global/per-owner quotas, one-running limit and state/result/fence consistency—before store use, health, backup or restore. It provides a copy-only v3 migration, preserves source files and bounds SQLite backup lock handling to two seconds. No public route, arbitrary handler or operational acceptance is claimed. The prior published head passed the Ubuntu Python API tests, but no hosted run covers this local descendant; static Linux mypy does not execute subprocess cleanup.
+
+The Windows-only native boundary is intentionally small: `_WindowsCtypesApi` exposes only the DLL loader and last-error function; `_WindowsMsvcrtApi` exposes byte-range locking and its two modes. Runtime guards prevent these adapters from being used on the wrong platform. This is a static portability correction; the Linux mypy target checks symbols and branches, not subprocess execution.
 
 ## M3-04 local operational boundary
 

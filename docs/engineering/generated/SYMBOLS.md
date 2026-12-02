@@ -131,7 +131,7 @@ Static imports (including inside functions): `.auth`, `.local_budgets`, `.resour
 
 Source: [`src/mirrormind/api/job_supervisor.py`](../../../src/mirrormind/api/job_supervisor.py)
 
-Static imports (including inside functions): `__future__`, `collections.abc`, `contextlib`, `ctypes`, `errno`, `importlib`, `logging`, `mirrormind.api`, `mirrormind.api.durable_jobs`, `mirrormind.api.job_worker_protocol`, `msvcrt`, `os`, `pathlib`, `queue`, `signal`, `subprocess`, `sys`, `threading`, `time`, `typing`
+Static imports (including inside functions): `__future__`, `collections.abc`, `contextlib`, `ctypes`, `errno`, `importlib`, `logging`, `mirrormind.api`, `mirrormind.api.durable_jobs`, `mirrormind.api.job_worker_protocol`, `os`, `pathlib`, `queue`, `signal`, `subprocess`, `sys`, `threading`, `time`, `typing`
 
 | Symbol | Kind | Signature | Docstring first line | Source |
 | --- | --- | --- | --- | --- |
@@ -146,29 +146,33 @@ Static imports (including inside functions): `__future__`, `collections.abc`, `c
 | `_BoundedReader._drain` | method | `def _drain(self) -> None` | — | [L130](../../../src/mirrormind/api/job_supervisor.py#L130) |
 | `_BoundedReader.join` | method | `def join(self, timeout: float) -> bool` | — | [L146](../../../src/mirrormind/api/job_supervisor.py#L146) |
 | `_BoundedReader.data` | method | `def data(self) -> bytes` | — | [L151](../../../src/mirrormind/api/job_supervisor.py#L151) |
-| `_windows_kernel32` | function | `def _windows_kernel32()` | — | [L155](../../../src/mirrormind/api/job_supervisor.py#L155) |
-| `_create_windows_job` | function | `def _create_windows_job(process: subprocess.Popen[bytes]) -> int \| None` | — | [L176](../../../src/mirrormind/api/job_supervisor.py#L176) |
-| `_signal_process_group` | function | `def _signal_process_group(pid: int, signal_name: str) -> None` | — | [L235](../../../src/mirrormind/api/job_supervisor.py#L235) |
-| `_child_resource_baseline` | function | `def _child_resource_baseline() -> tuple[float, float] \| None` | — | [L242](../../../src/mirrormind/api/job_supervisor.py#L242) |
-| `_child_resource_usage` | function | `def _child_resource_usage(process: subprocess.Popen[bytes], baseline: tuple[float, float] \| None) -> dict[str, int \| None] \| None` | Collect process CPU and peak working set where the host exposes them. | [L253](../../../src/mirrormind/api/job_supervisor.py#L253) |
-| `_ProcessTree` | class | `class _ProcessTree` | Own a new process group and, on Windows, a kill-on-close job object. | [L333](../../../src/mirrormind/api/job_supervisor.py#L333) |
-| `_ProcessTree.__init__` | method | `def __init__(self, process: subprocess.Popen[bytes]) -> None` | — | [L336](../../../src/mirrormind/api/job_supervisor.py#L336) |
-| `_ProcessTree.terminate` | method | `def terminate(self) -> None` | — | [L342](../../../src/mirrormind/api/job_supervisor.py#L342) |
-| `_ProcessTree.close` | method | `def close(self) -> None` | — | [L379](../../../src/mirrormind/api/job_supervisor.py#L379) |
-| `_WorkerLock` | class | `class _WorkerLock` | Nonblocking per-store process and OS lock, retained through child reaping. | [L389](../../../src/mirrormind/api/job_supervisor.py#L389) |
-| `_WorkerLock.__init__` | method | `def __init__(self, store_path: Path) -> None` | — | [L392](../../../src/mirrormind/api/job_supervisor.py#L392) |
-| `_WorkerLock.acquire` | method | `def acquire(self) -> bool` | — | [L398](../../../src/mirrormind/api/job_supervisor.py#L398) |
-| `_WorkerLock.release` | method | `def release(self) -> None` | — | [L443](../../../src/mirrormind/api/job_supervisor.py#L443) |
-| `_exclusive_worker_lock` | function | `def _exclusive_worker_lock(store_path: Path) -> Iterator[bool]` | — | [L465](../../../src/mirrormind/api/job_supervisor.py#L465) |
-| `_Termination` | class | `class _Termination` | — | [L475](../../../src/mirrormind/api/job_supervisor.py#L475) |
-| `_Termination.__init__` | method | `def __init__(self) -> None` | — | [L476](../../../src/mirrormind/api/job_supervisor.py#L476) |
-| `_Termination.reason` | method | `def reason(self) -> str \| None` | — | [L481](../../../src/mirrormind/api/job_supervisor.py#L481) |
-| `_Termination.set_once` | method | `def set_once(self, reason: str) -> None` | — | [L485](../../../src/mirrormind/api/job_supervisor.py#L485) |
-| `LocalJobSupervisor` | class | `class LocalJobSupervisor` | Run one owner-authorized synthetic job; no API route or configurable command. | [L491](../../../src/mirrormind/api/job_supervisor.py#L491) |
-| `LocalJobSupervisor.__init__` | method | `def __init__(self, store: JobStore, dispatch_source: Callable[[], DispatchSnapshot \| None]) -> None` | — | [L494](../../../src/mirrormind/api/job_supervisor.py#L494) |
-| `LocalJobSupervisor.last_worker_metrics` | method | `def last_worker_metrics(self) -> dict[str, int \| None] \| None` | Return CPU/peak-memory observations for the most recent child, if available. | [L503](../../../src/mirrormind/api/job_supervisor.py#L503) |
-| `LocalJobSupervisor.run_once` | method | `def run_once(self) -> bool` | Claim and handle at most one job; False means busy or no executable claim. | [L507](../../../src/mirrormind/api/job_supervisor.py#L507) |
-| `LocalJobSupervisor._execute` | method | `def _execute(self, claim: _Claim) -> bool` | — | [L520](../../../src/mirrormind/api/job_supervisor.py#L520) |
+| `_WindowsCtypesApi` | class | `class _WindowsCtypesApi` | Narrow typed view of Windows-only ctypes exports used by supervision. | [L155](../../../src/mirrormind/api/job_supervisor.py#L155) |
+| `_WindowsMsvcrtApi` | class | `class _WindowsMsvcrtApi` | Narrow typed view of the CRT byte-range lock used on Windows. | [L162](../../../src/mirrormind/api/job_supervisor.py#L162) |
+| `_windows_ctypes_api` | function | `def _windows_ctypes_api() -> _WindowsCtypesApi` | — | [L170](../../../src/mirrormind/api/job_supervisor.py#L170) |
+| `_windows_msvcrt_api` | function | `def _windows_msvcrt_api() -> _WindowsMsvcrtApi` | — | [L176](../../../src/mirrormind/api/job_supervisor.py#L176) |
+| `_windows_kernel32` | function | `def _windows_kernel32()` | — | [L182](../../../src/mirrormind/api/job_supervisor.py#L182) |
+| `_create_windows_job` | function | `def _create_windows_job(process: subprocess.Popen[bytes]) -> int \| None` | — | [L202](../../../src/mirrormind/api/job_supervisor.py#L202) |
+| `_signal_process_group` | function | `def _signal_process_group(pid: int, signal_name: str) -> None` | — | [L261](../../../src/mirrormind/api/job_supervisor.py#L261) |
+| `_child_resource_baseline` | function | `def _child_resource_baseline() -> tuple[float, float] \| None` | — | [L268](../../../src/mirrormind/api/job_supervisor.py#L268) |
+| `_child_resource_usage` | function | `def _child_resource_usage(process: subprocess.Popen[bytes], baseline: tuple[float, float] \| None) -> dict[str, int \| None] \| None` | Collect process CPU and peak working set where the host exposes them. | [L279](../../../src/mirrormind/api/job_supervisor.py#L279) |
+| `_ProcessTree` | class | `class _ProcessTree` | Own a new process group and, on Windows, a kill-on-close job object. | [L359](../../../src/mirrormind/api/job_supervisor.py#L359) |
+| `_ProcessTree.__init__` | method | `def __init__(self, process: subprocess.Popen[bytes]) -> None` | — | [L362](../../../src/mirrormind/api/job_supervisor.py#L362) |
+| `_ProcessTree.terminate` | method | `def terminate(self) -> None` | — | [L368](../../../src/mirrormind/api/job_supervisor.py#L368) |
+| `_ProcessTree.close` | method | `def close(self) -> None` | — | [L405](../../../src/mirrormind/api/job_supervisor.py#L405) |
+| `_WorkerLock` | class | `class _WorkerLock` | Nonblocking per-store process and OS lock, retained through child reaping. | [L415](../../../src/mirrormind/api/job_supervisor.py#L415) |
+| `_WorkerLock.__init__` | method | `def __init__(self, store_path: Path) -> None` | — | [L418](../../../src/mirrormind/api/job_supervisor.py#L418) |
+| `_WorkerLock.acquire` | method | `def acquire(self) -> bool` | — | [L424](../../../src/mirrormind/api/job_supervisor.py#L424) |
+| `_WorkerLock.release` | method | `def release(self) -> None` | — | [L469](../../../src/mirrormind/api/job_supervisor.py#L469) |
+| `_exclusive_worker_lock` | function | `def _exclusive_worker_lock(store_path: Path) -> Iterator[bool]` | — | [L491](../../../src/mirrormind/api/job_supervisor.py#L491) |
+| `_Termination` | class | `class _Termination` | — | [L501](../../../src/mirrormind/api/job_supervisor.py#L501) |
+| `_Termination.__init__` | method | `def __init__(self) -> None` | — | [L502](../../../src/mirrormind/api/job_supervisor.py#L502) |
+| `_Termination.reason` | method | `def reason(self) -> str \| None` | — | [L507](../../../src/mirrormind/api/job_supervisor.py#L507) |
+| `_Termination.set_once` | method | `def set_once(self, reason: str) -> None` | — | [L511](../../../src/mirrormind/api/job_supervisor.py#L511) |
+| `LocalJobSupervisor` | class | `class LocalJobSupervisor` | Run one owner-authorized synthetic job; no API route or configurable command. | [L517](../../../src/mirrormind/api/job_supervisor.py#L517) |
+| `LocalJobSupervisor.__init__` | method | `def __init__(self, store: JobStore, dispatch_source: Callable[[], DispatchSnapshot \| None]) -> None` | — | [L520](../../../src/mirrormind/api/job_supervisor.py#L520) |
+| `LocalJobSupervisor.last_worker_metrics` | method | `def last_worker_metrics(self) -> dict[str, int \| None] \| None` | Return CPU/peak-memory observations for the most recent child, if available. | [L529](../../../src/mirrormind/api/job_supervisor.py#L529) |
+| `LocalJobSupervisor.run_once` | method | `def run_once(self) -> bool` | Claim and handle at most one job; False means busy or no executable claim. | [L533](../../../src/mirrormind/api/job_supervisor.py#L533) |
+| `LocalJobSupervisor._execute` | method | `def _execute(self, claim: _Claim) -> bool` | — | [L546](../../../src/mirrormind/api/job_supervisor.py#L546) |
 
 ## `mirrormind.api.job_worker_protocol`
 

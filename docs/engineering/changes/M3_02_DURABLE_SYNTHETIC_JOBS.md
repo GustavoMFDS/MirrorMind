@@ -1,12 +1,29 @@
 # M3-02 durable bounded synthetic jobs - design proposal
 
-Status: owner-authorized local experimental implementation. The preserved starting candidate is `c6a4542935d95f5216f115051f8c915d2c054715`, based on main `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. The current local continuation hardens collection-wide validation, advances the SQLite schema to v4 with explicit copy migration, and bounds backup contention; focused tests pass. The final consolidated exact-SHA receipt records the local gate checks. Linux process validation, independent review, public service and operational acceptance remain open.
+Status: owner-authorized local experimental implementation. The preserved M3 code candidate is `c6a4542935d95f5216f115051f8c915d2c054715`, based on main `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`; PR #134 later published head `90d68352f7e8904134c6520d91407c4f05f9ff73`. The current local descendant fixes the official Linux mypy failure for Windows-only APIs without changing worker, store, lock or process semantics. Local platform-targeted typing and Windows regression results are recorded below. The descendant remains unpublished; hosted checks, independent review, public service and operational acceptance remain separate.
 
 ## Latest local storage-hardening continuation (schema v4)
 
 The earlier A1/A2/B1/B2 checkpoints below are preserved historical receipts, not the latest schema or validation scope. Current code still includes the fixed local supervisor and worker; the worker is implemented. The current continuation makes `_validate_job_rows()` the shared semantic boundary for normal store operations, `health_snapshot()`, backup and restore. It validates every canonical row, global/per-owner quotas, idempotency uniqueness, at-most-one running row and the persisted synthetic budget ledger. `backup_to()` uses a read transaction for the validated snapshot and a monotonic two-second copy deadline; source and pre-existing destination bytes remain untouched. Schema-v3 data is not opened as v4 automatically; use the explicit copy-to-new-path migration, which preserves the v3 source and adds no budget policy.
 
 See [the local storage and budget change request](M3_03_LOCAL_SYNTHETIC_BUDGET_AND_STORAGE_INVARIANTS.md) and [M3-04 operations walkthrough](M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md) for the detailed invariants, reproduction commands and limits. This remains local experimental engineering: no route, arbitrary worker or operational recovery guarantee is added.
+
+## PR #134 Linux typing correction (2026-12-02)
+
+Repository Quality run [46799110467](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110467) checked the published PR #134 head `90d68352f7e8904134c6520d91407c4f05f9ff73` on Ubuntu with Python 3.11. Its `Whole-package typing` step ran `python -m mypy --warn-unused-ignores src/mirrormind` and produced eight `[attr-defined]` errors: `ctypes.get_last_error` at pre-fix lines 214, 220 and 227; `ctypes.WinDLL` at line 281; `msvcrt.locking`/`LK_NBLCK` at line 419; and `msvcrt.locking`/`LK_UNLCK` at line 449. This was a real static compatibility defect: the source guarded these Windows-only calls at runtime, but Linux typeshed correctly omits members unavailable on Linux. It was not a missing runtime dependency or evidence of billing failure.
+
+`_WindowsCtypesApi` and `_WindowsMsvcrtApi` are narrow `Protocol` contracts for the exact native members this supervisor consumes. `_windows_ctypes_api()` and `_windows_msvcrt_api()` check `os.name` before casting a dynamically platform-specific module to those contracts. `_windows_kernel32()`, Job Object setup/error reporting, Windows resource sampling and `_WorkerLock` still call the same Windows APIs with the same flags, constants and failure handling. POSIX process-group and `fcntl` paths remain unchanged. This keeps platform facts at the adapter boundary rather than applying `type: ignore`, weakening mypy, or substituting `CDLL` for the intentional `WinDLL` calling convention.
+
+The regression `tests/unit/test_durable_jobs.py::test_windows_native_api_adapters_are_platform_guarded` checks the actual Windows module exports and CRT lock modes on Windows; on non-Windows it checks that the Windows adapters refuse access. The mypy checks below statically analyze all 124 source modules for Python 3.11 under both platform stubs. A Linux type check does not execute the POSIX supervisor or prove subprocess cleanup. The previous published head's Python API workflow did execute its test suite on Ubuntu and passed; that hosted evidence does not transfer to this local descendant, for which no workflow was retried. Existing Windows integration tests exercise Job Object setup, cleanup and the actual sidecar lock.
+
+Run these checks from the repository root in an environment with the locked development dependencies:
+
+    python -m mypy --warn-unused-ignores --python-version 3.11 --platform linux src/mirrormind
+    python -m mypy --warn-unused-ignores --python-version 3.11 --platform win32 src/mirrormind
+    python -m pytest -q tests/unit/test_durable_jobs.py::test_windows_native_api_adapters_are_platform_guarded
+    python -m pytest -q tests/unit/test_durable_jobs.py tests/unit/test_resource_authorization.py tests/integration/test_api.py
+
+Both mypy commands report `Success: no issues found in 124 source files` on this local candidate. The composed Windows suite passed 138 tests with one existing Starlette/httpx deprecation warning. These are local results; use the exact-SHA receipt in `results/` for the complete gate. The previous 16-iteration M3-05 measurement remains bound to its original SHA: no workload, execution algorithm, accepted limit or measurement method changed, so the old receipt is preserved without claiming new performance evidence.
 
 ## 1. Goal and current behavior
 
@@ -106,7 +123,7 @@ Final targeted suite: 131 passed, zero skips, one known Starlette/httpx warning 
 
 ### Purpose and status
 
-B2 makes the approved local synthetic job store executable through one fixed child process. LocalJobSupervisor.run_once() claims at most one queued row, launches mirrormind.api.synthetic_job_worker, validates its response, then persists only through the fenced JobStore._complete_claim. On POSIX the fixed command uses the current interpreter as a module. On Windows it uses sys._base_executable directly and bootstraps the active venv site-packages directory; this avoids the venv launcher whose PID can differ from its Python child. No route, background daemon, CLI command, caller-selected executable, model provider, real source, WorldKernel handler or business write was added. The job API remains internal composition used by tests. M3-02 is not operationally accepted: read the candidate-bound local gate receipt for exact checks; hosted Linux process validation remains unverified.
+B2 makes the approved local synthetic job store executable through one fixed child process. LocalJobSupervisor.run_once() claims at most one queued row, launches mirrormind.api.synthetic_job_worker, validates its response, then persists only through the fenced JobStore._complete_claim. On POSIX the fixed command uses the current interpreter as a module. On Windows it uses sys._base_executable directly and bootstraps the active venv site-packages directory; this avoids the venv launcher whose PID can differ from its Python child. No route, background daemon, CLI command, caller-selected executable, model provider, real source, WorldKernel handler or business write was added. The job API remains internal composition used by tests. At this B2 checkpoint, hosted Linux process validation had not yet been run. The later Python API workflow on published head `90d6835` passed its Ubuntu tests, but that pre-correction result does not validate this local descendant. M3-02 is not operationally accepted: read the candidate-bound local gate receipt for exact checks.
 
 ### Architecture and execution flow
 
@@ -132,7 +149,7 @@ job_worker_protocol.py defines strict request/response schemas mirrormind.synthe
 
 worker_failed and invalid_output contain only fixed failure codes; timeout and cancellation remain distinct terminal states. The minimal environment and no-log policy avoid copying parent secrets or child payloads into diagnostics. Late output cannot overwrite a cancelled or newer fenced attempt.
 
-This is process separation for one trusted fixed workload, not a hostile-Python sandbox. There is no OS firewall/network namespace, memory quota, multi-host lock, tamper-resistant store or guaranteed backup/restore. The code has no network connector and accepts no caller-provided code or path, but the operating system does not deny networking. Do not use arbitrary handlers or claim production isolation. Computation is pure and may repeat after lease recovery; it is not exactly-once side-effect execution. Linux portability is unverified because current local subprocess tests ran on Windows only.
+This is process separation for one trusted fixed workload, not a hostile-Python sandbox. There is no OS firewall/network namespace, memory quota, multi-host lock, tamper-resistant store or guaranteed backup/restore. The code has no network connector and accepts no caller-provided code or path, but the operating system does not deny networking. Do not use arbitrary handlers or claim production isolation. Computation is pure and may repeat after lease recovery; it is not exactly-once side-effect execution. The local subprocess tests in this Windows worktree do not execute Linux process cleanup. The separate Python API CI on the earlier published head ran on Ubuntu and passed; this local correction has no hosted rerun.
 
 ### Tests and reproducible learning exercise
 
@@ -197,3 +214,4 @@ The actual SQL fixtures exceed the owner/global limits, create multiple running 
 
 - `MM-JOB-003` — `tests/unit/test_durable_jobs.py::test_health_backup_and_restore_reject_owner_quota_overflow`.
 - `MM-JOB-004` — `tests/unit/test_durable_jobs.py::test_schema_v3_explicit_copy_migration_preserves_original_and_jobs`.
+- `MM-JOB-005` — `tests/unit/test_durable_jobs.py::test_windows_native_api_adapters_are_platform_guarded`.

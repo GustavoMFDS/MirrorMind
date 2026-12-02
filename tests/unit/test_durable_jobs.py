@@ -623,6 +623,26 @@ def test_supervisor_runs_fixed_worker_and_persists_bound_result(store):
     assert result.action_authorized is False and result.writes_performed is False
 
 
+def test_windows_native_api_adapters_are_platform_guarded():
+    import os
+
+    from mirrormind.api import job_supervisor
+
+    if os.name == "nt":
+        windows_ctypes = job_supervisor._windows_ctypes_api()
+        windows_msvcrt = job_supervisor._windows_msvcrt_api()
+        assert callable(windows_ctypes.WinDLL)
+        assert callable(windows_ctypes.get_last_error)
+        assert callable(windows_msvcrt.locking)
+        assert windows_msvcrt.LK_NBLCK != windows_msvcrt.LK_UNLCK
+        return
+
+    with pytest.raises(RuntimeError, match="Windows-only"):
+        job_supervisor._windows_ctypes_api()
+    with pytest.raises(RuntimeError, match="Windows-only"):
+        job_supervisor._windows_msvcrt_api()
+
+
 def test_job_health_snapshot_is_aggregate_and_complete(store):
     store.submit(A, "health-key", request())
 

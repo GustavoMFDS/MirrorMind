@@ -534,8 +534,8 @@ These modules implement a local internal path only; there is no public job route
 | [`durable_jobs.py`](../../src/mirrormind/api/durable_jobs.py) | G | Owner-keyed SQLite state machine, idempotent admission, fenced lease/recovery and validated non-authorizing result persistence; local-only. |
 | [`job_worker_protocol.py`](../../src/mirrormind/api/job_worker_protocol.py) | G | Strict bounded canonical request/response schemas bind job, generation and input digest. |
 | [`synthetic_job_worker.py`](../../src/mirrormind/api/synthetic_job_worker.py) | G | Fixed synthetic M1 workflow subprocess with parent-liveness guard and sanitized failure output. |
-| [`job_supervisor.py`](../../src/mirrormind/api/job_supervisor.py) | G | Fixed worker command, fresh environment, local authority rechecks, monotonic deadline, bounded streams and process-tree cleanup. Windows direct-interpreter behavior is regression-tested; Linux process evidence remains pending. |
-| [`test_durable_jobs.py`](../../tests/unit/test_durable_jobs.py) | G | Local SQLite, authority, protocol, process, cancellation, timeout, crash/restart and generation-fencing regressions; not production isolation evidence. |
+| [`job_supervisor.py`](../../src/mirrormind/api/job_supervisor.py) | G | Fixed worker command, fresh environment, local authority rechecks, monotonic deadline, bounded streams and process-tree cleanup. Narrow runtime-guarded protocols type the Windows-only ctypes and msvcrt APIs; Python 3.11 mypy checks pass for linux and win32. The former published PR #134 head's Ubuntu API tests passed, but the local correction has no hosted rerun and mypy is not runtime evidence. |
+| [`test_durable_jobs.py`](../../tests/unit/test_durable_jobs.py) | G | Local SQLite, authority, protocol, process, cancellation, timeout, crash/restart, generation-fencing and platform-adapter regressions; not production isolation evidence. |
 
 ## Shared binary types and temporal internals
 

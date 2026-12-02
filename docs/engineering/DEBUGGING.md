@@ -36,6 +36,20 @@ Never paste secrets, access tokens, user records, raw customer datasets or priva
 - Missing capability: check `GET /v1/capabilities` and [ROADMAP](../ROADMAP.md) before diagnosing a future feature as broken.
 - Integrating WorldKernel: inspect `modules/simulation/gateway.py` and versioned contracts. An interface is not live execution.
 
+## Linux mypy reports missing Windows API attributes
+
+A Linux `python -m mypy --warn-unused-ignores src/mirrormind` run may report `[attr-defined]` for `ctypes.get_last_error`, `ctypes.WinDLL` or `msvcrt.locking` in `api/job_supervisor.py`. This is a static platform-stub mismatch, not proof of a failed Windows runtime call: the original code had runtime OS branches, while Linux stubs intentionally omit Windows exports.
+
+Use the exact failing official log for PR #134 [Repository Quality run 46799110467](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110467) and the current source walkthrough. The fix is intentionally local: `_WindowsCtypesApi` and `_WindowsMsvcrtApi` define only used members, and accessors guard the platform before applying a narrow cast. Do not add ignores, skip mypy, widen configuration, replace `WinDLL`, or remove the runtime guard.
+
+From the candidate checkout, verify both type environments and the adapter test:
+
+    python -m mypy --warn-unused-ignores --python-version 3.11 --platform linux src/mirrormind
+    python -m mypy --warn-unused-ignores --python-version 3.11 --platform win32 src/mirrormind
+    python -m pytest -q tests/unit/test_durable_jobs.py::test_windows_native_api_adapters_are_platform_guarded
+
+The mypy commands check static names and branch types only. The Windows test and composed supervisor tests exercise native calls on Windows; neither substitutes for actual Linux subprocess validation. The prior published PR head's Ubuntu API tests are recorded separately from the local correction. No hosted result should be inferred for a descendant that was not pushed or run.
+
 ## OIDC API authentication failures
 
 Start with the [OIDC walkthrough](OIDC_API_AUTHENTICATION.md) and inspect

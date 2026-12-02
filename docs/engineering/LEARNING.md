@@ -1518,6 +1518,17 @@ These tests demonstrate a local fixed fictional workload and one Windows
 process path. They do not prove a network sandbox, hostile-code containment,
 Linux portability, multi-host lease semantics or operational readiness.
 
+## M3-02 platform-specific API typing exercise
+
+Read the PR #134 correction section in the [M3-02 walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md). Compare `_WindowsCtypesApi`, `_WindowsMsvcrtApi`, their accessors and the `os.name` branches in `_create_windows_job`, `_child_resource_usage` and `_WorkerLock`.
+
+1. Run whole-package mypy with `--platform linux` and `--platform win32`, using `--python-version 3.11`. Explain why each target sees a different set of symbols and why a successful Linux type check does not execute a process.
+2. Run `test_windows_native_api_adapters_are_platform_guarded`. On Windows, confirm the loader, last-error accessor, `locking`, `LK_NBLCK` and `LK_UNLCK` exist. On a non-Windows host, confirm both adapters fail closed.
+3. Follow `LocalJobSupervisor.run_once` into `_ProcessTree` and `_WorkerLock`. Explain why `WinDLL` and the CRT byte lock remain necessary, and why replacing either with a superficially portable API would change the containment or exclusion contract.
+4. Inspect the official Python API run and Repository Quality run recorded in `LOCAL_QUALITY_GATE.md`. Separate a previous-head Ubuntu test pass from the local static correction and from hosted validation of the corrected descendant.
+
+Expected observation: both static platform targets pass; local Windows supervisor regressions execute; no claim of hosted validation or production isolation follows.
+
 ## M3-03 budget boundary exercise
 
 Read the [M3-03 budget ledger](changes/M3_03_SERVER_ENFORCED_BUDGETS.md). Trace `LocalBudgetPolicy` into `JobStore.submit`, `_claim`, `reserve_model_allowance` and `_complete_claim`. Explain how `BEGIN IMMEDIATE` serializes capacity checks, why owner scope includes issuer/subject/tenant while tenant scope includes issuer/tenant, and why an uncertain generation is forfeited rather than refunded. Run `test_concurrent_budget_reservations_cannot_overspend_owner_scope` and `test_budget_recovery_forfeits_usage_and_fences_fake_provider_settlement`. Contrast these synthetic counters with `ExecutionBudget`, WorldKernel operator limits and test-double agent turns; none are billed-provider evidence.

@@ -1560,8 +1560,8 @@ forecast claims or cross-repository changes.
 - [Job admission and queued persistence](../../src/mirrormind/api/durable_jobs.py) — SQLite state machine, authorization rechecks, leases and fenced completion.
 - [Versioned worker protocol](../../src/mirrormind/api/job_worker_protocol.py) — canonical bounded JSON requests and responses.
 - [Synthetic job worker](../../src/mirrormind/api/synthetic_job_worker.py) — fixed workflow entry point, parent-liveness guard and sanitized errors.
-- [Local job supervisor](../../src/mirrormind/api/job_supervisor.py) — fixed process creation, local locks, deadlines, bounded streams and process-tree cleanup.
-- [Job regressions](../../tests/unit/test_durable_jobs.py) — ownership, persistence, protocol, authority, timeout, process cleanup, crash recovery and restart generation.
+- [Local job supervisor](../../src/mirrormind/api/job_supervisor.py) — fixed process creation, platform-typed Windows native APIs, local locks, deadlines, bounded streams and process-tree cleanup.
+- [Job regressions](../../tests/unit/test_durable_jobs.py) — ownership, persistence, protocol, authority, timeout, process cleanup, crash recovery, restart generation and guarded Windows API adapters.
 
 ## M3-03/04/05 local engineering continuation
 

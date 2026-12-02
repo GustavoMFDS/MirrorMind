@@ -15,7 +15,7 @@ from contextlib import contextmanager, suppress
 from importlib import import_module
 from pathlib import Path
 from queue import Empty, Queue
-from typing import IO, Any, Literal, cast
+from typing import IO, Any, Literal, Protocol, cast
 
 from mirrormind.api import durable_jobs
 from mirrormind.api.durable_jobs import DispatchSnapshot, JobStore, _Claim, _digest
@@ -152,11 +152,37 @@ class _BoundedReader:
         return bytes(self._data)
 
 
+class _WindowsCtypesApi(Protocol):
+    """Narrow typed view of Windows-only ctypes exports used by supervision."""
+
+    WinDLL: Callable[..., Any]
+    get_last_error: Callable[[], int]
+
+
+class _WindowsMsvcrtApi(Protocol):
+    """Narrow typed view of the CRT byte-range lock used on Windows."""
+
+    LK_NBLCK: int
+    LK_UNLCK: int
+    locking: Callable[[int, int, int], None]
+
+
+def _windows_ctypes_api() -> _WindowsCtypesApi:
+    if os.name != "nt":
+        raise RuntimeError("Windows-only ctypes API requested on a non-Windows host")
+    return cast(_WindowsCtypesApi, ctypes)
+
+
+def _windows_msvcrt_api() -> _WindowsMsvcrtApi:
+    if os.name != "nt":
+        raise RuntimeError("Windows-only msvcrt API requested on a non-Windows host")
+    return cast(_WindowsMsvcrtApi, import_module("msvcrt"))
+
+
 def _windows_kernel32():
     from ctypes import wintypes
 
-    win_dll_name = "WinDLL"
-    win_dll = getattr(ctypes, win_dll_name)
+    win_dll = _windows_ctypes_api().WinDLL
     kernel32 = win_dll("kernel32", use_last_error=True)
     kernel32.CreateJobObjectW.argtypes = [ctypes.c_void_p, wintypes.LPCWSTR]
     kernel32.CreateJobObjectW.restype = wintypes.HANDLE
@@ -211,20 +237,20 @@ def _create_windows_job(process: subprocess.Popen[bytes]) -> int | None:
     raw_job = kernel32.CreateJobObjectW(None, None)
     job = raw_job if isinstance(raw_job, int) else getattr(raw_job, "value", None)
     if not job:
-        raise OSError(ctypes.get_last_error(), "could not create worker job object")
+        raise OSError(_windows_ctypes_api().get_last_error(), "could not create worker job object")
     limits = ExtendedLimitInformation()
     limits.BasicLimitInformation.LimitFlags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
     if not kernel32.SetInformationJobObject(
         wintypes.HANDLE(job), 9, ctypes.byref(limits), ctypes.sizeof(limits)
     ):
-        error = ctypes.get_last_error()
+        error = _windows_ctypes_api().get_last_error()
         kernel32.CloseHandle(wintypes.HANDLE(job))
         raise OSError(error, "could not configure worker job object")
     handle = getattr(process, "_handle", None)
     if handle is None or not kernel32.AssignProcessToJobObject(
         wintypes.HANDLE(job), wintypes.HANDLE(int(handle))
     ):
-        error = ctypes.get_last_error()
+        error = _windows_ctypes_api().get_last_error()
         kernel32.CloseHandle(wintypes.HANDLE(job))
         process.kill()
         process.wait()
@@ -278,7 +304,7 @@ def _child_resource_usage(
             if handle_value is None:
                 return None
             handle = wintypes.HANDLE(int(handle_value))
-            win_dll = ctypes.WinDLL
+            win_dll = _windows_ctypes_api().WinDLL
             kernel32 = win_dll("kernel32", use_last_error=True)
             kernel32.GetProcessTimes.argtypes = [
                 wintypes.HANDLE, ctypes.POINTER(FileTime), ctypes.POINTER(FileTime),
@@ -411,7 +437,7 @@ class _WorkerLock:
                 flags |= getattr(os, "O_BINARY", 0)
             self._fd = os.open(self.path, flags, 0o600)
             if self._windows:
-                import msvcrt
+                msvcrt = _windows_msvcrt_api()
 
                 if os.fstat(self._fd).st_size == 0:
                     os.write(self._fd, b"\0")
@@ -443,7 +469,7 @@ class _WorkerLock:
     def release(self) -> None:
         if self._fd is not None:
             if self._windows:
-                import msvcrt
+                msvcrt = _windows_msvcrt_api()
 
                 os.lseek(self._fd, 0, os.SEEK_SET)
                 msvcrt.locking(self._fd, msvcrt.LK_UNLCK, 1)
