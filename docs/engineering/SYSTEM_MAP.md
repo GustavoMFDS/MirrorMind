@@ -771,3 +771,7 @@ uses synthetic data and an ephemeral SQLite store. Measurement v2 reports concur
 ## M4-03 compatibility boundary
 
 The [compatibility acceptance record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md) verifies the two default synthetic CLI paths independently of the opposite domain and optional engine; shared contracts remain unchanged. Only explicit retail mappings use the pinned worker. M3-05 and release acceptance remain separate.
+
+## G-02 process interruption
+
+The [G-02 process interruption regression](changes/G02_PROCESS_CRASH_RECOVERY.md) exercises the existing registry transaction across an abrupt child exit before COMMIT and verifies replay of the predecessor before a signed retry. No new transport or authority.

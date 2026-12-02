@@ -1576,3 +1576,7 @@ forecast claims or cross-repository changes.
 ## M4-03 compatibility work
 
 - [Compatibility acceptance and dependency record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md): baseline, proposed tests and release boundary.
+
+## G-02 process interruption
+
+- [G-02 process interruption recovery](changes/G02_PROCESS_CRASH_RECOVERY.md): test-only local registry crash boundary, acceptance and limitations.

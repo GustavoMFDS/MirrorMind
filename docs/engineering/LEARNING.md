@@ -1555,3 +1555,7 @@ Explain nearest-rank percentiles for small samples and inspect the sample counts
 ## M4-03 compatibility exercise
 
 Read the [M4-03 acceptance record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md). Trace both CLI entrypoints and the denial sentinel in the runner regression. Explain why a valid ScenarioSpec is not an authorized engine mapping and why PEP 610 pin metadata, source release byte equality and installed-wheel compatibility are distinct claims.
+
+## G-02 process interruption
+
+Read the [G-02 process interruption regression](changes/G02_PROCESS_CRASH_RECOVERY.md) and explain why checking an open transaction before abrupt exit differs from a denied COMMIT or normal exception, and why comparing two local files is not external trust.

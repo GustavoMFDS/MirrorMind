@@ -1052,3 +1052,7 @@ Report sample count and platform with every percentile. v2 measures up to four c
 ## M4-03 compatibility regressions
 
 Run `python -m pytest -q -rs tests/integration/test_maintenance_cli.py tests/unit/test_worldkernel_runner.py` to investigate cross-domain or worker launch regressions. Inspect unexpected import errors and distinguish absent engine skips from actual pinned-engine execution. A maintenance mapping must reject before worker launch; do not relax the allowlist. See [M4-03 acceptance](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md).
+
+## G-02 process interruption
+
+For the [G-02 process interruption regression](changes/G02_PROCESS_CRASH_RECOVERY.md), run `python -m pytest -q -rs tests/unit/test_atomic_governed_publisher.py -k process_exit_before_commit`. Exit 73 and the flushed marker must occur only after the actual uncommitted successor is visible in the child connection. If not, retain the failure; do not reinterpret an early exception as crash recovery.
