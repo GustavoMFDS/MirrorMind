@@ -1,6 +1,6 @@
 # M3-04 redacted operations and local job recovery
 
-Status: local-only operations implementation; the current schema-v4 consolidation requires its own exact-SHA gate. Operational acceptance remains separate. This change adds no public health endpoint, deployed service, secret store or production acceptance. Local SQLite backups contain owner identifiers already present in the job database and must remain in operator-controlled storage.
+Status: local-only operations implementation; exact-SHA local validation is recorded separately from operational acceptance. The final documentation descendant receipt is results/local-quality-gate-m3-consolidated-final.json. This change adds no public health endpoint, deployed service, secret store or production acceptance. Local SQLite backups contain owner identifiers already present in the job database and must remain in operator-controlled storage.
 
 ## 1. Goal and current behavior
 

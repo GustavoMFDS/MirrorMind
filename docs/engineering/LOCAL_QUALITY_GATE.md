@@ -6,7 +6,11 @@ The ten-check gate below supersedes the six-check procedure. All receipts and ch
 
 ## Current consolidated local M3 candidate
 
-The unpublished continuation starts from preserved candidate `c6a4542935d95f5216f115051f8c915d2c054715`. It consolidates storage-invariant regressions, schema-v4 explicit migration, bounded SQLite backup, the local synthetic budget ledger, measurement v2 and documentation/evidence updates. The first focused job and measurement run passed 81 tests; after the last SQLite uniqueness regression, the consolidated focused rerun passed 82. The final clean documentation-inclusive commit is the key for its ten-check ignored JSON receipt under `results/`; inspect that artifact for full test/check counts and integrity. Prior receipts below are historical and remain unchanged. This receipt is local evidence only, not official CI, hosted Linux or operational acceptance.
+The unpublished continuation starts from preserved candidate c6a4542935d95f5216f115051f8c915d2c054715. The focused suite progressed from 81 tests to 82 after the SQLite uniqueness regression and to 86 after budget lifecycle regressions.
+
+The code-bearing candidate a2a254e9bd1dab51f801b10e8c773d6fb6c793a4 passed the complete local gate: 2,013 tests, zero skips and all ten checks. Pytest emitted one existing Starlette/httpx TestClient deprecation warning. The exact receipt is results/local-quality-gate-a2a254e9bd1dab51f801b10e8c773d6fb6c793a4-m3-consolidated.json (SHA-256 3D7EF7596829141DB6BEFD21F912C00EBA753378DE58169BEEBD34870A9C33A4, tree 1c9db8fa239e0114166b35968ead921a83731675). It reports preserved integrity and official_github_actions_status=not_checked_by_this_script. This receipt is preserved as the code-bearing checkpoint, not as evidence for a later documentation descendant.
+
+The final documentation descendant uses results/local-quality-gate-m3-consolidated-final.json for its own exact-SHA receipt. The 16-iteration M3-05 receipt is separately SHA-keyed as results/m3-05-synthetic-jobs-{candidate-sha}.json. Inspect each JSON for its exact head, pass/result fields, integrity and host-specific scope. Both are local evidence only, not hosted CI or operational acceptance. Preserve prior receipts unchanged.
 
 ## M3-02 local candidate receipt rule
 

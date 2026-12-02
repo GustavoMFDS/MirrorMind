@@ -123,7 +123,7 @@ Learning exercise: run 1 iteration and 16 iterations on the same clean committed
 
 ## 7. Current local measurement implementation
 
-The current protocol is measurement schema `mirrormind.local_synthetic_job_measurement.v2`. It preserves previous measurement receipts as historical, candidate-specific evidence; those older receipts do not contain v2 resource/concurrency/contention/recovery fields. The new clean-candidate sample, when run, must be evaluated only from its own JSON receipt under ignored `results/`. A measurement file is not the full Quality Gate receipt; each proves a different scope.
+The current protocol is measurement schema `mirrormind.local_synthetic_job_measurement.v2`. It preserves previous measurement receipts as historical, candidate-specific evidence; those older receipts do not contain v2 resource/concurrency/contention/recovery fields. The final clean-candidate sample is evaluated only from its own JSON receipt under ignored `results/`. A measurement file is not the full Quality Gate receipt; each proves a different scope.
 
 For local development only, direct tests are:
 
