@@ -866,3 +866,7 @@ actual PR/SHA and observed check state.
 
 Keep approved architectural decisions in [DECISIONS](../DECISIONS.md);
 do not duplicate or prematurely approve them here.
+
+## B-06 decision preparation (proposal only)
+
+[B-06 operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md) records candidate targets and required owner/operator/reviewer decisions. It does not change blocker status, authorize a campaign or establish a production SLO.

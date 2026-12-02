@@ -177,3 +177,7 @@ These conventions are shared across WorldKernel, MirrorMind and NeuroShift, but 
 - [Experimental P6 temporal pooling](CENSUS_TEMPORAL_POOL.md) - bounded chronological complete-law combination, local only.
 
 - [M4-01 synthetic maintenance domain selection](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md) — owner-selected second-domain proposal and explicit M4-02 synthetic-only scope; no maintenance runtime capability is implemented.
+
+## B-06 decision preparation (proposal only)
+
+[B-06 operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md) separates a proposed bounded synthetic qualification from actual production acceptance. All values remain unapproved; no deployment or release.

@@ -1576,3 +1576,7 @@ forecast claims or cross-repository changes.
 ## M4-03 compatibility work
 
 - [Compatibility acceptance and dependency record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md): baseline, proposed tests and release boundary.
+
+## B-06 decision preparation (proposal only)
+
+- [B-06 operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md): proposed owner decisions, synthetic qualification, operational acceptance and evidence gates.

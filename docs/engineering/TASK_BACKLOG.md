@@ -737,3 +737,7 @@ Publish only after disposition of full P3-F replay; no default promotion.
 
 ### P4 experimental integration
 P4-D is implemented and published as [PR #120](https://github.com/GustavoMFDS/MirrorMind/pull/120), stacked on [PR #119](https://github.com/GustavoMFDS/MirrorMind/pull/119). It freezes observed P3 pool weights and partition/intensity posteriors, preserves redrawn, expert-persistent and full-persistent semantics, and exposes an opt-in offline synthetic lab mode. The complete P4-B native replay passed on core `4aa0e18`; guard code `6cd8ea8` adds malformed-history validation, and documentation status-refresh head `36aedb6` passed 1,633 tests, zero skips and all six local checks. The replay was not repeated on the guard-only descendant. PR #120 remains draft pending independent review and the #119 integration decision. Do not promote a winner or repeat the bounded experiment without a new frozen protocol.
+
+## B-06 decision preparation (proposal only)
+
+B-06 decision preparation: [operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md). This is an unpublished planning-only slice; M3-05 and final M4-03 remain blocked.
