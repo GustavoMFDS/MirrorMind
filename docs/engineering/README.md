@@ -1,8 +1,12 @@
 # Living Engineering Knowledge
 
-## Local M4-02 maintenance candidate
+## Current local M3 consolidation checkpoint
 
-[Second-domain synthetic maintenance workflow](M4_SYNTHETIC_MAINTENANCE.md) documents frozen protocol, local evidence and limitations. Review/integration pending; no new public route or production capability.
+Integrated `main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`; PR #134 remains a draft at published head `90d68352f7e8904134c6520d91407c4f05f9ff73`. This local descendant corrects the Linux mypy failure by isolating Windows-only `ctypes` and `msvcrt` exports behind narrow runtime-guarded protocols. The new adapter regression and the jobs/authorization/API focused suite pass locally; whole-package mypy passes for Python 3.11 targets `linux` and `win32`. These checks do not validate hosted CI for the local descendant, and mypy does not execute Linux process behavior. The final SHA-bound local gate receipt is the source for exact candidate counts. No push, hosted workflow retry, merge, paid spend or operational acceptance is included. Preserve PR #132 and all blockers. See the [dated project status](PROJECT_STATUS.md), [handoff](CODEX_HANDOFF.md), [M3-02 walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) and [local gate record](LOCAL_QUALITY_GATE.md).
+
+## Integrated M4-02 synthetic maintenance experiment
+
+[Second-domain synthetic maintenance workflow](M4_SYNTHETIC_MAINTENANCE.md) documents the frozen protocol, local evidence and limitations integrated through PR #130. It remains offline and synthetic; no empirical performance, public service or production capability is implied.
 
 
 This is the entry point for **understanding, changing, testing and maintaining** this repository. It is documentation for both engineers and AI coding agents, not a substitute for reading and validating the source.

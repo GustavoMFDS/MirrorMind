@@ -1,6 +1,16 @@
 # Agent handoff - continuous engineering and documentation standard
 
-## Current integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
+## Current PR #134 CI correction checkpoint - 2026-12-02
+
+Integrated main remains 334dbcbe25a3a48057230f3b29cff0b2228a0bd3 after PR #133. Continue on agent/m3-02-jobs-design-20261201. PR #134's published head remains 90d68352f7e8904134c6520d91407c4f05f9ff73; this worktree contains an unpublished local descendant. Do not push, edit the PR, retry hosted workflows, merge, or touch PR #132. Preserve M4-02/G-03 evidence and every external blocker.
+
+Repository Quality run 46799110467, job 143180673916, failed at python -m mypy --warn-unused-ignores src/mirrormind with eight Linux-stub attr-defined errors in job_supervisor.py. The Python API run 46799110599 passed on the prior published head, including its Python 3.11 Ubuntu test job; it is not validation of this correction. Two narrow runtime-guarded protocols now describe the Windows-only ctypes and msvcrt APIs. On this Windows host, the adapter regression and composed jobs/authorization/API suite passed; whole-package mypy passed Python 3.11 linux and win32 targets. These static checks do not execute Linux subprocess behavior. The final SHA-bound local-gate receipt records exact local validation; no hosted result is claimed for the descendant.
+
+No execution algorithm, quota, worker protocol, database schema, measurement method or external capability changed. Preserve the prior M3-05 measurement receipt at its original SHA; no benchmark is reattributed. Preserve PR #132, all M3 operational gates, the previous pytest-timeout evidence, M4-02 evidence and every blocker.
+
+For implementation details, read the [M3-02 storage walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md), [M3-03 budget ledger](changes/M3_03_SERVER_ENFORCED_BUDGETS.md), [M3-04 operations walkthrough](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md), [M3-05 measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md), and the local [change request](changes/M3_03_LOCAL_SYNTHETIC_BUDGET_AND_STORAGE_INVARIANTS.md).
+
+## Historical integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
 
 `main` is `2b2e73f4e5e718c9e8e466e6a3859960da2a5955`, the normal merge of PR #130. Its parents are prior main #129 `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` and exact PR head `36bce883cb4ae33cea41cb7aa71884195b5eecfa`; tree `e4f4248c8d1eeab5adb89d1216195c4a14bf9528` matches the validated candidate. The owner authorized a scoped exact-head implementation-review exception; this does not represent an independent review.
 
@@ -1126,6 +1136,18 @@ $env:PYTHONPATH = (Resolve-Path src).Path
 
 The default path selects the policy test double; explicit WorldKernel mode selects the pinned local handler and matches its reference simulator exactly; the late-publication case abstains before forecast/simulation. These fictional in-memory smoke results are not empirical evidence or an additional gate.
 
-## M3-01 local resource checkpoint - 2026-12-01
+## Historical M3-01 local resource checkpoint - 2026-12-01
 
-Owner-approved [resource authorization](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md) exists on a separate local branch based on `68e7ce5`. Targeted 99 tests passed; full gate and publication/integration remain separate. PR #132 candidate untouched. M3-02 durable jobs still require design.
+Owner-approved [resource authorization](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md) exists on a separate local branch based on `68e7ce5`. Targeted 99 tests passed; full gate and publication/integration remain separate. PR #132 candidate untouched. At that checkpoint, M3-02 durable jobs still required design.
+
+## Historical M3-02 A1 checkpoint
+
+[M3-02 A1](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) is owner-approved local admission only; 105 targeted tests passed. M3-01 postmerge 9/9 passed. Next A2/B implement fenced transitions and fresh dispatch authority before enabling execution.
+
+## Historical M3-02 A2 checkpoint
+
+[Local fenced reservation](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) passed 118 targeted regressions. Schema 2 refuses unreleased schema 1. No worker launch or successful result transition; B must enforce actual process concurrency/reaping and final authority check before enabling execution.
+
+## Historical M3-02 B1 checkpoint
+
+[Local fenced result persistence](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) passes 131 targeted regressions. Schema 3 rejects prior unreleased schemas; completion and owner read validate canonical versioned result. No actual worker launch; next B2 must implement the supervisor and process lifecycle with bounded output and real cancellation/reaping.

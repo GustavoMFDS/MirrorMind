@@ -1,8 +1,10 @@
 # M3-01 resource authorization and M3-02 handoff - proposal
 
-Status: owner approved local synthetic implementation at proposal `d09c5d770ef4d632a0960f84a3a6218702dd28e8`; implementation exists, targeted checks passed; exact-head full gate and integration pending. Based on protected main `68e7ce586e6f4182a597eee6671ad6b3dc28d4a2`. PR #132 is a separate validated preliminary M4-03 candidate, not a dependency of this proposal. Preserve MM-026, the existing authenticated-only routes, CLI behavior, B-01/B-02/B-04/B-05/B-06/B-08, Census option B, UCI #352 stop and separate G-04 trust acceptance.
+Status: M3-01 local resource authorization is integrated in PR #133 at main `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. This proposal's implementation remains experimental: no real issuer provisioning, online revocation, production tenant store, public job route or deployment acceptance. M3-02 is a separately owner-approved local design and implementation; see [its current walkthrough](M3_02_DURABLE_SYNTHETIC_JOBS.md). PR #132/M4-03, G-04 and operational release remain separate. Preserve MM-026, existing route/CLI compatibility, B-01/B-02/B-04/B-05/B-06/B-08, Census option B, UCI #352 stop and the no-paid-spend boundary.
 
-## 1. Current behavior and concrete gap
+Sections 1–6 retain the original preimplementation proposal baseline; statements there about missing resource authorization or job persistence are historical. The accepted local implementation is recorded in sections 7 onward and the M3-02 guide.
+
+## 1. Baseline behavior and concrete gap at proposal time
 
 - [API composition](../../../src/mirrormind/api/app.py) installs only system, scenario and synthetic retail decision routers. [OIDC auth](../../../src/mirrormind/api/auth.py) returns frozen `AuthenticatedPrincipal(issuer, subject, tenant_id, scopes)` after signature, membership and route-scope checks. The existing routes do not read tenant-owned resources or persist jobs. The class is a trusted in-process value, not proof of authentication when constructed by arbitrary Python code.
 - [Retrieval contracts](../../../src/mirrormind/modules/retrieval/contracts.py): `EvidenceAccessContext` contains caller-declared `principal_id` and allowed collection IDs. [Index](../../../src/mirrormind/modules/retrieval/index.py) filters documents by both collection and principal before indexing; its statistics are scoped to that visible corpus. It has no issuer/tenant authority of its own. The [fixture](../../../src/mirrormind/modules/retrieval/fictional_fixture.py) uses `demo-researcher` and `demo-reviewer`, not authenticated identities.
@@ -27,7 +29,7 @@ Alternatives considered: token scopes only (insufficient for same-tenant resourc
 - [ ] Tool requests outside the intersection of code-owned registry, authorized grants and requested subset deny without handler/provider side effects; malformed scopes and arguments fail closed. Use fixture sentinels and invocation counters. Existing CLI behavior remains unchanged.
 - [ ] Generated-key OIDC route regressions and pure retrieval/tool tests remain green; no capability promotion until actual service boundary exists and is tested. Full exact-head gate and separate review/publication/merge decisions required.
 
-## 4. M3-02 handoff (design sketch, not implementation approval)
+## 4. M3-02 handoff (historical design sketch)
 
 M3-02 depends on M3-01 and M1F-02. The next design must bind job ownership to server-derived issuer/subject/tenant, opaque job ID and versioned validated input, never caller-provided ownership or a persisted bearer token. Propose owner-only job reads/cancellation in the first synthetic slice; any delegation needs explicit policy. Reauthorize every API access; use non-enumerating resource denial and no foreign job existence oracle. A queued job must not acquire indefinite permission from a stale request token: require a reviewed execution grant/recheck and define expiry/revocation behavior before dispatch. A denied or unavailable authority must not launch work. Distinguish local synthetic execution from operational authorization. Limit persistence to fictional job metadata and outcomes, retention and deletion explicit. No private evidence or live calls.
 
@@ -43,7 +45,7 @@ For the future job proposal, compare bounded local SQLite transactions versus a 
 | Job contracts/store | Separate M3-02 proposal after this boundary is reviewed | No job claim yet |
 | Docs/ledger | No capability change at proposal stage; update references when source changes | Existing catalog, atlas, evidence, capabilities guards |
 
-After explicit design acceptance, implement the smallest local slice, add independent negative test cases before source changes, document actual results and limitations, and run the exact-head gate. No new real-data, model-card or release claim. Rollback of this proposal is documentation-only; no state migration. Current proposal does not close M3-01 or authorize M3-02 persistence, public endpoints or operational release.
+After explicit design acceptance, implement the smallest local slice, add independent negative test cases before source changes, document actual results and limitations, and run the exact-head gate. No new real-data, model-card or release claim. Rollback of this proposal is documentation-only; no state migration. At proposal time, this document did not close M3-01 or authorize M3-02 persistence, public endpoints or operational release. PR #133 now integrates the M3-01 local resource authorization slice. M3-02's owner-approved internal synthetic implementation is documented separately and remains subject to exact-head validation and review; no public endpoint or operational release is authorized.
 
 ## 6. Baseline verification (2026-12-01)
 

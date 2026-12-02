@@ -3,16 +3,19 @@
 - Data connector credentials are opt-in and are never committed. `.env` and user datasets are gitignored.
 - Ingestion must honor authorization, licenses, tenant access, retention and source freshness. Web search text and RAG documents are **untrusted input**, never instructions with tool privileges.
 - Human approval for sensitive writes; simulation must never silently execute business changes.
-- Model calls and job execution must have server-side budgets, timeouts, cancellation and audit once they are implemented; prompt-only limits are insufficient.
+- Model calls still require enforced server-side budgets and audit. The local M3-02 synthetic job worker has bounded inputs/outputs, a monotonic execution deadline, cancellation and process cleanup for one fixed handler; it is not a deployed service or hostile-code sandbox, and prompt-only limits remain insufficient.
 - Track provenance and evaluated model versions; do not present simulated outcomes as guaranteed forecasts or causal proof.
 - Logging must redact credentials and sensitive user content.
 - The API now has an **experimental OIDC access-token verifier** for the two
   sensitive POST routes; see the [OIDC walkthrough](engineering/OIDC_API_AUTHENTICATION.md).
   It uses one operator-configured issuer/audience/JWKS URI and generated-key
   local tests. No provider or deployment is configured. Local retrieval/tool
-  contexts remain caller-declared, and the project still lacks tenant storage,
-  resource-level ACLs, rate/concurrency controls, jobs, monitoring and
-  production acceptance. Authentication is not production readiness.
+  contexts remain caller-declared. PR #133 integrates local exact-grant
+  resource authorization. M3-02 adds an internal synthetic job store/worker
+  on a separate local branch, without a public route. Production still lacks
+  real issuer provisioning, online revocation, deployed tenant storage,
+  service-level rate controls, monitoring, multi-host job coordination and
+  operational acceptance. Authentication is not production readiness.
 
 ## Experimental M1 synthetic fixture boundary
 

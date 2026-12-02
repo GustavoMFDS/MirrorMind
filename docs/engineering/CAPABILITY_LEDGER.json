@@ -97,7 +97,7 @@
       "status": "planned",
       "source": null,
       "test": null,
-      "notes": "ExecutionBudget validates input declarations only; actual model/compute quotas are not enforced."
+      "notes": "Generic ExecutionBudget validates caller declarations only, and external provider quotas are not enforced. A separate opt-in local JobStore ledger enforces explicit synthetic run/transition/time counters and fake model-call/token allowances; no commercial provider or production accounting contract is implemented."
     },
     {
       "id": "synthetic_observation_preflight",

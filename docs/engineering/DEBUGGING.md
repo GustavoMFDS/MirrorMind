@@ -36,6 +36,20 @@ Never paste secrets, access tokens, user records, raw customer datasets or priva
 - Missing capability: check `GET /v1/capabilities` and [ROADMAP](../ROADMAP.md) before diagnosing a future feature as broken.
 - Integrating WorldKernel: inspect `modules/simulation/gateway.py` and versioned contracts. An interface is not live execution.
 
+## Linux mypy reports missing Windows API attributes
+
+A Linux `python -m mypy --warn-unused-ignores src/mirrormind` run may report `[attr-defined]` for `ctypes.get_last_error`, `ctypes.WinDLL` or `msvcrt.locking` in `api/job_supervisor.py`. This is a static platform-stub mismatch, not proof of a failed Windows runtime call: the original code had runtime OS branches, while Linux stubs intentionally omit Windows exports.
+
+Use the exact failing official log for PR #134 [Repository Quality run 46799110467](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110467) and the current source walkthrough. The fix is intentionally local: `_WindowsCtypesApi` and `_WindowsMsvcrtApi` define only used members, and accessors guard the platform before applying a narrow cast. Do not add ignores, skip mypy, widen configuration, replace `WinDLL`, or remove the runtime guard.
+
+From the candidate checkout, verify both type environments and the adapter test:
+
+    python -m mypy --warn-unused-ignores --python-version 3.11 --platform linux src/mirrormind
+    python -m mypy --warn-unused-ignores --python-version 3.11 --platform win32 src/mirrormind
+    python -m pytest -q tests/unit/test_durable_jobs.py::test_windows_native_api_adapters_are_platform_guarded
+
+The mypy commands check static names and branch types only. The Windows test and composed supervisor tests exercise native calls on Windows; neither substitutes for actual Linux subprocess validation. The prior published PR head's Ubuntu API tests are recorded separately from the local correction. No hosted result should be inferred for a descendant that was not pushed or run.
+
 ## OIDC API authentication failures
 
 Start with the [OIDC walkthrough](OIDC_API_AUTHENTICATION.md) and inspect
@@ -969,3 +983,68 @@ A signed token with a malformed optional `nbf` previously passed the route becau
 ## M3-01 resource denial
 
 Run `python -m pytest -q tests/unit/test_resource_authorization.py tests/integration/test_api.py`. Check exact issuer, subject, tenant, code-owned scope and grant; inspect trusted fictional partition configuration locally without logging identities or credentials. Unknown resources and malformed requests deny before indexing or provider entry; never widen permissions to make a fixture pass. See [scope and limits](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md).
+
+## M3-02 worker and lease recovery
+
+Run the focused local regressions from the checkout root:
+
+    python -m pytest -q tests/unit/test_durable_jobs.py::test_worker_argv_uses_direct_interpreter_process
+    python -m pytest -q tests/unit/test_durable_jobs.py::test_supervisor_crash_reaps_worker_and_restart_recovers_lease
+
+For the Windows process-containment issue, compare the command selected by
+`job_supervisor._worker_argv()` with `sys._base_executable`. A virtualenv
+launcher may have a PID different from the Python child PID; if a child is
+started through that shim, a Job Object assigned to only the launcher may not
+own the workload process. The supported Windows command starts the base
+interpreter and adds the active venv `site-packages` path before running the
+fixed worker module. The regression checks the direct command and confirms the
+PID captured by `_ProcessTree` equals the child Python `os.getpid()`.
+
+After supervisor termination, expect the worker to be reaped by the OS process
+boundary/parent guard. A still-running SQLite row remains `running` until its
+lease expires; `JobStore.get()` then settles it back to `queued` (or fails it
+when attempts are exhausted). A restarted supervisor claims generation 2 and
+persists only a matching response. If it reports `invalid_output` or
+`worker_failed`, inspect fixed status codes and the test's bounded protocol;
+never print stdout, stderr, token values or the SQLite payload to logs.
+
+The Windows reproduction does not establish Linux behavior, power-loss
+durability, multi-host locking or hostile-code isolation. Do not reset a
+corrupt DB, extend the lease, enlarge deadlines or weaken the gate. See
+[M3-02](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md).
+
+## M3-03 budget rejection
+
+Run the simulator fail-closed regression and local ledger regressions:
+
+    python -m pytest -q tests/unit/test_worldkernel_runner.py::test_local_runner_rejects_nonzero_model_budgets_before_execution
+    python -m pytest -q tests/unit/test_durable_jobs.py -k 'budget'
+
+The first parameterized test proves nonzero `max_model_calls` and
+`max_output_tokens` are refused before `Popen`. The ledger tests use an explicit
+`LocalBudgetPolicy` and fake counters to verify owner/tenant scopes, concurrent
+reservation, settlement, recovery and fencing. If a budget test reports
+`local synthetic budget exhausted`, inspect the supplied policy, exact scope
+key and persisted generation charges before changing a limit. A zero or absent
+policy does not imply production capacity. The agent orchestrator's three-turn
+cap remains a test-double invocation count, not provider billing/token usage;
+no commercial provider is called. See [M3-03](changes/M3_03_SERVER_ENFORCED_BUDGETS.md).
+
+## M3-04 local events, health and restore
+
+Run `python -m pytest -q tests/unit/test_durable_jobs.py -k 'health_snapshot or backup or restore or redacted_structured_event or exception_text or logging_failure'`.
+Inspect event attributes, not worker stdout/stderr; only a fixed outcome,
+attempt and bounded elapsed milliseconds are emitted. Health errors are raised as unavailable or semantically invalid store failures; a successful snapshot reports `schema_status=supported` and schema v4 without owners or job IDs. A direct SQL file that violates quotas, idempotency, state/fence or ledger invariants must fail closed. Backup uses a two-second lock deadline; run `test_backup_contention_is_bounded_and_preserves_source_and_destination` to verify source bytes remain identical and no partial destination is installed. The exception-text regression injects a synthetic secret in a
+process-launch failure and verifies only the fixed failure code is logged.
+For restore failures, compare source and destination paths first: source
+must be a valid exact schema, destination must be a new local path, and any
+invalid row/digest prevents installation. Never overwrite or delete the live
+database to make a restore test pass. See the [M3-04 operations walkthrough](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md).
+
+## M3-05 synthetic job measurement
+
+Use a clean committed candidate, then run
+`uv run --no-sync --extra dev python scripts/measure_local_synthetic_jobs.py --iterations 16`.
+The receipt is written under ignored `results/` and names the current SHA. A
+nonzero exit is a recorded workload failure, not a timing outlier to discard.
+Report sample count and platform with every percentile. v2 measures up to four concurrent submitters but retains one sequential worker; it also records CPU/available memory, database/WAL/SHM bytes, backup lock refusal and synthetic lease-recovery time. No accepted latency goal exists; do not infer multi-worker capacity, SLO or Linux behavior. See the [M3-05 protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md).

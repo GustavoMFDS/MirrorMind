@@ -8,6 +8,36 @@ The [accepted decisions](../DECISIONS.md) and [AGENTS.md](../../AGENTS.md)
 govern changes; this plan does not silently approve new architecture,
 external permissions, financial expenditure or deployment.
 
+## Current implementation checkpoint — 2026-12-01
+
+The current `main` checkpoint is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` (PR #133). M3-01's local resource
+authorization is integrated as experimental code. M3-02 A1/A2/B1 and the
+fixed B2 supervisor/worker are implemented on a local branch at code commit
+`2ba24d0e2c1566881e5530d014b714b581a21ce8`; its later exact documentation
+checkpoint `b25774ea64df0b68d1ef1696f52be4cfcc325b7b` passed the schema-2
+local gate with 1,973 tests and all ten checks. That receipt applies only to
+that checkpoint. The owner has authorized continued local M3 work while review,
+publication and operational acceptance remain separate; do not publish this
+candidate or change PR #132/M4.
+
+M3 code candidate `3ee7bbda2055afb29ff9f12367329d9a61d1a1fb` passed the full
+local schema-2 gate with 1,991 tests, zero skips and all ten checks. The
+corrected M3-05 sequential sample completed 16/16 synthetic jobs. Both receipts
+are exact-SHA local evidence, not Actions, production SLOs or operational
+acceptance; details and the superseded first sample are preserved in the
+[gate record](LOCAL_QUALITY_GATE.md) and [M3-05 protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md).
+
+M3-03 is partial: per-run test-double and operator compute limits exist, but
+provider token usage and production quota policy do not. M3-04 now has local
+redacted job events, aggregate health and validated SQLite backup/restore;
+deployed monitoring and operational acceptance remain open. M3-05 has a
+bounded synthetic measurement harness and one corrected local sample; no
+performance target or SLO has been accepted.
+Linux process evidence remains unavailable locally (WSL exposes only the
+Docker utility distribution and the Docker Linux engine is not running); B-08
+blocks hosted Actions under the zero-spend rule. B-06 keeps environment,
+budget, measured-goal and release acceptance with the owner/operator.
+
 ## 1. Product goal and scope
 
 MirrorMind is a domain-neutral, evidence-driven decision intelligence

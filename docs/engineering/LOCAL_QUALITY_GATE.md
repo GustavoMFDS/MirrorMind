@@ -4,6 +4,63 @@
 
 The ten-check gate below supersedes the six-check procedure. All receipts and checkpoint descriptions remain tied to their exact revisions. The local gate is not official CI.
 
+## Current consolidated local M3 candidate
+
+The unpublished continuation starts from preserved candidate c6a4542935d95f5216f115051f8c915d2c054715. The focused suite progressed from 81 tests to 82 after the SQLite uniqueness regression and to 86 after budget lifecycle regressions.
+
+The code-bearing candidate a2a254e9bd1dab51f801b10e8c773d6fb6c793a4 passed the complete local gate: 2,013 tests, zero skips and all ten checks. Pytest emitted one existing Starlette/httpx TestClient deprecation warning. The exact receipt is results/local-quality-gate-a2a254e9bd1dab51f801b10e8c773d6fb6c793a4-m3-consolidated.json (SHA-256 3D7EF7596829141DB6BEFD21F912C00EBA753378DE58169BEEBD34870A9C33A4, tree 1c9db8fa239e0114166b35968ead921a83731675). It reports preserved integrity and official_github_actions_status=not_checked_by_this_script. This receipt is preserved as the code-bearing checkpoint, not as evidence for a later documentation descendant.
+
+The final documentation descendant uses results/local-quality-gate-m3-consolidated-final.json for its own exact-SHA receipt. The 16-iteration M3-05 receipt is separately SHA-keyed as results/m3-05-synthetic-jobs-{candidate-sha}.json. Inspect each JSON for its exact head, pass/result fields, integrity and host-specific scope. Both are local evidence only, not hosted CI or operational acceptance. Preserve prior receipts unchanged.
+
+## PR #134 official CI diagnosis and local correction - 2026-12-02
+
+Published PR #134 head `90d68352f7e8904134c6520d91407c4f05f9ff73` is an open draft. The exact pre-fix hosted runs were inspected; no workflow was retried:
+
+| Workflow | Run / observed result |
+| --- | --- |
+| [Repository Quality](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110467), quality job [143180673916](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110467/job/143180673916) | Failed only at whole-package typing after setup, locked dependency installation, package install and `pip check` passed. Container smoke and package jobs succeeded. |
+| [Python API CI](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110599) | All jobs succeeded. Ubuntu/Python 3.11 test job: 2,010 passed, three optional WorldKernel skips and one existing warning. Python 3.12 and 3.13 compatibility jobs passed. This is runtime evidence for the published head only. |
+| [Engineering documentation catalog](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110541), [Public portfolio site](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110572), [Research maintenance](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110629) | Succeeded on the published head. |
+
+The failed command was `python -m mypy --warn-unused-ignores src/mirrormind` under Python 3.11 on Ubuntu. Its eight `attr-defined` errors were three references to `ctypes.get_last_error` (pre-fix lines 214, 220, 227), one `ctypes.WinDLL` (281), `msvcrt.locking` and `msvcrt.LK_NBLCK` (419), and `msvcrt.locking` and `msvcrt.LK_UNLCK` (449). These are Windows-only attributes absent from Linux typeshed. Runtime OS branches had already restricted their execution; the static adapter boundary was missing.
+
+The local correction uses narrow `Protocol` types and runtime guards. It adds no ignore, permissive configuration, skip or workflow change. Reproduction on the old published head produced the same eight errors; after correction, mypy 1.20.2 reports `Success: no issues found in 124 source files` for both `--python-version 3.11 --platform linux` and `--python-version 3.11 --platform win32`. The Windows adapter regression and composed job/authorization/API suite passed locally (138 tests, one existing deprecation warning). These checks do not represent CI for the descendant. Linux mypy checks static compatibility; they do not execute subprocess cleanup. The prior Ubuntu API workflow executed the old head's tests, not this correction.
+
+The final full local gate is recorded in a fresh receipt bound to the exact descendant SHA under ignored `results/`. Read its `head`, checks, counts and integrity fields; do not transfer the earlier 2,013-test receipt, the official 2,010-test count or any workflow conclusion to that SHA. M3-05 performance evidence remains bound to its previous exact SHA because this correction changes no workload, execution algorithm, limits or measurement method. No new performance claim is made.
+
+## M3-02 local candidate receipt rule
+
+Run the full unchanged schema-2 gate only after the code and documentation
+candidate is committed and clean. Its ignored JSON receipt is keyed to the
+exact commit SHA under `results/`; read that receipt for the actual result,
+counts and check integrity. A tracked documentation edit creates a new
+candidate and requires a fresh exact-head gate. This receipt is local evidence
+only; do not describe it as GitHub Actions or Linux validation.
+
+## M3-03/04/05 local implementation candidate — exact head `3ee7bbd`
+
+The local branch added internal redacted job events, aggregate health with a
+supported SQLite schema version, validated no-overwrite backup/restore, a
+fail-closed WorldKernel model-budget regression, and a bounded synthetic job
+measurement harness. On exact head
+`3ee7bbda2055afb29ff9f12367329d9a61d1a1fb`, the full unchanged schema-2 gate
+passed **1,991 tests, zero skips and all ten checks**. Pytest reported one
+existing Starlette/httpx `TestClient` deprecation warning; no timeout, test,
+skip or verifier was changed. Receipt `results/local-quality-gate-3ee7bbda2055afb29ff9f12367329d9a61d1a1fb-m3-03-05.json`,
+SHA-256 `F3CE5BE6BF124C2DA59F4F590DBF1EE310DF99F3CA2E5739E1317350ABB8B369`,
+tree `fc932e3399e00ef8d1114b90373ae01d46f9710f`, total 248.60 seconds.
+The receipt reports `local_gate_passed_not_official_ci`, preserved integrity,
+and `official_github_actions_status: not_checked_by_this_script`.
+
+Python was `3.13.5`. Before and after the gate, WorldKernel `0.0.1` package
+metadata independently named source revision
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`; the gate receipt's generic
+`installation_provenance` remains `not_verified`. No GitHub Actions status
+was queried or claimed. A corrected 16-job synthetic receipt on this same
+candidate is documented in [M3-05](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md).
+This record applies only to the stated source SHA. A later tracked document
+reconciliation needs its own exact-head gate.
+
 ## Current main #130 post-merge baseline - 2026-12-01
 
 `main` is `2b2e73f4e5e718c9e8e466e6a3859960da2a5955`, the normal merge of PR #130. Its parents are main #129 `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` and exact PR head `36bce883cb4ae33cea41cb7aa71884195b5eecfa`; integrated tree `e4f4248c8d1eeab5adb89d1216195c4a14bf9528` matches the validated candidate tree. The owner authorized a scoped exact-head implementation-review exception; this is not an independent-review claim.
