@@ -3,12 +3,18 @@
 ## Current M3 implementation checkpoint - main #133 - 2026-12-01
 
 `main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. PR #133 integrated the M3-01 local resource authorization
-slice. Continue on `agent/m3-02-jobs-design-20261201`, code checkpoint
-`2ba24d0e2c1566881e5530d014b714b581a21ce8`, based on that main. A1/A2/B1 durable admission/fencing and B2's fixed
-synthetic worker are present locally. The Windows launcher-PID mismatch is
+slice. Continue on `agent/m3-02-jobs-design-20261201`, based on that main.
+Its preserved M3-02 code checkpoint is
+`2ba24d0e2c1566881e5530d014b714b581a21ce8`; current local M3 code candidate
+`3ee7bbda2055afb29ff9f12367329d9a61d1a1fb` adds M3-04 operations and M3-05
+measurement plus M3-03 regression coverage. A1/A2/B1 durable admission/fencing
+and B2's fixed synthetic worker remain present. The Windows launcher-PID mismatch is
 corrected by launching the base interpreter and explicitly adding the venv
 site-packages directory. The 105-test affected suite and focused Ruff/mypy
-passed. The current validation status must be read from the SHA-keyed local receipt; any tracked edit requires a fresh exact-head gate.
+passed at the M3-02 checkpoint. The M3 code candidate passed its ten-check
+gate; the current documentation-only descendant has its own exact-head receipt
+under ignored `results/`. Read the SHA-keyed receipt for its exact status; any
+tracked edit requires another exact-head gate.
 
 Preserve the M3-02 scope: internal local composition only; no API route,
 background service, caller-selected worker, network namespace, memory quota,
@@ -28,12 +34,15 @@ checks; that receipt does not transfer to later changes. M3-03 remains partial
 because no real provider usage contract or production quota values exist.
 M3-04 now includes internal redacted job events, aggregate health with schema
 version and validated SQLite backup/restore. M3-05 has a bounded sequential
-synthetic measurement harness and no accepted performance goal. Focused local
-preflight passed 57 durable-job tests, 7 measurement tests, 2 budget-boundary
-tests and 2 live capability tests; Ruff, catalog, atlas, evidence, capability
-and typing checks passed. These do not substitute for the ten-check exact-head
-gate. Its local-only SHA-keyed receipt under ignored `results/` is authoritative
-for the current commit; it is not hosted CI or operational acceptance. Read the corresponding [budget proposal](changes/M3_03_SERVER_ENFORCED_BUDGETS.md),
+synthetic measurement harness and no accepted performance goal. Code candidate
+`3ee7bbda2055afb29ff9f12367329d9a61d1a1fb` passed the full local schema-2 gate:
+1,991 tests, zero skips, ten checks. Receipt SHA-256 is
+`F3CE5BE6BF124C2DA59F4F590DBF1EE310DF99F3CA2E5739E1317350ABB8B369`;
+Actions were not checked. Its corrected 16-job sample had zero failures and
+reported p50 1,295.758 ms, p95/max 1,375.030 ms and 0.769193 sequential jobs/s;
+receipt SHA-256 `BBFBDCBD1A1D38C8D675734C96DAF75DFE742AD30AFFE945AF7D6AAB57E03C06`.
+Both are local exact-SHA evidence only, not hosted CI, service-level evidence
+or operational acceptance. Read the corresponding [budget proposal](changes/M3_03_SERVER_ENFORCED_BUDGETS.md),
 [operations walkthrough](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md)
 and [measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md).
 

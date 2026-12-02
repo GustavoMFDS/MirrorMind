@@ -1,10 +1,11 @@
 # M3-04 redacted operations and local job recovery
 
-Status: scoped local implementation candidate; final exact-head gate pending.
-Operational acceptance remains separate. This change adds no public health
-endpoint, deployed service, secret store or production acceptance. Local
-SQLite backups contain owner identifiers already present in the job database
-and must remain in operator-controlled storage.
+Status: scoped local implementation validated on exact code candidate
+`3ee7bbda2055afb29ff9f12367329d9a61d1a1fb`; final documentation descendant
+requires its own gate. Operational acceptance remains separate. This change
+adds no public health endpoint, deployed service, secret store or production
+acceptance. Local SQLite backups contain owner identifiers already present
+in the job database and must remain in operator-controlled storage.
 
 ## 1. Goal and current behavior
 

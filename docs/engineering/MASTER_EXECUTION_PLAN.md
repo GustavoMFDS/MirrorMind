@@ -20,11 +20,19 @@ that checkpoint. The owner has authorized continued local M3 work while review,
 publication and operational acceptance remain separate; do not publish this
 candidate or change PR #132/M4.
 
+M3 code candidate `3ee7bbda2055afb29ff9f12367329d9a61d1a1fb` passed the full
+local schema-2 gate with 1,991 tests, zero skips and all ten checks. The
+corrected M3-05 sequential sample completed 16/16 synthetic jobs. Both receipts
+are exact-SHA local evidence, not Actions, production SLOs or operational
+acceptance; details and the superseded first sample are preserved in the
+[gate record](LOCAL_QUALITY_GATE.md) and [M3-05 protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md).
+
 M3-03 is partial: per-run test-double and operator compute limits exist, but
 provider token usage and production quota policy do not. M3-04 now has local
 redacted job events, aggregate health and validated SQLite backup/restore;
 deployed monitoring and operational acceptance remain open. M3-05 has a
-bounded synthetic measurement harness with no accepted target.
+bounded synthetic measurement harness and one corrected local sample; no
+performance target or SLO has been accepted.
 Linux process evidence remains unavailable locally (WSL exposes only the
 Docker utility distribution and the Docker Linux engine is not running); B-08
 blocks hosted Actions under the zero-spend rule. B-06 keeps environment,

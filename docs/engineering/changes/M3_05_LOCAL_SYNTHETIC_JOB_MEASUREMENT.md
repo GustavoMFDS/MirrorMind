@@ -97,8 +97,32 @@ completed 16 jobs with zero failures. Receipt
 was retained after inspection found that `job_state_counts` also included
 schema metadata. That violated the documented count-only output contract, so
 this receipt is superseded and must not be used as the M3-05 measurement
-result. The smoke test now asserts the exact six state keys; rerun the protocol
-on a clean corrected candidate.
+result. The smoke test now asserts the exact six state keys. The retained
+corrected sample follows below.
+
+### Corrected local sample and exact-head gate
+
+Candidate `3ee7bbda2055afb29ff9f12367329d9a61d1a1fb` passed the unchanged
+schema-2 local gate with **1,991 tests, zero skips and all ten checks**. Pytest
+reported one existing Starlette/httpx deprecation warning. The gate receipt is
+`results/local-quality-gate-3ee7bbda2055afb29ff9f12367329d9a61d1a1fb-m3-03-05.json`
+(SHA-256 `F3CE5BE6BF124C2DA59F4F590DBF1EE310DF99F3CA2E5739E1317350ABB8B369`).
+It reports `integrity_preserved: true` and
+`official_github_actions_status: not_checked_by_this_script`; this is not CI.
+Python was `3.13.5`. WorldKernel `0.0.1` was independently verified through
+PEP 610 metadata at source commit
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`; the gate's own generic provenance
+field remains `not_verified`.
+
+The corrected 16-job measurement on that same candidate completed all jobs
+with zero failures. Windows 11/Python 3.13.5 results: p50 `1295.758 ms`, p95
+and maximum `1375.030 ms`, `0.769193` sequential jobs/second; verified result
+size p50 `64,595` bytes, p95/maximum `64,611` bytes. Receipt:
+`results/m3-05-synthetic-jobs-3ee7bbda2055afb29ff9f12367329d9a61d1a1fb.json`
+(SHA-256 `BBFBDCBD1A1D38C8D675734C96DAF75DFE742AD30AFFE945AF7D6AAB57E03C06`).
+State counts contain only the six job states. This is local synthetic evidence
+for that exact commit; it establishes no performance target or production
+capacity. The documentation-only descendant requires a fresh exact-head gate.
 
 ## 4. Scope, security and failure semantics
 

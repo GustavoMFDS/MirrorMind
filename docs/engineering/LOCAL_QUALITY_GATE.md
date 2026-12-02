@@ -13,6 +13,30 @@ counts and check integrity. A tracked documentation edit creates a new
 candidate and requires a fresh exact-head gate. This receipt is local evidence
 only; do not describe it as GitHub Actions or Linux validation.
 
+## M3-03/04/05 local implementation candidate — exact head `3ee7bbd`
+
+The local branch added internal redacted job events, aggregate health with a
+supported SQLite schema version, validated no-overwrite backup/restore, a
+fail-closed WorldKernel model-budget regression, and a bounded synthetic job
+measurement harness. On exact head
+`3ee7bbda2055afb29ff9f12367329d9a61d1a1fb`, the full unchanged schema-2 gate
+passed **1,991 tests, zero skips and all ten checks**. Pytest reported one
+existing Starlette/httpx `TestClient` deprecation warning; no timeout, test,
+skip or verifier was changed. Receipt `results/local-quality-gate-3ee7bbda2055afb29ff9f12367329d9a61d1a1fb-m3-03-05.json`,
+SHA-256 `F3CE5BE6BF124C2DA59F4F590DBF1EE310DF99F3CA2E5739E1317350ABB8B369`,
+tree `fc932e3399e00ef8d1114b90373ae01d46f9710f`, total 248.60 seconds.
+The receipt reports `local_gate_passed_not_official_ci`, preserved integrity,
+and `official_github_actions_status: not_checked_by_this_script`.
+
+Python was `3.13.5`. Before and after the gate, WorldKernel `0.0.1` package
+metadata independently named source revision
+`9b133ef873f2b6a7206c9c5742d40df4fccdb04a`; the gate receipt's generic
+`installation_provenance` remains `not_verified`. No GitHub Actions status
+was queried or claimed. A corrected 16-job synthetic receipt on this same
+candidate is documented in [M3-05](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md).
+This record applies only to the stated source SHA. A later tracked document
+reconciliation needs its own exact-head gate.
+
 ## Current main #130 post-merge baseline - 2026-12-01
 
 `main` is `2b2e73f4e5e718c9e8e466e6a3859960da2a5955`, the normal merge of PR #130. Its parents are main #129 `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` and exact PR head `36bce883cb4ae33cea41cb7aa71884195b5eecfa`; integrated tree `e4f4248c8d1eeab5adb89d1216195c4a14bf9528` matches the validated candidate tree. The owner authorized a scoped exact-head implementation-review exception; this is not an independent-review claim.

@@ -8,14 +8,18 @@ that main. It preserves the M3-02 code checkpoint
 `2ba24d0e2c1566881e5530d014b714b581a21ce8` and documentation checkpoint
 `b25774ea64df0b68d1ef1696f52be4cfcc325b7b`. The exact documentation-inclusive
 gate on the latter passed 1,973 tests and all ten checks; see its SHA-keyed
-local receipt. The current local continuation implements M3-04 recovery and
-redacted operations, adds an M3-03 fail-closed budget regression and an M3-05
-synthetic measurement harness. Focused preflight passed 57 durable-job tests,
-7 harness tests, 2 WorldKernel budget tests and 2 live capability tests; Ruff,
-catalog, atlas, evidence, capabilities and typing checks passed. These are not
-the full ten-check gate. The current exact-head result is recorded only in its
-SHA-keyed local receipt under ignored `results/`; it is not hosted CI. No PR or
-remote branch was changed.
+local receipt. The code-bearing M3 candidate
+`3ee7bbda2055afb29ff9f12367329d9a61d1a1fb` passed the unchanged schema-2 local
+gate with 1,991 tests, zero skips and all ten checks (receipt SHA-256
+`F3CE5BE6BF124C2DA59F4F590DBF1EE310DF99F3CA2E5739E1317350ABB8B369`). The
+only warning was the existing Starlette/httpx deprecation. Its corrected
+16-job synthetic measurement completed 16/16 with no failures: p50 1,295.758
+ms, p95/max 1,375.030 ms, 0.769193 sequential jobs/s and verified-result
+sizes p50 64,595 / p95-max 64,611 bytes (receipt SHA-256
+`BBFBDCBD1A1D38C8D675734C96DAF75DFE742AD30AFFE945AF7D6AAB57E03C06`). The
+receipts are local, synthetic and bound to that exact code SHA; they are not
+CI or performance acceptance. A separate receipt is required for the current
+documentation descendant. No PR or remote branch was changed.
 
 The Windows `.venv` launcher/Python PID mismatch was reproduced: the launcher
 PID differed from `os.getpid()` in its Python child. The fixed worker now
@@ -60,8 +64,8 @@ Preserve existing blockers: B-01/B-02 source rights and temporal evaluation; Cen
 - **M3-01 identity/resource authorization:** experimental OIDC and local exact-grant resource authorization are integrated through PR #133; real issuer, provisioning, online revocation and deployment acceptance remain open.
 - **M3-02 jobs:** an internal fixed synthetic worker is implemented on the local branch at the checkpoint above; it is not a public or operational job service.
 - **M3-03 budgets:** WorldKernel run/transition/time limits are operator-owned and bounded; model usage remains fail-closed and test-double calls are not billed-token evidence. Full tenant usage accounting awaits owner policy and a provider contract.
-- **M3-04 operations:** local structured terminal events, aggregate job health with database schema version and validated SQLite backup/restore are implemented without routes or deployment. Filesystem privacy, external monitoring and recovery objectives remain under B-06.
-- **M3-05 measurement:** a bounded synthetic sequential harness is implemented; it requires a clean committed candidate and records local environment-specific timings only. Owner goals and production acceptance remain open.
+- **M3-04 operations:** local structured terminal events, aggregate job health with database schema version and validated SQLite backup/restore passed local tests and the code-candidate gate, without routes or deployment. Filesystem privacy, external monitoring and recovery objectives remain under B-06.
+- **M3-05 measurement:** a bounded synthetic sequential harness produced a SHA-bound local 16-job receipt on the code candidate; it records host-specific timings only. Owner goals and production acceptance remain open.
 - **M4-01/M4-02:** M4-01 proposal is integrated as documentation. M4-02 is integrated only as the offline synthetic reference experiment in #130; see the current checkpoint and guide for exact evidence and limits.
 - **G-03:** test-only loopback HTTPS is integrated; runtime API and capability ledger remain unchanged. G-04 operational trust remains blocked by B-03.
 

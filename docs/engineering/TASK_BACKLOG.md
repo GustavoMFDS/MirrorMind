@@ -6,7 +6,10 @@
 authorization slice. M3-02 code checkpoint `2ba24d0e2c1566881e5530d014b714b581a21ce8` and documentation
 checkpoint `b25774ea64df0b68d1ef1696f52be4cfcc325b7b` are local only and based
 on that main. The exact b25774e candidate passed 1,973 tests and all ten local
-checks; later work requires a new exact-head receipt. Under the owner's local
+checks; later work requires a new exact-head receipt. Its M3-04/05 code
+descendant `3ee7bbd` passed 1,991 tests, zero skips and ten local checks; the
+corrected synthetic sample completed 16/16 jobs. These receipts are not CI.
+Under the owner's local
 M3 authorization, M3-03/04/05 work is now in progress without publishing or
 changing PR #132. M3-03 remains partial pending a provider usage contract and
 owner-selected production quotas; M3-04 remains local-only; M3-05 has no
@@ -657,7 +660,7 @@ with each executable slice; M3 consolidates operational enforcement.
 | M3-02 | P1 | in progress, local-only branch; not published | M1F-02, M3-01 | [M3-02 walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) documents A1/A2/B1 admission/fencing plus B2's fixed worker. The exact b25774e documentation-inclusive checkpoint passed 1,973 tests/all ten checks; subsequent M3 work needs a new receipt. Windows process and restart regressions are covered; Linux behavior and independent review remain open. No public route, arbitrary handler or capability promotion. |
 | M3-03 | P1 | partial; local fail-closed simulator budgets verified | M2-03, M3-02 | [Budget proposal](changes/M3_03_SERVER_ENFORCED_BUDGETS.md) records existing run/transition/time clamps, fixed test-double call caps and a regression rejecting nonzero model/token budgets before worker launch. Provider token measurement, aggregate tenant reservations, concurrency/overspend across workers and production quotas remain unimplemented pending provider contract and owner decisions. |
 | M3-04 | P1 | scoped local implementation present; operational acceptance open | M3-01, M3-02 | [Operations and recovery](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md) covers allowlisted terminal events, aggregate health with supported database schema version, SQLite backup/restore validation and synthetic regressions. Public monitoring, trace export, encryption, retention, off-host backups and operational acceptance remain B-06. |
-| M3-05 | P2 | local measurement harness implemented; owner target/SLO pending | M3-03, M3-04, B-06 | [Measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md) and `scripts/measure_local_synthetic_jobs.py` require a clean candidate and record SHA-bound local synthetic sequential latency/state/result-size evidence under ignored `results/`. No accepted target environment/SLO exists; local samples cannot establish production readiness. |
+| M3-05 | P2 | local harness and 16-job sample verified; owner target/SLO pending | M3-03, M3-04, B-06 | [Measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md) records the corrected SHA-bound sequential sample: 16 succeeded, zero failed, on exact code candidate `3ee7bbd`. Receipt remains under ignored `results/`. No accepted target environment/SLO exists; these local timings do not establish production readiness. |
 
 ## E. M4 — generalization
 
