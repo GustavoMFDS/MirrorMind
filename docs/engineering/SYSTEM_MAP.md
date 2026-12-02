@@ -771,3 +771,7 @@ uses synthetic data and an ephemeral SQLite store. Measurement v2 reports concur
 ## M4-03 compatibility boundary
 
 The [compatibility acceptance record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md) verifies the two default synthetic CLI paths independently of the opposite domain and optional engine; shared contracts remain unchanged. Only explicit retail mappings use the pinned worker. M3-05 and release acceptance remain separate.
+
+## B-06 local preparation (unpublished)
+
+The [B-06 preparation module](../../scripts/prepare_b06_qualification.py) composes fictional principals and explicit local ledger policy, and evaluates proposed numeric thresholds. No service or campaign entrypoint is added.

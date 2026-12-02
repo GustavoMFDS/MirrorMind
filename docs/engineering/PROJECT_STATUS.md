@@ -1141,3 +1141,7 @@ finished because test counts increased.
 ## M3-01 local resource checkpoint - 2026-12-01
 
 The [synthetic resource composition](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md) is implemented locally with targeted regressions; no public routes, tenant database or production readiness claim. Full exact-head gate and integration pending.
+
+## B-06 local preparation (unpublished)
+
+B-06 preparation-only candidate: explicit synthetic ledger composition, aggregate evidence and pure metric evaluation, four focused tests passed. No qualification campaign, target acceptance or operational release. See [proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md). Remote main and PR #135 are unchanged.

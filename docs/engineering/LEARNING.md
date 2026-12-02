@@ -1555,3 +1555,7 @@ Explain nearest-rank percentiles for small samples and inspect the sample counts
 ## M4-03 compatibility exercise
 
 Read the [M4-03 acceptance record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md). Trace both CLI entrypoints and the denial sentinel in the runner regression. Explain why a valid ScenarioSpec is not an authorized engine mapping and why PEP 610 pin metadata, source release byte equality and installed-wheel compatibility are distinct claims.
+
+## B-06 local preparation (unpublished)
+
+Read [B-06 preparation instrumentation](../../scripts/prepare_b06_qualification.py): distinguish a validated charged reservation from billing, a numerical comparison from acceptance, and an unavailable host metric from zero.

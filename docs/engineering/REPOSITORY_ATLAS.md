@@ -1580,3 +1580,7 @@ forecast claims or cross-repository changes.
 ## B-06 decision preparation (proposal only)
 
 - [B-06 operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md): proposed owner decisions, synthetic qualification, operational acceptance and evidence gates.
+
+## B-06 local preparation (unpublished)
+
+- [B-06 preparation instrumentation](../../scripts/prepare_b06_qualification.py) and [preparation tests](../../tests/unit/test_b06_qualification_preparation.py): proposal policy, aggregate ledger evidence and pure threshold comparison; no campaign executor.
