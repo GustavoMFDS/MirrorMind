@@ -1066,3 +1066,5 @@ Run `python scripts/check_b06_build_inputs.py` and `python -m pytest -q -rs test
 ## B-06 context validation (preparation only)
 
 Use `python -m pytest -q -rs tests/unit/test_b06_build_context.py` to exercise the static context validator. A matching wheel hash/RECORD or source manifest is not an ABI, provenance or build authorization.
+
+The exact setuptools wheel contains `setuptools/script (dev).tmpl`. Only archive members accept literal parentheses; staged paths retain the original stricter alphabet. See the offline image protocol for the preserved acquisition and reinspection limitations.

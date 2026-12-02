@@ -38,9 +38,12 @@ def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def _safe_name(name: str) -> str:
+def _safe_name(name: str, *, archive_member: bool = False) -> str:
+    # Parentheses are literal characters in Linux wheel members, not shell syntax.
+    # Staging paths and wheel filenames retain the narrower original alphabet.
+    alphabet = r"[A-Za-z0-9_.+ ()-]+" if archive_member else r"[A-Za-z0-9_.+ -]+"
     if (not name or len(name) > 512 or not name.isascii() or "\\" in name
-            or any(not re.fullmatch(r"[A-Za-z0-9_.+ -]+", part) or part in {".", ".."}
+            or any(not re.fullmatch(alphabet, part) or part in {".", ".."}
                    or part.endswith((".", " ")) or part.split(".")[0].upper() in {
                        "CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)),
                        *(f"LPT{i}" for i in range(1, 10)),
@@ -97,7 +100,8 @@ def inspect_wheel(filename: str, data: bytes) -> dict[str, object]:
             files = {}
             paths = set()
             for info in infos:
-                member = _safe_name(info.filename.rstrip("/") if info.is_dir() else info.filename)
+                member = _safe_name(info.filename.rstrip("/") if info.is_dir() else info.filename,
+                                    archive_member=True)
                 key = member.casefold()
                 mode = stat.S_IFMT(info.external_attr >> 16)
                 if (info.orig_filename != info.filename or key in paths or info.flag_bits & 1 or info.compress_type not in {0, 8}

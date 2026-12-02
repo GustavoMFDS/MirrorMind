@@ -164,3 +164,20 @@ def test_context_total_expansion_bound(tmp_path, monkeypatch):
     monkeypatch.setattr(context, "_MAX_CONTEXT_EXPANDED", 1)
     with pytest.raises(ValueError, match="total bound"):
         context.validate_context(tmp_path, sources)
+
+
+def test_literal_parentheses_allowed_only_inside_wheel_members():
+    member = "setuptools/script (dev).tmpl"
+    report = context.inspect_wheel(FILENAME, wheel(extra={member: b"fictional template"}))
+    assert report["record_verified"] is True
+    assert report["admitted"] is False
+    with pytest.raises(ValueError, match="unsafe relative path"):
+        context._safe_name(member)
+    for unsafe in ("../script (dev).tmpl", "a/(b)/../c", "a/(b);c", "a/(b)$(c)",
+                   "a/CON (dev)/../NUL.txt", "a/(b) ", "a/(b).", "a/(b):c"):
+        with pytest.raises(ValueError):
+            context.inspect_wheel(FILENAME, wheel(extra={unsafe: b"fictional"}))
+    with pytest.raises(ValueError, match="unsupported or duplicate"):
+        context.inspect_wheel(FILENAME, wheel(extra={member: b"a", member.upper(): b"b"}))
+    with pytest.raises(ValueError, match="RECORD digest mismatch"):
+        context.inspect_wheel(FILENAME, wheel(extra={member: b"fictional"}, bad_record=True))
