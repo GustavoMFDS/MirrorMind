@@ -1547,6 +1547,32 @@ forecast claims or cross-repository changes.
 - [`tests/unit/test_maintenance_workflow.py`](../../tests/unit/test_maintenance_workflow.py) - local candidate source, test, frozen artifact or guide; see [M4-02](M4_SYNTHETIC_MAINTENANCE.md).
 - [`m4_02_protocol/.gitattributes`](changes/m4_02_protocol/.gitattributes) - scoped LF checkout for the frozen artifact digests.
 
+## M3-01 local resource authorization
+
+- [Resource authorization and job handoff](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md): integrated experimental exact-grant resource authorization, source audit, test evidence and M3-02 design history.
+
+- [`src/mirrormind/api/resource_authorization.py`](../../src/mirrormind/api/resource_authorization.py) - exact synthetic grant snapshot and scoped retrieval/tool composition.
+- [`tests/unit/test_resource_authorization.py`](../../tests/unit/test_resource_authorization.py) - local resource/tenant denials, actual handlers, corpus isolation and snapshot bounds.
+
+## M3-02 internal durable synthetic jobs
+
+- [Durable synthetic jobs](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md): local storage, owner isolation, dispatch authority, fencing, worker process containment, failure criteria and acceptance limitations.
+- [Job admission and queued persistence](../../src/mirrormind/api/durable_jobs.py) — SQLite state machine, authorization rechecks, leases and fenced completion.
+- [Versioned worker protocol](../../src/mirrormind/api/job_worker_protocol.py) — canonical bounded JSON requests and responses.
+- [Synthetic job worker](../../src/mirrormind/api/synthetic_job_worker.py) — fixed workflow entry point, parent-liveness guard and sanitized errors.
+- [Local job supervisor](../../src/mirrormind/api/job_supervisor.py) — fixed process creation, platform-typed Windows native APIs, local locks, deadlines, bounded streams and process-tree cleanup.
+- [Job regressions](../../tests/unit/test_durable_jobs.py) — ownership, persistence, protocol, authority, timeout, process cleanup, crash recovery, restart generation and guarded Windows API adapters.
+
+## M3-03/04/05 local engineering continuation
+
+- [Server-enforced budget and local ledger](changes/M3_03_SERVER_ENFORCED_BUDGETS.md) — compute clamps, opt-in synthetic transactional ledger, owner/tenant scopes and open production decisions.
+- [Local budget implementation](../../src/mirrormind/api/local_budgets.py) — strict counter/policy contracts, reservation, settlement, recovery, fencing and full ledger validation.
+- [Local synthetic budgets and storage invariants](changes/M3_03_LOCAL_SYNTHETIC_BUDGET_AND_STORAGE_INVARIANTS.md) — owner-authorized local experimental accounting, full SQLite semantic validation, bounded backup contention and expanded descriptive measurements.
+- [Redacted operations and recovery](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md) — structured local events, aggregate health and validated SQLite backup/restore.
+- [Synthetic measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md) — local v2 CPU/memory, storage, submission concurrency, backup contention and recovery observations with no SLO.
+- [`scripts/measure_local_synthetic_jobs.py`](../../scripts/measure_local_synthetic_jobs.py) — local-only synthetic job measurement harness; writes ignored SHA-bound receipt.
+- [`tests/unit/test_local_synthetic_job_measurement.py`](../../tests/unit/test_local_synthetic_job_measurement.py) — percentile, iteration-bound and synthetic-run protocol regressions.
+
 ## M4-03 compatibility work
 
 - [Compatibility acceptance and dependency record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md): baseline, proposed tests and release boundary.

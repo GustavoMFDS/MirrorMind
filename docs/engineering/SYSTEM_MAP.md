@@ -1,8 +1,38 @@
 # MirrorMind — system map
 
-## Local M4-02 candidate path
+## Current M3-02/03/04/05 local execution and operations path
 
-CLI -> generated daily records -> two-clock eligibility -> prequential risk and matched diagnostics -> origin-126 local paired policy simulation -> DecisionTraceV2 -> strict validated canonical JSON stdout. [Maintenance guide](M4_SYNTHETIC_MAINTENANCE.md). No HTTP route, external engine or shared-core dependency on the domain. Earlier system-map checkpoints below are historical.
+The integrated `main` baseline is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133. PR #134 is a draft at published head `90d68352f7e8904134c6520d91407c4f05f9ff73`; its local descendant corrects whole-package Linux typing for Windows-only native APIs. `job_supervisor.py` now describes the narrow `ctypes` and `msvcrt` surfaces with protocols and guards their access by platform. Local mypy checks cover Python 3.11 `linux` and `win32`; the Windows focused suite exercises actual Job Object and CRT lock paths. The candidate remains unpublished; its SHA-bound local receipt, not earlier M3 receipts, records the exact full-gate result. This type correction does not add a public route, deployed service or operational acceptance.
+
+```mermaid
+sequenceDiagram
+  participant C as Trusted local composition
+  participant S as LocalJobSupervisor
+  participant D as JobStore / SQLite
+  participant W as Fixed synthetic worker
+  participant F as Existing M1 workflow
+  C->>D: submit(owner, key, validated input)
+  S->>D: claim queued row and check dispatch grant
+  D-->>S: fenced generation, lease, digest
+  S->>W: bounded versioned canonical request
+  W->>F: run fixed synthetic workflow
+  F-->>W: non-authorizing workflow output
+  W-->>S: bounded versioned response
+  S->>D: validate, recheck authority and complete fenced claim
+  C->>D: owner-scoped status, cancel or result
+```
+
+The worker accepts no caller-selected command, code, path, model provider or
+real-data source. Windows uses the base interpreter rather than the venv
+launcher shim so the Job Object owns the actual Python process. The POSIX
+command remains a fixed module invocation with a new process group. These
+controls bound this trusted synthetic workload; they are not hostile-code
+isolation, an OS network fence, multi-host coordination or operational trust.
+
+
+## Integrated M4-02 offline synthetic path
+
+CLI -> generated daily records -> two-clock eligibility -> prequential risk and matched diagnostics -> origin-126 local paired policy simulation -> DecisionTraceV2 -> strict validated canonical JSON stdout. [Maintenance guide](M4_SYNTHETIC_MAINTENANCE.md). This synthetic experiment is integrated through PR #130; it has no HTTP route, external engine or shared-core dependency. It does not establish empirical or operational performance. Earlier system-map checkpoints below are historical.
 
 
 Updated against GitHub `main` `e1d8d2ace9a13a1fbd3a21472fae4f7d9484fd85` on 2026-11-29. This merge integrates PR #121 from exact head `281e4937281cd0c37d0006fa75e0f65d3a9e90ea`; PR #119 and #120 are also integrated. PR #99's offline M2-05 workflow is integrated at `f94296f`. P3-C is a six-axis synthetic dependency-structure/intensity diagnostic with a negative comparison and no model promotion; the P4-D replay remains bound to core `4aa0e1813b06fac52c719d19af629b68e9780ce2`, and P4-E's synthetic recovery findings remain negative. Census option B awaits a release-specific archived artifact; no source acquisition or UCI reread is authorized. The integrated M1 path remains experimental and does not establish real-source performance or production readiness.
@@ -710,6 +740,33 @@ Standalone [context](CENSUS_TEMPORAL_CONTEXT.md) and
 Shared [binary aliases](../../src/mirrormind/core/binary_types.py)
 have no runtime validation or authority. No API, persisted schema,
 model promotion or domain behavior changes.
+
+## M3-01 local resource composition
+
+[Resource authorization](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md) maps the trusted verified principal to an exact operator grant, tenant partition, filtered index and fixed permitted registry. Existing routes and offline CLI remain unchanged. No durable tenant authority or service exposure.
+
+## M3-02 B2 local checkpoint
+
+[M3-02](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) covers local fixed worker execution, bounded protocol, process-tree cleanup, monotonic deadline and fenced result persistence. The current local schema-v4 continuation validates every row and collection invariant—identity, idempotency, global/per-owner quotas, one-running limit and state/result/fence consistency—before store use, health, backup or restore. It provides a copy-only v3 migration, preserves source files and bounds SQLite backup lock handling to two seconds. No public route, arbitrary handler or operational acceptance is claimed. The prior published head passed the Ubuntu Python API tests, but no hosted run covers this local descendant; static Linux mypy does not execute subprocess cleanup.
+
+The Windows-only native boundary is intentionally small: `_WindowsCtypesApi` exposes only the DLL loader and last-error function; `_WindowsMsvcrtApi` exposes byte-range locking and its two modes. Runtime guards prevent these adapters from being used on the wrong platform. This is a static portability correction; the Linux mypy target checks symbols and branches, not subprocess execution.
+
+## M3-04 local operational boundary
+
+The same internal `JobStore` validates the complete schema-v4 job and optional budget state before exposing aggregate counts through `health_snapshot()`, a bounded no-overwrite SQLite `backup_to()` operation or `restore_from()` to a new local path.
+`LocalJobSupervisor` emits one
+structured terminal event with a fixed outcome, attempt and bounded elapsed
+time. Logs contain no job ID, issuer, subject, tenant, idempotency key,
+payload, result, exception or secret. These methods have no HTTP route and do
+not make a deployed monitor, distributed trace, encrypted backup or production
+recovery guarantee. See [M3-04 operations and recovery](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md).
+
+## M3-03 budgets and M3-05 measurements
+
+WorldKernel compute limits remain operator-owned and intersect with scenario run/timeout values. Separately, [`local_budgets.py`](../../src/mirrormind/api/local_budgets.py) and `JobStore` implement an opt-in schema-v4 local ledger for synthetic run/transition/time counters and explicitly supplied fake model-call/token usage. Reservations, retries, settlement, forfeiture, release and owner `(issuer, subject, tenant)`/tenant `(issuer, tenant)` lifetime caps share fenced SQLite transactions. The fixed worker makes no provider call; no billing evidence or production quota exists. See the [M3-03 ledger](changes/M3_03_SERVER_ENFORCED_BUDGETS.md).
+
+The [M3-05 measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md)
+uses synthetic data and an ephemeral SQLite store. Measurement v2 reports concurrent submissions (up to four submitters), sequential worker latency/CPU and available memory, SQLite file/WAL/SHM bytes, exclusive-lock backup refusal, and synthetic lease-recovery elapsed time. The observations have no thresholds or SLO and do not expand approved limits or establish production capacity.
 
 ## M4-03 compatibility boundary
 

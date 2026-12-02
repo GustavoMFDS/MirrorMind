@@ -1,6 +1,12 @@
 # Task backlog - prioritized execution register
 
-## Current integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
+## Current PR #134 local correction checkpoint - 2026-12-02
+
+Integrated `main` remains `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. PR #134 is a draft at published head `90d68352f7e8904134c6520d91407c4f05f9ff73`; its official Repository Quality run failed at Linux whole-package mypy on Windows-only API attributes. The local descendant adds narrow runtime-guarded protocols for `ctypes` and `msvcrt`; the platform-targeted Python 3.11 checks pass on both `linux` and `win32`. The runtime adapter regression and jobs/authorization/API suite pass locally (138 tests, one pre-existing deprecation warning). No hosted rerun or publication occurred; read the exact-SHA local gate receipt for the final candidate. Preserve PR #132 and all external blockers.
+
+M3-02's fixed worker and persistent local store, M3-03's opt-in synthetic ledger, M3-04's validated health/backup/restore and M3-05's descriptive measurement v2 remain experimental local engineering. This typing-only follow-up does not alter accepted limits, execution algorithms or external capabilities. Keep the 16-iteration performance evidence bound to its original SHA; no new performance result is claimed. Historical gate counts below apply only to their recorded candidates.
+
+## Historical integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
 
 `main` is `2b2e73f4e5e718c9e8e466e6a3859960da2a5955`, the normal merge of PR #130; parents are main #129 `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` and exact candidate head `36bce883cb4ae33cea41cb7aa71884195b5eecfa`. Integrated tree matches the validated candidate. The owner authorized a scoped exact-head implementation-review exception; do not claim independent review.
 
@@ -640,11 +646,11 @@ with each executable slice; M3 consolidates operational enforcement.
 
 | ID | Priority | Initial status | Dependencies | Deliverable and acceptance |
 | --- | --- | --- | --- | --- |
-| M3-01 | P1 | in progress (experimental OIDC integrated in PR #122) | M1F-01 | [OIDC walkthrough](OIDC_API_AUTHENTICATION.md), [change request](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md). Signed tenant membership and route scopes protect the two existing sensitive POST routes. Resource ACL, retrieval/tool service boundaries, tenant provisioning, real issuer and deployment acceptance remain open; jobs remain M3-02. |
-| M3-02 | P1 | planned | M1F-02, M3-01 | Durable bounded job execution, idempotency, cancellation, timeout, crash recovery and versioned persisted outcomes. |
-| M3-03 | P1 | planned | M2-03, M3-02 | Enforced server budgets for model calls/tokens and separate compute/simulation work; concurrency, overspend and denial tests. |
-| M3-04 | P1 | planned | M3-01, M3-02 | Redacted logs/tracing, secret handling, health, operational metrics, recovery runbook and backup validation. |
-| M3-05 | P2 | planned | M3-03, M3-04, B-06 | Measured performance/load and failure/recovery, documented target environment, reviewed threat model and release readiness; no production guarantee from unit tests. |
+| M3-01 | P1 | integrated experimentally in main PR #133; operational acceptance open | M1F-01 | [OIDC walkthrough](OIDC_API_AUTHENTICATION.md), [change request](changes/M3_01_IDENTITY_TENANT_AUTHORIZATION.md) and [resource authorization handoff](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md). Configured OIDC protects the two sensitive POST routes; local exact-grant resource authorization is integrated. Real issuer, provisioning, online revocation, deployed tenant storage and service acceptance remain open. |
+| M3-02 | P1 | integrated local synthetic increment via PR #134; post-merge checks passed | M1F-02, M3-01 | [M3-02 walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) covers fixed worker, fencing, schema-v4 invariants, copy migration, bounded backup and platform-typed Windows APIs. Main `996c44b` passed all nine checks; Python 3.11/3.12/3.13 each passed 2011 tests and three optional engine skips. No public job route, arbitrary handler or operational acceptance. |
+| M3-03 | P1 | integrated experimental local synthetic ledger via PR #134; production policy blocked | M2-03, M3-02 | [Budget walkthrough](changes/M3_03_SERVER_ENFORCED_BUDGETS.md) documents transaction-bound owner/tenant reservations, caps, fake counters, settlement, forfeiture/release, retries and fencing. No commercial provider, billable tokens, accounting period or production quota. |
+| M3-04 | P1 | integrated scoped local operations via PR #134; operational acceptance open | M3-01, M3-02 | [Operations and recovery](changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md) covers allowlisted events, semantic aggregate health, SQLite schema-v4 backup/restore, bounded contention and copy migration. Monitoring, encryption, retention, off-host backup and operational acceptance remain B-06. |
+| M3-05 | P2 | local measurement v2 integrated; operational acceptance remains blocked | M3-03, M3-04, B-06 | [Measurement protocol](changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md) describes SHA-bound local measurements only. No accepted target environment or SLO exists. PR #134 post-merge evidence verifies the local increment, not M3-05 operational acceptance. |
 
 ## E. M4 — generalization
 
@@ -652,7 +658,7 @@ with each executable slice; M3 consolidates operational enforcement.
 | --- | --- | --- | --- | --- |
 | M4-01 | P2 | integrated normally at main `eede530` from PR #127 head `5eb59e9`; documentation-only; independent review not recorded | M1F-02 | Source-based contract comparison and owner-selected domain proposal are recorded in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). Exact-head local and hosted evidence are recorded in the merged PR. No runtime behavior or M4 capability is delivered. |
 | M4-02 | P2 | integrated at main `2b2e73f` from exact PR #130 head `36bce88`; offline synthetic experiment only | M4-01, M2-05 | [Maintenance workflow and evidence](M4_SYNTHETIC_MAINTENANCE.md). Exact-head local gate: 1,891 passed/zero skips/ten checks; official pre-merge: 1,888 passed/three optional skips/12 checks; nine post-merge checks succeeded. Preserve frozen protocol, original results, post-result correction and pre-run attestation limitation. M4-03, G-04 and operational release remain separate gates; no empirical or operational claim. |
-| M4-03 | P2 | preliminary local compatibility work in progress; final acceptance blocked on M3-05 | M4-02, M3-05 | [Compatibility acceptance](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md): baseline evidence and targeted boundary regressions; exact-head full gate, wheel/CI evidence and owner release decision remain separate. |
+| M4-03 | P2 | preliminary local reconciliation; final acceptance blocked on M3-05 | M4-02, M3-05 | [Compatibility acceptance](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md): reconcile existing test-only scope with integrated M3, rerun exact-head local and package/reproduction checks; publication, official CI, independent review and final release decision remain separate. |
 
 ## Task claim and update format
 

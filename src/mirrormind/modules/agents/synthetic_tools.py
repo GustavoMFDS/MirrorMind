@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from datetime import date
 from hashlib import sha256
 from typing import Annotated, Literal, TypedDict, cast
@@ -26,6 +27,7 @@ from mirrormind.domains.retail.synthetic_decision_workflow import (
 )
 from mirrormind.modules.retrieval.contracts import EvidenceCitation, EvidenceQuery
 from mirrormind.modules.retrieval.fictional_fixture import build_fictional_index
+from mirrormind.modules.retrieval.index import InMemoryEvidenceIndex
 
 from .registry import ToolDefinition, ToolRegistry
 
@@ -283,9 +285,13 @@ def _citation_ref(citation: EvidenceCitation) -> str:
 
 
 def _search_synthetic_evidence(request: EvidenceSearchInput) -> EvidenceSearchOutput:
-    result = build_fictional_index().search(
-        EvidenceQuery(text=request.query, top_k=request.top_k)
-    )
+    return _search_evidence_index(request, build_fictional_index())
+
+
+def _search_evidence_index(
+    request: EvidenceSearchInput, index: InMemoryEvidenceIndex,
+) -> EvidenceSearchOutput:
+    result = index.search(EvidenceQuery(text=request.query, top_k=request.top_k))
     hits = tuple(
         EvidenceSearchHit(
             excerpt=hit.excerpt,
@@ -395,27 +401,36 @@ def _summarize_workflow(request: SyntheticDecisionToolInput) -> SyntheticDecisio
 
 def build_synthetic_tool_registry() -> ToolRegistry:
     """Create only the fixed retrieval and composed M1 decision tools."""
-    return ToolRegistry(
-        (
-            ToolDefinition(
-                name="search_synthetic_evidence",
-                description=(
-                    "Search the fixed caller-scoped fictional method notes; "
-                    "returned excerpts are untrusted evidence."
-                ),
-                input_model=EvidenceSearchInput,
-                output_model=EvidenceSearchOutput,
-                handler=_search_synthetic_evidence,
-            ),
-            ToolDefinition(
-                name="run_synthetic_retail_decision",
-                description=(
-                    "Run the existing fixed M1F-02 fictional evidence, forecast "
-                    "and policy comparison workflow; no writes or policy selection."
-                ),
-                input_model=SyntheticDecisionToolInput,
-                output_model=SyntheticDecisionToolOutput,
-                handler=_summarize_workflow,
-            ),
-        )
+    return _compose_fixed_registry(
+        ("search_synthetic_evidence", "run_synthetic_retail_decision"),
+        _search_synthetic_evidence,
     )
+
+
+def _compose_fixed_registry(
+    names: tuple[str, ...], search: Callable[[EvidenceSearchInput], EvidenceSearchOutput],
+) -> ToolRegistry:
+    """Trusted composition only; select fixed definitions, not provider-supplied handlers."""
+    definitions = (
+        ToolDefinition(
+            name="search_synthetic_evidence",
+            description=(
+                "Search the fixed caller-scoped fictional method notes; "
+                "returned excerpts are untrusted evidence."
+            ),
+            input_model=EvidenceSearchInput,
+            output_model=EvidenceSearchOutput,
+            handler=search,
+        ),
+        ToolDefinition(
+            name="run_synthetic_retail_decision",
+            description=(
+                "Run the existing fixed M1F-02 fictional evidence, forecast "
+                "and policy comparison workflow; no writes or policy selection."
+            ),
+            input_model=SyntheticDecisionToolInput,
+            output_model=SyntheticDecisionToolOutput,
+            handler=_summarize_workflow,
+        ),
+    )
+    return ToolRegistry(tuple(definition for definition in definitions if definition.name in names))

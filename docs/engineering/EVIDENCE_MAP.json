@@ -2392,5 +2392,201 @@
     "test": "tests/integration/test_maintenance_cli.py",
     "function": "test_maintenance_cli_produces_strict_local_report",
     "limitation": "Actual generated cohorts produce a strict local report with no operational authority; no external dataset, model promotion or release acceptance."
-  }
+  },
+  {
+    "id": "MM-RESOURCE-001",
+    "guide": "docs/engineering/changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md",
+    "test": "tests/unit/test_resource_authorization.py",
+    "function": "test_partition_precedes_index_and_preserves_document_acl",
+    "limitation": "Fictional partition and document filtering precede indexing; foreign corpus change preserves local result and scores. Not deployed tenant isolation."
+  },
+  {
+    "id": "MM-RESOURCE-002",
+    "guide": "docs/engineering/changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md",
+    "test": "tests/unit/test_resource_authorization.py",
+    "function": "test_denied_identity_or_scope_never_builds_index",
+    "limitation": "Selected wrong identity/scope fixtures deny before indexing; caller principal must come from trusted verified boundary."
+  },
+  {
+    "id": "MM-RESOURCE-003",
+    "guide": "docs/engineering/changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md",
+    "test": "tests/unit/test_resource_authorization.py",
+    "function": "test_requested_subset_of_granted_tools_never_reaches_other_handler",
+    "limitation": "Local test-double cannot invoke unrequested fixed tool or global demo identity; not a sandbox."
+  },
+  {
+    "id": "MM-RESOURCE-004",
+    "guide": "docs/engineering/changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md",
+    "test": "tests/unit/test_resource_authorization.py",
+    "function": "test_decision_tool_cannot_widen_existing_decision_scope",
+    "limitation": "Decision tool requires existing decision scope in addition to tool permission."
+  },
+  {
+    "id": "MM-RESOURCE-005",
+    "guide": "docs/engineering/changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md",
+    "test": "tests/integration/test_api.py",
+    "function": "test_local_resource_composition_consumes_verified_oidc_principal",
+    "limitation": "Generated-key test-only route composes real JWT verification with local ACL; no public route or real issuer."
+  },
+  {
+    "id": "MM-JOB-001",
+    "guide": "docs/engineering/changes/M3_02_DURABLE_SYNTHETIC_JOBS.md",
+    "test": "tests/unit/test_durable_jobs.py",
+    "function": "test_worker_argv_uses_direct_interpreter_process",
+    "limitation": "Verifies the fixed command selects the base interpreter on Windows and the fixed module command on POSIX; it does not prove network isolation, hostile-code containment or hosted Linux execution."
+  },
+  {
+    "id": "MM-JOB-002",
+    "guide": "docs/engineering/changes/M3_02_DURABLE_SYNTHETIC_JOBS.md",
+    "test": "tests/unit/test_durable_jobs.py",
+    "function": "test_supervisor_crash_reaps_worker_and_restart_recovers_lease",
+    "limitation": "One local Windows subprocess test verifies worker reaping, expired-lease recovery and generation-2 completion for the fixed synthetic handler; it does not prove power-loss durability, multi-host safety or Linux process behavior."
+  },
+  {
+    "id": "MM-BUDGET-001",
+    "guide": "docs/engineering/changes/M3_03_SERVER_ENFORCED_BUDGETS.md",
+    "test": "tests/unit/test_worldkernel_runner.py",
+    "function": "test_local_runner_rejects_nonzero_model_budgets_before_execution",
+    "limitation": "Nonzero model-call and output-token budgets are rejected before the local fixed simulator starts; this does not implement provider token accounting, aggregate tenant quotas or production budgets."
+  },
+  {
+    "id": "MM-OPS-001",
+    "guide": "docs/engineering/changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md",
+    "test": "tests/unit/test_durable_jobs.py",
+    "function": "test_job_health_snapshot_is_aggregate_and_complete",
+    "limitation": "The local health snapshot reports counts from one SQLite store without owner or job identifiers; it is not a monitored public health endpoint or distributed health signal."
+  },
+  {
+    "id": "MM-OPS-002",
+    "guide": "docs/engineering/changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md",
+    "test": "tests/unit/test_durable_jobs.py",
+    "function": "test_job_store_backup_and_restore_round_trip",
+    "limitation": "A real temporary SQLite snapshot and restore preserve one successful synthetic result; this is not encrypted, off-host, tamper-proof or disaster-recovery acceptance."
+  },
+  {
+    "id": "MM-OPS-003",
+    "guide": "docs/engineering/changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md",
+    "test": "tests/unit/test_durable_jobs.py",
+    "function": "test_supervisor_emits_redacted_structured_event",
+    "limitation": "The local event contains only fixed outcome, attempt and elapsed-time metadata and excludes fixture identity/key/secret sentinels; it does not verify external log sinks, retention or deployed redaction."
+  },
+  {
+    "id": "MM-MEASURE-001",
+    "guide": "docs/engineering/changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md",
+    "test": "tests/unit/test_local_synthetic_job_measurement.py",
+    "function": "test_measurement_runs_one_fixed_synthetic_job_without_identity_output",
+    "limitation": "One local end-to-end synthetic sample checks measurement output and identity omission; it asserts no latency threshold and does not establish load capacity or a production service-level objective."
+  },
+  {
+    "id": "MM-OPS-004",
+    "guide": "docs/engineering/changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md",
+    "test": "tests/unit/test_durable_jobs.py",
+    "function": "test_supervisor_redacts_execution_exception_text_from_event",
+    "limitation": "A synthetic process-launch exception is reduced to the fixed worker_failed outcome locally; deployed handlers, external logging sinks and runtime exception paths are not covered."
+  },
+  {
+    "id": "MM-OPS-005",
+    "guide": "docs/engineering/changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md",
+    "test": "tests/unit/test_durable_jobs.py",
+    "function": "test_job_health_snapshot_fails_closed_on_unsupported_schema",
+    "limitation": "The local health read refuses one unsupported SQLite schema version; it does not validate schema migration, compatibility across running versions or deployed health monitoring."
+  },
+  {
+    "id": "MM-MEASURE-002",
+    "guide": "docs/engineering/changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md",
+    "test": "tests/unit/test_local_synthetic_job_measurement.py",
+    "function": "test_candidate_sha_rejects_dirty_worktree_before_measurement",
+    "limitation": "Unit tests mock git status output to prove tracked/untracked dirt is refused; they do not cover concurrent edits after preflight or ignored environment artifacts."
+  },
+{
+  "id": "MM-JOB-003",
+  "guide": "docs/engineering/changes/M3_02_DURABLE_SYNTHETIC_JOBS.md",
+  "test": "tests/unit/test_durable_jobs.py",
+  "function": "test_health_backup_and_restore_reject_owner_quota_overflow",
+  "limitation": "One real local SQLite database with nine rows for one exact owner is refused by health, backup and restore; this does not prove corruption resistance beyond the enumerated schema and semantic invariants."
+},
+{
+  "id": "MM-OPS-006",
+  "guide": "docs/engineering/changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md",
+  "test": "tests/unit/test_durable_jobs.py",
+  "function": "test_global_quota_is_revalidated_on_health_backup_and_restore",
+  "limitation": "A bounded local SQLite fixture exceeds the 32-row global cap and is refused by health, backup and restore; it does not exercise concurrent hosts or operational recovery."
+},
+{
+  "id": "MM-OPS-007",
+  "guide": "docs/engineering/changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md",
+  "test": "tests/unit/test_durable_jobs.py",
+  "function": "test_health_backup_and_restore_reject_multiple_running_jobs",
+  "limitation": "Two running rows in one local SQLite file are rejected by all three surfaces; this validates the configured single-worker invariant, not distributed worker exclusion."
+},
+{
+  "id": "MM-OPS-008",
+  "guide": "docs/engineering/changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md",
+  "test": "tests/unit/test_durable_jobs.py",
+  "function": "test_job_health_and_backup_reject_invalid_identity_or_idempotency",
+  "limitation": "Malformed issuer, tenant and key syntax are refused by local health, backup and restore; SQLite uniqueness separately prevents duplicate owner-scoped keys. This does not validate external identity-provider claims."
+},
+{
+  "id": "MM-OPS-009",
+  "guide": "docs/engineering/changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md",
+  "test": "tests/unit/test_durable_jobs.py",
+  "function": "test_sqlite_unique_constraint_rejects_duplicate_persisted_idempotency_key",
+  "limitation": "SQLite rejects a duplicate `(issuer, subject, tenant, kind, idem)` insert in the supported schema; the test does not demonstrate arbitrary schema-tampering resistance."
+},
+{
+  "id": "MM-OPS-010",
+  "guide": "docs/engineering/changes/M3_04_REDACTED_OPERATIONS_AND_RECOVERY.md",
+  "test": "tests/unit/test_durable_jobs.py",
+  "function": "test_backup_contention_is_bounded_and_preserves_source_and_destination",
+  "limitation": "One real local BEGIN EXCLUSIVE lock triggers a bounded backup refusal and preserves source bytes/no destination; filesystem stalls and host scheduling are not an SLO."
+},
+{
+  "id": "MM-JOB-004",
+  "guide": "docs/engineering/changes/M3_02_DURABLE_SYNTHETIC_JOBS.md",
+  "test": "tests/unit/test_durable_jobs.py",
+  "function": "test_schema_v3_explicit_copy_migration_preserves_original_and_jobs",
+  "limitation": "One valid schema-v3 local store is copied to schema v4 without modifying the source; this does not recover historical budget usage or migrate other schemas."
+},
+{
+  "id": "MM-BUDGET-002",
+  "guide": "docs/engineering/changes/M3_03_SERVER_ENFORCED_BUDGETS.md",
+  "test": "tests/unit/test_durable_jobs.py",
+  "function": "test_budget_owner_tenant_and_issuer_scopes_are_independent",
+  "limitation": "Synthetic counters in one local SQLite store distinguish exact owner, tenant and issuer scopes; this does not establish cross-store or multi-host accounting."
+},
+{
+  "id": "MM-BUDGET-003",
+  "guide": "docs/engineering/changes/M3_03_SERVER_ENFORCED_BUDGETS.md",
+  "test": "tests/unit/test_durable_jobs.py",
+  "function": "test_concurrent_budget_reservations_cannot_overspend_owner_scope",
+  "limitation": "Concurrent local reservations serialize under SQLite BEGIN IMMEDIATE and cannot exceed a supplied owner cap; it does not establish production quotas or multi-host coordination."
+},
+{
+  "id": "MM-BUDGET-004",
+  "guide": "docs/engineering/changes/M3_03_SERVER_ENFORCED_BUDGETS.md",
+  "test": "tests/unit/test_durable_jobs.py",
+  "function": "test_budget_recovery_forfeits_usage_and_fences_fake_provider_settlement",
+  "limitation": "A fake counter provider exercises lease retry, conservative forfeiture and stale-generation rejection on local SQLite; no real provider invocation, token measurement or billing is involved."
+},
+{
+  "id": "MM-BUDGET-005",
+  "guide": "docs/engineering/changes/M3_03_SERVER_ENFORCED_BUDGETS.md",
+  "test": "tests/unit/test_durable_jobs.py",
+  "function": "test_budget_settlement_fails_closed_on_missing_or_excess_fake_usage",
+  "limitation": "Missing or over-reserved fake usage fails a local job with a fixed code; this does not specify commercial provider refund or reconciliation semantics."
+},
+{
+  "id": "MM-MEASURE-003",
+  "guide": "docs/engineering/changes/M3_05_LOCAL_SYNTHETIC_JOB_MEASUREMENT.md",
+  "test": "tests/unit/test_local_synthetic_job_measurement.py",
+  "function": "test_measurement_runs_one_fixed_synthetic_job_without_identity_output",
+  "limitation": "One synthetic smoke sample checks v2 receipt shape, storage, contention, recovery and identity omission without timing thresholds; it is not a performance benchmark or SLO result."
+},
+{
+  "id": "MM-JOB-005",
+  "guide": "docs/engineering/changes/M3_02_DURABLE_SYNTHETIC_JOBS.md",
+  "test": "tests/unit/test_durable_jobs.py",
+  "function": "test_windows_native_api_adapters_are_platform_guarded",
+  "limitation": "The test checks Windows API and CRT-lock exports on Windows and fail-closed adapter access elsewhere; separate mypy targets verify static platform names. It does not validate Linux subprocess cleanup or hosted checks for the corrected descendant."
+}
 ]

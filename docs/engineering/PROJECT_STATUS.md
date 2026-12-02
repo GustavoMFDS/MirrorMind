@@ -1,10 +1,27 @@
-# Project status - current baseline, 2026-12-01
+# Project status - current baseline, 2026-12-02
 
-## M4-03 preliminary compatibility checkpoint - 2026-12-01
+## Current integrated M3 baseline and preliminary M4-03 reconciliation - 2026-12-02
 
-Baseline `68e7ce586e6f4182a597eee6671ad6b3dc28d4a2` (PR #131) is integrated and all nine post-merge checks passed. See [M4-03 compatibility acceptance](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md) for supported-version baseline, local exact-pin and release replay evidence, and narrow local boundary regressions. Final M4-03 acceptance remains dependent on M3-05; no WorldKernel maintenance mapping, real-data or operational release is authorized. Earlier checkpoints remain historical.
+Main `996c44b223cc4b2b5143cfbca7839388f5c2ca38` is the normal merge of PR #134 exact head `26872c8ce16239c12fa11e59faa887b1d08a8977`; tree `1cf03de5fcbf821665bfe278cefec1ccb2864985` matches the validated PR tree. All 9 post-merge checks and 4 workflows passed. Hosted Python 3.11/3.12/3.13 each passed 2011 tests, with 3 optional WorldKernel skips and one existing warning. Global coverage 86.4880059970015% and per-file summaries exactly match the PR. Post-merge receipt SHA-256 `f646bf79f137447e5ec2ca63029862b94f2f088700343e3860da8bafc5823bbc`. The scoped owner review exception is not independent review. M3 local synthetic engineering is integrated; M3-05 operational acceptance and B-06 remain open. Prior checkpoints are historical, not current remote state.
 
-## Current integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
+PR #132 remains a separate preliminary [M4-03 compatibility candidate](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md). This local reconciliation preserves both histories, retains M3 runtime and all limits, and adds no new public route, capability, mapping, release or deployment. Fresh exact-head local, package/reproduction and official evidence are required; old receipts stay bound to old SHAs. G-04 and all existing blockers remain unchanged.
+
+## Historical PR #134 CI correction - local candidate - 2026-12-02
+
+Integrated `main` remains `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. PR #134 remains open as a draft at published head `90d68352f7e8904134c6520d91407c4f05f9ff73`; this worktree contains its unpublished local correction. On that published head, Repository Quality run [46799110467](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110467) failed only at whole-package mypy because Linux typeshed does not expose Windows-only `ctypes` and `msvcrt` members; Python API CI [46799110599](https://github.com/GustavoMFDS/MirrorMind/actions/runs/46799110599) passed its Linux test job and Python 3.12/3.13 compatibility jobs. The local correction uses narrow typed adapters with runtime platform guards, not ignores or relaxed checks. Local mypy passes for Python 3.11 `linux` and `win32`; the adapter regression and focused jobs/authorization/API tests pass on Windows. No new hosted run was triggered, and no result is transferred to the unpublished descendant.
+
+The prior M3 implementation and receipts remain preserved: schema-v4 full-store invariants, explicit non-destructive v3-to-v4 copy migration, bounded SQLite backup, opt-in local synthetic budget ledger and M3-05 measurement v2. The focused follow-up passed 138 tests with one existing Starlette/httpx deprecation warning. The complete local gate is recorded only against its final exact SHA under ignored `results/`; the earlier 2,013-test receipt remains tied to its original code-bearing candidate. No push, merge, provider, paid spend or operational acceptance occurred. PR #132 and all external blockers remain unchanged.
+
+### Capability boundaries at that checkpoint
+
+- **M3-02 jobs:** the fixed local worker/store, schema-v4 validation, copy migration and bounded backup remain experimental. The Linux mypy defect on published PR #134 head `90d6835` is locally corrected with typed `ctypes`/`msvcrt` adapters; mypy passes Python 3.11 targets `linux` and `win32`. Hosted Linux tests passed on the prior published head, but the local descendant has no hosted rerun. No public job API, arbitrary handler, network sandbox or production service is claimed.
+- **M3-03 budgets:** an opt-in local SQLite ledger reserves synthetic simulation/transition/time counters and fake model-call/token allowances in the job transaction. It enforces supplied lifetime caps per exact owner and tenant and settles, forfeits or releases reservations under generation fencing. No provider is called; reported tokens are synthetic. Production quotas, periods, provider billing contracts and service-wide accounting remain open under B-05/B-06.
+- **M3-04 operations:** internal aggregate health validates the complete semantic store; backup/restore validate schema, integrity, jobs and budget history, reject lock contention within the configured two-second copy deadline, and install only to a new path. Schema version is 4. This is not encrypted/off-host backup, deployed monitoring or recovery acceptance.
+- **M3-05 measurement:** local measurement v2 records concurrent admission latency (up to four submitters), sequential worker round-trip, CPU and available memory observations, SQLite file/WAL/SHM sizes, bounded backup contention and synthetic lease-recovery elapsed time. It sets no SLO, does not expand limits and does not establish production capacity.
+
+The exact final-SHA local receipt is the source for full-gate counts and integrity. The failed Repository Quality run is evidence of a platform typing defect on the published head, not billing. The earlier Python API CI exercised the prior head on hosted Linux; `mypy --platform linux` proves static symbol compatibility only. No retry was started for this descendant. Preserve M4-02 evidence, the prior pytest timeout diagnosis, PR #132 and all external blockers. G-04 operational acceptance and release remain separate gates.
+
+## Historical integration checkpoint - main #130 / G-03 and M4-02 - 2026-12-01
 
 `main` is `2b2e73f4e5e718c9e8e466e6a3859960da2a5955`, the normal merge of PR #130. Its parents are prior main #129 `86c1d88e17dc0f269f89ee8d2c74e7db5359b643` and exact PR head `36bce883cb4ae33cea41cb7aa71884195b5eecfa`; integrated tree `e4f4248c8d1eeab5adb89d1216195c4a14bf9528` matches the validated candidate. The owner authorized a scoped exact-head implementation-review exception. No independent review is claimed.
 
@@ -20,7 +37,11 @@ Preserve existing blockers: B-01/B-02 source rights and temporal evaluation; Cen
 
 - **M1 synthetic path:** experimental, fictional-data composition exists across evidence, forecast diagnostics, policy comparison, optional pinned WorldKernel parity and DecisionTrace. It does not establish empirical accuracy, production readiness or action authority. M1 acceptance remains governed by the backlog.
 - **M2-05 offline decision report:** integrated experimental composition; no live provider, durable service route, reviewer identity or action authority.
-- **M3-01 identity:** partially implemented experimental OIDC on two existing sensitive POST routes; broader tenant/resource authorization remains open.
+- **M3-01 identity/resource authorization:** experimental OIDC and local exact-grant resource authorization are integrated through PR #133; real issuer, provisioning, online revocation and deployment acceptance remain open.
+- **M3-02 jobs:** the fixed worker and persistent store are experimental and local. Schema-v4 validation covers row/collection/budget invariants across operations, health, backup and restore. The Windows-API mypy error on PR #134's former head is corrected in integrated main; hosted Linux tests and whole-package typing passed. This is not production process isolation or operational service readiness.
+- **M3-03 budgets:** opt-in local SQLite ledger enforces explicit synthetic owner/tenant lifetime caps and generation-fenced reservation/settlement with fake counters only. Production limits, periods, provider usage and billing remain open.
+- **M3-04 operations:** local structured events, full semantic schema-v4 health checks, bounded backup and restore-to-new-path are implemented. The final exact-SHA receipt is results/local-quality-gate-m3-consolidated-final.json; public route, encryption/off-host recovery and B-06 operations acceptance remain separate.
+- **M3-05 measurement:** local harness v2 measures up to four concurrent submissions, one sequential worker, available CPU/memory, storage, SQLite lock contention and synthetic lease-recovery time. A separate 16-iteration sample receipt is bound to the clean candidate SHA under ignored results/; no SLO or production-capacity claim.
 - **M4-01/M4-02:** M4-01 proposal is integrated as documentation. M4-02 is integrated only as the offline synthetic reference experiment in #130; see the current checkpoint and guide for exact evidence and limits.
 - **G-03:** test-only loopback HTTPS is integrated; runtime API and capability ledger remain unchanged. G-04 operational trust remains blocked by B-03.
 
@@ -1116,3 +1137,7 @@ actual reviewed commit and verification. Distinguish branch-local
 evidence, merged-main evidence, actual remote CI and deployment
 evidence. Record outstanding work instead of declaring the product
 finished because test counts increased.
+
+## M3-01 local resource checkpoint - 2026-12-01
+
+The [synthetic resource composition](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md) is implemented locally with targeted regressions; no public routes, tenant database or production readiness claim. Full exact-head gate and integration pending.

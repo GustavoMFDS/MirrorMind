@@ -708,3 +708,58 @@ def test_openapi_version_matches_project_version():
     assert client.get("/openapi.json").json()["info"]["version"] == __version__
     assert client.get("/docs").status_code == 200
     assert client.get("/redoc").status_code == 200
+
+
+def test_local_resource_composition_consumes_verified_oidc_principal(oidc_api):
+    """Test-only route exercises the real signature/scope dependency; no public route added."""
+    from fastapi import Depends, HTTPException
+
+    from mirrormind.api.auth import AuthenticatedPrincipal, require_tenant_scope
+    from mirrormind.api.resource_authorization import (
+        ResourceAuthorizer,
+        ResourceDenied,
+        ResourceGrant,
+        TenantCorpus,
+    )
+    from mirrormind.modules.retrieval.contracts import EvidenceDocument, EvidenceQuery
+
+    issuer = oidc_api.settings.issuer
+    grant = ResourceGrant(issuer=issuer, subject="user-123", tenant_id="tenant-a",
+                          fixture_principal_id="fixture-local-a", collection_ids=("notes",))
+    corpus = TenantCorpus(issuer=issuer, tenant_id="tenant-a", documents=(EvidenceDocument(
+        document_id="signed-fixture-doc", collection_id="notes", source_ref="synthetic://signed/a",
+        snapshot_ref="sha256:fixture", content="signed fictional sentinel",
+        allowed_principals=("fixture-local-a",)),))
+    service = ResourceAuthorizer((grant,), (corpus,))
+    calls = []
+    test_app = oidc_api.client.app
+
+    from typing import Annotated
+
+    @test_app.post("/_test/resource-probe")
+    def probe(query: EvidenceQuery, principal: Annotated[
+        AuthenticatedPrincipal, Depends(require_tenant_scope("evidence:read")),
+    ]):
+        calls.append(principal.tenant_id)
+        try:
+            return service.search(principal, query)
+        except ResourceDenied:
+            raise HTTPException(403, "forbidden") from None
+
+    def invoke(claims, tenant="tenant-a"):
+        token = oidc_api.issue_token(claims=claims)
+        return oidc_api.client.post("/_test/resource-probe", json={"text": "sentinel"},
+                                   headers=oidc_api.auth_headers(tenant_id=tenant, token=token))
+
+    accepted = invoke({"scope": "evidence:read"})
+    assert accepted.status_code == 200
+    assert accepted.json()["hits"][0]["excerpt"] == "signed fictional sentinel"
+    assert "fixture-local-a" not in accepted.text and "user-123" not in accepted.text
+    denied = invoke({"scope": "evidence:read", "sub": "ungranted"})
+    other_tenant = invoke({"scope": "evidence:read", "tenant_ids": ["tenant-a", "tenant-b"]}, "tenant-b")
+    missing_scope = invoke({"scope": "scenarios:validate"})
+    unlisted_tenant = invoke({"scope": "evidence:read"}, "tenant-b")
+    assert all(r.status_code == 403 and r.json() == {"detail": "forbidden"}
+               for r in (denied, other_tenant, missing_scope, unlisted_tenant))
+    assert calls == ["tenant-a", "tenant-a", "tenant-b"]
+    assert "/_test/resource-probe" not in app.openapi()["paths"]

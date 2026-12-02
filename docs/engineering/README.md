@@ -1,8 +1,18 @@
 # Living Engineering Knowledge
 
-## M4 synthetic maintenance and compatibility
+## Current integrated M3 baseline and preliminary M4-03 reconciliation - 2026-12-02
 
-[Second-domain synthetic maintenance workflow](M4_SYNTHETIC_MAINTENANCE.md) is integrated as an offline experiment. [M4-03 compatibility acceptance](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md) records preliminary checks and the M3-05 dependency. No new public route or production capability.
+Main `996c44b223cc4b2b5143cfbca7839388f5c2ca38` is the normal merge of PR #134 exact head `26872c8ce16239c12fa11e59faa887b1d08a8977`; tree `1cf03de5fcbf821665bfe278cefec1ccb2864985` matches the validated PR tree. All 9 post-merge checks and 4 workflows passed. Hosted Python 3.11/3.12/3.13 each passed 2011 tests, with 3 optional WorldKernel skips and one existing warning. Global coverage 86.4880059970015% and per-file summaries exactly match the PR. Post-merge receipt SHA-256 `f646bf79f137447e5ec2ca63029862b94f2f088700343e3860da8bafc5823bbc`. The scoped owner review exception is not independent review. M3 local synthetic engineering is integrated; M3-05 operational acceptance and B-06 remain open. Prior checkpoints are historical, not current remote state.
+
+PR #132 remains a separate preliminary [M4-03 compatibility candidate](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md). This local reconciliation preserves both histories, retains M3 runtime and all limits, and adds no new public route, capability, mapping, release or deployment. Fresh exact-head local, package/reproduction and official evidence are required; old receipts stay bound to old SHAs. G-04 and all existing blockers remain unchanged.
+
+## Historical local M3 consolidation checkpoint
+
+Integrated `main` is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`; PR #134 remains a draft at published head `90d68352f7e8904134c6520d91407c4f05f9ff73`. This local descendant corrects the Linux mypy failure by isolating Windows-only `ctypes` and `msvcrt` exports behind narrow runtime-guarded protocols. The new adapter regression and the jobs/authorization/API focused suite pass locally; whole-package mypy passes for Python 3.11 targets `linux` and `win32`. These checks do not validate hosted CI for the local descendant, and mypy does not execute Linux process behavior. The final SHA-bound local gate receipt is the source for exact candidate counts. No push, hosted workflow retry, merge, paid spend or operational acceptance is included. Preserve PR #132 and all blockers. See the [dated project status](PROJECT_STATUS.md), [handoff](CODEX_HANDOFF.md), [M3-02 walkthrough](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) and [local gate record](LOCAL_QUALITY_GATE.md).
+
+## Integrated M4-02 synthetic maintenance experiment
+
+[Second-domain synthetic maintenance workflow](M4_SYNTHETIC_MAINTENANCE.md) documents the frozen protocol, local evidence and limitations integrated through PR #130. It remains offline and synthetic; no empirical performance, public service or production capability is implied.
 
 
 This is the entry point for **understanding, changing, testing and maintaining** this repository. It is documentation for both engineers and AI coding agents, not a substitute for reading and validating the source.

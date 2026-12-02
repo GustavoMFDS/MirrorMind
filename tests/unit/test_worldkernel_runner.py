@@ -213,8 +213,13 @@ def test_local_runner_rejects_unknown_result_fields(
         )
 
 
+@pytest.mark.parametrize(
+    "model_budget",
+    ({"max_model_calls": 1}, {"max_output_tokens": 1}),
+    ids=("model-calls", "output-tokens"),
+)
 def test_local_runner_rejects_nonzero_model_budgets_before_execution(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, model_budget: dict[str, int],
 ) -> None:
     def fail_if_spawned(*_args, **_kwargs):
         raise AssertionError("unsupported model budget must fail before spawning")
@@ -223,7 +228,7 @@ def test_local_runner_rejects_nonzero_model_budgets_before_execution(
 
     with pytest.raises(WorldKernelMappingError, match="model-call and token budgets"):
         run_worldkernel_scenario(
-            _scenario(budget={"max_simulation_runs": 5, "max_model_calls": 1}),
+            _scenario(budget={"max_simulation_runs": 5, **model_budget}),
             operator_limits=_limits(),
             unit_context=_units(),
         )
