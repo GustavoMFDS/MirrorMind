@@ -181,3 +181,7 @@ These conventions are shared across WorldKernel, MirrorMind and NeuroShift, but 
 ## B-06 decision preparation (proposal only)
 
 [B-06 operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md) separates a proposed bounded synthetic qualification from actual production acceptance. All values remain unapproved; no deployment or release.
+
+## B-06 offline image preparation
+
+[B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md) defines the unapproved dedicated Linux preparation image and exact-input offline construction protocol. No image is built or authorized.

@@ -1584,3 +1584,7 @@ forecast claims or cross-repository changes.
 ## B-06 local preparation (unpublished)
 
 - [B-06 preparation instrumentation](../../scripts/prepare_b06_qualification.py) and [preparation tests](../../tests/unit/test_b06_qualification_preparation.py): proposal policy, aggregate ledger evidence and pure threshold comparison; no campaign executor.
+
+## B-06 offline image preparation
+
+- [B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md), [dedicated recipe](../../docker/b06/Dockerfile), [input inventory](../../scripts/check_b06_build_inputs.py) and [static tests](../../tests/unit/test_b06_build_inputs.py): preparation-only recipe and lock inventory; no build or campaign executor.

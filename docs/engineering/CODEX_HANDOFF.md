@@ -1161,3 +1161,7 @@ Owner-approved [resource authorization](changes/M3_01_RESOURCE_AUTHORIZATION_AND
 ## B-06 local preparation (unpublished)
 
 Owner approved B-06 local preparation only. See [proposal and evidence](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md). Preparation module has no campaign executor; target selection, isolation instrumentation and protocol approval remain pending. Do not publish, run cohorts or change blockers. PR #135 remains separate.
+
+## B-06 offline image preparation
+
+B-06 owner authorized image specification only. [Offline image protocol](changes/B06_OFFLINE_IMAGE_PREPARATION.md) is not build authorization. Preserve exact input review and all blockers; do not download, build or execute containers.

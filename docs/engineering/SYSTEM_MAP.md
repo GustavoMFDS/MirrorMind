@@ -777,3 +777,7 @@ The [compatibility acceptance record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md)
 The [B-06 preparation module](../../scripts/prepare_b06_qualification.py) composes fictional principals and explicit local ledger policy, and evaluates proposed numeric thresholds. No service or campaign entrypoint is added.
 
 The preparation module now includes a bounded cgroup v2 snapshot decoder and monotonic interval helper. Neither reads the host nor launches a campaign; membership, ACLs, egress and enforced limits remain unverified.
+
+## B-06 offline image preparation
+
+The [B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md) separates build inputs from runtime evidence; its recipe has no API or campaign entrypoint.
