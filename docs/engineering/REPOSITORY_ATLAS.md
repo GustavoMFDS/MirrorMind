@@ -1620,3 +1620,5 @@ forecast claims or cross-repository changes.
 - [B-06 durable direct intent journal](../../scripts/prepare_b06_direct_intent.py) and [persistence and interruption tests](../../tests/unit/test_b06_direct_intent.py): local fixture intent before completion, read-only reconciliation; no live execution.
 
 - [B-06 local client binding](../../scripts/prepare_b06_direct_client.py), [client verification tests](../../tests/unit/test_b06_direct_client.py): bounded exact-byte observation, local endpoint and controller refusal; no daemon attestation.
+
+- [B-06 exclusive client profile](../../scripts/prepare_b06_direct_profile.py) and [profile regressions](../../tests/unit/test_b06_direct_profile.py): session-bound minimum files and inert argv/environment; no CLI execution.

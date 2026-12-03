@@ -1603,3 +1603,5 @@ Completing a fictional nine-step sequence does not establish operational readine
 Exercise: in [direct intent tests](../../tests/unit/test_b06_direct_intent.py), compare a committed create intent before abrupt process exit to a validated create completion. Explain why neither an unkeyed digest chain nor a confirmed fictional ID authorizes recovery or proves rollback resistance.
 
 Exercise: compare the two client verifier outcomes in [client tests](../../tests/unit/test_b06_direct_client.py): matching bytes with no extra runtime metadata versus matching bytes with telemetry metadata. Explain why neither identifies the process serving the named pipe.
+
+Exercise: in [profile regressions](../../tests/unit/test_b06_direct_profile.py), inject a fictional inherited variable or extra credential file and contrast the new explicit environment with inventory refusal. Explain why neither proves Windows ACL or daemon isolation.

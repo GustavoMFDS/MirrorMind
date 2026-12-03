@@ -12,6 +12,7 @@ from scripts import prepare_b06_direct_monitor as monitor
 from scripts import prepare_b06_direct_transfer as transfer
 from scripts.prepare_b06_direct_client import ClientBinding
 from scripts.prepare_b06_direct_intent import IntentJournal
+from scripts.prepare_b06_direct_profile import IsolatedClient
 from scripts.validate_b06_build_context import _checked_stat
 
 
@@ -69,7 +70,7 @@ class Controller:
 
     def __init__(self, plan: direct.Plan, identity: monitor.StorageIdentity, started_ns: int,
                  manifest: dict, base_config: bytes, *, journal: IntentJournal | None = None,
-                 client: ClientBinding | None = None):
+                 client: ClientBinding | IsolatedClient | None = None):
         direct.validate_plan(plan)
         if type(identity) is not monitor.StorageIdentity:
             raise ValueError("invalid storage identity")
@@ -89,8 +90,10 @@ class Controller:
         self.interrupted = None
         self.transfer_digest = None
         if client is not None:
-            if type(client) is not ClientBinding or type(journal) is not IntentJournal:
+            if type(client) not in (ClientBinding, IsolatedClient) or type(journal) is not IntentJournal:
                 raise ValueError("client requires matching journal")
+            if type(client) is IsolatedClient and client.plan != plan:
+                raise ValueError("client profile plan mismatch")
             if client.digest != journal.header["client_sha256"]:
                 raise ValueError("client journal binding mismatch")
             client.verify_fixture_binding()

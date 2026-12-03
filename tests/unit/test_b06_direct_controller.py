@@ -15,6 +15,7 @@ from scripts import prepare_b06_direct_executor as executor
 from scripts import prepare_b06_direct_image as direct
 from scripts import prepare_b06_direct_intent as intent
 from scripts import prepare_b06_direct_monitor as monitor
+from scripts import prepare_b06_direct_profile as profilemod
 from scripts import prepare_b06_direct_transfer as transfer
 
 CID = "c" * 64
@@ -59,7 +60,13 @@ def bundle(tmp_path, monkeypatch, request):
                                          hashlib.sha256(raw).hexdigest())
         client.metadata_path.parent.mkdir(parents=True)
         client.metadata_path.write_bytes(raw)
-    if mode in {'durable', 'client'}:
+    if mode == 'profile':
+        exe = tmp_path / "docker.exe"
+        exe.write_bytes(b"fictional client")
+        system = tmp_path / "Windows"
+        system.mkdir()
+        client = profilemod.prepare_profile(tmp_path, p, exe, hashlib.sha256(exe.read_bytes()).hexdigest(), system)
+    if mode in {'durable', 'client', 'profile'}:
         journal = intent.IntentJournal(tmp_path / 'integrated.db', p, IDENTITY, 0,
                                        client.digest if client else '1'*64, '2'*64)
         request.addfinalizer(journal.close)
