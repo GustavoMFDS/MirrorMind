@@ -1096,3 +1096,5 @@ A timed-out local Docker CLI is not evidence that the daemon stopped its operati
 Docker CLI --storage-opt help is not proof of quota support for the observed containerd snapshotter. See [B-06 storage decision](changes/B06_OFFLINE_IMAGE_PREPARATION.md).
 
 The monitored preparation budget is not a hard quota. A reported SizeRw is not physical backing-store allocation. See [monitor tests](../../tests/unit/test_b06_direct_monitor.py) for fictional boundary cases.
+
+The unified controller refuses incomplete or stale fictional evidence and latches failure without retry. See [integration tests](../../tests/unit/test_b06_direct_controller.py); actual daemon cancellation and durable intent remain unverified.

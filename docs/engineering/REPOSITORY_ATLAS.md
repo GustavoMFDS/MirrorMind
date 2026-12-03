@@ -1614,3 +1614,5 @@ forecast claims or cross-repository changes.
 - [B-06 locked direct transport and inspection](../../scripts/prepare_b06_direct_executor.py), [executor tests](../../tests/unit/test_b06_direct_executor.py): fixed child fixtures and strict fictional inspection only.
 
 - [B-06 preparation budget/recovery decisions](../../scripts/prepare_b06_direct_monitor.py), [monitor tests](../../tests/unit/test_b06_direct_monitor.py): fictional measurements, exact-ID nonauthorizing recovery proposals.
+
+- [B-06 unified locked controller](../../scripts/prepare_b06_direct_controller.py), [integration tests](../../tests/unit/test_b06_direct_controller.py): fictional sequencing, budget and byte verification.

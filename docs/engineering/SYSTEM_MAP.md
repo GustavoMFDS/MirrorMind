@@ -813,3 +813,5 @@ The [direct image protocol](../../scripts/prepare_b06_direct_image.py) is an ine
 The locked direct transport can stream fictional bytes to an exclusive bounded output file; no actual image export, writable-layer quota or daemon-side cancellation is verified.
 
 [Direct preparation monitor](../../scripts/prepare_b06_direct_monitor.py) implements preparation-only budget decisions and latched refusal; it does not measure actual storage or dispatch Docker commands.
+
+[Unified direct controller](../../scripts/prepare_b06_direct_controller.py) integrates preflight, monitored preparation, transfer/readback, image configuration and recovery decisions in a nonexecuting fixture path.

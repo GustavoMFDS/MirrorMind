@@ -1199,3 +1199,5 @@ B-06 locked transport and inspection increment: 37 new tests, 159 cumulative; re
 B-06 streamed fixture export implemented (6 new, 165 cumulative). Engine 29.10.1 uses containerd overlayfs; individual hard writable-layer quota NOT_VERIFIED. Resolve preparation-only storage budget versus hard quota before further implementation; independent REV-05/artifact review, daemon reconciliation and exact execution approval still required.
 
 B-06 owner approved option A design direction only. Monitor/ID recovery proposals prepared; 36 new tests, 201 cumulative. Actual measurement and daemon reconciliation, independent REV-05/artifact review, full local gate and explicit execution approval remain open. No live Docker actions.
+
+B-06 unified fictional controller passed 16 new tests, 217 cumulative. Parser and hash validators integrated; live execution and admission remain false. Consolidate candidate, resolve actual measurement/transport/custody and independent review; no further scope expansion.

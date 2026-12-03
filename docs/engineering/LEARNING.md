@@ -1597,3 +1597,5 @@ A matching inspection is not proof of image contents, runtime enforcement, or da
 Distinguish a hard cap on exported bytes from a hard cap on the container writable layer. A monitored disk budget has residual risk and requires explicit review.
 
 Owner approved a monitored preparation budget subject to independent review. Qualification hard resource bounds remain unchanged; monitor and recovery decisions are not operational evidence.
+
+Completing a fictional nine-step sequence does not establish operational readiness, image contents or actual resource enforcement. See [direct controller preparation](changes/B06_OFFLINE_IMAGE_PREPARATION.md).
