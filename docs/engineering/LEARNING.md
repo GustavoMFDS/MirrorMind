@@ -1599,3 +1599,5 @@ Distinguish a hard cap on exported bytes from a hard cap on the container writab
 Owner approved a monitored preparation budget subject to independent review. Qualification hard resource bounds remain unchanged; monitor and recovery decisions are not operational evidence.
 
 Completing a fictional nine-step sequence does not establish operational readiness, image contents or actual resource enforcement. See [direct controller preparation](changes/B06_OFFLINE_IMAGE_PREPARATION.md).
+
+Exercise: in [direct intent tests](../../tests/unit/test_b06_direct_intent.py), compare a committed create intent before abrupt process exit to a validated create completion. Explain why neither an unkeyed digest chain nor a confirmed fictional ID authorizes recovery or proves rollback resistance.

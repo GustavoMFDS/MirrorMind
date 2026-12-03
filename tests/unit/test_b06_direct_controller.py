@@ -11,6 +11,7 @@ from test_b06_direct_transfer import archive, row
 from scripts import prepare_b06_direct_controller as control
 from scripts import prepare_b06_direct_executor as executor
 from scripts import prepare_b06_direct_image as direct
+from scripts import prepare_b06_direct_intent as intent
 from scripts import prepare_b06_direct_monitor as monitor
 from scripts import prepare_b06_direct_transfer as transfer
 
@@ -21,7 +22,7 @@ TICK = 100_000_000
 
 
 @pytest.fixture
-def bundle(tmp_path, monkeypatch):
+def bundle(tmp_path, monkeypatch, request):
     files = {"Dockerfile": b"recipe", "requirements/public-dev.txt": b"lock", "LICENSE": b"license",
              "scripts/__init__.py": b"", "scripts/prepare_b06_qualification.py": b"status",
              **{f"src/mirrormind/f{i}.py": b"source" for i in range(124)},
@@ -44,7 +45,11 @@ def bundle(tmp_path, monkeypatch):
     e = evidence(p)
     e["export"]["bytes"] = target.stat().st_size
     e["export"]["sha256"] = hashlib.sha256(target.read_bytes()).hexdigest()
-    c = control.Controller(p, IDENTITY, 0, m, BASE_CONFIG)
+    journal = None
+    if getattr(request, 'param', None) == 'durable':
+        journal = intent.IntentJournal(tmp_path / 'integrated.db', p, IDENTITY, 0, '1'*64, '2'*64)
+        request.addfinalizer(journal.close)
+    c = control.Controller(p, IDENTITY, 0, m, BASE_CONFIG, journal=journal)
     return c, e, {"inspect": {"container": encoded(container())}, "transfer": {"archive": tar_of(mapped)},
                   "readback": {"app": app, "offline": offline}, "verify": {"app": app},
                   "commit": {"image": encoded(image())}, "export": {"file": target}}

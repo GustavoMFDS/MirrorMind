@@ -815,3 +815,5 @@ The locked direct transport can stream fictional bytes to an exclusive bounded o
 [Direct preparation monitor](../../scripts/prepare_b06_direct_monitor.py) implements preparation-only budget decisions and latched refusal; it does not measure actual storage or dispatch Docker commands.
 
 [Unified direct controller](../../scripts/prepare_b06_direct_controller.py) integrates preflight, monitored preparation, transfer/readback, image configuration and recovery decisions in a nonexecuting fixture path.
+
+[Direct intent journal](../../scripts/prepare_b06_direct_intent.py) optionally precedes fixture controller begin and follows validated finish with FULL-synchronous SQLite events. Read-only reopen identifies interrupted operations but never resumes or authorizes dispatch.

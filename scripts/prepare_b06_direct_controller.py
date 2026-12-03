@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from scripts import prepare_b06_direct_executor as executor
 from scripts import prepare_b06_direct_image as direct
 from scripts import prepare_b06_direct_monitor as monitor
 from scripts import prepare_b06_direct_transfer as transfer
+from scripts.prepare_b06_direct_intent import IntentJournal
 from scripts.validate_b06_build_context import _checked_stat
 
 
@@ -60,12 +62,12 @@ def verify_export_file(path: Path, limit: int):
 class Controller:
     """One in-memory fictional operation at a time, with one global deadline.
 
-    No caller-supplied evidence is trusted as operational enforcement. Intent
-    history is not durable custody. Never use this class as a live executor.
+    No caller-supplied evidence is trusted as operational enforcement. Optional intent
+    persistence is not durable custody. Never use this class as a live executor.
     """
 
     def __init__(self, plan: direct.Plan, identity: monitor.StorageIdentity, started_ns: int,
-                 manifest: dict, base_config: bytes):
+                 manifest: dict, base_config: bytes, *, journal: IntentJournal | None = None):
         direct.validate_plan(plan)
         if type(identity) is not monitor.StorageIdentity:
             raise ValueError("invalid storage identity")
@@ -84,6 +86,11 @@ class Controller:
         self.failure = None
         self.interrupted = None
         self.transfer_digest = None
+        if journal is not None:
+            if type(journal) is not IntentJournal:
+                raise ValueError("invalid intent journal")
+            journal.bind(plan, identity, started_ns)
+        self.journal = journal
 
     def _fail(self, step: str, now: int):
         if self.failure is None:
@@ -115,9 +122,12 @@ class Controller:
                 if preflight is not None or self.monitor is None:
                     raise ValueError("monitor unavailable")
                 self.monitor.tick(now)
+            if self.journal is not None:
+                state = self.coordinator.state
+                self.journal.append(step, 'intent', now, state.container_id, state.image_id)
             self.pending = step
             self.pending_ns = now
-        except (ValueError, TypeError, KeyError, OSError):
+        except (ValueError, TypeError, KeyError, OSError, sqlite3.Error):
             self._fail(self.pending or (step if step in direct.STEPS else "review"), now)
         return self.status()
 
@@ -127,7 +137,7 @@ class Controller:
             if self.monitor is None or self.pending is None:
                 raise ValueError("no active monitored operation")
             self.monitor.observe(sample, now)
-        except (ValueError, TypeError, KeyError, OSError):
+        except (ValueError, TypeError, KeyError, OSError, sqlite3.Error):
             self._fail(self.pending or "review", now)
         return self.status()
 
@@ -184,9 +194,17 @@ class Controller:
                 if (size != evidence.get("bytes") or digest != evidence.get("sha256")
                         or sample.exported_bytes != size):
                     raise ValueError("export receipt mismatch")
+            previous = self.coordinator.state
             self.coordinator.accept(step, evidence, now)
+            if self.journal is not None:
+                state = self.coordinator.state
+                try:
+                    self.journal.append(step, 'complete', now, state.container_id, state.image_id, direct._hash(evidence))
+                except (ValueError, TypeError, OSError, sqlite3.Error):
+                    self.coordinator.state = previous
+                    raise
             self.pending = self.pending_ns = None
-        except (ValueError, TypeError, KeyError, OSError, AttributeError, OverflowError):
+        except (ValueError, TypeError, KeyError, OSError, AttributeError, OverflowError, sqlite3.Error):
             self._fail(self.pending or (step if step in direct.STEPS else "review"), now)
         return self.status()
 
