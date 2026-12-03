@@ -135,3 +135,34 @@ def test_image_mismatch_rejected(section, key, value):
 def test_malformed_inspection_rejected(raw):
     with pytest.raises(ValueError):
         executor.inspect_preparation(raw, plan(), CID, BASE_CONFIG)
+
+
+
+def test_streamed_export_fixture(tmp_path):
+    report = executor.export_fixture("complete", tmp_path)
+    data = (tmp_path / "fictional-export.partial").read_bytes()
+    assert len(data) == report["bytes"] == 1024 * 1024
+    assert hashlib.sha256(data).hexdigest() == report["sha256"]
+    assert not report["actual_image_exported"] and not report["execution_authorized"]
+    with pytest.raises(FileExistsError):
+        executor.export_fixture("complete", tmp_path)
+    assert (tmp_path / "fictional-export.partial").read_bytes() == data
+
+
+@pytest.mark.parametrize("mode", ["overflow", "interrupted", "timeout", "empty"])
+def test_streamed_export_partial_is_not_success(tmp_path, mode):
+    with pytest.raises((ValueError, RuntimeError)):
+        executor.export_fixture(mode, tmp_path)
+    partial = tmp_path / "fictional-export.partial"
+    assert partial.exists() and partial.stat().st_size <= 1024 * 1024
+    with pytest.raises(FileExistsError):
+        executor.export_fixture("complete", tmp_path)
+
+
+def test_streamed_export_rejects_arbitrary_program(tmp_path, monkeypatch):
+    def forbidden(*args, **kwargs):
+        pytest.fail("unexpected process launch")
+    monkeypatch.setattr(executor.subprocess, "Popen", forbidden)
+    with pytest.raises(ValueError):
+        executor.export_fixture("docker", tmp_path)
+    assert not list(tmp_path.iterdir())

@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import threading
 import time
 from dataclasses import dataclass
+from pathlib import Path
 
 from scripts import prepare_b06_direct_image as direct
 from scripts.prepare_b06_direct_transfer import MAX_ARCHIVE, verify_archive
@@ -24,7 +26,35 @@ class ProcessResult:
     exit_code: int
 
 
-def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdout_limit: int) -> ProcessResult:
+class _ExclusiveExport:
+    """Fixed caller-owned stream; keep partial evidence on any failure."""
+
+    def __init__(self, path: Path, limit: int):
+        if type(limit) is not int or not 0 < limit <= direct.OUTPUT_MAX:
+            raise ValueError("export byte bound")
+        self.limit = limit
+        self.count = 0
+        self.digest = hashlib.sha256()
+        self.stream = path.open("xb")
+
+    def append(self, data: bytes):
+        if self.count + len(data) > self.limit:
+            raise ValueError("export byte cap exceeded")
+        if self.stream.write(data) != len(data):
+            raise OSError("short export write")
+        self.digest.update(data)
+        self.count += len(data)
+
+    def finish(self):
+        if self.count == 0:
+            raise ValueError("empty export")
+        self.stream.flush()
+        os.fsync(self.stream.fileno())
+        return {"bytes": self.count, "sha256": self.digest.hexdigest(),
+                "actual_image_exported": False, "execution_authorized": False}
+
+
+def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdout_limit: int, export: _ExclusiveExport | None = None) -> ProcessResult:
     """Private primitive: fixed callers only; bounded pipes, no shell.
 
     Reaps the immediate child, not a Docker daemon operation or arbitrary descendants.
@@ -42,13 +72,16 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
     def drain(stream, buffer, limit):
         try:
             while chunk := stream.read1(65536):
+                if export is not None and stream is child.stdout:
+                    export.append(chunk)
+                    continue
                 if len(buffer) + len(chunk) > limit:
                     failures.append("output bound exceeded")
                     failed.set()
                     return
                 buffer.extend(chunk)
-        except OSError:
-            failures.append("pipe read failed")
+        except (OSError, ValueError):
+            failures.append("pipe read or export write failed")
             failed.set()
         finally:
             stream.close()
@@ -114,6 +147,34 @@ def run_fixture(mode: str, data: bytes = b"") -> ProcessResult:
         raise ValueError("invalid fixture")
     return _bounded_process((sys.executable, "-I", "-B", "-c", _FIXTURES[mode]), data,
                             seconds=0.25 if mode == "timeout" else 5, stdout_limit=65536)
+
+
+_EXPORT_FIXTURES = {
+    "complete": "import sys;[sys.stdout.buffer.write(b'x'*65536) for _ in range(16)]",
+    "overflow": "import sys;[sys.stdout.buffer.write(b'x'*65536) for _ in range(32)]",
+    "interrupted": "import sys;sys.stdout.buffer.write(b'x'*65536);sys.stdout.flush();raise SystemExit(7)",
+    "timeout": "import sys,time;sys.stdout.buffer.write(b'x'*65536);sys.stdout.flush();time.sleep(30)",
+    "empty": "pass",
+}
+
+
+def export_fixture(mode: str, directory: Path):
+    """Only fixed invented bytes; no Docker command or image export."""
+    if type(mode) is not str or mode not in _EXPORT_FIXTURES:
+        raise ValueError("unknown export fixture")
+    if not isinstance(directory, Path) or not directory.is_dir():
+        raise ValueError("fixture directory required")
+    target = directory / "fictional-export.partial"
+    sink = _ExclusiveExport(target, 1024 * 1024)
+    try:
+        result = _bounded_process((sys.executable, "-I", "-B", "-c", _EXPORT_FIXTURES[mode]), b"",
+                                  seconds=0.5 if mode == "timeout" else 5,
+                                  stdout_limit=sink.limit, export=sink)
+        if result.stdout or result.stderr:
+            raise ValueError("unexpected export process output")
+        return sink.finish()
+    finally:
+        sink.stream.close()
 
 
 def _assert_live_disabled():

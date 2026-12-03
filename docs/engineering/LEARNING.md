@@ -1593,3 +1593,5 @@ Avoid conflating no-pull and container-network isolation with daemon-wide egress
 A deterministic verified transfer archive and a bounded fictional deadline do not establish actual container custody, storage quota or runtime termination. See [B-06 transfer preparation](changes/B06_OFFLINE_IMAGE_PREPARATION.md).
 
 A matching inspection is not proof of image contents, runtime enforcement, or daemon-wide offline behavior. See [direct preparation exit gates](changes/B06_OFFLINE_IMAGE_PREPARATION.md).
+
+Distinguish a hard cap on exported bytes from a hard cap on the container writable layer. A monitored disk budget has residual risk and requires explicit review.

@@ -1092,3 +1092,5 @@ A valid HMAC on an older journal or checkpoint does not establish freshness. B-0
 [Direct transfer tests](../../tests/unit/test_b06_direct_transfer.py) reject malformed archives and terminal sequence failures. Actual Docker readback compatibility and process termination remain untested.
 
 A timed-out local Docker CLI is not evidence that the daemon stopped its operation. See [locked transport tests](../../tests/unit/test_b06_direct_executor.py) for the narrower immediate-child fixture evidence.
+
+Docker CLI --storage-opt help is not proof of quota support for the observed containerd snapshotter. See [B-06 storage decision](changes/B06_OFFLINE_IMAGE_PREPARATION.md).

@@ -809,3 +809,5 @@ The [direct image protocol](../../scripts/prepare_b06_direct_image.py) is an ine
 [Direct transfer preparation](../../scripts/prepare_b06_direct_transfer.py) constructs and verifies bounded archive bytes and provides a fictional receipt coordinator with a locked live entrypoint.
 
 [Direct executor preparation](../../scripts/prepare_b06_direct_executor.py) binds inspection expectations to exact acquired OCI config bytes; live Docker dispatch is disabled and daemon-side reconciliation is not implemented.
+
+The locked direct transport can stream fictional bytes to an exclusive bounded output file; no actual image export, writable-layer quota or daemon-side cancellation is verified.
