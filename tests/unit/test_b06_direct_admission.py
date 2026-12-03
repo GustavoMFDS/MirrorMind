@@ -76,3 +76,68 @@ def test_existing_and_overlapping_destination_refused(inputs):
         admission.preflight(*inputs)
     with pytest.raises(ValueError, match="overlapping"):
         admission.preflight(p, source, receipt, source)
+
+def test_exclusive_copy_includes_recipe_and_preserves_source(inputs):
+    p, source, _, custody = inputs
+    before = {f.relative_to(source): f.read_bytes() for f in source.rglob("*") if f.is_file()}
+    result = admission._copy_frozen_stage(*inputs)
+    dest = custody / ("b06-stage-" + p.session)
+    assert result["copy_verified"] and result["copied_files"] == 167
+    assert result["copied_bytes"] == sum(map(len, before.values()))
+    assert not result["artifact_admission"] and not result["operational_transfer_authorized"]
+    assert {f.relative_to(dest): f.read_bytes() for f in dest.rglob("*") if f.is_file()} == before
+    assert {f.relative_to(source): f.read_bytes() for f in source.rglob("*") if f.is_file()} == before
+    with pytest.raises(ValueError, match="already exists"):
+        admission._copy_frozen_stage(*inputs)
+
+
+def test_invalid_source_leaves_no_destination(inputs):
+    _, source, _, custody = inputs
+    (source / "Dockerfile").write_bytes(b"modified recipe")
+    with pytest.raises(ValueError):
+        admission._copy_frozen_stage(*inputs)
+    assert not list(custody.iterdir())
+
+
+def test_interrupted_copy_preserves_partial_files(inputs, monkeypatch):
+    p, source, _, custody = inputs
+    original = admission._exclusive_write
+    calls = []
+
+    def fail(path, data):
+        if calls:
+            raise OSError("fictional interruption")
+        original(path, data)
+        calls.append(path)
+
+    monkeypatch.setattr(admission, "_exclusive_write", fail)
+    with pytest.raises(OSError, match="interruption"):
+        admission._copy_frozen_stage(*inputs)
+    assert calls[0].read_bytes() == (source / calls[0].relative_to(custody / ("b06-stage-" + p.session))).read_bytes()
+    with pytest.raises(ValueError, match="already exists"):
+        admission._copy_frozen_stage(*inputs)
+
+
+def test_destination_drift_at_readback_refused(inputs, monkeypatch):
+    original = admission._exclusive_write
+
+    def corrupt(path, data):
+        original(path, data)
+        path.write_bytes(data + b"changed")
+
+    monkeypatch.setattr(admission, "_exclusive_write", corrupt)
+    with pytest.raises(ValueError):
+        admission._copy_frozen_stage(*inputs)
+
+
+def test_source_drift_during_copy_refused(inputs, monkeypatch):
+    _, source, _, _ = inputs
+    original = admission._exclusive_write
+
+    def drift(path, data):
+        original(path, data)
+        (source / "Dockerfile").write_bytes(b"changed")
+
+    monkeypatch.setattr(admission, "_exclusive_write", drift)
+    with pytest.raises(ValueError):
+        admission._copy_frozen_stage(*inputs)

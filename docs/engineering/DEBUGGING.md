@@ -1108,3 +1108,5 @@ An unexpected file, directory, link or changed byte in a [B-06 exclusive profile
 The read-only B-06 descriptor survey found inherited Authenticated Users mutation grants on the D: profile and ancestor paths. Preserve the profile and do not modify inherited ACLs of the repository or volume. A fresh restricted custody root and a reviewed token/ancestor policy are needed before activation; the classifier is not Windows AccessCheck.
 
 The dedicated custody root was created with a protected DACL and tested using current administrator and derived restricted tokens. Preserve the nonsecret probe and receipts. A matching archive or successful access probe is not independent custody approval; refuse any drift or unexpected destination and do not copy or dispatch without the scoped review.
+
+If the B-06 stage copy primitive fails, preserve the session destination and reconcile it; never retry into an existing directory. No operational copy or Docker execution is authorized by fixture success.

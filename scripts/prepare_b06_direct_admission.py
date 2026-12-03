@@ -1,8 +1,9 @@
-"""Read-only preflight for copying the frozen B-06 context; never admits artifacts."""
+"""Frozen B-06 context preflight and fixture copy primitive; never admits artifacts."""
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 from scripts import prepare_b06_direct_image as direct
@@ -83,3 +84,72 @@ def compare_after_copy(plan: direct.Plan, source: Path, receipt: Path, custody_r
             "files": len(manifest), "source_and_destination_bytes_match": True,
             "protected_custody_verified": False, "artifact_admission": False,
             "execution_authorized": False}
+
+def _directory_identity(path):
+    _absolute(path, directory=True)
+    info = _checked_stat(path, directory=True)
+    return (info.st_dev, info.st_ino)
+
+
+def _exclusive_write(path, data):
+    with path.open("xb") as stream:
+        if stream.write(data) != len(data):
+            raise OSError("short stage copy")
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def _copy_frozen_stage(plan: direct.Plan, source: Path, receipt: Path, custody_root: Path):
+    """Preparation primitive for fixture review; not an authorized operational entrypoint.
+
+    Preserve partial output on failure. Repeated path checks are not handle-based
+    custody, and no untrusted or concurrent writer may be assumed excluded.
+    """
+    proposal = preflight(plan, source, receipt, custody_root)
+    manifest = _manifest(receipt)
+    parent_identity = _directory_identity(custody_root)
+    source_identity = _directory_identity(source)
+    destination = Path(proposal["destination"])
+    snapshot = {}
+    seen = set()
+    directories = transfer._directories(manifest)
+    for path in sorted(source.iterdir()):
+        transfer._visit(source, path, directories, manifest, seen, snapshot)
+    if set(snapshot) != set(manifest) or seen != directories | set(manifest):
+        raise ValueError("stage inventory changed")
+    if sum(len(data) for data in snapshot.values()) != direct.STAGE_BYTES:
+        raise ValueError("snapshot size mismatch")
+    if _directory_identity(source) != source_identity or _directory_identity(custody_root) != parent_identity:
+        raise ValueError("directory identity drift")
+    destination.mkdir()
+    identities = {destination: _directory_identity(destination)}
+
+    def verify_chain(path):
+        if _directory_identity(custody_root) != parent_identity:
+            raise ValueError("custody parent drift")
+        for parent in (path, *path.parents):
+            if parent in identities and _directory_identity(parent) != identities[parent]:
+                raise ValueError("destination directory drift")
+
+    for rel in sorted(directories, key=lambda value: (value.count("/"), value)):
+        path = destination / rel
+        verify_chain(path.parent)
+        path.mkdir()
+        identities[path] = _directory_identity(path)
+    for rel, data in sorted(snapshot.items()):
+        path = destination / rel
+        verify_chain(path.parent)
+        _exclusive_write(path, data)
+        if _read_regular(path, len(data)) != data:
+            raise ValueError("destination immediate readback mismatch")
+    for directory in identities:
+        verify_chain(directory)
+    if _directory_identity(source) != source_identity:
+        raise ValueError("source directory drift")
+    result = compare_after_copy(plan, source, receipt, custody_root)
+    if _directory_identity(source) != source_identity:
+        raise ValueError("source directory drift")
+    for directory in identities:
+        verify_chain(directory)
+    return {**result, "copied_files": len(snapshot), "copied_bytes": direct.STAGE_BYTES,
+            "copy_verified": True, "operational_transfer_authorized": False}
