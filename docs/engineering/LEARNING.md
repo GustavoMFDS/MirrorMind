@@ -1619,3 +1619,5 @@ Exercise: replay a detach with an unchanged daemon ID through the [generation te
 Exercise: run the [HCS fixture tests](../../tests/unit/test_b06_direct_hcs.py) and explain why checking an event cursor and anchor is distinct from independently authenticating the log, why the entire target VM is conservatively fenced, and why historical samples cannot establish current capacity.
 
 Exercise: run [cursor regressions](../../tests/unit/test_b06_direct_cursor.py), including abrupt process exit and failed persistence, and distinguish persisted intent from completed observations, NTFS descriptor screening from independent custody, and file flush from power-loss guarantees.
+
+Exercise: run [supervisor fixtures](../../tests/unit/test_b06_direct_supervisor.py), and distinguish bounded output and late-result refusal from a hard cancellation deadline, HCS log bracketing from continuous attestation, and host capacity from actual guest capacity.
