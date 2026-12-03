@@ -2,6 +2,7 @@
 import json
 
 import pytest
+from test_b06_direct_endpoint import BASE as ENDPOINT
 from test_b06_direct_host_storage import values
 from test_b06_direct_image import plan
 from test_b06_direct_profile import isolated as isolated_fixture
@@ -100,6 +101,11 @@ def test_fixed_read_only_sequence_fixture(isolated, monkeypatch):
     monkeypatch.setattr(guest, "DOCKER_EXE", isolated.executable)
     monkeypatch.setattr(guest, "passive_state", lambda *a, **kw: True)
     monkeypatch.setattr(guest.sup, "read_host", lambda *a, **kw: obs)
+    attestations = []
+    def attest(*a, **kw):
+        attestations.append(1)
+        return ENDPOINT
+    monkeypatch.setattr(guest.endpoint, "read", attest)
     def transport(argv, data, **kw):
         calls.append(argv)
         if argv[0] == str(guest.WSL):
@@ -112,5 +118,28 @@ def test_fixed_read_only_sequence_fixture(isolated, monkeypatch):
         return guest.exe.ProcessResult(INFO, b"", 0)
     monkeypatch.setattr(guest.exe, "_bounded_process", transport)
     result = guest.measure(isolated, g, VM, CONTROLLER, 11127, None, None, "a"*64, 100,
-                           wake_race_accepted=True, clock=lambda: 1)
-    assert result.generation == g and len(calls) == 3
+                           expected_endpoint=ENDPOINT, wake_race_accepted=True, clock=lambda: 1)
+    assert result.generation == g and len(calls) == 3 and len(attestations) == 6
+
+
+def test_endpoint_required_before_dispatch(isolated, monkeypatch):
+    g, _ = context()
+    monkeypatch.setattr(guest, "DOCKER_EXE", isolated.executable)
+    monkeypatch.setattr(guest, "passive_state", lambda *a, **kw: True)
+    monkeypatch.setattr(guest.exe, "_bounded_process", lambda *a, **kw: pytest.fail("unexpected dispatch"))
+    with pytest.raises(ValueError, match="expected endpoint"):
+        guest.measure(isolated, g, VM, CONTROLLER, 11127, None, None, "a"*64, 100,
+                      wake_race_accepted=True, clock=lambda: 1)
+
+
+def test_endpoint_drift_prevents_daemon_dispatch(isolated, monkeypatch):
+    from dataclasses import replace
+
+    g, _ = context()
+    monkeypatch.setattr(guest, "DOCKER_EXE", isolated.executable)
+    monkeypatch.setattr(guest, "passive_state", lambda *a, **kw: True)
+    monkeypatch.setattr(guest.endpoint, "read", lambda *a, **kw: replace(ENDPOINT, pid=999))
+    monkeypatch.setattr(guest.exe, "_bounded_process", lambda *a, **kw: pytest.fail("unexpected dispatch"))
+    with pytest.raises(ValueError, match="epoch changed"):
+        guest.measure(isolated, g, VM, CONTROLLER, 11127, None, None, "a"*64, 100,
+                      expected_endpoint=ENDPOINT, wake_race_accepted=True, clock=lambda: 1)

@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 
 from scripts import prepare_b06_direct_cursor as cur
+from scripts import prepare_b06_direct_endpoint as endpoint
 from scripts import prepare_b06_direct_executor as exe
 from scripts import prepare_b06_direct_generation as gen
 from scripts import prepare_b06_direct_hcs as hcs
@@ -169,7 +170,7 @@ def reconcile(expected, vm, controller, attachment, daemon, guest, host):
 
 
 def measure(profile, expected, vm, controller, attachment, backing, export, wsl_sha256, deadline,
-            *, wake_race_accepted=False, clock=time.monotonic_ns):
+            *, expected_endpoint=None, wake_race_accepted=False, clock=time.monotonic_ns):
     """Explicitly scoped read-only dispatch, not a guarantee of no WSL wake.
 
     A caller must obtain separate owner approval for the race. This boolean is
@@ -184,17 +185,28 @@ def measure(profile, expected, vm, controller, attachment, backing, export, wsl_
         raise ValueError("separate wake-race approval required")
     if profile.executable != DOCKER_EXE:
         raise ValueError("fixed Docker executable required")
+    if type(expected_endpoint) is not endpoint.Endpoint:
+        raise ValueError("expected endpoint epoch required")
+    expected_endpoint.validate()
     profile.verify_fixture_binding()
+    def attest():
+        if not passive_state(deadline, wsl_sha256, clock=clock):
+            raise ValueError("WSL stopped before endpoint observation")
+        endpoint.compare(expected_endpoint, endpoint.read(expected_endpoint.sha256, deadline, clock=clock))
+
+    attest()
     argv = (str(profile.executable), "--config", str(profile.root / "config"), "--context",
             "desktop-linux", "info", "--format", "|".join("{{json ." + key + "}}" for key in INFO_KEYS))
     def info():
         if not passive_state(deadline, wsl_sha256, clock=clock):
             raise ValueError("WSL stopped before daemon query")
+        attest()
         result = exe._bounded_process(argv, b"", seconds=sup._remaining(deadline, clock),
                                       stdout_limit=8192, cwd=profile.root / "work",
                                       env=profile.environment())
         if result.stderr:
             raise ValueError("daemon query error output")
+        attest()
         return result.stdout
     first = info()
     decode_daemon(first)
@@ -211,6 +223,7 @@ def measure(profile, expected, vm, controller, attachment, backing, export, wsl_
     profile.verify_fixture_binding()
     if not passive_state(deadline, wsl_sha256, clock=clock):
         raise ValueError("WSL stopped after acquisition")
+    attest()
     metrics = reconcile(expected, vm, controller, attachment, first, guest.stdout, host)
     sup._remaining(deadline, clock)
     return metrics

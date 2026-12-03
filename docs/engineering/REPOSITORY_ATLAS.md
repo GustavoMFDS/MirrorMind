@@ -1640,3 +1640,5 @@ forecast claims or cross-repository changes.
 - [B-06 bounded acquisition supervisor](../../scripts/prepare_b06_direct_supervisor.py) and [supervisor regressions](../../tests/unit/test_b06_direct_supervisor.py): fixed read-only HCS/host probes, event bracketing and acquisition deadline.
 
 - [B-06 daemon and guest acquisition adapter](../../scripts/prepare_b06_direct_guest.py) and [adapter regressions](../../tests/unit/test_b06_direct_guest.py): fixed read-only command sequence, passive WSL state guard, normalized metric reconciliation.
+
+- [B-06 endpoint process epoch observer](../../scripts/prepare_b06_direct_endpoint.py) and [endpoint regressions](../../tests/unit/test_b06_direct_endpoint.py): fixed named-pipe server metadata, bounded child and exact epoch comparison.

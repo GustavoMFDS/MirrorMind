@@ -1124,3 +1124,5 @@ For a B-06 cursor journal, inspect the exact header pin and ordered canonical re
 The fixed Windows PowerShell executable can legitimately have multiple hard links due to system servicing. The supervisor permits those links only for the fixed regular system binary after checking ancestors and absence of reparse points; evidence and collector scripts retain the single-link restriction. A failed historical fixture is retained, never resumed.
 
 When docker-desktop WSL is stopped, the adapter returns before Docker info or guest shell dispatch. A passive list query is not an instruction to wake WSL. Retain the historical detach and obtain a fresh reviewed attachment epoch before a live measurement exercise. Do not substitute historical capacity or silently change suspension settings.
+
+Do not select a Docker backend process by name alone: two backend PIDs may be present. Only a named-pipe observation identifies its server. A changed PID, creation time, executable identity or missing endpoint refuses the acquisition; a stopped WSL must be refused before opening the pipe. A detached generation is retired, even if the daemon ID later matches.

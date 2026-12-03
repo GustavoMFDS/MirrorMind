@@ -1623,3 +1623,5 @@ Exercise: run [cursor regressions](../../tests/unit/test_b06_direct_cursor.py), 
 Exercise: run [supervisor fixtures](../../tests/unit/test_b06_direct_supervisor.py), and distinguish bounded output and late-result refusal from a hard cancellation deadline, HCS log bracketing from continuous attestation, and host capacity from actual guest capacity.
 
 Exercise: run [guest adapter fixtures](../../tests/unit/test_b06_direct_guest.py). Explain the difference between a passive running-state check and a lease; compare actual historical decoding with simulated dispatch and a real stopped-state refusal.
+
+Exercise: run [endpoint epoch fixtures](../../tests/unit/test_b06_direct_endpoint.py) and distinguish PID reuse from process creation time, file hashes from loaded process image attestation, and repeated point-in-time pipe observations from continuous runtime authority.
