@@ -799,3 +799,5 @@ The [persistent fictional backend](../../scripts/prepare_b06_isolation_adapter.p
 The [fictional supervisor](../../scripts/prepare_b06_isolation_supervisor.py) owns a fixed spawned fixture child and reopens temporary fake stores after reaping. It is not a privileged watchdog.
 
 [Windows firewall adapter source](../../scripts/B06WindowsFirewallAdapter.psm1) contains private, unconditionally blocked NetSecurity branches; [watchdog source](../../scripts/B06WindowsIsolationWatchdog.ps1) has no protected-journal dispatch or armed execution.
+
+The [locked B-06 Windows adapter](../../scripts/B06WindowsFirewallAdapter.psm1) authenticates fictional journal bytes and produces nonauthorizing recovery candidates. Private local file/mutex/dispatch branches remain blocked.

@@ -1082,3 +1082,5 @@ The [journal tests](../../tests/unit/test_b06_isolation_journal.py) exercise rea
 [Supervisor tests](../../tests/unit/test_b06_isolation_supervisor.py) exercise a real short fixture timeout without any live firewall interaction. Do not infer operational deadline enforcement.
 
 [PowerShell preparation tests](../../tests/static/Test-B06WindowsIsolationPreparation.ps1) validate source guards and fictional comparisons. Do not remove live guards to diagnose real firewall behavior.
+
+An HMAC-valid old journal can be replayed without an independently trusted current head. B-06 requires that external binding; the fictional tests are not proof of deployed key/checkpoint custody.

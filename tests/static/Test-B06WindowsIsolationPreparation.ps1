@@ -21,12 +21,18 @@ foreach ($path in @($adapter,$watchdog)) {
         while ($null -ne $parent -and $parent -isnot [System.Management.Automation.Language.FunctionDefinitionAst]) { $parent=$parent.Parent }
         Assert-Case ($null -ne $parent -and $parent.Name -in @('New-B06LocalRule','Remove-B06ConfirmedLocalRule') -and $parent.Body.EndBlock.Statements[0].Extent.Text -eq 'Assert-B06LiveDisabled') "guarded $($cmd.GetCommandName())"
     }
+    if ($path -eq $adapter) {
+        foreach ($name in @('Assert-B06ProtectedJournalItem','Get-B06ProtectedJournalDirectory','Read-B06ProtectedJournalFile','Write-B06ImmutableJournalFile','Enter-B06SharedRecoveryMutex','Invoke-B06JournaledRecovery')) {
+            $fn=@($ast.FindAll({param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name},$true))
+            Assert-Case ($fn.Count -eq 1 -and $fn[0].Body.EndBlock.Statements[0].Extent.Text -eq 'Assert-B06LiveDisabled') "guarded $name"
+        }
+    }
     Assert-Case (@($commands|Where-Object {$_.GetCommandName() -match 'Register-ScheduledTask|New-Service|Invoke-Expression|Start-Process|Set-NetFirewallProfile'}).Count -eq 0) "no install or general dispatch $([IO.Path]::GetFileName($path))"
 }
 Import-Module $adapter -Force
 try {
     $exported=@((Get-Module B06WindowsFirewallAdapter).ExportedFunctions.Keys)
-    Assert-Case ($exported.Count -eq 5 -and 'New-B06LocalRule' -notin $exported -and 'Remove-B06ConfirmedLocalRule' -notin $exported) 'no exported live mutators'
+    Assert-Case ($exported.Count -eq 9 -and 'New-B06LocalRule' -notin $exported -and 'Remove-B06ConfirmedLocalRule' -notin $exported) 'no exported live mutators'
     $status=Get-B06AdapterStatus
     Assert-Case (-not $status.LiveExecutionAuthorized -and -not $status.IndependentRecoveryArmed) 'adapter locked'
     $session='a'*32
@@ -58,6 +64,63 @@ try {
         $cmd = Get-Command $commandName -Module NetSecurity -ErrorAction Stop
         Assert-Case (@($spec.Parameters.Keys | Where-Object { -not $cmd.Parameters.ContainsKey($_) }).Count -eq 0) "installed parameter names $commandName"
     }
+
+    $key=[byte[]](1..32)
+    $planHash='c'*64; $baseline='d'*64; $epoch='e'*64
+    function Make-JournalFixture($events) {
+        $raw=[ordered]@{schema=1;session=$session;plan=$planHash;baseline=$baseline;epoch=$epoch;started=1000;frequency=1000;events=@($events)} | ConvertTo-Json -Depth 8 -Compress
+        $bytes=[Text.Encoding]::UTF8.GetBytes($raw)
+        return @{Payload=$bytes;Key=$key;Mac=(Get-B06JournalMac -Key $key -Payload $bytes);ExpectedHead=(Get-B06Fingerprint $raw);ExpectedSession=$session;ExpectedPlan=$planHash;ExpectedBaseline=$baseline}
+    }
+    function Assert-JournalRefused($fixture,[string]$case) {
+        $refused=$false
+        try {Read-B06JournalSnapshot @fixture|Out-Null} catch {$refused=$true}
+        Assert-Case $refused $case
+    }
+    $wslConfirmed=@{Name=$wsl.Name;Store='PersistentStore';InstanceId='fixture-wsl';Fingerprint=('f'*64);Phase='confirmed'}
+    $wslObserved=$wslConfirmed.Clone();$wslObserved.Phase='observed'
+    $events=@(@{seq=1;kind='docker';phase='intent';tick=1001;identity=$null},@{seq=2;kind='docker';phase='confirmed';tick=1002;identity=$confirmed},@{seq=3;kind='wsl';phase='intent';tick=1003;identity=$null},@{seq=4;kind='wsl';phase='confirmed';tick=1004;identity=$wslConfirmed})
+    $fixture=Make-JournalFixture $events
+    $snapshot=Read-B06JournalSnapshot @fixture
+    Assert-Case ($snapshot.Count -eq 4 -and -not $snapshot.ExecutionAuthorized -and -not $snapshot.CustodyVerified) 'authenticated fixture journal replay'
+    $reviewArgs=@{Snapshot=$snapshot;Observed=@{docker=$observed;wsl=$wslObserved};CurrentBaseline=$baseline;CurrentEpoch=$epoch;NowTick=1005}
+    $review=Get-B06JournalRecoveryPlan @reviewArgs
+    Assert-Case (($review.Candidates -join ',') -ceq 'wsl,docker' -and -not $review.ExecutionAuthorized) 'journal recovery reverse order'
+    foreach($change in @(@{Mac=('0'*64)},@{ExpectedHead=('0'*64)},@{ExpectedPlan=('0'*64)},@{ExpectedSession=('b'*32)},@{ExpectedBaseline=('0'*64)},@{Key=[byte[]](2..33)})) {
+        $bad=$fixture.Clone();foreach($k in $change.Keys){$bad[$k]=$change[$k]};Assert-JournalRefused $bad "journal binding $($change.Keys -join ',')"
+    }
+    $old=Make-JournalFixture @($events[0]);$old.ExpectedHead=$fixture.ExpectedHead
+    Assert-JournalRefused $old 'valid older journal rejected by expected head'
+    $bad=$fixture.Clone();$bad.Payload=[byte[]]$fixture.Payload.Clone();$bad.Payload[5]=$bad.Payload[5] -bxor 1
+    Assert-JournalRefused $bad 'modified journal bytes rejected'
+    $badEvent=$events[0].Clone();$badEvent.identity=$confirmed
+    Assert-JournalRefused (Make-JournalFixture @($badEvent)) 'intent cannot attest ownership'
+    Assert-JournalRefused (Make-JournalFixture @($events[1])) 'sequence gap rejected'
+    $badEvent=$events[0].Clone();$badEvent.tick=999
+    Assert-JournalRefused (Make-JournalFixture @($badEvent)) 'clock regression rejected'
+    $badEvent=$events[1].Clone();$badEvent.phase='removed'
+    Assert-JournalRefused (Make-JournalFixture @($events[0],$badEvent)) 'illegal transition rejected'
+    $partialFixture=Make-JournalFixture @($events[0]);$partial=Read-B06JournalSnapshot @partialFixture
+    $partialArgs=$reviewArgs.Clone();$partialArgs.Snapshot=$partial;$partialArgs.Observed=@{docker=$observed}
+    $r=Get-B06JournalRecoveryPlan @partialArgs
+    Assert-Case ($r.LocalOperatorRequired -and $r.Candidates.Count -eq 0) 'uncertain intent not recoverable automatically'
+    foreach($change in @(@{CurrentBaseline=('0'*64)},@{CurrentEpoch=('0'*64)},@{NowTick=999},@{Observed=@{docker=$observed}},@{Observed=@{docker=$observed;wsl=$wslObserved;foreign=$observed}})) {
+        $bad=$reviewArgs.Clone();foreach($k in $change.Keys){$bad[$k]=$change[$k]};$r=Get-B06JournalRecoveryPlan @bad
+        Assert-Case ($r.LocalOperatorRequired -and $r.Candidates.Count -eq 0) "recovery refuses $($change.Keys -join ',')"
+    }
+    $transition=New-B06JournalTransition -InputSnapshot $fixture -CurrentEpoch $epoch -Kind wsl -Phase remove_intent -Tick 601000 -Identity $wslConfirmed
+    Assert-Case ($transition.Count -eq 5 -and $transition.PreviousHead -ceq $fixture.ExpectedHead -and $transition.Head -cne $fixture.ExpectedHead -and -not $transition.PersistenceVerified) 'next journal generation bound to prior head'
+    $next=$fixture.Clone();$next.Payload=$transition.Payload;$next.Mac=$transition.Mac;$next.ExpectedHead=$transition.Head
+    $nextSnapshot=Read-B06JournalSnapshot @next
+    $nextArgs=$reviewArgs.Clone();$nextArgs.Snapshot=$nextSnapshot;$nextArgs.NowTick=601001
+    $r=Get-B06JournalRecoveryPlan @nextArgs
+    Assert-Case ($r.LocalOperatorRequired -and $r.Candidates.Count -eq 0) 'unconfirmed removal not retried'
+    foreach($case in @(@{Phase='confirmed';Tick=1002;Kind='docker';CurrentEpoch=$epoch},@{Phase='remove_intent';Tick=1005;Kind='docker';CurrentEpoch=('0'*64)})) {
+        $refused=$false;try{New-B06JournalTransition -InputSnapshot $fixture -Identity $confirmed @case|Out-Null}catch{$refused=$true}
+        Assert-Case $refused 'invalid journal generation refused'
+    }
+    $late=$events[0].Clone();$late.tick=601000
+    Assert-JournalRefused (Make-JournalFixture @($late)) 'journal creation deadline enforced'
     $watchStatus=& $watchdog -StatusOnly | ConvertFrom-Json
     Assert-Case (-not $watchStatus.LiveExecutionAuthorized -and -not $watchStatus.Armed -and -not $watchStatus.ProtectedJournalIntegrated -and $watchStatus.DeadlineSeconds -eq 600) 'watchdog status locked'
     $refused=$false;try { & $watchdog | Out-Null } catch { $refused=$_.Exception.Message -match 'execution is disabled' }
