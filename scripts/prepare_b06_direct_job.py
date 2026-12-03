@@ -1,0 +1,133 @@
+"""Windows Job Object containment for fixed preparation worker processes.
+
+The isolated bootstrap does not dispatch its target until job assignment.
+This is not a security boundary against privileged actors or external services.
+"""
+from __future__ import annotations
+
+import ctypes as c
+import os
+import subprocess
+import sys
+import time
+from ctypes import wintypes as w
+
+_BOOTSTRAP = (
+    "import os,sys,subprocess; "
+    "sys.exit(subprocess.call(sys.argv[1:],shell=False,close_fds=True) "
+    "if os.read(0,1)==b'G' else 125)"
+)
+
+
+class _BasicLimit(c.Structure):
+    _fields_ = [("process_time", c.c_int64), ("job_time", c.c_int64),
+                ("flags", w.DWORD), ("min_working", c.c_size_t),
+                ("max_working", c.c_size_t), ("active_limit", w.DWORD),
+                ("affinity", c.c_size_t), ("priority", w.DWORD), ("scheduling", w.DWORD)]
+
+
+class _ExtendedLimit(c.Structure):
+    _fields_ = [("basic", _BasicLimit), ("io", c.c_uint64 * 6),
+                ("process_memory", c.c_size_t), ("job_memory", c.c_size_t),
+                ("peak_process", c.c_size_t), ("peak_job", c.c_size_t)]
+
+
+class _Accounting(c.Structure):
+    _fields_ = [("times", c.c_int64 * 4), ("page_faults", w.DWORD),
+                ("total", w.DWORD), ("active", w.DWORD), ("terminated", w.DWORD)]
+
+
+class Job:
+    def __init__(self):
+        if os.name != "nt":
+            raise OSError("Windows Job Object only")
+        self.k = k = c.WinDLL("kernel32", use_last_error=True)
+        signatures = {
+            "CreateJobObjectW": ([c.c_void_p, w.LPCWSTR], w.HANDLE),
+            "SetInformationJobObject": ([w.HANDLE, c.c_int, c.c_void_p, w.DWORD], w.BOOL),
+            "AssignProcessToJobObject": ([w.HANDLE, w.HANDLE], w.BOOL),
+            "IsProcessInJob": ([w.HANDLE, w.HANDLE, c.POINTER(w.BOOL)], w.BOOL),
+            "QueryInformationJobObject": ([w.HANDLE, c.c_int, c.c_void_p, w.DWORD,
+                                            c.POINTER(w.DWORD)], w.BOOL),
+            "TerminateJobObject": ([w.HANDLE, w.UINT], w.BOOL),
+            "CloseHandle": ([w.HANDLE], w.BOOL),
+        }
+        for name, (args, result) in signatures.items():
+            fn = getattr(k, name)
+            fn.argtypes, fn.restype = args, result
+        self.handle = k.CreateJobObjectW(None, None)
+        self._ok(self.handle)
+        try:
+            limits = _ExtendedLimit()
+            limits.basic.flags = 0x2000  # KILL_ON_JOB_CLOSE; no breakaway
+            self._ok(k.SetInformationJobObject(self.handle, 9, c.byref(limits), c.sizeof(limits)))
+            observed = _ExtendedLimit()
+            self._ok(k.QueryInformationJobObject(self.handle, 9, c.byref(observed), c.sizeof(observed), None))
+            if observed.basic.flags != 0x2000:
+                raise ValueError("job limit mismatch")
+        except BaseException:
+            self.close()
+            raise
+
+    @staticmethod
+    def _ok(result):
+        if not result:
+            raise c.WinError(c.get_last_error())
+
+    def assign(self, child):
+        self._ok(self.k.AssignProcessToJobObject(self.handle, int(child._handle)))
+        member = w.BOOL()
+        self._ok(self.k.IsProcessInJob(int(child._handle), self.handle, c.byref(member)))
+        if not member.value:
+            raise ValueError("worker not in job")
+
+    def active(self):
+        info = _Accounting()
+        self._ok(self.k.QueryInformationJobObject(self.handle, 1, c.byref(info), c.sizeof(info), None))
+        return info.active
+
+    def terminate(self):
+        self._ok(self.k.TerminateJobObject(self.handle, 1))
+        deadline = time.monotonic() + 2
+        while self.active():
+            if time.monotonic() >= deadline:
+                raise RuntimeError("job process cleanup uncertain")
+            time.sleep(0.01)
+
+    def close(self):
+        if self.handle is not None:
+            handle = self.handle
+            self.handle = None
+            self._ok(self.k.CloseHandle(handle))
+
+
+def launch(argv, deadline):
+    """Return gated bootstrap and owning job; no target on assignment failure."""
+    if time.monotonic_ns() >= deadline:
+        raise ValueError("acquisition deadline exceeded")
+    job = Job()
+    child = None
+    try:
+        child = subprocess.Popen((sys._base_executable, "-I", "-S", "-B", "-c", _BOOTSTRAP, *argv),
+                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                 stderr=subprocess.PIPE, shell=False, close_fds=True)
+        job.assign(child)
+        if job.active() != 1 or child.poll() is not None:
+            raise ValueError("unexpected bootstrap job inventory")
+        if time.monotonic_ns() >= deadline:
+            raise ValueError("acquisition deadline exceeded")
+        child.stdin.write(b"G")
+        child.stdin.flush()
+        return child, job
+    except BaseException:
+        try:
+            if child is not None:
+                # Even if assignment failed, the unreleased bootstrap must die.
+                if child.poll() is None:
+                    child.kill()
+                child.wait(timeout=2)
+                for pipe in (child.stdin, child.stdout, child.stderr):
+                    pipe.close()
+        finally:
+            job.close()
+        raise

@@ -1,6 +1,7 @@
 """Fixed passive HCS worker transport; no Docker or WSL dispatch."""
 from __future__ import annotations
 
+import os
 import queue
 import stat
 import subprocess
@@ -10,6 +11,7 @@ from pathlib import Path
 
 from scripts import prepare_b06_direct_hcs as hcs
 from scripts import prepare_b06_direct_image as direct
+from scripts import prepare_b06_direct_job as job
 from scripts import prepare_b06_direct_supervisor as sup
 from scripts.prepare_b06_direct_client import _file_digest
 from scripts.validate_b06_build_context import _checked_stat
@@ -21,13 +23,18 @@ MAX_REQUESTS = 600
 class _Transport:
     """Single outstanding request; bounded framing and terminal failure.
 
-    Reaps immediate child only. Descendant containment is not established.
+    Windows uses a gated Job Object; other platforms reap the immediate child only.
     """
 
     def __init__(self, argv, deadline):
         sup._remaining(deadline, time.monotonic_ns)
-        self.child = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                      stderr=subprocess.PIPE, shell=False, close_fds=True)
+        self.job = None
+        self.job_empty_verified = False
+        if os.name == "nt":
+            self.child, self.job = job.launch(argv, deadline)
+        else:
+            self.child = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                          stderr=subprocess.PIPE, shell=False, close_fds=True)
         self.responses = queue.Queue(maxsize=1)
         self.failure = threading.Event()
         self.closed = False
@@ -117,7 +124,13 @@ class _Transport:
         if self.closed:
             return
         self.closed = True
-        if self.child.poll() is None:
+        if self.job is not None:
+            try:
+                self.job.terminate()
+                self.job_empty_verified = True
+            finally:
+                self.job.close()
+        elif self.child.poll() is None:
             self.child.kill()
         self.child.wait(timeout=2)
         threads = self.readers + ([self.writer] if self.writer is not None else [])

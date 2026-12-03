@@ -1627,3 +1627,5 @@ Exercise: run [guest adapter fixtures](../../tests/unit/test_b06_direct_guest.py
 Exercise: run [endpoint epoch fixtures](../../tests/unit/test_b06_direct_endpoint.py) and distinguish PID reuse from process creation time, file hashes from loaded process image attestation, and repeated point-in-time pipe observations from continuous runtime authority.
 
 Exercise: run [persistent worker fixtures](../../tests/unit/test_b06_direct_hcs_worker.py). Compare cold and warm passive query latency and distinguish bounded request/response framing from process-tree containment and operational authorization.
+
+Exercise: run the [Windows job regressions](../../tests/unit/test_b06_direct_job.py). Distinguish verified job membership before worker dispatch, normal termination and timeout, kill-on-close semantics, and the separate problem of work performed outside the process tree.

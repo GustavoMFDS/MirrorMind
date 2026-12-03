@@ -1644,3 +1644,5 @@ forecast claims or cross-repository changes.
 - [B-06 endpoint process epoch observer](../../scripts/prepare_b06_direct_endpoint.py) and [endpoint regressions](../../tests/unit/test_b06_direct_endpoint.py): fixed named-pipe server metadata, bounded child and exact epoch comparison.
 
 - [B-06 persistent HCS worker](../../scripts/observe_b06_hcs_worker.ps1), [bounded transport](../../scripts/prepare_b06_direct_hcs_worker.py) and [worker regressions](../../tests/unit/test_b06_direct_hcs_worker.py): fixed passive collector, request/response framing, timeout and single-child cleanup.
+
+- [B-06 Windows job containment](../../scripts/prepare_b06_direct_job.py) and [descendant regressions](../../tests/unit/test_b06_direct_job.py): private job, gated bootstrap, verified empty job on cleanup.

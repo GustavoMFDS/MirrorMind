@@ -1130,3 +1130,5 @@ Do not select a Docker backend process by name alone: two backend PIDs may be pr
 The Docker backend executable may exceed the client limit. The backend-only digest uses a distinct fixed 192 MiB limit; do not broaden the default client or evidence bounds. If passive timing consumes the three-second window, refuse; do not assume an active query is faster.
 
 A persistent HCS worker is disposable: close it after a refusal, timeout, malformed response or changed source. Never restart it automatically to continue a rejected observation. Its transport reaps the immediate child; descendant pipe ownership may remain uncertain.
+
+If the Windows job assignment fails, do not release the bootstrap or retry the observation. If job termination, zero-active query or pipe cleanup fails, report uncertain cleanup; do not infer success. The earlier immediate-child-only limitation still applies to the shared one-shot transport and non-Windows fixture path.
