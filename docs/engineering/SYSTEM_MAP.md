@@ -817,3 +817,5 @@ The locked direct transport can stream fictional bytes to an exclusive bounded o
 [Unified direct controller](../../scripts/prepare_b06_direct_controller.py) integrates preflight, monitored preparation, transfer/readback, image configuration and recovery decisions in a nonexecuting fixture path.
 
 [Direct intent journal](../../scripts/prepare_b06_direct_intent.py) optionally precedes fixture controller begin and follows validated finish with FULL-synchronous SQLite events. Read-only reopen identifies interrupted operations but never resumes or authorizes dispatch.
+
+[Local client binding](../../scripts/prepare_b06_direct_client.py) optionally binds the executable/context digest to the intent journal and rechecks it before fictional begin/finish. Extra context runtime metadata blocks binding; daemon identity and protected custody remain unverified.

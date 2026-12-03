@@ -1618,3 +1618,5 @@ forecast claims or cross-repository changes.
 - [B-06 unified locked controller](../../scripts/prepare_b06_direct_controller.py), [integration tests](../../tests/unit/test_b06_direct_controller.py): fictional sequencing, budget and byte verification.
 
 - [B-06 durable direct intent journal](../../scripts/prepare_b06_direct_intent.py) and [persistence and interruption tests](../../tests/unit/test_b06_direct_intent.py): local fixture intent before completion, read-only reconciliation; no live execution.
+
+- [B-06 local client binding](../../scripts/prepare_b06_direct_client.py), [client verification tests](../../tests/unit/test_b06_direct_client.py): bounded exact-byte observation, local endpoint and controller refusal; no daemon attestation.

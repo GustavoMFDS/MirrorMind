@@ -10,6 +10,7 @@ from scripts import prepare_b06_direct_executor as executor
 from scripts import prepare_b06_direct_image as direct
 from scripts import prepare_b06_direct_monitor as monitor
 from scripts import prepare_b06_direct_transfer as transfer
+from scripts.prepare_b06_direct_client import ClientBinding
 from scripts.prepare_b06_direct_intent import IntentJournal
 from scripts.validate_b06_build_context import _checked_stat
 
@@ -67,7 +68,8 @@ class Controller:
     """
 
     def __init__(self, plan: direct.Plan, identity: monitor.StorageIdentity, started_ns: int,
-                 manifest: dict, base_config: bytes, *, journal: IntentJournal | None = None):
+                 manifest: dict, base_config: bytes, *, journal: IntentJournal | None = None,
+                 client: ClientBinding | None = None):
         direct.validate_plan(plan)
         if type(identity) is not monitor.StorageIdentity:
             raise ValueError("invalid storage identity")
@@ -86,6 +88,13 @@ class Controller:
         self.failure = None
         self.interrupted = None
         self.transfer_digest = None
+        if client is not None:
+            if type(client) is not ClientBinding or type(journal) is not IntentJournal:
+                raise ValueError("client requires matching journal")
+            if client.digest != journal.header["client_sha256"]:
+                raise ValueError("client journal binding mismatch")
+            client.verify_fixture_binding()
+        self.client = client
         if journal is not None:
             if type(journal) is not IntentJournal:
                 raise ValueError("invalid intent journal")
@@ -122,6 +131,8 @@ class Controller:
                 if preflight is not None or self.monitor is None:
                     raise ValueError("monitor unavailable")
                 self.monitor.tick(now)
+            if self.client is not None:
+                self.client.verify_fixture_binding()
             if self.journal is not None:
                 state = self.coordinator.state
                 self.journal.append(step, 'intent', now, state.container_id, state.image_id)
@@ -195,6 +206,8 @@ class Controller:
                         or sample.exported_bytes != size):
                     raise ValueError("export receipt mismatch")
             previous = self.coordinator.state
+            if self.client is not None:
+                self.client.verify_fixture_binding()
             self.coordinator.accept(step, evidence, now)
             if self.journal is not None:
                 state = self.coordinator.state

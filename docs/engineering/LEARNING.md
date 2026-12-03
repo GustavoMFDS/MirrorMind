@@ -1601,3 +1601,5 @@ Owner approved a monitored preparation budget subject to independent review. Qua
 Completing a fictional nine-step sequence does not establish operational readiness, image contents or actual resource enforcement. See [direct controller preparation](changes/B06_OFFLINE_IMAGE_PREPARATION.md).
 
 Exercise: in [direct intent tests](../../tests/unit/test_b06_direct_intent.py), compare a committed create intent before abrupt process exit to a validated create completion. Explain why neither an unkeyed digest chain nor a confirmed fictional ID authorizes recovery or proves rollback resistance.
+
+Exercise: compare the two client verifier outcomes in [client tests](../../tests/unit/test_b06_direct_client.py): matching bytes with no extra runtime metadata versus matching bytes with telemetry metadata. Explain why neither identifies the process serving the named pipe.

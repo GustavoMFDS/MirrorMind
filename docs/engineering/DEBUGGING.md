@@ -1100,3 +1100,5 @@ The monitored preparation budget is not a hard quota. A reported SizeRw is not p
 The unified controller refuses incomplete or stale fictional evidence and latches failure without retry. See [integration tests](../../tests/unit/test_b06_direct_controller.py); actual daemon cancellation and durable intent remain unverified.
 
 For B-06 direct preparation, a pending [intent journal](../../scripts/prepare_b06_direct_intent.py) record, uncertain commit, invalid chain or SQLite sidecar is a refusal, not permission to retry. Preserve the files; reconcile exact daemon/object IDs under independent operator authority. Do not delete a rollback journal to force inspection. The journal is not authenticated custody or proof of live operation.
+
+A matching client binary and context digest is not sufficient to activate B-06. The observed context includes GODEBUG and OTEL metadata; the [client verifier](../../scripts/prepare_b06_direct_client.py) reports their presence without exposing the endpoint and refuses binding. Do not edit the real Docker context or interpret metadata as proof of network activity.

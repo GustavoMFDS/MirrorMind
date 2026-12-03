@@ -1,5 +1,6 @@
 """Integrated preparation-only controller with invented Docker observations."""
 import hashlib
+import json
 import tarfile
 from dataclasses import replace
 
@@ -8,6 +9,7 @@ from test_b06_direct_executor import BASE_CONFIG, container, encoded, image
 from test_b06_direct_image import evidence, plan
 from test_b06_direct_transfer import archive, row
 
+from scripts import prepare_b06_direct_client as clientmod
 from scripts import prepare_b06_direct_controller as control
 from scripts import prepare_b06_direct_executor as executor
 from scripts import prepare_b06_direct_image as direct
@@ -46,10 +48,22 @@ def bundle(tmp_path, monkeypatch, request):
     e["export"]["bytes"] = target.stat().st_size
     e["export"]["sha256"] = hashlib.sha256(target.read_bytes()).hexdigest()
     journal = None
-    if getattr(request, 'param', None) == 'durable':
-        journal = intent.IntentJournal(tmp_path / 'integrated.db', p, IDENTITY, 0, '1'*64, '2'*64)
+    client = None
+    mode = getattr(request, 'param', None)
+    if mode == 'client':
+        executable = tmp_path / "docker.exe"
+        executable.write_bytes(b"fictional client")
+        raw = json.dumps({"Name": clientmod.CONTEXT, "Metadata": {"Description": "fixture"},
+                          "Endpoints": {"docker": {"Host": clientmod.ENDPOINT, "SkipTLSVerify": False}}}).encode()
+        client = clientmod.ClientBinding(executable, tmp_path / "config", hashlib.sha256(executable.read_bytes()).hexdigest(),
+                                         hashlib.sha256(raw).hexdigest())
+        client.metadata_path.parent.mkdir(parents=True)
+        client.metadata_path.write_bytes(raw)
+    if mode in {'durable', 'client'}:
+        journal = intent.IntentJournal(tmp_path / 'integrated.db', p, IDENTITY, 0,
+                                       client.digest if client else '1'*64, '2'*64)
         request.addfinalizer(journal.close)
-    c = control.Controller(p, IDENTITY, 0, m, BASE_CONFIG, journal=journal)
+    c = control.Controller(p, IDENTITY, 0, m, BASE_CONFIG, journal=journal, client=client)
     return c, e, {"inspect": {"container": encoded(container())}, "transfer": {"archive": tar_of(mapped)},
                   "readback": {"app": app, "offline": offline}, "verify": {"app": app},
                   "commit": {"image": encoded(image())}, "export": {"file": target}}
