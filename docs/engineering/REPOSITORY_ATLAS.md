@@ -1624,3 +1624,5 @@ forecast claims or cross-repository changes.
 - [B-06 exclusive client profile](../../scripts/prepare_b06_direct_profile.py) and [profile regressions](../../tests/unit/test_b06_direct_profile.py): session-bound minimum files and inert argv/environment; no CLI execution.
 
 - [B-06 Windows descriptor collector](../../scripts/observe_b06_direct_custody.ps1), [conservative classifier](../../scripts/prepare_b06_direct_custody.py), [descriptor regressions](../../tests/unit/test_b06_direct_custody.py): read-only ACL survey, not effective access or protected custody.
+
+- [B-06 read-only admission preflight](../../scripts/prepare_b06_direct_admission.py) and [comparison regressions](../../tests/unit/test_b06_direct_admission.py): frozen receipt, exact stage and separate destination verification, no artifact admission.

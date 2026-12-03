@@ -1607,3 +1607,5 @@ Exercise: compare the two client verifier outcomes in [client tests](../../tests
 Exercise: in [profile regressions](../../tests/unit/test_b06_direct_profile.py), inject a fictional inherited variable or extra credential file and contrast the new explicit environment with inventory refusal. Explain why neither proves Windows ACL or daemon isolation.
 
 Exercise: use [descriptor tests](../../tests/unit/test_b06_direct_custody.py) to compare a read-only grant, an inheritance-only ACE, and an ancestor delete-child grant. Explain why even a clean DACL screen is not proof of exclusive token access, resistance to privileged processes, or authenticated persistence.
+
+Exercise: run the [admission comparison regressions](../../tests/unit/test_b06_direct_admission.py) on fixture stages; mutate the receipt, source, destination or inventory. Explain why deterministic bytes are necessary but insufficient for provenance or operational admission.

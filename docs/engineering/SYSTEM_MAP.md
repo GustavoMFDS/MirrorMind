@@ -823,3 +823,5 @@ The locked direct transport can stream fictional bytes to an exclusive bounded o
 [Exclusive client profile](../../scripts/prepare_b06_direct_profile.py) creates only new session-specific config/home/temp/work directories, verifies the exact inventory and fixed bytes, and optionally binds their digest to the controller journal. Command proposals are inert; host ACL, daemon identity and egress are unverified.
 
 [B-06 custody survey](../../scripts/observe_b06_direct_custody.ps1) enumerates exact profile/client paths and ancestors and acquires raw owner/DACL observations. The [classifier](../../scripts/prepare_b06_direct_custody.py) rejects unreviewed mutating grants, unreviewed owners and incomplete or uncertain descriptors without granting operational authority.
+
+[Read-only stage admission preparation](../../scripts/prepare_b06_direct_admission.py) pins the historical staging receipt and verifies exact deterministic archive bytes; the future source/destination comparison is nonauthorizing and checks all staged files, including the nontransferred Dockerfile.

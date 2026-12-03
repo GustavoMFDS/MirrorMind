@@ -1106,3 +1106,5 @@ A matching client binary and context digest is not sufficient to activate B-06. 
 An unexpected file, directory, link or changed byte in a [B-06 exclusive profile](../../scripts/prepare_b06_direct_profile.py) causes refusal. Preserve the profile and any partial preparation; do not overwrite it, copy personal Docker configuration or treat a sanitized proposed environment as an enforced sandbox.
 
 The read-only B-06 descriptor survey found inherited Authenticated Users mutation grants on the D: profile and ancestor paths. Preserve the profile and do not modify inherited ACLs of the repository or volume. A fresh restricted custody root and a reviewed token/ancestor policy are needed before activation; the classifier is not Windows AccessCheck.
+
+The dedicated custody root was created with a protected DACL and tested using current administrator and derived restricted tokens. Preserve the nonsecret probe and receipts. A matching archive or successful access probe is not independent custody approval; refuse any drift or unexpected destination and do not copy or dispatch without the scoped review.
