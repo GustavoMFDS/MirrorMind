@@ -1074,3 +1074,5 @@ The exact setuptools wheel contains `setuptools/script (dev).tmpl`. Only archive
 Read [B-06 reversible isolation procedure](changes/B06_BUILDER_ISOLATION_PREPARATION.md) before any future firewall work. The pure planner refuses remote-only operation, unrelated WSL work, name collisions and ambiguous rollback. A local recovery operator and separately reviewed watchdog are mandatory.
 
 The [journal tests](../../tests/unit/test_b06_isolation_journal.py) exercise real process exit around fictional SQLite transitions. They do not establish Windows firewall recovery.
+
+[B-06 adapter regressions](../../tests/unit/test_b06_isolation_adapter.py) cover lost create/remove responses before and after fictional writes, with no automatic retry.

@@ -1598,3 +1598,5 @@ forecast claims or cross-repository changes.
 - [B-06 reversible isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md), [inert planner](../../scripts/prepare_b06_builder_isolation.py), [synthetic tests](../../tests/unit/test_b06_builder_isolation.py): no firewall mutation, actual watchdog or isolation attestation.
 
 - [B-06 fictional journal](../../scripts/prepare_b06_isolation_journal.py) and [journal tests](../../tests/unit/test_b06_isolation_journal.py): SQLite transition and recovery decisions, no rule adapter.
+
+- [B-06 fake operation coordinator](../../scripts/prepare_b06_isolation_adapter.py), [adapter tests](../../tests/unit/test_b06_isolation_adapter.py): in-memory fault injection only.
