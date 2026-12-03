@@ -24,17 +24,17 @@ def _absolute_regular(path: Path):
     _checked_stat(path, directory=False)
 
 
-def _file_digest(path: Path):
+def _bounded_file_digest(path: Path, max_bytes: int):
     _absolute_regular(path)
     before = _checked_stat(path, directory=False)
-    if not 0 < before.st_size <= MAX_EXE:
+    if not 0 < before.st_size <= max_bytes:
         raise ValueError("client executable size bound")
     digest = hashlib.sha256()
     size = 0
     with path.open("rb") as stream:
         while chunk := stream.read(65536):
             size += len(chunk)
-            if size > MAX_EXE:
+            if size > max_bytes:
                 raise ValueError("client executable grew beyond bound")
             digest.update(chunk)
     after = _checked_stat(path, directory=False)
@@ -42,6 +42,10 @@ def _file_digest(path: Path):
     if size != before.st_size or identity(before) != identity(after):
         raise ValueError("client executable changed during measurement")
     return digest.hexdigest()
+
+
+def _file_digest(path: Path):
+    return _bounded_file_digest(path, MAX_EXE)
 
 
 def _verify_context(raw: bytes):

@@ -48,3 +48,24 @@ def test_expired_deadline_no_child(monkeypatch):
     monkeypatch.setattr(endpoint.exe, "_bounded_process", lambda *a, **k: pytest.fail("late dispatch"))
     with pytest.raises(ValueError, match="deadline"):
         endpoint.read(BASE.sha256, 1, clock=lambda: 1)
+
+
+def test_backend_has_separate_file_bound(tmp_path, monkeypatch):
+    import hashlib
+
+    binary = tmp_path / "backend.exe"
+    binary.write_bytes(b"x" * 12)
+    monkeypatch.setattr(endpoint, "BACKEND", binary)
+    monkeypatch.setattr(endpoint.client, "MAX_EXE", 8)
+    monkeypatch.setattr(endpoint, "MAX_BACKEND", 16)
+    with pytest.raises(ValueError, match="size bound"):
+        endpoint.client._file_digest(binary)
+    assert endpoint._backend_digest() == hashlib.sha256(binary.read_bytes()).hexdigest()
+    binary.write_bytes(b"x" * 17)
+    with pytest.raises(ValueError, match="size bound"):
+        endpoint._backend_digest()
+
+
+def test_default_bounds_remain_distinct():
+    assert endpoint.client.MAX_EXE == 128 * 1024 * 1024
+    assert endpoint.MAX_BACKEND == 192 * 1024 * 1024

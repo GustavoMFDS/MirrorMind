@@ -17,6 +17,7 @@ from scripts import prepare_b06_direct_supervisor as sup
 
 BACKEND = Path(r"C:\Program Files\Docker\Docker\resources\com.docker.backend.exe")
 PIPE = r"\\.\pipe\dockerDesktopLinuxEngine"
+MAX_BACKEND = 192 * 1024 * 1024
 
 
 @dataclass(frozen=True)
@@ -50,6 +51,10 @@ def compare(expected, actual):
     actual.validate()
     if expected != actual:
         raise ValueError("endpoint process epoch changed")
+
+
+def _backend_digest():
+    return client._bounded_file_digest(BACKEND, MAX_BACKEND)
 
 
 def _native(expected_sha256):
@@ -102,7 +107,7 @@ def _native(expected_sha256):
             if path.casefold() != str(BACKEND).casefold():
                 raise ValueError("unexpected backend executable")
             before = BACKEND.lstat()
-            digest = client._file_digest(BACKEND)
+            digest = _backend_digest()
             after = BACKEND.lstat()
             if ((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) !=
                     (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)):
