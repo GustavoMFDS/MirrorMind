@@ -1628,3 +1628,5 @@ forecast claims or cross-repository changes.
 - [B-06 read-only admission preflight](../../scripts/prepare_b06_direct_admission.py) and [comparison regressions](../../tests/unit/test_b06_direct_admission.py): frozen receipt, exact stage and separate destination verification, no artifact admission.
 
 - [B-06 native host storage observation](../../scripts/prepare_b06_direct_host_storage.py) and [host observation regressions](../../tests/unit/test_b06_direct_host_storage.py): path/mount/volume identity and conservative caller-available capacity, no daemon attestation.
+
+- [B-06 VHDX information-only observation](../../scripts/prepare_b06_direct_vhdx.py) and [geometry regressions](../../tests/unit/test_b06_direct_vhdx.py): native metadata without attachment or guest-space claims.

@@ -827,3 +827,5 @@ The locked direct transport can stream fictional bytes to an exclusive bounded o
 [Read-only stage admission preparation](../../scripts/prepare_b06_direct_admission.py) pins the historical staging receipt and verifies exact deterministic archive bytes; the future source/destination comparison is nonauthorizing and checks all staged files, including the nontransferred Dockerfile.
 
 [Host storage observation](../../scripts/prepare_b06_direct_host_storage.py) resolves the candidate VHDX and custody directory to Windows volume GUIDs, reads caller-available and total free bytes, and compares two observations under the preparation deadline policy. It never creates an operational preflight or claims guest capacity.
+
+[VHDX observation](../../scripts/prepare_b06_direct_vhdx.py) uses Windows OpenVirtualDisk with GET_INFO access and GetVirtualDiskInformation; validates metadata against the existing file and checks identity before/after. It does not attach a disk, establish guest filesystem space or bind a live daemon.
