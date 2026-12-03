@@ -13,7 +13,7 @@ import time
 from ctypes import wintypes as w
 
 _BOOTSTRAP = (
-    "import os,sys,subprocess; "
+    "import os,sys,subprocess,msvcrt; msvcrt.setmode(0,os.O_BINARY); "
     "sys.exit(subprocess.call(sys.argv[1:],shell=False,close_fds=True) "
     "if os.read(0,1)==b'G' else 125)"
 )
@@ -101,7 +101,7 @@ class Job:
             self._ok(self.k.CloseHandle(handle))
 
 
-def launch(argv, deadline):
+def launch(argv, deadline, *, cwd=None, env=None):
     """Return gated bootstrap and owning job; no target on assignment failure."""
     if time.monotonic_ns() >= deadline:
         raise ValueError("acquisition deadline exceeded")
@@ -110,13 +110,14 @@ def launch(argv, deadline):
     try:
         child = subprocess.Popen((sys._base_executable, "-I", "-S", "-B", "-c", _BOOTSTRAP, *argv),
                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                 stderr=subprocess.PIPE, shell=False, close_fds=True)
+                                 stderr=subprocess.PIPE, shell=False, close_fds=True, cwd=cwd, env=env)
         job.assign(child)
         if job.active() != 1 or child.poll() is not None:
             raise ValueError("unexpected bootstrap job inventory")
         if time.monotonic_ns() >= deadline:
             raise ValueError("acquisition deadline exceeded")
-        child.stdin.write(b"G")
+        if child.stdin.write(b"G") != 1:
+            raise OSError("short bootstrap release")
         child.stdin.flush()
         return child, job
     except BaseException:

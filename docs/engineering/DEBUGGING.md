@@ -1132,3 +1132,5 @@ The Docker backend executable may exceed the client limit. The backend-only dige
 A persistent HCS worker is disposable: close it after a refusal, timeout, malformed response or changed source. Never restart it automatically to continue a rejected observation. Its transport reaps the immediate child; descendant pipe ownership may remain uncertain.
 
 If the Windows job assignment fails, do not release the bootstrap or retry the observation. If job termination, zero-active query or pipe cleanup fails, report uncertain cleanup; do not infer success. The earlier immediate-child-only limitation still applies to the shared one-shot transport and non-Windows fixture path.
+
+The shared one-shot transport refuses job assignment failure, timeout, surviving descendants and uncertain cleanup. The Windows bootstrap gate is binary so input bytes are not translated. A nominal child exit code of zero does not override a surviving job member.

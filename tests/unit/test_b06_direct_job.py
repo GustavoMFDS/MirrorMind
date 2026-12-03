@@ -60,3 +60,61 @@ def test_normal_close_terminates_descendants():
     finally:
         t.close()
     assert t.job_empty_verified
+
+
+@pytest.mark.parametrize("linger", [True, False])
+def test_one_shot_descendant_cleanup(monkeypatch, linger):
+    from scripts import prepare_b06_direct_executor as exe
+
+    observed = []
+    original = job.Job.terminate
+
+    def terminate(self):
+        before = self.active()
+        original(self)
+        observed.append((before, self.active()))
+
+    monkeypatch.setattr(job.Job, "terminate", terminate)
+    code = (
+        "import sys,subprocess,time; "
+        "subprocess.Popen([sys.executable,'-I','-c','import time;time.sleep(60)'],"
+        "stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); "
+        + ("time.sleep(60)" if linger else "pass")
+    )
+    with pytest.raises(RuntimeError, match="deadline|surviving"):
+        exe._bounded_process((sys._base_executable, "-I", "-c", code), b"",
+                             seconds=1 if linger else 3, stdout_limit=8192)
+    assert len(observed) == 1 and observed[0][0] >= 1 and observed[0][1] == 0
+
+
+def test_one_shot_preserves_binary_stdin_and_isolated_environment(tmp_path):
+    from scripts import prepare_b06_direct_executor as exe
+
+    data = bytes(range(256))*8
+    env = {"SystemRoot": os.environ["SystemRoot"], "PATH": "",
+           "B06_TEST_SENTINEL": "isolated"}
+    code = (
+        "import sys,os; "
+        "assert os.environ['B06_TEST_SENTINEL']=='isolated'; "
+        "assert os.environ['PATH']==''; "
+        "assert os.getcwd()==sys.argv[1]; "
+        "sys.stdout.buffer.write(sys.stdin.buffer.read())"
+    )
+    result = exe._bounded_process((sys._base_executable, "-I", "-c", code, str(tmp_path)),
+                                  data, seconds=3, stdout_limit=8192, cwd=tmp_path, env=env)
+    assert result.stdout == data and not result.stderr and result.exit_code == 0
+
+
+def test_one_shot_assignment_refusal(tmp_path, monkeypatch):
+    from scripts import prepare_b06_direct_executor as exe
+
+    def fail(*_):
+        raise ValueError("fixture assignment refusal")
+
+    monkeypatch.setattr(job.Job, "assign", fail)
+    target = tmp_path / "unexpected"
+    with pytest.raises(ValueError, match="assignment refusal"):
+        exe._bounded_process((sys._base_executable, "-I", "-c",
+                              "import pathlib,sys;pathlib.Path(sys.argv[1]).touch()", str(target)),
+                             b"", seconds=3, stdout_limit=8192)
+    assert not target.exists()

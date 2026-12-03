@@ -1629,3 +1629,5 @@ Exercise: run [endpoint epoch fixtures](../../tests/unit/test_b06_direct_endpoin
 Exercise: run [persistent worker fixtures](../../tests/unit/test_b06_direct_hcs_worker.py). Compare cold and warm passive query latency and distinguish bounded request/response framing from process-tree containment and operational authorization.
 
 Exercise: run the [Windows job regressions](../../tests/unit/test_b06_direct_job.py). Distinguish verified job membership before worker dispatch, normal termination and timeout, kill-on-close semantics, and the separate problem of work performed outside the process tree.
+
+The [job fixtures](../../tests/unit/test_b06_direct_job.py) also test one-shot transport timeout, a successful child leaving a descendant, exact binary input and isolated cwd/env, and assignment refusal. These exercise actual Windows process containment, not Docker service cancellation.

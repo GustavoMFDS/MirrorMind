@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from scripts import prepare_b06_direct_image as direct
+from scripts import prepare_b06_direct_job as job
 from scripts.prepare_b06_direct_transfer import MAX_ARCHIVE, verify_archive
 
 MAX_INSPECT = 256 * 1024
@@ -57,13 +58,19 @@ class _ExclusiveExport:
 def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdout_limit: int, export: _ExclusiveExport | None = None, cwd=None, env=None) -> ProcessResult:
     """Private primitive: fixed callers only; bounded pipes, no shell.
 
-    Reaps the immediate child, not a Docker daemon operation or arbitrary descendants.
+    On Windows, contains released worker descendants in a private job.
+    External services and non-Windows descendants are not covered.
     """
     if type(data) is not bytes or len(data) > MAX_ARCHIVE or not 0 < seconds <= 300 or not 0 < stdout_limit <= direct.OUTPUT_MAX:
         raise ValueError("transport bounds")
-    deadline = time.monotonic() + seconds
-    child = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                             shell=False, close_fds=True, cwd=cwd, env=env)
+    deadline_ns = time.monotonic_ns() + int(seconds * 1e9)
+    deadline = deadline_ns / 1e9
+    owned_job = None
+    if os.name == "nt":
+        child, owned_job = job.launch(argv, deadline_ns, cwd=cwd, env=env)
+    else:
+        child = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                 shell=False, close_fds=True, cwd=cwd, env=env)
     assert child.stdin is not None and child.stdout is not None and child.stderr is not None
     output = bytearray(); errors = bytearray()
     failed = threading.Event()
@@ -117,16 +124,28 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
                 break
             failed.wait(0.01)
     finally:
-        if child.poll() is None:
-            child.kill()
-        child.wait(timeout=5)
-        for thread in threads:
-            if thread.ident is not None:
-                thread.join(timeout=1)
+        try:
+            if owned_job is not None:
+                if owned_job.active():
+                    reason = reason or "unexpected surviving job processes"
+                    owned_job.terminate()
+                if owned_job.active() != 0:
+                    raise RuntimeError("job cleanup uncertain; no retry")
+            elif child.poll() is None:
+                child.kill()
+        finally:
+            if owned_job is not None:
+                owned_job.close()
+            child.wait(timeout=5)
+            for thread in threads:
+                if thread.ident is not None:
+                    thread.join(timeout=1)
     if any(t.is_alive() for t in threads):
         raise RuntimeError("pipe ownership unresolved; no retry")
     if reason is not None or failures:
         raise RuntimeError(reason or "transport failed; no retry")
+    if time.monotonic() >= deadline:
+        raise RuntimeError("transport deadline exceeded")
     if child.returncode != 0:
         raise RuntimeError("child failed; no retry")
     return ProcessResult(bytes(output), bytes(errors), child.returncode)
