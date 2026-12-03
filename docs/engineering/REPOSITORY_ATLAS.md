@@ -1630,3 +1630,5 @@ forecast claims or cross-repository changes.
 - [B-06 native host storage observation](../../scripts/prepare_b06_direct_host_storage.py) and [host observation regressions](../../tests/unit/test_b06_direct_host_storage.py): path/mount/volume identity and conservative caller-available capacity, no daemon attestation.
 
 - [B-06 VHDX information-only observation](../../scripts/prepare_b06_direct_vhdx.py) and [geometry regressions](../../tests/unit/test_b06_direct_vhdx.py): native metadata without attachment or guest-space claims.
+
+- [B-06 storage generation fence](../../scripts/prepare_b06_direct_generation.py) and [generation regressions](../../tests/unit/test_b06_direct_generation.py): normalized observation windows, contiguous event cursor, sticky refusal without live authority.

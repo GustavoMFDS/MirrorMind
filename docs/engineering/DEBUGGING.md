@@ -1114,3 +1114,5 @@ If the B-06 stage copy primitive fails, preserve the session destination and rec
 Get-VHD could not query the expected Hyper-V WMI class on the observed Windows host. Do not attach disks, enable Hyper-V or start WSL to bypass this read-only observation. Host volume capacity is not VHDX filesystem capacity or active daemon identity.
 
 The information-only Virtual Disk API succeeded where Get-VHD WMI failed. Do not interpret a 1 TiB virtual disk size as usable free space; physical file length and caller-available host capacity remain separate. No disk attachment is needed for this metadata query.
+
+A Docker API identity can remain stable after WSL guest storage disappears. Check the HCS attachment event, controller/slot, guest process epoch and current event cursor; never infer continuity from a responding API. The observed detach at HCS record 11135 stopped the idle trial; Resource Saver remains an unverified explanation. Do not auto-rebind after refusal.

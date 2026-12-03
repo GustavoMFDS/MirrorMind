@@ -829,3 +829,5 @@ The locked direct transport can stream fictional bytes to an exclusive bounded o
 [Host storage observation](../../scripts/prepare_b06_direct_host_storage.py) resolves the candidate VHDX and custody directory to Windows volume GUIDs, reads caller-available and total free bytes, and compares two observations under the preparation deadline policy. It never creates an operational preflight or claims guest capacity.
 
 [VHDX observation](../../scripts/prepare_b06_direct_vhdx.py) uses Windows OpenVirtualDisk with GET_INFO access and GetVirtualDiskInformation; validates metadata against the existing file and checks identity before/after. It does not attach a disk, establish guest filesystem space or bind a live daemon.
+
+The preparation-only [generation fence](../../scripts/prepare_b06_direct_generation.py) binds normalized storage observations to the plan, guest/host identities and attachment epoch. It is not yet wired to live dispatch or a trusted collector; an unbroken sequence of accepted normalized windows does not establish operational custody.
