@@ -797,3 +797,5 @@ The [B-06 fictional journal](../../scripts/prepare_b06_isolation_journal.py) per
 The [persistent fictional backend](../../scripts/prepare_b06_isolation_adapter.py) can be reopened by a separate process after the fixture parent reaps the controller. No autonomous timer or actual OS adapter.
 
 The [fictional supervisor](../../scripts/prepare_b06_isolation_supervisor.py) owns a fixed spawned fixture child and reopens temporary fake stores after reaping. It is not a privileged watchdog.
+
+[Windows firewall adapter source](../../scripts/B06WindowsFirewallAdapter.psm1) contains private, unconditionally blocked NetSecurity branches; [watchdog source](../../scripts/B06WindowsIsolationWatchdog.ps1) has no protected-journal dispatch or armed execution.

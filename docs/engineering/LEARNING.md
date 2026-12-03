@@ -1581,3 +1581,5 @@ A [fictional recovery coordinator](../../scripts/prepare_b06_isolation_adapter.p
 Separate-process recovery from persisted state is distinct from an autonomous watchdog with live privileges, independent recovery and enforced timing. See [B-06 isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
 
 Autonomous fixture supervision is not independent privileged host recovery. See [preparation exit criteria](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
+
+An observed CIM instance and fingerprint do not by themselves establish journaled ownership or atomic Windows compare-and-delete. See [operational source limitations](changes/B06_BUILDER_ISOLATION_PREPARATION.md).

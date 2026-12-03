@@ -1080,3 +1080,5 @@ The [journal tests](../../tests/unit/test_b06_isolation_journal.py) exercise rea
 [Cross-process recovery regressions](../../tests/unit/test_b06_isolation_process_recovery.py) preserve uncertain create/remove outcomes and foreign fixture rules; no automatic retry or live firewall evidence.
 
 [Supervisor tests](../../tests/unit/test_b06_isolation_supervisor.py) exercise a real short fixture timeout without any live firewall interaction. Do not infer operational deadline enforcement.
+
+[PowerShell preparation tests](../../tests/static/Test-B06WindowsIsolationPreparation.ps1) validate source guards and fictional comparisons. Do not remove live guards to diagnose real firewall behavior.
