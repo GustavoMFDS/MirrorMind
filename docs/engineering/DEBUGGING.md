@@ -1084,3 +1084,5 @@ The [journal tests](../../tests/unit/test_b06_isolation_journal.py) exercise rea
 [PowerShell preparation tests](../../tests/static/Test-B06WindowsIsolationPreparation.ps1) validate source guards and fictional comparisons. Do not remove live guards to diagnose real firewall behavior.
 
 An HMAC-valid old journal can be replayed without an independently trusted current head. B-06 requires that external binding; the fictional tests are not proof of deployed key/checkpoint custody.
+
+A valid HMAC on an older journal or checkpoint does not establish freshness. B-06 requires an independently trusted current head and rejects authenticated history/clock rewrites; no host-level recovery is proved.

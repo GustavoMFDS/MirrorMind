@@ -1187,3 +1187,5 @@ B-06 synthetic isolation preparation exit: 59 cumulative targeted tests. Do not 
 B-06 owner approved operational source preparation only. Locked adapter and partial watchdog source passed 34 static/fictional PowerShell checks and 59 existing isolation regressions. Protected journal/dispatch, actual baseline equivalence, fencing and independently reviewed recovery remain incomplete. No live execution, settings changes, service/task registration, build or probe.
 
 B-06 locked journal representation and recovery plan source: 65 static/fictional PowerShell checks, 59 Python regressions. Protected file source is unexecuted; external checkpoint/key custody, shared controller/watchdog fencing and actual recovery dispatch remain open. No operational activation.
+
+B-06 authenticated checkpoint source and guarded pair persistence prepared, 88 PowerShell checks. Independent checkpoint CAS/custody is not provisioned; live recovery remains blocked. Do not equate same-host DPAPI with independent administration. Decide custody and isolation target before activation.

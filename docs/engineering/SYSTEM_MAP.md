@@ -801,3 +801,5 @@ The [fictional supervisor](../../scripts/prepare_b06_isolation_supervisor.py) ow
 [Windows firewall adapter source](../../scripts/B06WindowsFirewallAdapter.psm1) contains private, unconditionally blocked NetSecurity branches; [watchdog source](../../scripts/B06WindowsIsolationWatchdog.ps1) has no protected-journal dispatch or armed execution.
 
 The [locked B-06 Windows adapter](../../scripts/B06WindowsFirewallAdapter.psm1) authenticates fictional journal bytes and produces nonauthorizing recovery candidates. Private local file/mutex/dispatch branches remain blocked.
+
+The [B-06 Windows adapter](../../scripts/B06WindowsFirewallAdapter.psm1) now binds recovery candidates to authenticated checkpoint generations. The private file and DPAPI paths are unexecuted, and the independent checkpoint advance gate always refuses.

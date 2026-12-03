@@ -1585,3 +1585,5 @@ Autonomous fixture supervision is not independent privileged host recovery. See 
 An observed CIM instance and fingerprint do not by themselves establish journaled ownership or atomic Windows compare-and-delete. See [operational source limitations](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
 
 Separate authenticated bytes, trusted checkpoint, actual durable file custody and privileged dispatch; none follows automatically from the others. See [B-06 journal preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
+
+Checkpoint authentication, immutable local files, independent anti-rollback custody and actual privileged recovery are distinct requirements. See [B-06 isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md).

@@ -22,7 +22,7 @@ foreach ($path in @($adapter,$watchdog)) {
         Assert-Case ($null -ne $parent -and $parent.Name -in @('New-B06LocalRule','Remove-B06ConfirmedLocalRule') -and $parent.Body.EndBlock.Statements[0].Extent.Text -eq 'Assert-B06LiveDisabled') "guarded $($cmd.GetCommandName())"
     }
     if ($path -eq $adapter) {
-        foreach ($name in @('Assert-B06ProtectedJournalItem','Get-B06ProtectedJournalDirectory','Read-B06ProtectedJournalFile','Write-B06ImmutableJournalFile','Enter-B06SharedRecoveryMutex','Invoke-B06JournaledRecovery')) {
+        foreach ($name in @('Assert-B06ProtectedJournalItem','Get-B06ProtectedJournalDirectory','Read-B06ProtectedJournalFile','Write-B06ImmutableJournalFile','Read-B06ProtectedCustodyKey','Write-B06CheckpointPair','Confirm-B06IndependentCheckpointAdvance','Invoke-B06AnchoredTransition','Enter-B06SharedRecoveryMutex','Invoke-B06JournaledRecovery')) {
             $fn=@($ast.FindAll({param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name},$true))
             Assert-Case ($fn.Count -eq 1 -and $fn[0].Body.EndBlock.Statements[0].Extent.Text -eq 'Assert-B06LiveDisabled') "guarded $name"
         }
@@ -32,7 +32,7 @@ foreach ($path in @($adapter,$watchdog)) {
 Import-Module $adapter -Force
 try {
     $exported=@((Get-Module B06WindowsFirewallAdapter).ExportedFunctions.Keys)
-    Assert-Case ($exported.Count -eq 9 -and 'New-B06LocalRule' -notin $exported -and 'Remove-B06ConfirmedLocalRule' -notin $exported) 'no exported live mutators'
+    Assert-Case ($exported.Count -eq 14 -and 'New-B06LocalRule' -notin $exported -and 'Remove-B06ConfirmedLocalRule' -notin $exported) 'no exported live mutators'
     $status=Get-B06AdapterStatus
     Assert-Case (-not $status.LiveExecutionAuthorized -and -not $status.IndependentRecoveryArmed) 'adapter locked'
     $session='a'*32
@@ -121,6 +121,51 @@ try {
     }
     $late=$events[0].Clone();$late.tick=601000
     Assert-JournalRefused (Make-JournalFixture @($late)) 'journal creation deadline enforced'
+    $cpKey=[byte[]](33..64)
+    function Make-CheckpointFixture($journal,$generation,$previous) {
+        $raw=[ordered]@{schema=1;session=$session;plan=$planHash;baseline=$baseline;epoch=$epoch;generation=$generation;journalHead=$journal.ExpectedHead;journalMac=$journal.Mac;previousCheckpoint=$previous}|ConvertTo-Json -Compress
+        $payload=[Text.Encoding]::UTF8.GetBytes($raw)
+        return @{Journal=$journal;CheckpointKey=$cpKey;CheckpointPayload=$payload;CheckpointMac=(Get-B06CheckpointMac -Key $cpKey -Payload $payload);ExpectedCheckpointHead=(Get-B06Fingerprint $raw)}
+    }
+    function Assert-CheckpointRefused($candidate,[string]$case) {
+        $refused=$false;try{Read-B06Checkpoint @candidate|Out-Null}catch{$refused=$true}
+        Assert-Case $refused $case
+    }
+    $cp=Make-CheckpointFixture $fixture 4 ('1'*64)
+    $cpView=Read-B06Checkpoint @cp
+    Assert-Case ($cpView.Generation -eq 4 -and -not $cpView.IndependentCustodyVerified -and -not $cpView.ExecutionAuthorized) 'checkpoint authenticated but nonauthorizing'
+    foreach($change in @(@{CheckpointMac=('0'*64)},@{ExpectedCheckpointHead=('0'*64)},@{CheckpointKey=$key},@{CheckpointKey=[byte[]](64..33)},@{Journal=$partialFixture})) {
+        $bad=$cp.Clone();foreach($k in $change.Keys){$bad[$k]=$change[$k]};Assert-CheckpointRefused $bad "checkpoint refuses $($change.Keys -join ',')"
+    }
+    Assert-CheckpointRefused (Make-CheckpointFixture $fixture 3 ('1'*64)) 'checkpoint count mismatch'
+    Assert-CheckpointRefused (Make-CheckpointFixture $fixture 4 ('0'*64)) 'checkpoint predecessor missing'
+    $cpNext=New-B06CheckpointTransition -InputCheckpoint $cp -CurrentEpoch $epoch -Kind wsl -Phase remove_intent -Tick 601000 -Identity $wslConfirmed
+    Assert-Case ($cpNext.Generation -eq 5 -and $cpNext.PreviousCheckpoint -ceq $cp.ExpectedCheckpointHead -and -not $cpNext.PersistenceVerified -and -not $cpNext.ContainsKey('Key') -and -not $cpNext.ContainsKey('CheckpointKey')) 'checkpoint advances one transition without exposing keys'
+    $nextJ=$fixture.Clone();$nextJ.Payload=$cpNext.JournalPayload;$nextJ.Mac=$cpNext.JournalMac;$nextJ.ExpectedHead=$cpNext.JournalHead
+    $nextC=@{Journal=$nextJ;CheckpointKey=$cpKey;CheckpointPayload=$cpNext.CheckpointPayload;CheckpointMac=$cpNext.CheckpointMac;ExpectedCheckpointHead=$cpNext.CheckpointHead}
+    Assert-Case ((Read-B06Checkpoint @nextC).Generation -eq 5) 'checkpoint next record roundtrip'
+    $replayed=$cp.Clone();$replayed.ExpectedCheckpointHead=$cpNext.CheckpointHead
+    Assert-CheckpointRefused $replayed 'older valid checkpoint rejected by external head'
+    $pair=Test-B06CheckpointPair -InputCheckpoint $cp -Transition $cpNext
+    Assert-Case ($pair.Next -ceq $cpNext.CheckpointHead -and $pair.ExternalAdvanceRequired -and -not $pair.ExecutionAuthorized) 'validated pair requires independent advance'
+    $anchored=Get-B06AnchoredRecoveryPlan -InputCheckpoint $cp -Observed $reviewArgs.Observed -CurrentBaseline $baseline -CurrentEpoch $epoch -NowTick 1005
+    Assert-Case (($anchored.Candidates -join ',') -ceq 'wsl,docker' -and $anchored.CheckpointHead -ceq $cp.ExpectedCheckpointHead -and -not $anchored.ExecutionAuthorized) 'recovery bound to authenticated checkpoint'
+    foreach($change in @(@{PreviousCheckpoint=('0'*64)},@{Generation=6},@{JournalMac=('0'*64)},@{CheckpointMac=('0'*64)})) {
+        $bad=$cpNext.Clone();foreach($k in $change.Keys){$bad[$k]=$change[$k]}
+        $refused=$false;try{Test-B06CheckpointPair -InputCheckpoint $cp -Transition $bad|Out-Null}catch{$refused=$true}
+        Assert-Case $refused "checkpoint pair refuses $($change.Keys -join ',')"
+    }
+    # Even correctly MACed records cannot silently rewrite earlier events or clock binding.
+    foreach($change in @('history','clock')) {
+        $doc=ConvertFrom-Json ([Text.Encoding]::UTF8.GetString($nextJ.Payload))
+        if($change -eq 'history'){$doc.events[0].tick=1000}else{$doc.frequency=2000}
+        $raw=$doc|ConvertTo-Json -Depth 8 -Compress
+        $altered=$nextJ.Clone();$altered.Payload=[Text.Encoding]::UTF8.GetBytes($raw);$altered.Mac=Get-B06JournalMac -Key $key -Payload $altered.Payload;$altered.ExpectedHead=Get-B06Fingerprint $raw
+        $alteredCp=Make-CheckpointFixture $altered 5 $cp.ExpectedCheckpointHead
+        $bad=$cpNext.Clone();$bad.JournalPayload=$altered.Payload;$bad.JournalMac=$altered.Mac;$bad.JournalHead=$altered.ExpectedHead;$bad.CheckpointPayload=$alteredCp.CheckpointPayload;$bad.CheckpointMac=$alteredCp.CheckpointMac;$bad.CheckpointHead=$alteredCp.ExpectedCheckpointHead
+        $refused=$false;try{Test-B06CheckpointPair -InputCheckpoint $cp -Transition $bad|Out-Null}catch{$refused=$true}
+        Assert-Case $refused "authenticated rewrite refused $change"
+    }
     $watchStatus=& $watchdog -StatusOnly | ConvertFrom-Json
     Assert-Case (-not $watchStatus.LiveExecutionAuthorized -and -not $watchStatus.Armed -and -not $watchStatus.ProtectedJournalIntegrated -and $watchStatus.DeadlineSeconds -eq 600) 'watchdog status locked'
     $refused=$false;try { & $watchdog | Out-Null } catch { $refused=$_.Exception.Message -match 'execution is disabled' }
