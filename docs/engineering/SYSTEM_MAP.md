@@ -807,3 +807,5 @@ The [B-06 Windows adapter](../../scripts/B06WindowsFirewallAdapter.psm1) now bin
 The [direct image protocol](../../scripts/prepare_b06_direct_image.py) is an inert alternative to BuildKit; it freezes reviewed input mapping and proposed command arguments without executing them.
 
 [Direct transfer preparation](../../scripts/prepare_b06_direct_transfer.py) constructs and verifies bounded archive bytes and provides a fictional receipt coordinator with a locked live entrypoint.
+
+[Direct executor preparation](../../scripts/prepare_b06_direct_executor.py) binds inspection expectations to exact acquired OCI config bytes; live Docker dispatch is disabled and daemon-side reconciliation is not implemented.
