@@ -1634,3 +1634,5 @@ forecast claims or cross-repository changes.
 - [B-06 storage generation fence](../../scripts/prepare_b06_direct_generation.py) and [generation regressions](../../tests/unit/test_b06_direct_generation.py): normalized observation windows, contiguous event cursor, sticky refusal without live authority.
 
 - [B-06 HCS event reader](../../scripts/observe_b06_hcs_events.ps1), [normalized window validator](../../scripts/prepare_b06_direct_hcs.py) and [collector regressions](../../tests/unit/test_b06_direct_hcs.py): bounded read-only Windows Event Log queries and fail-closed generation fencing.
+
+- [B-06 persistent HCS cursor and observation cycle](../../scripts/prepare_b06_direct_cursor.py), with [cursor regressions](../../tests/unit/test_b06_direct_cursor.py): exclusive bounded journal, persisted intent/decision, no automatic resume.

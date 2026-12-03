@@ -1617,3 +1617,5 @@ Exercise: use [VHDX geometry tests](../../tests/unit/test_b06_direct_vhdx.py) to
 Exercise: replay a detach with an unchanged daemon ID through the [generation tests](../../tests/unit/test_b06_direct_generation.py); explain why log completeness and a trusted classification source are separate prerequisites from the pure state machine.
 
 Exercise: run the [HCS fixture tests](../../tests/unit/test_b06_direct_hcs.py) and explain why checking an event cursor and anchor is distinct from independently authenticating the log, why the entire target VM is conservatively fenced, and why historical samples cannot establish current capacity.
+
+Exercise: run [cursor regressions](../../tests/unit/test_b06_direct_cursor.py), including abrupt process exit and failed persistence, and distinguish persisted intent from completed observations, NTFS descriptor screening from independent custody, and file flush from power-loss guarantees.
