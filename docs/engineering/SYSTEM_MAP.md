@@ -825,3 +825,5 @@ The locked direct transport can stream fictional bytes to an exclusive bounded o
 [B-06 custody survey](../../scripts/observe_b06_direct_custody.ps1) enumerates exact profile/client paths and ancestors and acquires raw owner/DACL observations. The [classifier](../../scripts/prepare_b06_direct_custody.py) rejects unreviewed mutating grants, unreviewed owners and incomplete or uncertain descriptors without granting operational authority.
 
 [Read-only stage admission preparation](../../scripts/prepare_b06_direct_admission.py) pins the historical staging receipt and verifies exact deterministic archive bytes; the future source/destination comparison is nonauthorizing and checks all staged files, including the nontransferred Dockerfile.
+
+[Host storage observation](../../scripts/prepare_b06_direct_host_storage.py) resolves the candidate VHDX and custody directory to Windows volume GUIDs, reads caller-available and total free bytes, and compares two observations under the preparation deadline policy. It never creates an operational preflight or claims guest capacity.

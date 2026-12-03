@@ -1110,3 +1110,5 @@ The read-only B-06 descriptor survey found inherited Authenticated Users mutatio
 The dedicated custody root was created with a protected DACL and tested using current administrator and derived restricted tokens. Preserve the nonsecret probe and receipts. A matching archive or successful access probe is not independent custody approval; refuse any drift or unexpected destination and do not copy or dispatch without the scoped review.
 
 If the B-06 stage copy primitive fails, preserve the session destination and reconcile it; never retry into an existing directory. No operational copy or Docker execution is authorized by fixture success.
+
+Get-VHD could not query the expected Hyper-V WMI class on the observed Windows host. Do not attach disks, enable Hyper-V or start WSL to bypass this read-only observation. Host volume capacity is not VHDX filesystem capacity or active daemon identity.

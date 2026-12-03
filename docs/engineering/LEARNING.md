@@ -1609,3 +1609,5 @@ Exercise: in [profile regressions](../../tests/unit/test_b06_direct_profile.py),
 Exercise: use [descriptor tests](../../tests/unit/test_b06_direct_custody.py) to compare a read-only grant, an inheritance-only ACE, and an ancestor delete-child grant. Explain why even a clean DACL screen is not proof of exclusive token access, resistance to privileged processes, or authenticated persistence.
 
 Exercise: run the [admission comparison regressions](../../tests/unit/test_b06_direct_admission.py) on fixture stages; mutate the receipt, source, destination or inventory. Explain why deterministic bytes are necessary but insufficient for provenance or operational admission.
+
+Exercise: use [host volume regressions](../../tests/unit/test_b06_direct_host_storage.py) to distinguish caller-available space from total free space, and compare same-volume and separate-volume budget requirements. Explain why a candidate VHDX path is not a daemon binding.
