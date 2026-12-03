@@ -26,6 +26,8 @@ def _identity(info):
 
 
 def _native_size(path):
+    if os.name != 'nt':
+        raise OSError("Windows observation only")
     from ctypes import wintypes as w
 
     class Guid(c.Structure):
@@ -72,8 +74,6 @@ def _native_size(path):
 
 def observe(path: Path):
     """Only information access to an existing regular VHDX file."""
-    if os.name != 'nt':
-        raise OSError("Windows observation only")
     if not path.is_absolute() or '..' in path.parts or path.suffix.lower() != '.vhdx':
         raise ValueError("absolute VHDX path required")
     for parent in path.parents:

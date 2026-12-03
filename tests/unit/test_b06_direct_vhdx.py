@@ -38,3 +38,10 @@ def test_native_path_fixture_and_drift(tmp_path, monkeypatch):
     monkeypatch.setattr(vhdx, "_native_size", drift)
     with pytest.raises(ValueError, match="drift"):
         vhdx.observe(path)
+
+def test_native_boundary_refuses_non_windows(monkeypatch):
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(vhdx, "os", SimpleNamespace(name="posix"))
+    with pytest.raises(OSError, match="Windows observation only"):
+        vhdx._native_size(None)
