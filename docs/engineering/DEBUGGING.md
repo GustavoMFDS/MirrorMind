@@ -1104,3 +1104,5 @@ For B-06 direct preparation, a pending [intent journal](../../scripts/prepare_b0
 A matching client binary and context digest is not sufficient to activate B-06. The observed context includes GODEBUG and OTEL metadata; the [client verifier](../../scripts/prepare_b06_direct_client.py) reports their presence without exposing the endpoint and refuses binding. Do not edit the real Docker context or interpret metadata as proof of network activity.
 
 An unexpected file, directory, link or changed byte in a [B-06 exclusive profile](../../scripts/prepare_b06_direct_profile.py) causes refusal. Preserve the profile and any partial preparation; do not overwrite it, copy personal Docker configuration or treat a sanitized proposed environment as an enforced sandbox.
+
+The read-only B-06 descriptor survey found inherited Authenticated Users mutation grants on the D: profile and ancestor paths. Preserve the profile and do not modify inherited ACLs of the repository or volume. A fresh restricted custody root and a reviewed token/ancestor policy are needed before activation; the classifier is not Windows AccessCheck.

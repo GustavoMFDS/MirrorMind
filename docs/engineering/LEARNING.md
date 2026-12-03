@@ -1605,3 +1605,5 @@ Exercise: in [direct intent tests](../../tests/unit/test_b06_direct_intent.py), 
 Exercise: compare the two client verifier outcomes in [client tests](../../tests/unit/test_b06_direct_client.py): matching bytes with no extra runtime metadata versus matching bytes with telemetry metadata. Explain why neither identifies the process serving the named pipe.
 
 Exercise: in [profile regressions](../../tests/unit/test_b06_direct_profile.py), inject a fictional inherited variable or extra credential file and contrast the new explicit environment with inventory refusal. Explain why neither proves Windows ACL or daemon isolation.
+
+Exercise: use [descriptor tests](../../tests/unit/test_b06_direct_custody.py) to compare a read-only grant, an inheritance-only ACE, and an ancestor delete-child grant. Explain why even a clean DACL screen is not proof of exclusive token access, resistance to privileged processes, or authenticated persistence.

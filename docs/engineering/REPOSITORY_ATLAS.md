@@ -1622,3 +1622,5 @@ forecast claims or cross-repository changes.
 - [B-06 local client binding](../../scripts/prepare_b06_direct_client.py), [client verification tests](../../tests/unit/test_b06_direct_client.py): bounded exact-byte observation, local endpoint and controller refusal; no daemon attestation.
 
 - [B-06 exclusive client profile](../../scripts/prepare_b06_direct_profile.py) and [profile regressions](../../tests/unit/test_b06_direct_profile.py): session-bound minimum files and inert argv/environment; no CLI execution.
+
+- [B-06 Windows descriptor collector](../../scripts/observe_b06_direct_custody.ps1), [conservative classifier](../../scripts/prepare_b06_direct_custody.py), [descriptor regressions](../../tests/unit/test_b06_direct_custody.py): read-only ACL survey, not effective access or protected custody.
