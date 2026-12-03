@@ -1116,3 +1116,5 @@ Get-VHD could not query the expected Hyper-V WMI class on the observed Windows h
 The information-only Virtual Disk API succeeded where Get-VHD WMI failed. Do not interpret a 1 TiB virtual disk size as usable free space; physical file length and caller-available host capacity remain separate. No disk attachment is needed for this metadata query.
 
 A Docker API identity can remain stable after WSL guest storage disappears. Check the HCS attachment event, controller/slot, guest process epoch and current event cursor; never infer continuity from a responding API. The observed detach at HCS record 11135 stopped the idle trial; Resource Saver remains an unverified explanation. Do not auto-rebind after refusal.
+
+For B-06 HCS inspection, use the read-only collector with an existing cursor and exact VM GUID. Compare the anchor hash with a previously retained observation. A gap, unavailable/disabled log, changed tail, target VM event or exceeded deadline is a refusal, not permission to rebind. Historical replay of actual event 11135 used a synthetic clock; it is not live monitoring evidence.

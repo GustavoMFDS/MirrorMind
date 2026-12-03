@@ -1615,3 +1615,5 @@ Exercise: use [host volume regressions](../../tests/unit/test_b06_direct_host_st
 Exercise: use [VHDX geometry tests](../../tests/unit/test_b06_direct_vhdx.py) to distinguish virtual size, physical file length, sector/block geometry and unknown guest free bytes.
 
 Exercise: replay a detach with an unchanged daemon ID through the [generation tests](../../tests/unit/test_b06_direct_generation.py); explain why log completeness and a trusted classification source are separate prerequisites from the pure state machine.
+
+Exercise: run the [HCS fixture tests](../../tests/unit/test_b06_direct_hcs.py) and explain why checking an event cursor and anchor is distinct from independently authenticating the log, why the entire target VM is conservatively fenced, and why historical samples cannot establish current capacity.
