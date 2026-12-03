@@ -1,0 +1,116 @@
+"""Read-only guest adapter: fixtures never start WSL or Docker."""
+import json
+
+import pytest
+from test_b06_direct_host_storage import values
+from test_b06_direct_image import plan
+from test_b06_direct_profile import isolated as isolated_fixture
+
+from scripts import prepare_b06_direct_generation as gen
+from scripts import prepare_b06_direct_guest as guest
+from scripts import prepare_b06_direct_host_storage as host
+from scripts import prepare_b06_direct_image as direct
+
+isolated = isolated_fixture
+VM = "00000000-0000-0000-0000-000000000001"
+CONTROLLER = "00000000-0000-0000-0000-000000000002"
+DAEMON = "00000000-0000-0000-0000-000000000003"
+DEVICE = f"/sys/devices/{CONTROLLER}/host0/target0:0:0/0:0:0:3"
+WWID = "naa." + "a"*32
+INFO = "|".join(map(json.dumps, (DAEMON, "linux", "/var/lib/docker", "29.10.1", "overlayfs", "2"))).encode()
+GUEST = (f"PID=172\nSTART=1641\nDEVICE={DEVICE}\nWWID={WWID}\n"
+         "Filesystem 1024-blocks Used Available Capacity Mounted on\n"
+         "/dev/sdd 1055762868 2585584 999473812 0% /mnt/docker-desktop-disk\n"
+         "/dev/sdd 1055762868 2585584 999473812 0% /mnt/docker-desktop-disk\n").encode()
+
+
+def context():
+    pair = values()
+    obs = host.evaluate(plan(), pair, pair, 0, 1)
+    def identity(row):
+        return direct._hash({k: row[k] for k in ("path", "volume", "device", "inode")})
+    g = gen.Generation(direct._hash(DAEMON), direct._hash(VM), direct._hash(CONTROLLER),
+                       direct._hash([DEVICE, WWID]), direct._hash(["172", "1641"]),
+                       identity(obs["observations"][2]), identity(obs["observations"][3]), 11127)
+    return g, obs
+
+
+def test_passive_state_encoding():
+    assert not guest.running(b"")
+    assert guest.running("docker-desktop\r\n".encode("utf-16-le"))
+    assert guest.running("\ufeffUbuntu\r\ndocker-desktop\r\n".encode("utf-16-le"))
+    assert not guest.running("Ubuntu\r\n".encode("utf-16-le"))
+
+
+@pytest.mark.parametrize("data", [b"x", b"x"*16386, " docker-desktop\r\n".encode("utf-16-le"),
+                                 "docker-desktop\nDocker\nDocker\n".encode("utf-16-le")])
+def test_listing_rejects_invalid(data):
+    with pytest.raises(ValueError):
+        guest.running(data)
+
+
+def test_metrics_reconcile():
+    g, obs = context()
+    result = guest.reconcile(g, VM, CONTROLLER, 11127, INFO, GUEST, obs)
+    assert result.generation == g
+    assert result.guest_free == 999473812*1024
+    assert result.backing_free == obs["backing_available"]
+
+
+@pytest.mark.parametrize("data", [GUEST.replace(b"PID=172", b"PID=0"),
+                                 GUEST.replace(b"/0:0:0:3", b"/0:0:0:4"),
+                                 GUEST.replace(b"/dev/sdd", b"/dev/sda", 1),
+                                 GUEST.replace(b"999473812", b"9999999999999999"),
+                                 GUEST.replace(b"WWID=naa.", b"WWID=bad."),
+                                 GUEST+b"extra\n"])
+def test_guest_refuses_malformed(data):
+    with pytest.raises(ValueError):
+        guest.decode_guest(data, CONTROLLER)
+
+
+@pytest.mark.parametrize("data", [INFO.replace(b'"linux"', b'"windows"'),
+                                 INFO.replace(b'"overlayfs"', b'"other"'),
+                                 INFO.replace(b'"/var/lib/docker"', b'"/other"'),
+                                 INFO.replace(b'"2"', b'2'), INFO+b'|"extra"'])
+def test_daemon_refuses_malformed(data):
+    with pytest.raises(ValueError):
+        guest.decode_daemon(data)
+
+
+def test_changed_epoch_rejected():
+    g, obs = context()
+    with pytest.raises(ValueError, match="generation changed"):
+        guest.reconcile(g, VM, CONTROLLER, 11127, INFO, GUEST.replace(b"START=1641", b"START=1642"), obs)
+
+
+@pytest.mark.parametrize("state,approval,message", [(False, True, "WSL stopped"),
+                                                    (True, False, "approval required")])
+def test_no_dispatch_without_running_and_approval(isolated, monkeypatch, state, approval, message):
+    g, _ = context()
+    monkeypatch.setattr(guest, "passive_state", lambda *a, **kw: state)
+    monkeypatch.setattr(guest.exe, "_bounded_process", lambda *a, **kw: pytest.fail("unexpected dispatch"))
+    with pytest.raises(ValueError, match=message):
+        guest.measure(isolated, g, VM, CONTROLLER, 11127, None, None, "a"*64, 10,
+                      wake_race_accepted=approval)
+
+
+def test_fixed_read_only_sequence_fixture(isolated, monkeypatch):
+    g, obs = context()
+    calls = []
+    monkeypatch.setattr(guest, "DOCKER_EXE", isolated.executable)
+    monkeypatch.setattr(guest, "passive_state", lambda *a, **kw: True)
+    monkeypatch.setattr(guest.sup, "read_host", lambda *a, **kw: obs)
+    def transport(argv, data, **kw):
+        calls.append(argv)
+        if argv[0] == str(guest.WSL):
+            assert argv[1:] == ("-d", "docker-desktop", "-u", "root", "--", "sh", "-s")
+            assert data == guest.GUEST
+            return guest.exe.ProcessResult(GUEST, b"", 0)
+        assert argv[5:7] == ("info", "--format")
+        assert kw["cwd"] == isolated.root / "work" and kw["env"] == isolated.environment()
+        assert not data
+        return guest.exe.ProcessResult(INFO, b"", 0)
+    monkeypatch.setattr(guest.exe, "_bounded_process", transport)
+    result = guest.measure(isolated, g, VM, CONTROLLER, 11127, None, None, "a"*64, 100,
+                           wake_race_accepted=True, clock=lambda: 1)
+    assert result.generation == g and len(calls) == 3

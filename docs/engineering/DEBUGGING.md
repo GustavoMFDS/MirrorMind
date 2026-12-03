@@ -1122,3 +1122,5 @@ For B-06 HCS inspection, use the read-only collector with an existing cursor and
 For a B-06 cursor journal, inspect the exact header pin and ordered canonical records read-only. A pending intent or partial record is uncertain; never reopen for writing, auto-recover, or infer success. A terminal refusal retains the last accepted cursor. The hash chain detects inconsistencies, not a privileged rewrite or rollback of a coherent history.
 
 The fixed Windows PowerShell executable can legitimately have multiple hard links due to system servicing. The supervisor permits those links only for the fixed regular system binary after checking ancestors and absence of reparse points; evidence and collector scripts retain the single-link restriction. A failed historical fixture is retained, never resumed.
+
+When docker-desktop WSL is stopped, the adapter returns before Docker info or guest shell dispatch. A passive list query is not an instruction to wake WSL. Retain the historical detach and obtain a fresh reviewed attachment epoch before a live measurement exercise. Do not substitute historical capacity or silently change suspension settings.

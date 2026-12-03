@@ -1621,3 +1621,5 @@ Exercise: run the [HCS fixture tests](../../tests/unit/test_b06_direct_hcs.py) a
 Exercise: run [cursor regressions](../../tests/unit/test_b06_direct_cursor.py), including abrupt process exit and failed persistence, and distinguish persisted intent from completed observations, NTFS descriptor screening from independent custody, and file flush from power-loss guarantees.
 
 Exercise: run [supervisor fixtures](../../tests/unit/test_b06_direct_supervisor.py), and distinguish bounded output and late-result refusal from a hard cancellation deadline, HCS log bracketing from continuous attestation, and host capacity from actual guest capacity.
+
+Exercise: run [guest adapter fixtures](../../tests/unit/test_b06_direct_guest.py). Explain the difference between a passive running-state check and a lease; compare actual historical decoding with simulated dispatch and a real stopped-state refusal.

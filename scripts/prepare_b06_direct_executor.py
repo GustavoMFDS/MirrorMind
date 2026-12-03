@@ -54,7 +54,7 @@ class _ExclusiveExport:
                 "actual_image_exported": False, "execution_authorized": False}
 
 
-def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdout_limit: int, export: _ExclusiveExport | None = None) -> ProcessResult:
+def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdout_limit: int, export: _ExclusiveExport | None = None, cwd=None, env=None) -> ProcessResult:
     """Private primitive: fixed callers only; bounded pipes, no shell.
 
     Reaps the immediate child, not a Docker daemon operation or arbitrary descendants.
@@ -63,7 +63,7 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
         raise ValueError("transport bounds")
     deadline = time.monotonic() + seconds
     child = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                             shell=False, close_fds=True)
+                             shell=False, close_fds=True, cwd=cwd, env=env)
     assert child.stdin is not None and child.stdout is not None and child.stderr is not None
     output = bytearray(); errors = bytearray()
     failed = threading.Event()

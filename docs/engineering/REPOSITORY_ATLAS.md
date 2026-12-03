@@ -1638,3 +1638,5 @@ forecast claims or cross-repository changes.
 - [B-06 persistent HCS cursor and observation cycle](../../scripts/prepare_b06_direct_cursor.py), with [cursor regressions](../../tests/unit/test_b06_direct_cursor.py): exclusive bounded journal, persisted intent/decision, no automatic resume.
 
 - [B-06 bounded acquisition supervisor](../../scripts/prepare_b06_direct_supervisor.py) and [supervisor regressions](../../tests/unit/test_b06_direct_supervisor.py): fixed read-only HCS/host probes, event bracketing and acquisition deadline.
+
+- [B-06 daemon and guest acquisition adapter](../../scripts/prepare_b06_direct_guest.py) and [adapter regressions](../../tests/unit/test_b06_direct_guest.py): fixed read-only command sequence, passive WSL state guard, normalized metric reconciliation.
