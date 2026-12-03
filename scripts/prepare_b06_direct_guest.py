@@ -226,4 +226,5 @@ def measure(profile, expected, vm, controller, attachment, backing, export, wsl_
     attest()
     metrics = reconcile(expected, vm, controller, attachment, first, guest.stdout, host)
     sup._remaining(deadline, clock)
-    return metrics
+    return cur.Metrics(metrics.generation, metrics.backing_free, metrics.export_free,
+                       metrics.guest_free, expected_endpoint.digest)

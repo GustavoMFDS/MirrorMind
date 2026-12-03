@@ -120,6 +120,7 @@ def test_fixed_read_only_sequence_fixture(isolated, monkeypatch):
     result = guest.measure(isolated, g, VM, CONTROLLER, 11127, None, None, "a"*64, 100,
                            expected_endpoint=ENDPOINT, wake_race_accepted=True, clock=lambda: 1)
     assert result.generation == g and len(calls) == 3 and len(attestations) == 6
+    assert result.endpoint_digest == ENDPOINT.digest
 
 
 def test_endpoint_required_before_dispatch(isolated, monkeypatch):

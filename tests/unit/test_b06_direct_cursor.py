@@ -188,3 +188,42 @@ def test_refusal_write_failure_never_returns_success(tmp_path, monkeypatch):
         c.run(lambda _: (raw(), replace(METRICS, generation=None)), clock(1, 2))
     assert inspect(j)["pending"] and j.poisoned
     assert c.fence.failure
+
+
+def bound_journal(tmp_path, pin):
+    p = plan()
+    return cur.CursorJournal(tmp_path / f"b06-cursor-{p.session}", p, GEN, CURSOR, VM, 0,
+                             shared_host_volume=False, endpoint_digest=pin)
+
+
+def test_endpoint_pin_persisted_and_evidence_bound(tmp_path):
+    pin = "a"*64
+    j = bound_journal(tmp_path, pin)
+    assert j.header["schema"] == 2 and j.header["endpoint_digest"] == pin
+    c = cur.ObservationCycle(j, plan(), GEN, CURSOR, VM, 0, shared_host_volume=False,
+                             endpoint_digest=pin)
+    result = c.run(lambda _: (raw(), replace(METRICS, endpoint_digest=pin)), clock(1, 2))
+    assert result["persisted_records"] == 2 and inspect(j)["accepted"] == 1
+
+
+@pytest.mark.parametrize("pin,observed", [("a"*64, None), ("a"*64, "b"*64), (None, "a"*64)])
+def test_endpoint_evidence_mismatch_terminal(tmp_path, pin, observed):
+    j = bound_journal(tmp_path, pin)
+    c = cur.ObservationCycle(j, plan(), GEN, CURSOR, VM, 0, shared_host_volume=False,
+                             endpoint_digest=pin)
+    with pytest.raises(ValueError):
+        c.run(lambda _: (raw(), replace(METRICS, endpoint_digest=observed)), clock(1, 2))
+    assert inspect(j)["terminal"] and not inspect(j)["accepted"]
+
+
+def test_endpoint_pin_substitution_refused(tmp_path):
+    j = bound_journal(tmp_path, "a"*64)
+    with pytest.raises(ValueError, match="fresh"):
+        cur.ObservationCycle(j, plan(), GEN, CURSOR, VM, 0, shared_host_volume=False,
+                             endpoint_digest="b"*64)
+
+
+def test_legacy_header_shape_preserved(tmp_path):
+    j = journal(tmp_path)
+    assert j.header["schema"] == 1 and "endpoint_digest" not in j.header
+    assert not inspect(j)["resume_authorized"]

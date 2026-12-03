@@ -24,7 +24,7 @@ def _canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
 
 
-def _header(plan, generation, cursor, vm, started_ns, shared):
+def _header(plan, generation, cursor, vm, started_ns, shared, endpoint_digest=None):
     direct.validate_plan(plan)
     if type(generation) is not gen.Generation or type(cursor) is not hcs.Cursor:
         raise ValueError("invalid cursor binding")
@@ -36,9 +36,13 @@ def _header(plan, generation, cursor, vm, started_ns, shared):
     monitor._uint(started_ns)
     deadline = started_ns + plan.duration_seconds * 10**9
     monitor._uint(deadline)
-    return {"schema": 1, "plan": plan.digest, "session": plan.session, "head": plan.head,
+    header = {"schema": 1, "plan": plan.digest, "session": plan.session, "head": plan.head,
             "generation": asdict(generation), "cursor": asdict(cursor), "vm": vm,
             "start": started_ns, "deadline": deadline, "shared": shared}
+    if endpoint_digest is not None:
+        direct._hex(endpoint_digest, 64)
+        header.update(schema=2, endpoint_digest=endpoint_digest)
+    return header
 
 
 def _directory(path):
@@ -122,8 +126,8 @@ def _advance(header, state, row):
 class CursorJournal:
     """Exclusive writer, no reopen path. A failed append poisons the writer."""
 
-    def __init__(self, path: Path, plan, generation, cursor, vm, started_ns, *, shared_host_volume):
-        self.header = _header(plan, generation, cursor, vm, started_ns, shared_host_volume)
+    def __init__(self, path: Path, plan, generation, cursor, vm, started_ns, *, shared_host_volume, endpoint_digest=None):
+        self.header = _header(plan, generation, cursor, vm, started_ns, shared_host_volume, endpoint_digest)
         if path.name != f"b06-cursor-{plan.session}":
             raise ValueError("cursor session path mismatch")
         _directory(path.parent)
@@ -173,13 +177,14 @@ class Metrics:
     backing_free: int
     export_free: int
     guest_free: int
+    endpoint_digest: str | None = None
 
 
 class ObservationCycle:
     """One acquisition per persisted intent; no automatic rebind or retry."""
 
-    def __init__(self, journal: CursorJournal, plan, generation, cursor, vm, started_ns, *, shared_host_volume):
-        expected = _header(plan, generation, cursor, vm, started_ns, shared_host_volume)
+    def __init__(self, journal: CursorJournal, plan, generation, cursor, vm, started_ns, *, shared_host_volume, endpoint_digest=None):
+        expected = _header(plan, generation, cursor, vm, started_ns, shared_host_volume, endpoint_digest)
         if (type(journal) is not CursorJournal or journal.header != expected or journal.count
                 or journal.poisoned):
             raise ValueError("fresh cursor journal required")
@@ -206,11 +211,18 @@ class ObservationCycle:
             finished = clock()
             if type(metrics) is not Metrics:
                 raise ValueError("missing acquisition metrics")
+            if metrics.endpoint_digest != self.journal.header.get("endpoint_digest"):
+                raise ValueError("endpoint evidence does not match persisted pin")
+            if metrics.endpoint_digest is not None:
+                direct._hex(metrics.endpoint_digest, 64)
             tail, events = hcs.normalize(raw, self.cursor, self.vm)
             window = gen.Window(metrics.generation, started, finished, self.cursor.record,
                                 tail.record, events, True, metrics.backing_free,
                                 metrics.export_free, metrics.guest_free)
-            evidence = direct._hash({"events": raw, "window": asdict(window)})
+            evidence_input = {"events": raw, "window": asdict(window)}
+            if metrics.endpoint_digest is not None:
+                evidence_input["endpoint_digest"] = metrics.endpoint_digest
+            evidence = direct._hash(evidence_input)
             hcs.apply(self.fence, raw, self.cursor, self.vm, window, finished)
         except Exception:  # noqa: BLE001 - untrusted acquisition callback must fail closed
             self.fence.failure = self.fence.failure or "acquisition or validation failed"
