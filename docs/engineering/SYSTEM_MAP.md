@@ -793,3 +793,5 @@ The [B-06 builder isolation planner](../../scripts/prepare_b06_builder_isolation
 The [B-06 fictional journal](../../scripts/prepare_b06_isolation_journal.py) persists plan-bound preparation transitions; it emits no OS mutation or actual watchdog action.
 
 [B-06 fake operation coordinator](../../scripts/prepare_b06_isolation_adapter.py) composes fictional rules and SQLite journal transitions; no privileged adapter or actual watchdog.
+
+The [persistent fictional backend](../../scripts/prepare_b06_isolation_adapter.py) can be reopened by a separate process after the fixture parent reaps the controller. No autonomous timer or actual OS adapter.

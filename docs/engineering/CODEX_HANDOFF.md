@@ -1179,3 +1179,5 @@ B-06 owner authorized preparation only. [Reversible isolation planner and protoc
 B-06 fictional SQLite journal and watchdog decision model prepared; actual privileged adapter and independent watchdog remain unimplemented. No live rule or probe authorization. See [isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
 
 B-06 fixed fake adapter and recovery coordination prepared; 46 cumulative isolation tests pass. Actual privileged operations and process-independent recovery remain unimplemented and unauthorized.
+
+B-06 sequential cross-process fictional recovery validated (53 cumulative isolation tests, six new process-exit cases). Actual watchdog, privileged adapter, independent review and local operator remain prerequisites. No rule/build/probe authority.

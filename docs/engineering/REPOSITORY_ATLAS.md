@@ -1600,3 +1600,5 @@ forecast claims or cross-repository changes.
 - [B-06 fictional journal](../../scripts/prepare_b06_isolation_journal.py) and [journal tests](../../tests/unit/test_b06_isolation_journal.py): SQLite transition and recovery decisions, no rule adapter.
 
 - [B-06 fake operation coordinator](../../scripts/prepare_b06_isolation_adapter.py), [adapter tests](../../tests/unit/test_b06_isolation_adapter.py): in-memory fault injection only.
+
+- [B-06 cross-process recovery tests](../../tests/unit/test_b06_isolation_process_recovery.py): fictional separate SQLite state and controller exit; no firewall operations.

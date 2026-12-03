@@ -1,7 +1,9 @@
 """Fixed fictional backend and recovery coordinator; no Windows or network adapter."""
 from __future__ import annotations
 
+import sqlite3
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from scripts.prepare_b06_builder_isolation import Plan, Rule, _digest, _validate_plan
 from scripts.prepare_b06_isolation_journal import Journal
@@ -56,11 +58,99 @@ class FakeBackend:
         return {r.name: self.rules[r.name] for r in self.plan.rules if r.name in self.rules}
 
 
-class Coordinator:
-    """Test harness only; accepts the exact fake class, never a dispatch callback."""
+class PersistentFakeBackend:
+    """Separate local fixture database, never a real firewall policy store."""
 
-    def __init__(self, journal: Journal, backend: FakeBackend):
-        if type(journal) is not Journal or type(backend) is not FakeBackend or journal.plan != backend.plan:
+    def __init__(self, path: Path, plan: Plan, *, create: bool = False):
+        _validate_plan(plan)
+        self.plan = plan
+        self.baseline_matches = True
+        self.fault: str | None = None
+        if create:
+            with path.open("xb"):
+                pass
+        self.db = sqlite3.connect(path.resolve().as_uri() + "?mode=rw", uri=True,
+                                  isolation_level=None, timeout=1)
+        try:
+            self.db.execute("PRAGMA synchronous=FULL")
+            if create:
+                self.db.execute("BEGIN IMMEDIATE")
+                self.db.execute("CREATE TABLE binding (digest TEXT NOT NULL)")
+                self.db.execute("CREATE TABLE rules (name TEXT PRIMARY KEY, identity TEXT NOT NULL)")
+                self.db.execute("CREATE TABLE writes (seq INTEGER PRIMARY KEY, action TEXT NOT NULL, name TEXT NOT NULL)")
+                self.db.execute("INSERT INTO binding VALUES(?)", (plan.plan_sha256,))
+                self.db.execute("COMMIT")
+            self._binding()
+        except BaseException:
+            self.db.close()
+            raise
+
+    def _binding(self):
+        if self.db.execute("SELECT digest FROM binding LIMIT 2").fetchall() != [(self.plan.plan_sha256,)]:
+            raise ValueError("fictional backend binding mismatch")
+
+    def close(self):
+        self.db.close()
+
+    def _scope(self, rule: Rule):
+        if type(rule) is not Rule or rule not in self.plan.rules:
+            raise ValueError("outside fictional scope")
+
+    def _write(self, rule: Rule, action: str, identity: str | None = None):
+        self._scope(rule)
+        if not self.baseline_matches:
+            raise ValueError("fictional baseline drift")
+        if self.fault == action + "_before":
+            raise UncertainOperation("fictional response unavailable before write")
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            self._binding()
+            row = self.db.execute("SELECT identity FROM rules WHERE name=?", (rule.name,)).fetchone()
+            serial = self.db.execute("SELECT COUNT(*) FROM writes").fetchone()[0]
+            if serial >= 4:
+                raise ValueError("fictional write budget exhausted")
+            if action == "create":
+                if row is not None:
+                    raise ValueError("fictional collision")
+                identity = _digest({"plan": self.plan.plan_sha256, "rule": rule.name, "serial": serial})
+                self.db.execute("INSERT INTO rules VALUES(?,?)", (rule.name, identity))
+            elif action == "remove":
+                if identity is None or row != (identity,):
+                    raise ValueError("fictional compare-and-delete refused")
+                self.db.execute("DELETE FROM rules WHERE name=? AND identity=?", (rule.name, identity))
+            else:
+                raise ValueError("unsupported fictional operation")
+            self.db.execute("INSERT INTO writes VALUES(?,?,?)", (serial + 1, action, rule.name))
+            self.db.execute("COMMIT")
+        except BaseException:
+            if self.db.in_transaction:
+                self.db.execute("ROLLBACK")
+            raise
+        if self.fault == action + "_after":
+            raise UncertainOperation("fictional response unavailable after write")
+        return identity
+
+    def create(self, rule: Rule) -> str:
+        identity = self._write(rule, "create")
+        assert identity is not None
+        return identity
+
+    def remove(self, rule: Rule, identity: str):
+        self._write(rule, "remove", identity)
+
+    def observe(self) -> dict[str, str]:
+        if self.fault == "observe":
+            raise UncertainOperation("fictional observation unavailable")
+        self._binding()
+        return {r.name: row[0] for r in self.plan.rules
+                if (row := self.db.execute("SELECT identity FROM rules WHERE name=?", (r.name,)).fetchone()) is not None}
+
+
+class Coordinator:
+    """Test harness only; accepts exact fictional classes, never a dispatch callback."""
+
+    def __init__(self, journal: Journal, backend: FakeBackend | PersistentFakeBackend):
+        if type(journal) is not Journal or type(backend) not in (FakeBackend, PersistentFakeBackend) or journal.plan != backend.plan:
             raise ValueError("exact matching fictional backend required")
         self.journal = journal
         self.backend = backend

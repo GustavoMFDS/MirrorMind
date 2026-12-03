@@ -1076,3 +1076,5 @@ Read [B-06 reversible isolation procedure](changes/B06_BUILDER_ISOLATION_PREPARA
 The [journal tests](../../tests/unit/test_b06_isolation_journal.py) exercise real process exit around fictional SQLite transitions. They do not establish Windows firewall recovery.
 
 [B-06 adapter regressions](../../tests/unit/test_b06_isolation_adapter.py) cover lost create/remove responses before and after fictional writes, with no automatic retry.
+
+[Cross-process recovery regressions](../../tests/unit/test_b06_isolation_process_recovery.py) preserve uncertain create/remove outcomes and foreign fixture rules; no automatic retry or live firewall evidence.

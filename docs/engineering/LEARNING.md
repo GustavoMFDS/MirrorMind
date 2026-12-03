@@ -1577,3 +1577,5 @@ Read [B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md
 A durable intention is not observed ownership. [B-06 journal model](../../scripts/prepare_b06_isolation_journal.py) preserves uncertainty instead of inferring a successful rule mutation after controller loss.
 
 A [fictional recovery coordinator](../../scripts/prepare_b06_isolation_adapter.py) can reopen a journal but is not independent of the shared fake backend or host clock.
+
+Separate-process recovery from persisted state is distinct from an autonomous watchdog with live privileges, independent recovery and enforced timing. See [B-06 isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
