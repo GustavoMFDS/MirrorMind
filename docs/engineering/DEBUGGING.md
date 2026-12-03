@@ -1094,3 +1094,5 @@ A valid HMAC on an older journal or checkpoint does not establish freshness. B-0
 A timed-out local Docker CLI is not evidence that the daemon stopped its operation. See [locked transport tests](../../tests/unit/test_b06_direct_executor.py) for the narrower immediate-child fixture evidence.
 
 Docker CLI --storage-opt help is not proof of quota support for the observed containerd snapshotter. See [B-06 storage decision](changes/B06_OFFLINE_IMAGE_PREPARATION.md).
+
+The monitored preparation budget is not a hard quota. A reported SizeRw is not physical backing-store allocation. See [monitor tests](../../tests/unit/test_b06_direct_monitor.py) for fictional boundary cases.

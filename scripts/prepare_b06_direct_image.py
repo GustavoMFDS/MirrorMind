@@ -165,7 +165,8 @@ def next_review(plan: Plan, state: Review, step: str, evidence: dict[str, object
     if step == "review":
         expected = {"artifact_review": True, "revised_rev05_review": True,
                     "owner_execution_approved": True, "custody_reviewed": True,
-                    "client_context_verified": True, "output_tag_absent": True}
+                    "client_context_verified": True, "output_tag_absent": True,
+                    "monitored_preparation_budget_reviewed": True}
     elif step == "create":
         cid = evidence.get("container_id")
         _hex(cid, 64)
@@ -177,7 +178,7 @@ def next_review(plan: Plan, state: Review, step: str, evidence: dict[str, object
                     "memory_bytes": PREP_MEMORY, "memory_swap_bytes": PREP_MEMORY,
                     "nano_cpus": 2000000000, "pids": 64, "restart": "no", "user": "0:0",
                     "env_exact_reviewed": True, "security_profile_reviewed": True,
-                    "entrypoint_exact": True, "writable_disk_bound_verified": True,
+                    "entrypoint_exact": True, "storage_monitor_armed": True,
                     "independent_timeout_recovery_verified": True}
     elif step in {"transfer", "readback"}:
         expected = {"container_id": cid, "manifest": MANIFEST, "destination_files": 166,
@@ -185,7 +186,7 @@ def next_review(plan: Plan, state: Review, step: str, evidence: dict[str, object
     elif step == "install":
         expected = {"container_id": cid, "exit_code": 0, "stopped": True, "timed_out": False,
                     "oom": False, "network_boundary_verified": True, "resource_bounds_verified": True,
-                    "daemon_scope_reviewed": True}
+                    "daemon_scope_reviewed": True, "storage_samples_complete": True}
     elif step == "verify":
         expected = {"container_id": cid, "stopped": True, "dependencies_verified": True,
                     "source_bytes_verified": True, "rootfs_diff_reviewed": True,

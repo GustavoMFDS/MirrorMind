@@ -114,7 +114,8 @@ def test_subtree_readback():
 
 def review_evidence():
     return {"artifact_review": True, "revised_rev05_review": True, "owner_execution_approved": True,
-            "custody_reviewed": True, "client_context_verified": True, "output_tag_absent": True}
+            "custody_reviewed": True, "client_context_verified": True, "output_tag_absent": True,
+                   "monitored_preparation_budget_reviewed": True}
 
 
 @pytest.mark.parametrize("step,evidence,now", [

@@ -1612,3 +1612,5 @@ forecast claims or cross-repository changes.
 - [B-06 bounded direct transfer](../../scripts/prepare_b06_direct_transfer.py), [transfer tests](../../tests/unit/test_b06_direct_transfer.py): exact in-memory TAR and nonextracting validation; no Docker execution.
 
 - [B-06 locked direct transport and inspection](../../scripts/prepare_b06_direct_executor.py), [executor tests](../../tests/unit/test_b06_direct_executor.py): fixed child fixtures and strict fictional inspection only.
+
+- [B-06 preparation budget/recovery decisions](../../scripts/prepare_b06_direct_monitor.py), [monitor tests](../../tests/unit/test_b06_direct_monitor.py): fictional measurements, exact-ID nonauthorizing recovery proposals.

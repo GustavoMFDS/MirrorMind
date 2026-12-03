@@ -1197,3 +1197,5 @@ B-06 bounded transfer prepared: 28 new tests, 122 cumulative. Real stage generat
 B-06 locked transport and inspection increment: 37 new tests, 159 cumulative; real acquired OCI config digest verified. Do not expand fictional tests indefinitely. Resolve writable-layer quota, streamed export, daemon reconciliation and revised independent review; no live Docker authorization.
 
 B-06 streamed fixture export implemented (6 new, 165 cumulative). Engine 29.10.1 uses containerd overlayfs; individual hard writable-layer quota NOT_VERIFIED. Resolve preparation-only storage budget versus hard quota before further implementation; independent REV-05/artifact review, daemon reconciliation and exact execution approval still required.
+
+B-06 owner approved option A design direction only. Monitor/ID recovery proposals prepared; 36 new tests, 201 cumulative. Actual measurement and daemon reconciliation, independent REV-05/artifact review, full local gate and explicit execution approval remain open. No live Docker actions.
