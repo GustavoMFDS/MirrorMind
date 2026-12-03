@@ -1175,3 +1175,5 @@ Exact image and all 38 wheels acquired under separate owner authority, no instal
 ## B-06 builder isolation preparation
 
 B-06 owner authorized preparation only. [Reversible isolation planner and protocol](changes/B06_BUILDER_ISOLATION_PREPARATION.md) are inert; no rule executor or watchdog is implemented. Do not apply rules, change host settings, run probes/builds or promote REV-05.
+
+B-06 fictional SQLite journal and watchdog decision model prepared; actual privileged adapter and independent watchdog remain unimplemented. No live rule or probe authorization. See [isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md).

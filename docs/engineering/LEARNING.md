@@ -1573,3 +1573,5 @@ Read [B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md
 ## B-06 builder isolation preparation
 
 [B-06 isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md) distinguishes a rule plan, a journaled mutation, actual network enforcement and independently verified restoration. A simulated rollback is not host evidence.
+
+A durable intention is not observed ownership. [B-06 journal model](../../scripts/prepare_b06_isolation_journal.py) preserves uncertainty instead of inferring a successful rule mutation after controller loss.

@@ -789,3 +789,5 @@ The [B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md)
 ## B-06 builder isolation preparation
 
 The [B-06 builder isolation planner](../../scripts/prepare_b06_builder_isolation.py) is a pure preparation utility. It models exact rule scope and rollback observations; no OS adapter, host settings change or build is available.
+
+The [B-06 fictional journal](../../scripts/prepare_b06_isolation_journal.py) persists plan-bound preparation transitions; it emits no OS mutation or actual watchdog action.
