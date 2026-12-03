@@ -1606,3 +1606,5 @@ forecast claims or cross-repository changes.
 - [B-06 fictional supervisor](../../scripts/prepare_b06_isolation_supervisor.py), [supervisor tests](../../tests/unit/test_b06_isolation_supervisor.py): bounded child process and fictional recovery only.
 
 - [Locked Windows firewall adapter](../../scripts/B06WindowsFirewallAdapter.psm1), [locked watchdog source](../../scripts/B06WindowsIsolationWatchdog.ps1), [PowerShell static tests](../../tests/static/Test-B06WindowsIsolationPreparation.ps1): partial operational source only; no live invocation.
+
+- [B-06 direct image protocol](../../scripts/prepare_b06_direct_image.py), [static and fictional tests](../../tests/unit/test_b06_direct_image.py): no BuildKit or actual Docker dispatch.

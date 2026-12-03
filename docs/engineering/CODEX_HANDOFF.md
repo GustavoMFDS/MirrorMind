@@ -1189,3 +1189,5 @@ B-06 owner approved operational source preparation only. Locked adapter and part
 B-06 locked journal representation and recovery plan source: 65 static/fictional PowerShell checks, 59 Python regressions. Protected file source is unexecuted; external checkpoint/key custody, shared controller/watchdog fencing and actual recovery dispatch remain open. No operational activation.
 
 B-06 authenticated checkpoint source and guarded pair persistence prepared, 88 PowerShell checks. Independent checkpoint CAS/custody is not provisioned; live recovery remains blocked. Do not equate same-host DPAPI with independent administration. Decide custody and isolation target before activation.
+
+B-06 owner authorized direct-image protocol implementation only. Planner and static/fictional tests passed (35 new, 94 cumulative); real stage mapping 167 inputs to 166 destinations verified. Executor, independent revised REV-05, artifact admission and execution authorization remain open. No new VM or Docker mutations.

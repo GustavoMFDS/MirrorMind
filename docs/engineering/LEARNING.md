@@ -1587,3 +1587,5 @@ An observed CIM instance and fingerprint do not by themselves establish journale
 Separate authenticated bytes, trusted checkpoint, actual durable file custody and privileged dispatch; none follows automatically from the others. See [B-06 journal preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
 
 Checkpoint authentication, immutable local files, independent anti-rollback custody and actual privileged recovery are distinct requirements. See [B-06 isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
+
+Avoid conflating no-pull and container-network isolation with daemon-wide egress prevention. See [direct preparation limitations](changes/B06_OFFLINE_IMAGE_PREPARATION.md).

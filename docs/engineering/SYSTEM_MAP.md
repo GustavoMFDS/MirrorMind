@@ -803,3 +803,5 @@ The [fictional supervisor](../../scripts/prepare_b06_isolation_supervisor.py) ow
 The [locked B-06 Windows adapter](../../scripts/B06WindowsFirewallAdapter.psm1) authenticates fictional journal bytes and produces nonauthorizing recovery candidates. Private local file/mutex/dispatch branches remain blocked.
 
 The [B-06 Windows adapter](../../scripts/B06WindowsFirewallAdapter.psm1) now binds recovery candidates to authenticated checkpoint generations. The private file and DPAPI paths are unexecuted, and the independent checkpoint advance gate always refuses.
+
+The [direct image protocol](../../scripts/prepare_b06_direct_image.py) is an inert alternative to BuildKit; it freezes reviewed input mapping and proposed command arguments without executing them.
