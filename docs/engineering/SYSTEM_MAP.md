@@ -805,3 +805,5 @@ The [locked B-06 Windows adapter](../../scripts/B06WindowsFirewallAdapter.psm1) 
 The [B-06 Windows adapter](../../scripts/B06WindowsFirewallAdapter.psm1) now binds recovery candidates to authenticated checkpoint generations. The private file and DPAPI paths are unexecuted, and the independent checkpoint advance gate always refuses.
 
 The [direct image protocol](../../scripts/prepare_b06_direct_image.py) is an inert alternative to BuildKit; it freezes reviewed input mapping and proposed command arguments without executing them.
+
+[Direct transfer preparation](../../scripts/prepare_b06_direct_transfer.py) constructs and verifies bounded archive bytes and provides a fictional receipt coordinator with a locked live entrypoint.

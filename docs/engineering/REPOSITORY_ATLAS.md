@@ -1608,3 +1608,5 @@ forecast claims or cross-repository changes.
 - [Locked Windows firewall adapter](../../scripts/B06WindowsFirewallAdapter.psm1), [locked watchdog source](../../scripts/B06WindowsIsolationWatchdog.ps1), [PowerShell static tests](../../tests/static/Test-B06WindowsIsolationPreparation.ps1): partial operational source only; no live invocation.
 
 - [B-06 direct image protocol](../../scripts/prepare_b06_direct_image.py), [static and fictional tests](../../tests/unit/test_b06_direct_image.py): no BuildKit or actual Docker dispatch.
+
+- [B-06 bounded direct transfer](../../scripts/prepare_b06_direct_transfer.py), [transfer tests](../../tests/unit/test_b06_direct_transfer.py): exact in-memory TAR and nonextracting validation; no Docker execution.

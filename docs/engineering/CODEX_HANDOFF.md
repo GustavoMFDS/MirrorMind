@@ -1191,3 +1191,5 @@ B-06 locked journal representation and recovery plan source: 65 static/fictional
 B-06 authenticated checkpoint source and guarded pair persistence prepared, 88 PowerShell checks. Independent checkpoint CAS/custody is not provisioned; live recovery remains blocked. Do not equate same-host DPAPI with independent administration. Decide custody and isolation target before activation.
 
 B-06 owner authorized direct-image protocol implementation only. Planner and static/fictional tests passed (35 new, 94 cumulative); real stage mapping 167 inputs to 166 destinations verified. Executor, independent revised REV-05, artifact admission and execution authorization remain open. No new VM or Docker mutations.
+
+B-06 bounded transfer prepared: 28 new tests, 122 cumulative. Real stage generated identical in-memory TAR twice (166 files); no Docker transport. Actual executor and resource enforcement, independent revised REV-05 and artifact admission remain open.

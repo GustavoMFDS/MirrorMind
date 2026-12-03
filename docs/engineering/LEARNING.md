@@ -1589,3 +1589,5 @@ Separate authenticated bytes, trusted checkpoint, actual durable file custody an
 Checkpoint authentication, immutable local files, independent anti-rollback custody and actual privileged recovery are distinct requirements. See [B-06 isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
 
 Avoid conflating no-pull and container-network isolation with daemon-wide egress prevention. See [direct preparation limitations](changes/B06_OFFLINE_IMAGE_PREPARATION.md).
+
+A deterministic verified transfer archive and a bounded fictional deadline do not establish actual container custody, storage quota or runtime termination. See [B-06 transfer preparation](changes/B06_OFFLINE_IMAGE_PREPARATION.md).
