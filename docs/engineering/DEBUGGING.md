@@ -1128,3 +1128,5 @@ When docker-desktop WSL is stopped, the adapter returns before Docker info or gu
 Do not select a Docker backend process by name alone: two backend PIDs may be present. Only a named-pipe observation identifies its server. A changed PID, creation time, executable identity or missing endpoint refuses the acquisition; a stopped WSL must be refused before opening the pipe. A detached generation is retired, even if the daemon ID later matches.
 
 The Docker backend executable may exceed the client limit. The backend-only digest uses a distinct fixed 192 MiB limit; do not broaden the default client or evidence bounds. If passive timing consumes the three-second window, refuse; do not assume an active query is faster.
+
+A persistent HCS worker is disposable: close it after a refusal, timeout, malformed response or changed source. Never restart it automatically to continue a rejected observation. Its transport reaps the immediate child; descendant pipe ownership may remain uncertain.

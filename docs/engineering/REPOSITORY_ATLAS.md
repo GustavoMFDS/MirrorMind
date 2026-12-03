@@ -1642,3 +1642,5 @@ forecast claims or cross-repository changes.
 - [B-06 daemon and guest acquisition adapter](../../scripts/prepare_b06_direct_guest.py) and [adapter regressions](../../tests/unit/test_b06_direct_guest.py): fixed read-only command sequence, passive WSL state guard, normalized metric reconciliation.
 
 - [B-06 endpoint process epoch observer](../../scripts/prepare_b06_direct_endpoint.py) and [endpoint regressions](../../tests/unit/test_b06_direct_endpoint.py): fixed named-pipe server metadata, bounded child and exact epoch comparison.
+
+- [B-06 persistent HCS worker](../../scripts/observe_b06_hcs_worker.ps1), [bounded transport](../../scripts/prepare_b06_direct_hcs_worker.py) and [worker regressions](../../tests/unit/test_b06_direct_hcs_worker.py): fixed passive collector, request/response framing, timeout and single-child cleanup.

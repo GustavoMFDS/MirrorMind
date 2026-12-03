@@ -1625,3 +1625,5 @@ Exercise: run [supervisor fixtures](../../tests/unit/test_b06_direct_supervisor.
 Exercise: run [guest adapter fixtures](../../tests/unit/test_b06_direct_guest.py). Explain the difference between a passive running-state check and a lease; compare actual historical decoding with simulated dispatch and a real stopped-state refusal.
 
 Exercise: run [endpoint epoch fixtures](../../tests/unit/test_b06_direct_endpoint.py) and distinguish PID reuse from process creation time, file hashes from loaded process image attestation, and repeated point-in-time pipe observations from continuous runtime authority.
+
+Exercise: run [persistent worker fixtures](../../tests/unit/test_b06_direct_hcs_worker.py). Compare cold and warm passive query latency and distinguish bounded request/response framing from process-tree containment and operational authorization.
