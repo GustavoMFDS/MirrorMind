@@ -1579,3 +1579,5 @@ A durable intention is not observed ownership. [B-06 journal model](../../script
 A [fictional recovery coordinator](../../scripts/prepare_b06_isolation_adapter.py) can reopen a journal but is not independent of the shared fake backend or host clock.
 
 Separate-process recovery from persisted state is distinct from an autonomous watchdog with live privileges, independent recovery and enforced timing. See [B-06 isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
+
+Autonomous fixture supervision is not independent privileged host recovery. See [preparation exit criteria](changes/B06_BUILDER_ISOLATION_PREPARATION.md).

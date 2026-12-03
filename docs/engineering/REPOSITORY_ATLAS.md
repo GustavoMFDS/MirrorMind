@@ -1602,3 +1602,5 @@ forecast claims or cross-repository changes.
 - [B-06 fake operation coordinator](../../scripts/prepare_b06_isolation_adapter.py), [adapter tests](../../tests/unit/test_b06_isolation_adapter.py): in-memory fault injection only.
 
 - [B-06 cross-process recovery tests](../../tests/unit/test_b06_isolation_process_recovery.py): fictional separate SQLite state and controller exit; no firewall operations.
+
+- [B-06 fictional supervisor](../../scripts/prepare_b06_isolation_supervisor.py), [supervisor tests](../../tests/unit/test_b06_isolation_supervisor.py): bounded child process and fictional recovery only.

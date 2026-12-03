@@ -1181,3 +1181,5 @@ B-06 fictional SQLite journal and watchdog decision model prepared; actual privi
 B-06 fixed fake adapter and recovery coordination prepared; 46 cumulative isolation tests pass. Actual privileged operations and process-independent recovery remain unimplemented and unauthorized.
 
 B-06 sequential cross-process fictional recovery validated (53 cumulative isolation tests, six new process-exit cases). Actual watchdog, privileged adapter, independent review and local operator remain prerequisites. No rule/build/probe authority.
+
+B-06 synthetic isolation preparation exit: 59 cumulative targeted tests. Do not extend simulations indefinitely. Require exact privileged implementation/recovery review and local operator before live work; no host mutation, probes or build approved.
