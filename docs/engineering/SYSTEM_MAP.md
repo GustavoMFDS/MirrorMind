@@ -851,3 +851,5 @@ On Windows the persistent HCS transport now uses [Job Object containment](../../
 The shared one-shot transport now also uses the gated Windows Job Object launcher, preserving explicit cwd/env and binary input. It refuses unexpected surviving job processes and verifies zero active processes before acceptance. External service work and non-Windows descendants remain outside this containment.
 
 The Windows one-shot transport now attaches bounded diagnostic member snapshots and safe executable basenames to transport refusals. The guest adapter attaches fixed acquisition-stage labels. Diagnostic success or failure cannot replace mandatory refusal and job termination.
+
+The preparation-only [HostWorker](../../scripts/prepare_b06_direct_host_worker.py) reuses the contained persistent transport with fixed plan/backing/export paths and a sequence-bound host-only request. The guest adapter optionally accepts an exact bound worker; the default one-shot path is preserved. Both use the same parent-side host reconciliation. Warm it outside the cycle; no fallback on refusal. Close its context after any cycle refusal.

@@ -194,3 +194,35 @@ def test_transport_refusal_attributed_to_stage(isolated, monkeypatch, stage):
         "second daemon": ["first daemon", "guest", "second daemon"],
     }
     assert calls == expected[stage]
+
+
+def test_host_worker_exact_binding_required(isolated, monkeypatch):
+    g, _ = context()
+    monkeypatch.setattr(guest, "passive_state", lambda *a, **kw: pytest.fail("dispatch"))
+    with pytest.raises(ValueError, match="exact host worker"):
+        guest.measure(isolated, g, VM, CONTROLLER, 11127, None, None, "a"*64, 100,
+                      expected_endpoint=ENDPOINT, wake_race_accepted=True, host_worker=object())
+
+
+def test_bound_host_worker_used(isolated, monkeypatch):
+    from scripts.prepare_b06_direct_host_worker import HostWorker
+
+    g, obs = context()
+    worker = object.__new__(HostWorker)
+    worker.plan, worker.backing, worker.export = isolated.plan, None, None
+    calls = []
+    def read(self, p, backing, export, deadline):
+        assert (p, backing, export, deadline) == (isolated.plan, None, None, 100)
+        calls.append("host")
+        return obs
+    monkeypatch.setattr(HostWorker, "read", read)
+    monkeypatch.setattr(guest, "DOCKER_EXE", isolated.executable)
+    monkeypatch.setattr(guest, "passive_state", lambda *a, **kw: True)
+    monkeypatch.setattr(guest.endpoint, "read", lambda *a, **kw: ENDPOINT)
+    monkeypatch.setattr(guest.sup, "read_host", lambda *a, **kw: pytest.fail("one-shot fallback"))
+    monkeypatch.setattr(guest.exe, "_bounded_process", lambda argv, *a, **kw:
+                        guest.exe.ProcessResult(GUEST if argv[0] == str(guest.WSL) else INFO, b"", 0))
+    result = guest.measure(isolated, g, VM, CONTROLLER, 11127, None, None, "a"*64, 100,
+                           expected_endpoint=ENDPOINT, wake_race_accepted=True,
+                           host_worker=worker, clock=lambda: 1)
+    assert result.generation == g and calls == ["host"]

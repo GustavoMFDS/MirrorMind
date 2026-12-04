@@ -1633,3 +1633,5 @@ Exercise: run the [Windows job regressions](../../tests/unit/test_b06_direct_job
 The [job fixtures](../../tests/unit/test_b06_direct_job.py) also test one-shot transport timeout, a successful child leaving a descendant, exact binary input and isolated cwd/env, and assignment refusal. These exercise actual Windows process containment, not Docker service cancellation.
 
 The job and guest fixtures now distinguish a reproduced live-descendant refusal from an unattributed historical failure. The stage-label tests cover initial WSL and endpoint, first daemon, guest, host and second daemon failure; the Windows diagnostic-failure fixture verifies that cleanup remains mandatory.
+
+Exercise: run [host worker regressions](../../tests/unit/test_b06_direct_host_worker.py), comparing real Windows file/volume observations in separate versus warmed processes. Compare identity and conservative capacity screening, not exact free-space counters across time. Host-only timing is not a full acquisition guarantee.

@@ -170,7 +170,7 @@ def reconcile(expected, vm, controller, attachment, daemon, guest, host):
 
 
 def measure(profile, expected, vm, controller, attachment, backing, export, wsl_sha256, deadline,
-            *, expected_endpoint=None, wake_race_accepted=False, clock=time.monotonic_ns):
+            *, expected_endpoint=None, wake_race_accepted=False, clock=time.monotonic_ns, host_worker=None):
     """Explicitly scoped read-only dispatch, not a guarantee of no WSL wake.
 
     A caller must obtain separate owner approval for the race. This boolean is
@@ -179,6 +179,12 @@ def measure(profile, expected, vm, controller, attachment, backing, export, wsl_
     if type(profile) is not prof.IsolatedClient or type(expected) is not gen.Generation:
         raise ValueError("invalid metric binding")
     expected.validate()
+    if host_worker is not None:
+        from scripts.prepare_b06_direct_host_worker import HostWorker
+        if type(host_worker) is not HostWorker:
+            raise ValueError("exact host worker required")
+        if (host_worker.plan, host_worker.backing, host_worker.export) != (profile.plan, backing, export):
+            raise ValueError("host worker binding mismatch")
 
     def query(stage, call):
         try:
@@ -227,7 +233,8 @@ def measure(profile, expected, vm, controller, attachment, backing, export, wsl_
         GUEST, seconds=sup._remaining(deadline, clock), stdout_limit=8192))
     if guest.stderr:
         raise ValueError("guest query error output")
-    host = query("host", lambda: sup.read_host(profile.plan, backing, export, deadline, clock=clock))
+    host = query("host", lambda: sup.read_host(profile.plan, backing, export, deadline, clock=clock)
+                 if host_worker is None else host_worker.read(profile.plan, backing, export, deadline))
     second = info("second")
     if decode_daemon(first) != decode_daemon(second):
         raise ValueError("daemon changed during acquisition")

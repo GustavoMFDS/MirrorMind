@@ -1646,3 +1646,5 @@ forecast claims or cross-repository changes.
 - [B-06 persistent HCS worker](../../scripts/observe_b06_hcs_worker.ps1), [bounded transport](../../scripts/prepare_b06_direct_hcs_worker.py) and [worker regressions](../../tests/unit/test_b06_direct_hcs_worker.py): fixed passive collector, request/response framing, timeout and single-child cleanup.
 
 - [B-06 Windows job containment](../../scripts/prepare_b06_direct_job.py) and [descendant regressions](../../tests/unit/test_b06_direct_job.py): private job, gated bootstrap, verified empty job on cleanup.
+
+- [B-06 persistent host capacity worker](../../scripts/prepare_b06_direct_host_worker.py) and [host worker regressions](../../tests/unit/test_b06_direct_host_worker.py): fixed plan/path binding, source pins, bounded transport, reconciliation and native passive timing.

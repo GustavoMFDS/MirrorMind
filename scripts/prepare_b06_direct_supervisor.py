@@ -94,22 +94,31 @@ _HOST_WORKER = (
 )
 
 
-def read_host(plan, backing: Path, export: Path, deadline: int, *, clock=time.monotonic_ns):
-    """Read host capacity in a bounded child; recompute its conservative result."""
-    direct.validate_plan(plan)
+def _host_paths(backing, export):
     for path, directory in ((backing, False), (export, True)):
         if not isinstance(path, Path) or not path.is_absolute() or ".." in path.parts:
             raise ValueError("invalid host path")
         for parent in path.parents:
             _checked_stat(parent, directory=True)
         _checked_stat(path, directory=directory)
+
+
+def read_host(plan, backing: Path, export: Path, deadline: int, *, clock=time.monotonic_ns):
+    """Read host capacity in a bounded child; recompute its conservative result."""
+    direct.validate_plan(plan)
+    _host_paths(backing, export)
     argv = (sys.executable, "-I", "-B", "-c", _HOST_WORKER, str(ROOT), plan.head,
             plan.session, str(backing), str(export))
     result = exe._bounded_process(argv, b"", seconds=_remaining(deadline, clock), stdout_limit=65536)
     _remaining(deadline, clock)
     if result.stderr:
         raise ValueError("host collector error output")
-    raw = _decode(result.stdout)
+    verified = _reconcile_host(plan, backing, export, _decode(result.stdout))
+    _remaining(deadline, clock)
+    return verified
+
+
+def _reconcile_host(plan, backing, export, raw):
     rows = raw.get("observations")
     if type(rows) is not list or len(rows) != 4:
         raise ValueError("host observation inventory")
@@ -119,7 +128,6 @@ def read_host(plan, backing: Path, export: Path, deadline: int, *, clock=time.mo
     verified = host.evaluate(plan, observations[:2], observations[2:], 0, raw["elapsed_ns"])
     if raw != verified:
         raise ValueError("host observation reconciliation mismatch")
-    _remaining(deadline, clock)
     return verified
 
 def _safe_window(raw, cursor, vm):
