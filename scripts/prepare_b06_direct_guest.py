@@ -170,7 +170,7 @@ def reconcile(expected, vm, controller, attachment, daemon, guest, host):
 
 
 def measure(profile, expected, vm, controller, attachment, backing, export, wsl_sha256, deadline,
-            *, expected_endpoint=None, wake_race_accepted=False, clock=time.monotonic_ns, host_worker=None, endpoint_worker=None):
+            *, expected_endpoint=None, wake_race_accepted=False, clock=time.monotonic_ns, host_worker=None, endpoint_worker=None, wsl_worker=None):
     """Explicitly scoped read-only dispatch, not a guarantee of no WSL wake.
 
     A caller must obtain separate owner approval for the race. This boolean is
@@ -186,6 +186,11 @@ def measure(profile, expected, vm, controller, attachment, backing, export, wsl_
         if (host_worker.plan, host_worker.backing, host_worker.export) != (profile.plan, backing, export):
             raise ValueError("host worker binding mismatch")
 
+    if wsl_worker is not None:
+        from scripts.prepare_b06_direct_wsl_worker import WslWorker
+        if type(wsl_worker) is not WslWorker or wsl_worker.wsl_sha256 != wsl_sha256:
+            raise ValueError("exact bound WSL worker required")
+
     def query(stage, call):
         try:
             return call()
@@ -193,7 +198,8 @@ def measure(profile, expected, vm, controller, attachment, backing, export, wsl_
             raise exe.TransportRefusal(f"{stage}: {exc}") from exc
 
     def running_at(stage):
-        return query(stage, lambda: passive_state(deadline, wsl_sha256, clock=clock))
+        return query(stage, lambda: passive_state(deadline, wsl_sha256, clock=clock)
+                     if wsl_worker is None else wsl_worker.read(wsl_sha256, deadline))
 
     if not running_at("initial WSL state"):
         raise ValueError("WSL stopped; no daemon or guest dispatch")

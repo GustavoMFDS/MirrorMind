@@ -250,3 +250,27 @@ def test_bound_endpoint_worker_used(isolated, monkeypatch):
                            expected_endpoint=ENDPOINT, wake_race_accepted=True,
                            endpoint_worker=worker, clock=lambda: 1)
     assert result.endpoint_digest == ENDPOINT.digest and calls == ["endpoint"]*6
+
+
+def test_bound_wsl_worker_preserves_all_guards(isolated, monkeypatch):
+    from scripts.prepare_b06_direct_wsl_worker import WslWorker
+
+    g, obs = context()
+    worker = object.__new__(WslWorker)
+    worker.wsl_sha256 = "a"*64
+    calls = []
+    def read(self, sha, deadline):
+        assert sha == "a"*64 and deadline == 100
+        calls.append("WSL")
+        return True
+    monkeypatch.setattr(WslWorker, "read", read)
+    monkeypatch.setattr(guest, "DOCKER_EXE", isolated.executable)
+    monkeypatch.setattr(guest, "passive_state", lambda *a, **kw: pytest.fail("fallback"))
+    monkeypatch.setattr(guest.endpoint, "read", lambda *a, **kw: ENDPOINT)
+    monkeypatch.setattr(guest.sup, "read_host", lambda *a, **kw: obs)
+    monkeypatch.setattr(guest.exe, "_bounded_process", lambda argv, *a, **kw:
+                        guest.exe.ProcessResult(GUEST if argv[0] == str(guest.WSL) else INFO, b"", 0))
+    result = guest.measure(isolated, g, VM, CONTROLLER, 11127, None, None, "a"*64, 100,
+                           expected_endpoint=ENDPOINT, wake_race_accepted=True,
+                           wsl_worker=worker, clock=lambda: 1)
+    assert result.generation == g and calls == ["WSL"]*11

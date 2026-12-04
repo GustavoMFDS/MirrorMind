@@ -1650,3 +1650,5 @@ forecast claims or cross-repository changes.
 - [B-06 persistent host capacity worker](../../scripts/prepare_b06_direct_host_worker.py) and [host worker regressions](../../tests/unit/test_b06_direct_host_worker.py): fixed plan/path binding, source pins, bounded transport, reconciliation and native passive timing.
 
 - [B-06 persistent endpoint worker](../../scripts/prepare_b06_direct_endpoint_worker.py) and [endpoint worker protocol regressions](../../tests/unit/test_b06_direct_endpoint_worker.py): expected epoch, fixed requests and fresh backend digest.
+
+- [B-06 persistent passive WSL worker](../../scripts/prepare_b06_direct_wsl_worker.py) and [protocol regressions](../../tests/unit/test_b06_direct_wsl_worker.py): fixed list command, bounded output and job-member refusal.

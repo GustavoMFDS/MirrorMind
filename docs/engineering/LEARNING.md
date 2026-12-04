@@ -1637,3 +1637,5 @@ The job and guest fixtures now distinguish a reproduced live-descendant refusal 
 Exercise: run [host worker regressions](../../tests/unit/test_b06_direct_host_worker.py), comparing real Windows file/volume observations in separate versus warmed processes. Compare identity and conservative capacity screening, not exact free-space counters across time. Host-only timing is not a full acquisition guarantee.
 
 The [endpoint worker fixtures](../../tests/unit/test_b06_direct_endpoint_worker.py) verify sequential requests, repeated native invocation via a fake, no query before a valid frame, approval and epoch refusal. Compare a full backend hash in separate versus persistent processes without connecting to Docker; distinguish measured proxy cost from actual endpoint acquisition.
+
+The [WSL worker fixtures](../../tests/unit/test_b06_direct_wsl_worker.py) exercise distinct fresh list responses, invalid frames, exact binding and refusal on an unexpected job member count. The guest fixture retains eleven guards. Compare real passive list queries and a separately labeled combined proxy; an elapsed proxy below the deadline does not establish full-cycle feasibility.
