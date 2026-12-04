@@ -1641,3 +1641,5 @@ The [endpoint worker fixtures](../../tests/unit/test_b06_direct_endpoint_worker.
 The [WSL worker fixtures](../../tests/unit/test_b06_direct_wsl_worker.py) exercise distinct fresh list responses, invalid frames, exact binding and refusal on an unexpected job member count. The guest fixture retains eleven guards. Compare real passive list queries and a separately labeled combined proxy; an elapsed proxy below the deadline does not establish full-cycle feasibility.
 
 The Windows job fixtures now exercise forced primary lookup failure with actual native fallback on a disposable live descendant, forced dual failure, path redaction and verified zero-active cleanup. The historical WSL survivor still lacks a proven identity. No grace period or retry is introduced.
+
+The Windows job tests exercise suspended creation, assignment and deadline refusal before target execution, stdio handle allowlisting, binary input and environment, nonzero exit, timeout and surviving descendants. Passive WSL timing is separate from guest acquisition; it does not prove a historical survivor cause.

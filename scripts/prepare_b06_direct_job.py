@@ -6,11 +6,13 @@ This is not a security boundary against privileged actors or external services.
 from __future__ import annotations
 
 import ctypes as c
+import math
 import os
 import re
 import subprocess
 import sys
 import time
+from contextlib import ExitStack
 from ctypes import wintypes as w
 
 _BOOTSTRAP = (
@@ -61,6 +63,7 @@ class Job:
             "QueryFullProcessImageNameW": ([w.HANDLE, w.DWORD, w.LPWSTR,
                                             c.POINTER(w.DWORD)], w.BOOL),
             "K32GetProcessImageFileNameW": ([w.HANDLE, w.LPWSTR, w.DWORD], w.DWORD),
+            "ResumeThread": ([w.HANDLE], w.DWORD),
             "WaitForSingleObject": ([w.HANDLE, w.DWORD], w.DWORD),
         }
         for name, (args, result) in signatures.items():
@@ -194,3 +197,122 @@ def launch(argv, deadline, *, cwd=None, env=None):
         finally:
             job.close()
         raise
+
+
+class _SuspendedChild:
+    """Small owned process-handle interface for the bounded one-shot reader."""
+
+    def __init__(self, api, handle, pid, stdin, stdout, stderr):
+        self.api, self._handle, self.pid = api, handle, pid
+        self.stdin, self.stdout, self.stderr = stdin, stdout, stderr
+        self.returncode = None
+
+    def poll(self):
+        if self.returncode is None:
+            status = self.api.WaitForSingleObject(self._handle, 0)
+            if status == self.api.WAIT_OBJECT_0:
+                self.returncode = self.api.GetExitCodeProcess(self._handle)
+            elif status != self.api.WAIT_TIMEOUT:
+                raise OSError("unexpected process wait result")
+        return self.returncode
+
+    def wait(self, timeout):
+        if self.poll() is None:
+            status = self.api.WaitForSingleObject(self._handle, math.ceil(timeout * 1000))
+            if status == self.api.WAIT_TIMEOUT:
+                raise subprocess.TimeoutExpired("contained process", timeout)
+            if status != self.api.WAIT_OBJECT_0:
+                raise OSError("unexpected process wait result")
+            self.returncode = self.api.GetExitCodeProcess(self._handle)
+        return self.returncode
+
+    def kill(self):
+        if self.poll() is None:
+            try:
+                self.api.TerminateProcess(self._handle, 1)
+            except OSError:
+                if self.poll() is None:
+                    raise
+
+    def close_handle(self):
+        if self._handle is not None:
+            handle, self._handle = self._handle, None
+            self.api.CloseHandle(handle)
+
+
+def launch_suspended(argv, deadline, *, cwd=None, env=None):
+    """Direct Windows one-shot launch, explicit stdio and assignment before resume."""
+    import _winapi
+    import msvcrt
+
+    if not argv or not os.path.isabs(argv[0]) or time.monotonic_ns() >= deadline:
+        raise ValueError("absolute executable and unexpired deadline required")
+    owned = Job()
+    child = None
+    with ExitStack() as pipes:
+        def pair():
+            r, wfd = os.pipe()
+            try:
+                reader = os.fdopen(r, "rb")
+            except BaseException:
+                os.close(r)
+                os.close(wfd)
+                raise
+            pipes.enter_context(reader)
+            try:
+                writer = os.fdopen(wfd, "wb")
+            except BaseException:
+                os.close(wfd)
+                raise
+            pipes.enter_context(writer)
+            return reader, writer
+
+        try:
+            incoming, stdin = pair()
+            stdout, outgoing = pair()
+            stderr, error = pair()
+            ends = (incoming, outgoing, error)
+            handles = [msvcrt.get_osfhandle(f.fileno()) for f in ends]
+            si = subprocess.STARTUPINFO(dwFlags=subprocess.STARTF_USESTDHANDLES,
+                                        hStdInput=handles[0], hStdOutput=handles[1],
+                                        hStdError=handles[2],
+                                        lpAttributeList={"handle_list": handles})
+            with ExitStack() as startup:
+                try:
+                    for f in ends:
+                        os.set_inheritable(f.fileno(), True)
+                    if time.monotonic_ns() >= deadline:
+                        raise ValueError("acquisition deadline exceeded")
+                    # CPython supplies STARTUPINFOEX and Unicode environment handling.
+                    hp, ht, pid, _ = _winapi.CreateProcess(
+                        argv[0], subprocess.list2cmdline(argv), None, None, True,
+                        0x00000004, env, os.fspath(cwd) if cwd is not None else None, si)
+                    startup.callback(_winapi.CloseHandle, ht)
+                    child = _SuspendedChild(_winapi, hp, pid, stdin, stdout, stderr)
+                finally:
+                    for f in ends:
+                        f.close()
+                owned.assign(child)
+                if owned.active() != 1 or child.poll() is not None:
+                    raise ValueError("unexpected suspended job inventory")
+                if time.monotonic_ns() >= deadline:
+                    raise ValueError("acquisition deadline exceeded")
+                if owned.k.ResumeThread(ht) != 1:
+                    raise RuntimeError("unexpected primary thread suspend count")
+            pipes.pop_all()
+            return child, owned
+        except BaseException:
+            try:
+                try:
+                    if child is not None:
+                        child.kill()
+                        child.wait(timeout=2)
+                finally:
+                    owned.terminate()
+            finally:
+                try:
+                    if child is not None:
+                        child.close_handle()
+                finally:
+                    owned.close()
+            raise

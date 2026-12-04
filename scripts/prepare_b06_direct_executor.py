@@ -60,7 +60,7 @@ class _ExclusiveExport:
                 "actual_image_exported": False, "execution_authorized": False}
 
 
-def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdout_limit: int, export: _ExclusiveExport | None = None, cwd=None, env=None) -> ProcessResult:
+def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdout_limit: int, export: _ExclusiveExport | None = None, cwd=None, env=None, direct_launch=False) -> ProcessResult:
     """Private primitive: fixed callers only; bounded pipes, no shell.
 
     On Windows, contains released worker descendants in a private job.
@@ -72,7 +72,8 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
     deadline = deadline_ns / 1e9
     owned_job = None
     if os.name == "nt":
-        child, owned_job = job.launch(argv, deadline_ns, cwd=cwd, env=env)
+        launch = job.launch_suspended if direct_launch else job.launch
+        child, owned_job = launch(argv, deadline_ns, cwd=cwd, env=env)
     else:
         child = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                  shell=False, close_fds=True, cwd=cwd, env=env)
@@ -140,7 +141,8 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
                             min(deadline_ns, time.monotonic_ns() + 50_000_000))
                     except Exception:  # noqa: BLE001 - diagnostics cannot bypass termination
                         members = "unavailable"
-                    diagnostic = f"; active={active}; members={members}; bootstrap={child.pid}"
+                    role = "direct_pid" if direct_launch else "bootstrap"
+                    diagnostic = f"; active={active}; members={members}; {role}={child.pid}"
                     owned_job.terminate()
                 if owned_job.active() != 0:
                     raise RuntimeError("job cleanup uncertain; no retry")
@@ -149,12 +151,16 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
             elif child.poll() is None:
                 child.kill()
         finally:
-            if owned_job is not None:
-                owned_job.close()
-            child.wait(timeout=5)
-            for thread in threads:
-                if thread.ident is not None:
-                    thread.join(timeout=1)
+            try:
+                if owned_job is not None:
+                    owned_job.close()
+                child.wait(timeout=5)
+                for thread in threads:
+                    if thread.ident is not None:
+                        thread.join(timeout=1)
+            finally:
+                if direct_launch and os.name == "nt":
+                    child.close_handle()
     if any(t.is_alive() for t in threads):
         raise RuntimeError("pipe ownership unresolved; no retry")
     if reason is not None or failures:

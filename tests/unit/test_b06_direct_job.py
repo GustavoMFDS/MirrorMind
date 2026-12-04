@@ -211,3 +211,127 @@ def test_native_fallback_on_real_member(monkeypatch):
         exe._bounded_process((sys._base_executable, "-I", "-c", code), b"",
                              seconds=3, stdout_limit=8192)
     assert "cleanup=empty" in str(refusal.value)
+
+
+def test_suspended_assignment_precedes_execution(tmp_path, monkeypatch):
+    from scripts import prepare_b06_direct_executor as exe
+
+    marker = tmp_path / "executed"
+    original = job.Job.assign
+
+    def assign(self, child):
+        time.sleep(0.05)
+        assert not marker.exists()
+        original(self, child)
+        assert self.active() == 1 and child.poll() is None
+
+    monkeypatch.setattr(job.Job, "assign", assign)
+    result = exe._bounded_process(
+        (sys._base_executable, "-I", "-c",
+         "import pathlib,sys;pathlib.Path(sys.argv[1]).touch()", str(marker)),
+        b"", seconds=3, stdout_limit=8192, direct_launch=True)
+    assert marker.exists() and result.exit_code == 0
+
+
+def test_suspended_assignment_refusal_no_execution(tmp_path, monkeypatch):
+    from scripts import prepare_b06_direct_executor as exe
+
+    marker = tmp_path / "unexpected"
+
+    def refuse(self, child):
+        time.sleep(0.05)
+        assert child.poll() is None and not marker.exists()
+        raise ValueError("suspended assignment refused")
+
+    monkeypatch.setattr(job.Job, "assign", refuse)
+    with pytest.raises(ValueError, match="suspended assignment refused"):
+        exe._bounded_process(
+            (sys._base_executable, "-I", "-c",
+             "import pathlib,sys;pathlib.Path(sys.argv[1]).touch()", str(marker)),
+            b"", seconds=3, stdout_limit=8192, direct_launch=True)
+    assert not marker.exists()
+
+
+def test_suspended_stdio_and_explicit_handle_list(tmp_path):
+    import msvcrt
+
+    from scripts import prepare_b06_direct_executor as exe
+
+    data = bytes(range(256))*8
+    env = {"SystemRoot": os.environ["SystemRoot"], "PATH": "",
+           "B06_TEST_SENTINEL": "isolated"}
+    with (tmp_path / "not-inherited").open("wb") as extra:
+        handle = msvcrt.get_osfhandle(extra.fileno())
+        os.set_handle_inheritable(handle, True)
+        code = (
+            "import sys,os,ctypes;from ctypes import wintypes as w;"
+            "k=ctypes.WinDLL('kernel32',use_last_error=True);"
+            "k.GetHandleInformation.argtypes=[w.HANDLE,ctypes.POINTER(w.DWORD)];"
+            "k.GetHandleInformation.restype=w.BOOL;"
+            "assert not k.GetHandleInformation(int(sys.argv[2]),ctypes.byref(w.DWORD()));"
+            "assert os.environ['B06_TEST_SENTINEL']=='isolated';"
+            "assert os.environ['PATH']=='';assert os.getcwd()==sys.argv[1];"
+            "sys.stdout.buffer.write(sys.stdin.buffer.read())"
+        )
+        result = exe._bounded_process(
+            (sys._base_executable, "-I", "-c", code, str(tmp_path), str(handle)),
+            data, seconds=3, stdout_limit=8192, cwd=tmp_path, env=env, direct_launch=True)
+    assert result.stdout == data and not result.stderr and result.exit_code == 0
+
+
+@pytest.mark.parametrize("mode", ["exit", "timeout", "descendant"])
+def test_suspended_refusals_and_cleanup(monkeypatch, mode):
+    from scripts import prepare_b06_direct_executor as exe
+
+    observed = []
+    original = job.Job.terminate
+
+    def terminate(self):
+        before = self.active()
+        original(self)
+        observed.append((before, self.active()))
+
+    monkeypatch.setattr(job.Job, "terminate", terminate)
+    code = {
+        "exit": "raise SystemExit(7)",
+        "timeout": "import time;time.sleep(60)",
+        "descendant": (
+            "import sys,subprocess;"
+            "subprocess.Popen([sys.executable,'-I','-c','import time;time.sleep(60)'],"
+            "stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)"
+        ),
+    }[mode]
+    with pytest.raises(RuntimeError, match="child failed|deadline|surviving") as refusal:
+        exe._bounded_process((sys._base_executable, "-I", "-c", code), b"",
+                             seconds=0.5 if mode == "timeout" else 3,
+                             stdout_limit=8192, direct_launch=True)
+    if mode != "exit":
+        assert len(observed) == 1 and observed[0][0] >= 1 and observed[0][1] == 0
+        assert "direct_pid=" in str(refusal.value) and "cleanup=empty" in str(refusal.value)
+
+
+def test_suspended_deadline_after_assignment_never_executes(tmp_path, monkeypatch):
+    from scripts import prepare_b06_direct_executor as exe
+
+    marker = tmp_path / "unexpected"
+    original = job.Job.assign
+    observed = []
+
+    def assign(self, child):
+        original(self, child)
+        time.sleep(0.6)
+        assert child.poll() is None and not marker.exists()
+
+    terminate = job.Job.terminate
+    def cleanup(self):
+        terminate(self)
+        observed.append(self.active())
+
+    monkeypatch.setattr(job.Job, "assign", assign)
+    monkeypatch.setattr(job.Job, "terminate", cleanup)
+    with pytest.raises(ValueError, match="deadline"):
+        exe._bounded_process(
+            (sys._base_executable, "-I", "-c",
+             "import pathlib,sys;pathlib.Path(sys.argv[1]).touch()", str(marker)),
+            b"", seconds=0.5, stdout_limit=8192, direct_launch=True)
+    assert not marker.exists() and observed == [0]

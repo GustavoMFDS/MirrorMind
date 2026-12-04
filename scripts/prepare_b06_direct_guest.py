@@ -245,7 +245,7 @@ def measure(profile, expected, vm, controller, attachment, backing, export, wsl_
         raise ValueError("WSL stopped before guest query")
     guest = query("guest", lambda: exe._bounded_process(
         (str(WSL), "-d", "docker-desktop", "-u", "root", "--", "sh", "-s"),
-        GUEST, seconds=sup._remaining(deadline, clock), stdout_limit=8192))
+        GUEST, seconds=sup._remaining(deadline, clock), stdout_limit=8192, direct_launch=True))
     if guest.stderr:
         raise ValueError("guest query error output")
     host = query("host", lambda: sup.read_host(profile.plan, backing, export, deadline, clock=clock)
