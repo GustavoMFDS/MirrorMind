@@ -81,10 +81,14 @@ def test_one_shot_descendant_cleanup(monkeypatch, linger):
         "stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); "
         + ("time.sleep(60)" if linger else "pass")
     )
-    with pytest.raises(RuntimeError, match="deadline|surviving"):
+    with pytest.raises(exe.TransportRefusal, match="deadline|surviving") as refusal:
         exe._bounded_process((sys._base_executable, "-I", "-c", code), b"",
                              seconds=1 if linger else 3, stdout_limit=8192)
     assert len(observed) == 1 and observed[0][0] >= 1 and observed[0][1] == 0
+    assert "exe=python.exe" in str(refusal.value)
+    if not linger:
+        assert "active=1" in str(refusal.value)
+        assert ":python.exe:running" in str(refusal.value)
 
 
 def test_one_shot_preserves_binary_stdin_and_isolated_environment(tmp_path):
@@ -118,3 +122,29 @@ def test_one_shot_assignment_refusal(tmp_path, monkeypatch):
                               "import pathlib,sys;pathlib.Path(sys.argv[1]).touch()", str(target)),
                              b"", seconds=3, stdout_limit=8192)
     assert not target.exists()
+
+
+def test_one_shot_diagnostic_failure_still_terminates(monkeypatch):
+    from scripts import prepare_b06_direct_executor as exe
+
+    observed = []
+    original = job.Job.terminate
+
+    def terminate(self):
+        original(self)
+        observed.append(self.active())
+
+    def fail(*_):
+        raise OSError("fixture diagnostic unavailable")
+
+    monkeypatch.setattr(job.Job, "refusal_members", fail)
+    monkeypatch.setattr(job.Job, "terminate", terminate)
+    code = (
+        "import sys,subprocess; "
+        "subprocess.Popen([sys.executable,'-I','-c','import time;time.sleep(60)'],"
+        "stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)"
+    )
+    with pytest.raises(exe.TransportRefusal, match="surviving.*members=unavailable"):
+        exe._bounded_process((sys._base_executable, "-I", "-c", code), b"",
+                             seconds=3, stdout_limit=8192)
+    assert observed == [0]

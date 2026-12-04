@@ -144,3 +144,53 @@ def test_endpoint_drift_prevents_daemon_dispatch(isolated, monkeypatch):
     with pytest.raises(ValueError, match="epoch changed"):
         guest.measure(isolated, g, VM, CONTROLLER, 11127, None, None, "a"*64, 100,
                       expected_endpoint=ENDPOINT, wake_race_accepted=True, clock=lambda: 1)
+
+
+@pytest.mark.parametrize("stage", ["initial WSL state", "initial endpoint", "first daemon", "guest", "host", "second daemon"])
+def test_transport_refusal_attributed_to_stage(isolated, monkeypatch, stage):
+    g, obs = context()
+    calls = []
+    def refuse():
+        raise guest.exe.TransportRefusal("unexpected surviving job processes; exe=python.exe; active=1")
+
+    def passive(*args, **kwargs):
+        if stage == "initial WSL state":
+            refuse()
+        return True
+
+    def attest(*args, **kwargs):
+        if stage == "initial endpoint":
+            refuse()
+        return ENDPOINT
+
+    def host(*args, **kwargs):
+        if stage == "host":
+            refuse()
+        return obs
+
+    def transport(argv, data, **kwargs):
+        if argv[0] == str(guest.WSL):
+            calls.append("guest")
+            if stage == "guest":
+                refuse()
+            return guest.exe.ProcessResult(GUEST, b"", 0)
+        label = "first daemon" if "first daemon" not in calls else "second daemon"
+        calls.append(label)
+        if stage == label:
+            refuse()
+        return guest.exe.ProcessResult(INFO, b"", 0)
+
+    monkeypatch.setattr(guest, "DOCKER_EXE", isolated.executable)
+    monkeypatch.setattr(guest, "passive_state", passive)
+    monkeypatch.setattr(guest.endpoint, "read", attest)
+    monkeypatch.setattr(guest.sup, "read_host", host)
+    monkeypatch.setattr(guest.exe, "_bounded_process", transport)
+    with pytest.raises(guest.exe.TransportRefusal, match=f"^{stage}: unexpected surviving"):
+        guest.measure(isolated, g, VM, CONTROLLER, 11127, None, None, "a"*64, 100,
+                      expected_endpoint=ENDPOINT, wake_race_accepted=True, clock=lambda: 1)
+    expected = {
+        "initial WSL state": [], "initial endpoint": [], "first daemon": ["first daemon"],
+        "guest": ["first daemon", "guest"], "host": ["first daemon", "guest"],
+        "second daemon": ["first daemon", "guest", "second daemon"],
+    }
+    assert calls == expected[stage]

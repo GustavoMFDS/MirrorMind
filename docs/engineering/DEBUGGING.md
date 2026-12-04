@@ -1134,3 +1134,5 @@ A persistent HCS worker is disposable: close it after a refusal, timeout, malfor
 If the Windows job assignment fails, do not release the bootstrap or retry the observation. If job termination, zero-active query or pipe cleanup fails, report uncertain cleanup; do not infer success. The earlier immediate-child-only limitation still applies to the shared one-shot transport and non-Windows fixture path.
 
 The shared one-shot transport refuses job assignment failure, timeout, surviving descendants and uncertain cleanup. The Windows bootstrap gate is binary so input bytes are not translated. A nominal child exit code of zero does not override a surviving job member.
+
+For an unexpected surviving job process, inspect the fixed acquisition-stage label, executable basename, active count and best-effort member snapshots. PID membership and wait-state observations are point-in-time diagnostics, not stable identity or proof of a kernel accounting race. A diagnostic failure does not bypass termination. Preserve the terminal session and never retry it.

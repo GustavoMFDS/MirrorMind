@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -25,6 +26,10 @@ class ProcessResult:
     stdout: bytes
     stderr: bytes
     exit_code: int
+
+
+class TransportRefusal(RuntimeError):
+    """Fixed bounded transport diagnostic; never an acceptance result."""
 
 
 class _ExclusiveExport:
@@ -110,6 +115,7 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
                threading.Thread(target=drain, args=(child.stderr, errors, MAX_STDERR), daemon=True),
                threading.Thread(target=feed, daemon=True)]
     reason = None
+    diagnostic = ""
     try:
         for thread in threads:
             thread.start()
@@ -126,8 +132,15 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
     finally:
         try:
             if owned_job is not None:
-                if owned_job.active():
+                active = owned_job.active()
+                if active:
                     reason = reason or "unexpected surviving job processes"
+                    try:
+                        members = owned_job.refusal_members(
+                            min(deadline_ns, time.monotonic_ns() + 50_000_000))
+                    except Exception:  # noqa: BLE001 - diagnostics cannot bypass termination
+                        members = "unavailable"
+                    diagnostic = f"; active={active}; members={members}"
                     owned_job.terminate()
                 if owned_job.active() != 0:
                     raise RuntimeError("job cleanup uncertain; no retry")
@@ -143,7 +156,10 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
     if any(t.is_alive() for t in threads):
         raise RuntimeError("pipe ownership unresolved; no retry")
     if reason is not None or failures:
-        raise RuntimeError(reason or "transport failed; no retry")
+        name = Path(argv[0]).name
+        if not re.fullmatch(r"[A-Za-z0-9_.-]{1,48}", name):
+            name = "unknown"
+        raise TransportRefusal(f"{reason or 'transport failed; no retry'}; exe={name}{diagnostic}")
     if time.monotonic() >= deadline:
         raise RuntimeError("transport deadline exceeded")
     if child.returncode != 0:

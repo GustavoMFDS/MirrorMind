@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import ctypes as c
 import os
+import re
 import subprocess
 import sys
 import time
@@ -37,6 +38,11 @@ class _Accounting(c.Structure):
                 ("total", w.DWORD), ("active", w.DWORD), ("terminated", w.DWORD)]
 
 
+class _ProcessIds(c.Structure):
+    _fields_ = [("assigned", w.DWORD), ("count", w.DWORD),
+                ("pids", c.c_size_t * 8)]
+
+
 class Job:
     def __init__(self):
         if os.name != "nt":
@@ -51,6 +57,10 @@ class Job:
                                             c.POINTER(w.DWORD)], w.BOOL),
             "TerminateJobObject": ([w.HANDLE, w.UINT], w.BOOL),
             "CloseHandle": ([w.HANDLE], w.BOOL),
+            "OpenProcess": ([w.DWORD, w.BOOL, w.DWORD], w.HANDLE),
+            "QueryFullProcessImageNameW": ([w.HANDLE, w.DWORD, w.LPWSTR,
+                                            c.POINTER(w.DWORD)], w.BOOL),
+            "WaitForSingleObject": ([w.HANDLE, w.DWORD], w.DWORD),
         }
         for name, (args, result) in signatures.items():
             fn = getattr(k, name)
@@ -85,6 +95,42 @@ class Job:
         info = _Accounting()
         self._ok(self.k.QueryInformationJobObject(self.handle, 1, c.byref(info), c.sizeof(info), None))
         return info.active
+
+    def refusal_members(self, deadline_ns):
+        """Diagnostic only: bounded current membership, no process control."""
+        if time.monotonic_ns() >= deadline_ns:
+            return "deadline"
+        pids = _ProcessIds()
+        self._ok(self.k.QueryInformationJobObject(self.handle, 3, c.byref(pids),
+                                                  c.sizeof(pids), None))
+        if pids.count > 8 or pids.assigned != pids.count:
+            return "incomplete"
+        rows = []
+        for pid in pids.pids[:pids.count]:
+            if time.monotonic_ns() >= deadline_ns:
+                return "deadline"
+            handle = self.k.OpenProcess(0x101000, False, pid)
+            if not handle:
+                rows.append(f"{pid}:unknown")
+                continue
+            try:
+                member = w.BOOL()
+                self._ok(self.k.IsProcessInJob(handle, self.handle, c.byref(member)))
+                if not member.value:
+                    rows.append(f"{pid}:unbound")
+                    continue
+                name = c.create_unicode_buffer(32768)
+                size = w.DWORD(len(name))
+                ok = self.k.QueryFullProcessImageNameW(handle, 0, name, c.byref(size))
+                image = os.path.basename(name.value) if ok else "unknown"
+                if not re.fullmatch(r"[A-Za-z0-9_.-]{1,48}", image):
+                    image = "unknown"
+                state = {0: "signaled", 258: "running"}.get(
+                    self.k.WaitForSingleObject(handle, 0), "unknown")
+                rows.append(f"{pid}:{image}:{state}")
+            finally:
+                self._ok(self.k.CloseHandle(handle))
+        return ",".join(rows)[:160] or "empty"
 
     def terminate(self):
         self._ok(self.k.TerminateJobObject(self.handle, 1))

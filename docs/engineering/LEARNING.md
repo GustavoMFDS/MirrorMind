@@ -1631,3 +1631,5 @@ Exercise: run [persistent worker fixtures](../../tests/unit/test_b06_direct_hcs_
 Exercise: run the [Windows job regressions](../../tests/unit/test_b06_direct_job.py). Distinguish verified job membership before worker dispatch, normal termination and timeout, kill-on-close semantics, and the separate problem of work performed outside the process tree.
 
 The [job fixtures](../../tests/unit/test_b06_direct_job.py) also test one-shot transport timeout, a successful child leaving a descendant, exact binary input and isolated cwd/env, and assignment refusal. These exercise actual Windows process containment, not Docker service cancellation.
+
+The job and guest fixtures now distinguish a reproduced live-descendant refusal from an unattributed historical failure. The stage-label tests cover initial WSL and endpoint, first daemon, guest, host and second daemon failure; the Windows diagnostic-failure fixture verifies that cleanup remains mandatory.

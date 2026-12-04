@@ -849,3 +849,5 @@ The preparation-only [persistent HCS worker](../../scripts/prepare_b06_direct_hc
 On Windows the persistent HCS transport now uses [Job Object containment](../../scripts/prepare_b06_direct_job.py). A fixed isolated base-Python bootstrap waits for release after verified membership, then launches the worker. Normal close and timeout terminate the job and check zero active processes. The shared one-shot transport is unchanged; this is not a guarantee covering interpreter startup, external services, privileged actors or a hard cleanup deadline.
 
 The shared one-shot transport now also uses the gated Windows Job Object launcher, preserving explicit cwd/env and binary input. It refuses unexpected surviving job processes and verifies zero active processes before acceptance. External service work and non-Windows descendants remain outside this containment.
+
+The Windows one-shot transport now attaches bounded diagnostic member snapshots and safe executable basenames to transport refusals. The guest adapter attaches fixed acquisition-stage labels. Diagnostic success or failure cannot replace mandatory refusal and job termination.

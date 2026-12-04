@@ -179,7 +179,17 @@ def measure(profile, expected, vm, controller, attachment, backing, export, wsl_
     if type(profile) is not prof.IsolatedClient or type(expected) is not gen.Generation:
         raise ValueError("invalid metric binding")
     expected.validate()
-    if not passive_state(deadline, wsl_sha256, clock=clock):
+
+    def query(stage, call):
+        try:
+            return call()
+        except exe.TransportRefusal as exc:
+            raise exe.TransportRefusal(f"{stage}: {exc}") from exc
+
+    def running_at(stage):
+        return query(stage, lambda: passive_state(deadline, wsl_sha256, clock=clock))
+
+    if not running_at("initial WSL state"):
         raise ValueError("WSL stopped; no daemon or guest dispatch")
     if wake_race_accepted is not True:
         raise ValueError("separate wake-race approval required")
@@ -189,41 +199,42 @@ def measure(profile, expected, vm, controller, attachment, backing, export, wsl_
         raise ValueError("expected endpoint epoch required")
     expected_endpoint.validate()
     profile.verify_fixture_binding()
-    def attest():
-        if not passive_state(deadline, wsl_sha256, clock=clock):
+    def attest(stage):
+        if not running_at(stage + " WSL state"):
             raise ValueError("WSL stopped before endpoint observation")
-        endpoint.compare(expected_endpoint, endpoint.read(expected_endpoint.sha256, deadline, clock=clock))
+        endpoint.compare(expected_endpoint, query(stage + " endpoint", lambda: endpoint.read(expected_endpoint.sha256, deadline, clock=clock)))
 
-    attest()
+    attest("initial")
     argv = (str(profile.executable), "--config", str(profile.root / "config"), "--context",
             "desktop-linux", "info", "--format", "|".join("{{json ." + key + "}}" for key in INFO_KEYS))
-    def info():
-        if not passive_state(deadline, wsl_sha256, clock=clock):
+    def info(stage):
+        if not running_at(stage + " WSL state"):
             raise ValueError("WSL stopped before daemon query")
-        attest()
-        result = exe._bounded_process(argv, b"", seconds=sup._remaining(deadline, clock),
-                                      stdout_limit=8192, cwd=profile.root / "work",
-                                      env=profile.environment())
+        attest(stage + " before")
+        result = query(stage + " daemon", lambda: exe._bounded_process(
+            argv, b"", seconds=sup._remaining(deadline, clock),
+            stdout_limit=8192, cwd=profile.root / "work", env=profile.environment()))
         if result.stderr:
             raise ValueError("daemon query error output")
-        attest()
+        attest(stage + " after")
         return result.stdout
-    first = info()
+    first = info("first")
     decode_daemon(first)
-    if not passive_state(deadline, wsl_sha256, clock=clock):
+    if not running_at("guest WSL state"):
         raise ValueError("WSL stopped before guest query")
-    guest = exe._bounded_process((str(WSL), "-d", "docker-desktop", "-u", "root", "--", "sh", "-s"),
-                                 GUEST, seconds=sup._remaining(deadline, clock), stdout_limit=8192)
+    guest = query("guest", lambda: exe._bounded_process(
+        (str(WSL), "-d", "docker-desktop", "-u", "root", "--", "sh", "-s"),
+        GUEST, seconds=sup._remaining(deadline, clock), stdout_limit=8192))
     if guest.stderr:
         raise ValueError("guest query error output")
-    host = sup.read_host(profile.plan, backing, export, deadline, clock=clock)
-    second = info()
+    host = query("host", lambda: sup.read_host(profile.plan, backing, export, deadline, clock=clock))
+    second = info("second")
     if decode_daemon(first) != decode_daemon(second):
         raise ValueError("daemon changed during acquisition")
     profile.verify_fixture_binding()
-    if not passive_state(deadline, wsl_sha256, clock=clock):
+    if not running_at("final WSL state"):
         raise ValueError("WSL stopped after acquisition")
-    attest()
+    attest("final")
     metrics = reconcile(expected, vm, controller, attachment, first, guest.stdout, host)
     sup._remaining(deadline, clock)
     return cur.Metrics(metrics.generation, metrics.backing_free, metrics.export_free,
