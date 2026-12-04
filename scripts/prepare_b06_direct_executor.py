@@ -26,6 +26,8 @@ class ProcessResult:
     stdout: bytes
     stderr: bytes
     exit_code: int
+    job_drain_initial_active: int = 0
+    job_drain_ns: int = 0
 
 
 class TransportRefusal(RuntimeError):
@@ -60,7 +62,7 @@ class _ExclusiveExport:
                 "actual_image_exported": False, "execution_authorized": False}
 
 
-def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdout_limit: int, export: _ExclusiveExport | None = None, cwd=None, env=None, direct_launch=False) -> ProcessResult:
+def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdout_limit: int, export: _ExclusiveExport | None = None, cwd=None, env=None, direct_launch=False, await_job_exit=False) -> ProcessResult:
     """Private primitive: fixed callers only; bounded pipes, no shell.
 
     On Windows, contains released worker descendants in a private job.
@@ -68,6 +70,8 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
     """
     if type(data) is not bytes or len(data) > MAX_ARCHIVE or not 0 < seconds <= 300 or not 0 < stdout_limit <= direct.OUTPUT_MAX:
         raise ValueError("transport bounds")
+    if type(await_job_exit) is not bool or (await_job_exit and not direct_launch):
+        raise ValueError("job drain requires direct launch")
     deadline_ns = time.monotonic_ns() + int(seconds * 1e9)
     deadline = deadline_ns / 1e9
     owned_job = None
@@ -117,6 +121,10 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
                threading.Thread(target=feed, daemon=True)]
     reason = None
     diagnostic = ""
+    drain_started = None
+    drain_initial_active = 0
+    drain_ns = 0
+    drain_members = ""
     try:
         for thread in threads:
             thread.start()
@@ -128,8 +136,29 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
                 reason = "transport deadline exceeded"
                 break
             if child.poll() is not None and not any(t.is_alive() for t in threads):
-                break
-            failed.wait(0.01)
+                if failed.is_set():
+                    reason = "bounded transport failed"
+                    break
+                if await_job_exit and child.returncode != 0:
+                    reason = "child failed; no retry"
+                    break
+                if await_job_exit and owned_job is not None:
+                    active = owned_job.active()
+                    if active == 0:
+                        if drain_started is not None:
+                            drain_ns = time.monotonic_ns() - drain_started
+                        break
+                    if drain_started is None:
+                        drain_started = time.monotonic_ns()
+                        drain_initial_active = active
+                        try:
+                            drain_members = owned_job.refusal_members(
+                                min(deadline_ns, drain_started + 50_000_000))
+                        except Exception:  # noqa: BLE001 - diagnostic only
+                            drain_members = "unavailable"
+                else:
+                    break
+            failed.wait(max(0, min(0.01, deadline - time.monotonic())))
     finally:
         try:
             if owned_job is not None:
@@ -146,6 +175,8 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
                     owned_job.terminate()
                 if owned_job.active() != 0:
                     raise RuntimeError("job cleanup uncertain; no retry")
+                if drain_started is not None and reason is not None:
+                    diagnostic += f"; drain_initial={drain_initial_active}; drain_members={drain_members}"
                 if diagnostic:
                     diagnostic += "; cleanup=empty"
             elif child.poll() is None:
@@ -172,7 +203,8 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
         raise RuntimeError("transport deadline exceeded")
     if child.returncode != 0:
         raise RuntimeError("child failed; no retry")
-    return ProcessResult(bytes(output), bytes(errors), child.returncode)
+    return ProcessResult(bytes(output), bytes(errors), child.returncode,
+                         drain_initial_active, drain_ns)
 
 
 _FIXTURES = {

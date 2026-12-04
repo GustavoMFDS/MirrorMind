@@ -111,8 +111,10 @@ def test_fixed_read_only_sequence_fixture(isolated, monkeypatch):
         if argv[0] == str(guest.WSL):
             assert argv[1:] == ("-d", "docker-desktop", "-u", "root", "--", "sh", "-s")
             assert data == guest.GUEST
+            assert kw["direct_launch"] is True and kw["await_job_exit"] is True
             return guest.exe.ProcessResult(GUEST, b"", 0)
         assert argv[5:7] == ("info", "--format")
+        assert not kw.get("await_job_exit")
         assert kw["cwd"] == isolated.root / "work" and kw["env"] == isolated.environment()
         assert not data
         return guest.exe.ProcessResult(INFO, b"", 0)

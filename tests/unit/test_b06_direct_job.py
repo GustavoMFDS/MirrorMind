@@ -335,3 +335,71 @@ def test_suspended_deadline_after_assignment_never_executes(tmp_path, monkeypatc
              "import pathlib,sys;pathlib.Path(sys.argv[1]).touch()", str(marker)),
             b"", seconds=0.5, stdout_limit=8192, direct_launch=True)
     assert not marker.exists() and observed == [0]
+
+
+def test_natural_drain_requires_real_descendant_exit(tmp_path, monkeypatch):
+    from scripts import prepare_b06_direct_executor as exe
+
+    marker = tmp_path / "natural"
+    calls = []
+    original = job.Job.terminate
+
+    def terminate(self):
+        calls.append(self.active())
+        original(self)
+
+    monkeypatch.setattr(job.Job, "terminate", terminate)
+    code = (
+        "import sys,subprocess;"
+        "subprocess.Popen([sys.executable,'-I','-c',"
+        "'import time,pathlib,sys;time.sleep(0.45);pathlib.Path(sys.argv[1]).touch()',"
+        "sys.argv[1]],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);"
+        "print('complete',flush=True)"
+    )
+    result = exe._bounded_process((sys._base_executable, "-I", "-c", code, str(marker)),
+                                  b"", seconds=3, stdout_limit=8192,
+                                  direct_launch=True, await_job_exit=True)
+    assert result.stdout.strip() == b"complete" and result.exit_code == 0
+    assert marker.exists() and calls == []
+    assert result.job_drain_initial_active >= 1 and 0 < result.job_drain_ns < 3_000_000_000
+
+
+@pytest.mark.parametrize("mode", ["timeout", "nonzero"])
+def test_natural_drain_refusal_preserves_cleanup(monkeypatch, mode):
+    from scripts import prepare_b06_direct_executor as exe
+
+    observed = []
+    original = job.Job.terminate
+
+    def terminate(self):
+        before = self.active()
+        original(self)
+        observed.append((before, self.active()))
+
+    monkeypatch.setattr(job.Job, "terminate", terminate)
+    code = (
+        "import sys,subprocess;"
+        "subprocess.Popen([sys.executable,'-I','-c','import time;time.sleep(60)'],"
+        "stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);"
+        + ("raise SystemExit(7)" if mode == "nonzero" else "print('complete',flush=True)")
+    )
+    with pytest.raises(exe.TransportRefusal, match="deadline|child failed") as refusal:
+        exe._bounded_process((sys._base_executable, "-I", "-c", code),
+                             b"", seconds=1, stdout_limit=8192,
+                             direct_launch=True, await_job_exit=True)
+    assert len(observed) == 1 and observed[0][0] >= 1 and observed[0][1] == 0
+    msg = str(refusal.value)
+    assert "cleanup=empty" in msg
+    if mode == "timeout":
+        assert "drain_initial=1" in msg and "drain_members=" in msg
+    else:
+        assert "drain_initial=" not in msg
+
+
+def test_natural_drain_rejects_bootstrap_opt_in(monkeypatch):
+    from scripts import prepare_b06_direct_executor as exe
+
+    monkeypatch.setattr(job, "launch", lambda *a, **kw: pytest.fail("unexpected launch"))
+    with pytest.raises(ValueError, match="job drain requires direct launch"):
+        exe._bounded_process((sys._base_executable, "-I", "-c", "pass"),
+                             b"", seconds=3, stdout_limit=8192, await_job_exit=True)

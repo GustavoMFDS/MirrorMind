@@ -1643,3 +1643,5 @@ The [WSL worker fixtures](../../tests/unit/test_b06_direct_wsl_worker.py) exerci
 The Windows job fixtures now exercise forced primary lookup failure with actual native fallback on a disposable live descendant, forced dual failure, path redaction and verified zero-active cleanup. The historical WSL survivor still lacks a proven identity. No grace period or retry is introduced.
 
 The Windows job tests exercise suspended creation, assignment and deadline refusal before target execution, stdio handle allowlisting, binary input and environment, nonzero exit, timeout and surviving descendants. Passive WSL timing is separate from guest acquisition; it does not prove a historical survivor cause.
+
+The natural-drain fixtures use disposable Windows descendants to distinguish successful natural exit from timeout, nonzero root exit and invalid bootstrap opt-in. A marker proves the naturally exiting descendant completed without forced termination. These fixtures do not establish the behavior of actual WSL auxiliary processes.
