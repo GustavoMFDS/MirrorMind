@@ -139,12 +139,16 @@ def read(expected_sha256, deadline, *, clock=time.monotonic_ns):
     sup._remaining(deadline, clock)
     if result.stderr:
         raise ValueError("endpoint query error output")
-    raw = sup._decode(result.stdout)
+    observation = _reconcile_endpoint(sup._decode(result.stdout), expected_sha256)
+    sup._remaining(deadline, clock)
+    return observation
+
+
+def _reconcile_endpoint(raw, expected_sha256):
     if set(raw) != {"pid", "creation_ticks", "path", "device", "inode", "sha256"}:
         raise ValueError("invalid endpoint schema")
     observation = Endpoint(**raw)
     observation.validate()
     if observation.sha256 != expected_sha256:
         raise ValueError("backend hash mismatch")
-    sup._remaining(deadline, clock)
     return observation

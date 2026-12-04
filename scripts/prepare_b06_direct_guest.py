@@ -170,7 +170,7 @@ def reconcile(expected, vm, controller, attachment, daemon, guest, host):
 
 
 def measure(profile, expected, vm, controller, attachment, backing, export, wsl_sha256, deadline,
-            *, expected_endpoint=None, wake_race_accepted=False, clock=time.monotonic_ns, host_worker=None):
+            *, expected_endpoint=None, wake_race_accepted=False, clock=time.monotonic_ns, host_worker=None, endpoint_worker=None):
     """Explicitly scoped read-only dispatch, not a guarantee of no WSL wake.
 
     A caller must obtain separate owner approval for the race. This boolean is
@@ -204,11 +204,20 @@ def measure(profile, expected, vm, controller, attachment, backing, export, wsl_
     if type(expected_endpoint) is not endpoint.Endpoint:
         raise ValueError("expected endpoint epoch required")
     expected_endpoint.validate()
+    if endpoint_worker is not None:
+        from scripts.prepare_b06_direct_endpoint_worker import EndpointWorker
+        if type(endpoint_worker) is not EndpointWorker:
+            raise ValueError("exact endpoint worker required")
+        endpoint.compare(expected_endpoint, endpoint_worker.expected)
     profile.verify_fixture_binding()
     def attest(stage):
         if not running_at(stage + " WSL state"):
             raise ValueError("WSL stopped before endpoint observation")
-        endpoint.compare(expected_endpoint, query(stage + " endpoint", lambda: endpoint.read(expected_endpoint.sha256, deadline, clock=clock)))
+        actual = query(stage + " endpoint", lambda:
+                       endpoint.read(expected_endpoint.sha256, deadline, clock=clock)
+                       if endpoint_worker is None else endpoint_worker.read(
+                           expected_endpoint, deadline, wake_race_accepted=wake_race_accepted))
+        endpoint.compare(expected_endpoint, actual)
 
     attest("initial")
     argv = (str(profile.executable), "--config", str(profile.root / "config"), "--context",

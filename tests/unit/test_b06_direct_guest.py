@@ -226,3 +226,27 @@ def test_bound_host_worker_used(isolated, monkeypatch):
                            expected_endpoint=ENDPOINT, wake_race_accepted=True,
                            host_worker=worker, clock=lambda: 1)
     assert result.generation == g and calls == ["host"]
+
+
+def test_bound_endpoint_worker_used(isolated, monkeypatch):
+    from scripts.prepare_b06_direct_endpoint_worker import EndpointWorker
+
+    g, obs = context()
+    worker = object.__new__(EndpointWorker)
+    worker.expected = ENDPOINT
+    calls = []
+    def read(self, expected, deadline, *, wake_race_accepted):
+        assert expected == ENDPOINT and deadline == 100 and wake_race_accepted is True
+        calls.append("endpoint")
+        return expected
+    monkeypatch.setattr(EndpointWorker, "read", read)
+    monkeypatch.setattr(guest, "DOCKER_EXE", isolated.executable)
+    monkeypatch.setattr(guest, "passive_state", lambda *a, **kw: True)
+    monkeypatch.setattr(guest.endpoint, "read", lambda *a, **kw: pytest.fail("one-shot fallback"))
+    monkeypatch.setattr(guest.sup, "read_host", lambda *a, **kw: obs)
+    monkeypatch.setattr(guest.exe, "_bounded_process", lambda argv, *a, **kw:
+                        guest.exe.ProcessResult(GUEST if argv[0] == str(guest.WSL) else INFO, b"", 0))
+    result = guest.measure(isolated, g, VM, CONTROLLER, 11127, None, None, "a"*64, 100,
+                           expected_endpoint=ENDPOINT, wake_race_accepted=True,
+                           endpoint_worker=worker, clock=lambda: 1)
+    assert result.endpoint_digest == ENDPOINT.digest and calls == ["endpoint"]*6

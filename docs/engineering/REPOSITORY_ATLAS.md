@@ -1648,3 +1648,5 @@ forecast claims or cross-repository changes.
 - [B-06 Windows job containment](../../scripts/prepare_b06_direct_job.py) and [descendant regressions](../../tests/unit/test_b06_direct_job.py): private job, gated bootstrap, verified empty job on cleanup.
 
 - [B-06 persistent host capacity worker](../../scripts/prepare_b06_direct_host_worker.py) and [host worker regressions](../../tests/unit/test_b06_direct_host_worker.py): fixed plan/path binding, source pins, bounded transport, reconciliation and native passive timing.
+
+- [B-06 persistent endpoint worker](../../scripts/prepare_b06_direct_endpoint_worker.py) and [endpoint worker protocol regressions](../../tests/unit/test_b06_direct_endpoint_worker.py): expected epoch, fixed requests and fresh backend digest.

@@ -1635,3 +1635,5 @@ The [job fixtures](../../tests/unit/test_b06_direct_job.py) also test one-shot t
 The job and guest fixtures now distinguish a reproduced live-descendant refusal from an unattributed historical failure. The stage-label tests cover initial WSL and endpoint, first daemon, guest, host and second daemon failure; the Windows diagnostic-failure fixture verifies that cleanup remains mandatory.
 
 Exercise: run [host worker regressions](../../tests/unit/test_b06_direct_host_worker.py), comparing real Windows file/volume observations in separate versus warmed processes. Compare identity and conservative capacity screening, not exact free-space counters across time. Host-only timing is not a full acquisition guarantee.
+
+The [endpoint worker fixtures](../../tests/unit/test_b06_direct_endpoint_worker.py) verify sequential requests, repeated native invocation via a fake, no query before a valid frame, approval and epoch refusal. Compare a full backend hash in separate versus persistent processes without connecting to Docker; distinguish measured proxy cost from actual endpoint acquisition.
