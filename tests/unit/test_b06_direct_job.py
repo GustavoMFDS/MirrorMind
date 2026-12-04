@@ -86,6 +86,7 @@ def test_one_shot_descendant_cleanup(monkeypatch, linger):
                              seconds=1 if linger else 3, stdout_limit=8192)
     assert len(observed) == 1 and observed[0][0] >= 1 and observed[0][1] == 0
     assert "exe=python.exe" in str(refusal.value)
+    assert "bootstrap=" in str(refusal.value) and "cleanup=empty" in str(refusal.value)
     if not linger:
         assert "active=1" in str(refusal.value)
         assert ":python.exe:running" in str(refusal.value)
@@ -148,3 +149,65 @@ def test_one_shot_diagnostic_failure_still_terminates(monkeypatch):
         exe._bounded_process((sys._base_executable, "-I", "-c", code), b"",
                              seconds=3, stdout_limit=8192)
     assert observed == [0]
+
+
+@pytest.mark.parametrize("fallback", [True, False])
+def test_refusal_image_lookup_fallback(monkeypatch, fallback):
+    import ctypes
+
+    from scripts import prepare_b06_direct_executor as exe
+
+    original = job.Job.refusal_members
+    def probe(self, deadline_ns):
+        def primary(*_):
+            ctypes.set_last_error(5)
+            return 0
+        def native(_handle, buffer, _size):
+            if fallback:
+                # Fake native device path: only the basename may escape.
+                buffer.value = r"\Device\HarddiskVolume1\fictional-private\python.exe"
+                return len(buffer.value)
+            ctypes.set_last_error(31)
+            return 0
+        monkeypatch.setattr(self.k, "QueryFullProcessImageNameW", primary)
+        monkeypatch.setattr(self.k, "K32GetProcessImageFileNameW", native)
+        return original(self, deadline_ns)
+
+    monkeypatch.setattr(job.Job, "refusal_members", probe)
+    code = (
+        "import sys,subprocess; "
+        "subprocess.Popen([sys.executable,'-I','-c','import time;time.sleep(60)'],"
+        "stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)"
+    )
+    with pytest.raises(exe.TransportRefusal, match="surviving") as refusal:
+        exe._bounded_process((sys._base_executable, "-I", "-c", code), b"",
+                             seconds=3, stdout_limit=8192)
+    msg = str(refusal.value)
+    assert "qerr=5" in msg and "cleanup=empty" in msg and "bootstrap=" in msg
+    assert "fictional-private" not in msg
+    assert (":python.exe:running:qerr=5:native=1" if fallback else
+            ":unknown:running:qerr=5:nativeerr=31") in msg
+
+
+def test_native_fallback_on_real_member(monkeypatch):
+    import ctypes
+
+    original = job.Job.refusal_members
+    def probe(self, deadline_ns):
+        def primary(*_):
+            ctypes.set_last_error(5)
+            return 0
+        monkeypatch.setattr(self.k, "QueryFullProcessImageNameW", primary)
+        return original(self, deadline_ns)
+
+    from scripts import prepare_b06_direct_executor as exe
+    monkeypatch.setattr(job.Job, "refusal_members", probe)
+    code = (
+        "import sys,subprocess; "
+        "subprocess.Popen([sys.executable,'-I','-c','import time;time.sleep(60)'],"
+        "stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)"
+    )
+    with pytest.raises(exe.TransportRefusal, match=r":python.exe:running:qerr=5:native=1") as refusal:
+        exe._bounded_process((sys._base_executable, "-I", "-c", code), b"",
+                             seconds=3, stdout_limit=8192)
+    assert "cleanup=empty" in str(refusal.value)

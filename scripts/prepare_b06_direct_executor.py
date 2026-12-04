@@ -140,10 +140,12 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
                             min(deadline_ns, time.monotonic_ns() + 50_000_000))
                     except Exception:  # noqa: BLE001 - diagnostics cannot bypass termination
                         members = "unavailable"
-                    diagnostic = f"; active={active}; members={members}"
+                    diagnostic = f"; active={active}; members={members}; bootstrap={child.pid}"
                     owned_job.terminate()
                 if owned_job.active() != 0:
                     raise RuntimeError("job cleanup uncertain; no retry")
+                if diagnostic:
+                    diagnostic += "; cleanup=empty"
             elif child.poll() is None:
                 child.kill()
         finally:

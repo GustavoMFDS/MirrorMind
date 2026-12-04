@@ -60,6 +60,7 @@ class Job:
             "OpenProcess": ([w.DWORD, w.BOOL, w.DWORD], w.HANDLE),
             "QueryFullProcessImageNameW": ([w.HANDLE, w.DWORD, w.LPWSTR,
                                             c.POINTER(w.DWORD)], w.BOOL),
+            "K32GetProcessImageFileNameW": ([w.HANDLE, w.LPWSTR, w.DWORD], w.DWORD),
             "WaitForSingleObject": ([w.HANDLE, w.DWORD], w.DWORD),
         }
         for name, (args, result) in signatures.items():
@@ -111,7 +112,7 @@ class Job:
                 return "deadline"
             handle = self.k.OpenProcess(0x101000, False, pid)
             if not handle:
-                rows.append(f"{pid}:unknown")
+                rows.append(f"{pid}:unknown:openerr={c.get_last_error()}")
                 continue
             try:
                 member = w.BOOL()
@@ -122,12 +123,27 @@ class Job:
                 name = c.create_unicode_buffer(32768)
                 size = w.DWORD(len(name))
                 ok = self.k.QueryFullProcessImageNameW(handle, 0, name, c.byref(size))
+                detail = ""
+                if not ok:
+                    detail = f":qerr={c.get_last_error()}"
+                    if time.monotonic_ns() < deadline_ns:
+                        name = c.create_unicode_buffer(32768)
+                        n = self.k.K32GetProcessImageFileNameW(handle, name, len(name))
+                        if n and n < len(name):
+                            ok = True
+                            detail += ":native=1"
+                        else:
+                            detail += f":nativeerr={c.get_last_error()}"
+                    else:
+                        detail += ":native=deadline"
                 image = os.path.basename(name.value) if ok else "unknown"
                 if not re.fullmatch(r"[A-Za-z0-9_.-]{1,48}", image):
                     image = "unknown"
-                state = {0: "signaled", 258: "running"}.get(
-                    self.k.WaitForSingleObject(handle, 0), "unknown")
-                rows.append(f"{pid}:{image}:{state}")
+                wait = self.k.WaitForSingleObject(handle, 0)
+                state = {0: "signaled", 258: "running"}.get(wait, "unknown")
+                if wait == 0xffffffff:
+                    detail += f":waiterr={c.get_last_error()}"
+                rows.append(f"{pid}:{image}:{state}{detail}")
             finally:
                 self._ok(self.k.CloseHandle(handle))
         return ",".join(rows)[:160] or "empty"
