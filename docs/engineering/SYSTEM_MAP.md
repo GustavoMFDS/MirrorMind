@@ -873,3 +873,21 @@ Preparation-only supervisor ProfileSession binds one fresh ObservationCycle, wra
 The preparation-only DurableProfileSession wraps ProfileSession in an exclusive sibling b06-profile directory. Its header pins the cursor header; at most 30 intent/completion pairs bind the exact cursor record count and digest. Writes use exclusive creation, flush/fsync and bounded readback. Cursor acceptance remains authoritative; diagnostic inspection reports pending and cursor state separately and never permits resume. The wrapper is serialized and not a live dispatcher.
 
 The cursor reader now optionally returns validated canonical rows from the same full traversal. The diagnostic binder compares two independently validated snapshots (state, count and every row); it no longer reopens all records in a third traversal. Legacy _read callers retain their two-value interface and no row retention. No cached snapshot is reused across writes.
+
+## B-06 offline platform-preparation boundary
+
+The ALT-02 to ALT-05 candidate is isolated from MirrorMind's runtime/API and from the preserved Windows operational candidate. It turns caller-supplied records into bounded structural evidence, then provides Linux fixture adapters for semantic comparison. No fixture invokes a host collector, changes a limit, launches a process or promotes a capability.
+
+```mermaid
+flowchart LR
+  F[Caller-supplied fixture records] --> C[ALT-02 typed contracts]
+  C --> S[OfflineSession reconciliation]
+  S --> J[Schema-2 Journal]
+  J --> A[Optional caller-retained anchor comparison]
+  LF[Linux identity/event fixtures] --> C
+  CF[cgroup v2 snapshot fixture] --> R[Pure cgroup decoder]
+  AF[Normalized POSIX ACL fixture] --> P[ACL semantic assessor]
+  B[Live enforcer/supervisor/custody] --> X[Fixed fail-closed adapters]
+```
+
+The detail map is [B06_PLATFORM_EQUIVALENCE](B06_PLATFORM_EQUIVALENCE.md). Its matrix distinguishes fixture/parser behavior from live observation and operational parity. None of these modules is imported by the API or worker entrypoints.

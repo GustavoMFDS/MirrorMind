@@ -31,6 +31,7 @@ This is the entry point for **understanding, changing, testing and maintaining**
   acceptance, tests, truthful capability status and owner review.
 - [Blocker register](BLOCKERS.md) — explicit external approval gates,
   safe independent work and evidence required to resolve blockers.
+- [B-06 cross-platform preparation and equivalence map](B06_PLATFORM_EQUIVALENCE.md) — ALT-02 offline identity/evidence contracts and journal, ALT-03 Linux fixtures, ALT-04 semantic parity matrix and ALT-05 adversarial tests; not operational acceptance.
 
 ## Start here
 - [System map](SYSTEM_MAP.md) — what runs, key modules, entrypoints, boundaries and cross-project relationships.

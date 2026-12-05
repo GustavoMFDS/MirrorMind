@@ -1656,3 +1656,8 @@ forecast claims or cross-repository changes.
 - [B-06 diagnostic timing audit](../../scripts/prepare_b06_direct_profile_audit.py) — bounded preparation-only trace validation and aggregation; [synthetic supervisor integration and audit tests](../../tests/unit/test_b06_direct_profile_audit.py).
 
 - [B-06 durable profile journal](../../scripts/prepare_b06_direct_profile_journal.py) — exclusive diagnostic intent/completion writer and read-only cursor reconciliation; [persistence and interruption fixtures](../../tests/unit/test_b06_direct_profile_journal.py).
+
+- [B-06 ALT-02 preparation contracts](../../scripts/prepare_b06_alt02_contracts.py), [contract tests](../../tests/unit/test_b06_alt02_contracts.py) and [change request](changes/B06_ALT02_PLATFORM_CONTRACTS.md): immutable offline evidence types and structural reconciliation; no live collector or authority.
+- [B-06 ALT-02 journal](../../scripts/prepare_b06_alt02_journal.py) and [adversarial journal tests](../../tests/unit/test_b06_alt02_journal.py): bounded schema-2 intent/decision chain, external-anchor comparison and explicit persistence uncertainty; no physical-durability or resume claim.
+- [B-06 ALT-03 Linux cgroup fixture decoder](../../scripts/b06_linux_cgroup.py), [fixture adapters](../../scripts/prepare_b06_alt03_linux.py) and [Linux fixture tests](../../tests/unit/test_b06_alt03_linux.py): pure supplied-fixture parsing and fail-closed live controls; no Linux host I/O.
+- [B-06 cross-platform preparation and ALT-04 equivalence matrix](B06_PLATFORM_EQUIVALENCE.md): component walkthrough, semantic differences, ALT-05 regression map, reproducible commands and non-operational limits.

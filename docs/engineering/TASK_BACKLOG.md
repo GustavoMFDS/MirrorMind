@@ -738,6 +738,14 @@ Publish only after disposition of full P3-F replay; no default promotion.
 ### P4 experimental integration
 P4-D is implemented and published as [PR #120](https://github.com/GustavoMFDS/MirrorMind/pull/120), stacked on [PR #119](https://github.com/GustavoMFDS/MirrorMind/pull/119). It freezes observed P3 pool weights and partition/intensity posteriors, preserves redrawn, expert-persistent and full-persistent semantics, and exposes an opt-in offline synthetic lab mode. The complete P4-B native replay passed on core `4aa0e18`; guard code `6cd8ea8` adds malformed-history validation, and documentation status-refresh head `36aedb6` passed 1,633 tests, zero skips and all six local checks. The replay was not repeated on the guard-only descendant. PR #120 remains draft pending independent review and the #119 integration decision. Do not promote a winner or repeat the bounded experiment without a new frozen protocol.
 
-## B-06 decision preparation (proposal only)
+## B-06 ALT-02 to ALT-05 local candidate — 2026-12-05
 
-B-06 decision preparation: [operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md). This is an unpublished planning-only slice; M3-05 and final M4-03 remain blocked.
+| Slice | State | Evidence and remaining boundary |
+| --- | --- | --- |
+| ALT-02 contracts and durable journal | Implemented in the local candidate; ALT-R03/R04/R05 regressions cover external-anchor mismatch, uncertain persistence, and evidence/time/cursor binding | [Source walkthrough](changes/B06_ALT02_PLATFORM_CONTRACTS.md). External anchor custody, physical durability and operational recovery remain unimplemented. |
+| ALT-03 Linux adapters | Partial, fixture-only: identity, event, cgroup v2 snapshot and normalized ACL analysis; live enforcer, process supervisor and custody verifier remain blocked | [Platform matrix](B06_PLATFORM_EQUIVALENCE.md). No Linux host, daemon, namespace, process or ACL was read or changed. |
+| ALT-04 security equivalence | Partial matrix; semantic differences and state are recorded per protection | No operational-equivalence row is approved from Windows tests or fixtures. Host-specific evidence and independent review remain required. |
+| ALT-05 synthetic validation | Adversarial, multi-cycle, thread/process concurrency and abrupt-exit regressions are present | Focused ALT-02/ALT-03 tests passed 125; scoped Ruff and documentation guards passed. A separate restricted composite run hit AppContainer `os.link` error 5 in an existing B-06 backup regression after 140 tests passed. Preserve both results. Any full-gate outcome is scoped to the final SHA-bound receipt; no hosted CI is claimed. |
+| B-06 operational acceptance | Blocked | Keep the [operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md), target environment, owner/operator decisions, measured recovery and independent review as separate requirements. |
+
+This candidate stays unpublished and separate from the preserved Windows branch. M3 and M4 work is outside this B-06 task.

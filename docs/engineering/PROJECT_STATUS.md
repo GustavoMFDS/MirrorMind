@@ -1,5 +1,15 @@
 # Project status - current baseline, 2026-12-02
 
+## Current local B-06 ALT-02 to ALT-05 candidate — 2026-12-05
+
+The unpublished work remains isolated on branch `agent/b06-alt02-platform-contracts`, based on `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The Windows candidate on `agent/b06-cleanup-recovery-20261204` remains a separate frozen baseline; its 2,619-test / 10-check receipt is not transferred to this branch.
+
+ALT-02 now has immutable evidence contracts, structural reconciliation and a bounded single-use schema-2 journal. Its external-anchor comparison detects tail changes and valid-prefix truncation only when the caller separately retains and supplies the prior anchor. Write/flush/fsync failures remain uncertain and non-resumable. ALT-03 adds fixture-only Linux identity, event, cgroup and POSIX ACL analysis; live enforcement, process supervision and custody adapters remain blocked. ALT-04 records semantic differences and evidence status in [the matrix](B06_PLATFORM_EQUIVALENCE.md). ALT-05 uses synthetic fault injection, concurrency and subprocess interruption tests. No live Linux observation, operational equivalence, physical durability, public capability or release acceptance is claimed.
+
+One restricted composite pytest attempt produced 140 passes and one failure in the existing B-06 qualification backup regression: `os.link` returned Windows `PermissionError(13), winerror 5` inside the AppContainer temporary directory. A bounded hard-link probe reproduced the denial in both default and permitted temporary roots. The tests and backup implementation were not changed. A separate focused ALT-02/ALT-03 run passed 125 tests; scoped Ruff and catalog, atlas coverage, evidence and capability guards passed on the candidate working tree. Those are not the full gate. Any full-gate result belongs only to the exact-SHA receipt under `results/local-quality-gate-<head>.json`; neither local result implies hosted CI.
+
+The candidate is local-only. Preserve B-01 through B-09, the production B-06 blocker, zero spend, no host mutation, no publication, no merge and the frozen Windows evidence. See [ALT-02 source walkthrough](changes/B06_ALT02_PLATFORM_CONTRACTS.md), [task backlog](TASK_BACKLOG.md), [blocker register](BLOCKERS.md) and [continuous handoff](CODEX_HANDOFF.md).
+
 ## Current integrated M3 baseline and preliminary M4-03 reconciliation - 2026-12-02
 
 Main `996c44b223cc4b2b5143cfbca7839388f5c2ca38` is the normal merge of PR #134 exact head `26872c8ce16239c12fa11e59faa887b1d08a8977`; tree `1cf03de5fcbf821665bfe278cefec1ccb2864985` matches the validated PR tree. All 9 post-merge checks and 4 workflows passed. Hosted Python 3.11/3.12/3.13 each passed 2011 tests, with 3 optional WorldKernel skips and one existing warning. Global coverage 86.4880059970015% and per-file summaries exactly match the PR. Post-merge receipt SHA-256 `f646bf79f137447e5ec2ca63029862b94f2f088700343e3860da8bafc5823bbc`. The scoped owner review exception is not independent review. M3 local synthetic engineering is integrated; M3-05 operational acceptance and B-06 remain open. Prior checkpoints are historical, not current remote state.

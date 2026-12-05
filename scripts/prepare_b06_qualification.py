@@ -4,7 +4,6 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-import re
 from datetime import date
 
 from mirrormind.api.auth import AuthenticatedPrincipal
@@ -22,6 +21,7 @@ from mirrormind.api.local_budgets import (
     read_budget_policy,
 )
 from mirrormind.api.resource_authorization import ResourceAuthorizer, ResourceGrant, TenantCorpus
+from scripts.b06_linux_cgroup import linux_cgroup_observation as linux_cgroup_observation
 
 _SCOPE = frozenset({"jobs:submit", "jobs:read", "jobs:cancel", "decisions:execute"})
 
@@ -105,63 +105,6 @@ def evaluate_proposed_metrics(samples: dict[str, float | int | None]) -> dict[st
         else:
             results[name] = "PASS" if (value <= limit if direction == "max" else value >= limit) else "FAIL"
     return results
-
-
-def _counter(raw: str) -> int:
-    if type(raw) is not str or re.fullmatch(r"(?:0|[1-9][0-9]{0,18})", raw) is None:
-        raise ValueError("invalid bounded resource counter")
-    value = int(raw)
-    if value > (1 << 63) - 1:
-        raise ValueError("invalid bounded resource counter")
-    return value
-
-
-def linux_cgroup_observation(files: dict[str, str]) -> dict[str, object]:
-    """Decode an operator-supplied cgroup v2 snapshot, not host attestation.
-
-    memory.peak accounts cgroup-charged memory, including cache/kernel charges;
-    it is not a sum of per-process RSS or a Windows Job Object commit peak.
-    This function reads no host files, changes no limits, and proves no membership.
-    """
-    required = {"memory.peak", "memory.max", "memory.events", "cpu.max", "pids.max"}
-    if set(files) != required or any(type(v) is not str or len(v) > 4096 for v in files.values()):
-        raise ValueError("invalid resource snapshot shape")
-    peak = _counter(files["memory.peak"].strip())
-    memory_limit = files["memory.max"].strip()
-    memory_max = None if memory_limit == "max" else _counter(memory_limit)
-    pids_limit = files["pids.max"].strip()
-    pids_max = None if pids_limit == "max" else _counter(pids_limit)
-    cpu = files["cpu.max"].split()
-    if len(cpu) != 2:
-        raise ValueError("invalid cpu.max")
-    quota = None if cpu[0] == "max" else _counter(cpu[0])
-    period = _counter(cpu[1])
-    if period == 0 or quota == 0 or memory_max == 0 or pids_max == 0:
-        raise ValueError("invalid resource limit")
-    events: dict[str, int] = {}
-    for line in files["memory.events"].splitlines():
-        fields = line.split()
-        if len(fields) != 2 or fields[0] in events or re.fullmatch(r"[a-z_]{1,32}", fields[0]) is None:
-            raise ValueError("invalid memory.events")
-        events[fields[0]] = _counter(fields[1])
-    if not {"low", "high", "max", "oom", "oom_kill"}.issubset(events):
-        raise ValueError("incomplete memory.events")
-    return {
-        "source": "operator_supplied_linux_cgroup_v2_snapshot",
-        "memory_metric": "cgroup_charged_memory_peak_bytes_not_rss",
-        "memory_peak_bytes": peak,
-        "memory_max_bytes": memory_max,
-        "cpu_quota_us": quota,
-        "cpu_period_us": period,
-        "pids_max": pids_max,
-        "oom_events": events["oom"],
-        "oom_kill_events": events["oom_kill"],
-        "membership_verified": False,
-        "enforcement_verified": False,
-        "egress_verified": False,
-        "acl_verified": False,
-        "eligible_for_acceptance": False,
-    }
 
 
 def recovery_interval_ms(loss_confirmed_ns: int, completion_verified_ns: int) -> float:

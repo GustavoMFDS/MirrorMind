@@ -38,6 +38,14 @@ Docker utility distribution and the Docker Linux engine is not running); B-08
 blocks hosted Actions under the zero-spend rule. B-06 keeps environment,
 budget, measured-goal and release acceptance with the owner/operator.
 
+The unpublished B-06 ALT-02 to ALT-05 preparation candidate is tracked
+separately on `agent/b06-alt02-platform-contracts`, based on
+`f017d48ad37ee8b8b6473998d8dc4078dd44f648`. See the [platform preparation
+map](B06_PLATFORM_EQUIVALENCE.md) for fixture-only Linux adapters, the partial
+security-equivalence matrix, adversarial tests and the remaining operational
+acceptance boundary. This offline work neither resolves B-06 nor changes the
+main milestone sequence.
+
 ## 1. Product goal and scope
 
 MirrorMind is a domain-neutral, evidence-driven decision intelligence

@@ -1655,3 +1655,16 @@ Diagnostic arithmetic and journal authority are distinct. A 30-cycle synthetic s
 Synthetic acquisition tests exercise exclusive trace persistence, exact cursor prefix binding, 30 attempts, failures before dispatch and after cursor acceptance, torn writes, substituted outcomes, external cursor progress and actual abrupt child exits during acquisition and after cursor acceptance. Readback and fsync are local evidence, not authenticated custody, anti-rollback, atomic handle binding or power-loss proof. Independent acceptance, live profiling and durable operational recovery remain unverified.
 
 The repeated offline persistence benchmark used 180 synthetic cycles with real local file I/O per version, deterministic fixture clocks and instrumented wall-clock timing. Durable mean decreased from 266.91 to 237.11 ms; paired incremental cost from 214.10 to 182.92 ms (14.56%). Across each 30-cycle durable run, full cursor validations remained 420, fsync calls remained 120 and intermediate diagnostic _load calls fell from 8130 to 3600. Comparison is to a historical baseline with the same method, not randomized version interleaving or live collector qualification.
+
+## Guided exercise — B-06 platform evidence versus operational proof
+
+Start with [the ALT-02/ALT-05 change walkthrough](changes/B06_ALT02_PLATFORM_CONTRACTS.md), the [cross-platform matrix](B06_PLATFORM_EQUIVALENCE.md), and tests under `tests/unit/test_b06_alt02_*` / `test_b06_alt03_linux.py`.
+
+1. Follow `DurableSession.reconcile()` from normalization through `intent`, `OfflineSession`, and `accept`. Explain why the cursor advances only after the terminal row is acknowledged.
+2. Run `test_tail_substitution_is_detected_by_supplied_anchor` with and without `expected_anchor`. Identify what a hash chain detects internally and what only an independently retained external reference detects.
+3. Compare `test_integrated_flush_failure_is_uncertain_and_poisoned` with `test_integrated_fsync_failure_keeps_unacknowledged_outcome_uncertain`. Explain why visible bytes do not make an unacknowledged result complete.
+4. Change a normalized resource value in a fixture and check `normalized_evidence_digest`. Trace how cycle time, identity/generation, source, policy, event count and cursor delta enter the decision record.
+5. Inspect `FixtureLinuxIdentityProvider`, `FixtureLinuxCgroupV2Observer`, and `evaluate_posix_acl_fixture`. For each, list inputs that are fixtures and host facts that remain unverified.
+6. Read the ALT-04 matrix row for process termination. Explain why `cgroup.kill` and a Windows job object cannot be treated as equivalent merely because both can terminate descendants.
+
+Expected learning outcome: tests prove bounded local contracts and fail-closed behavior; they do not prove Linux observation, privileged controls, separate anchor custody, power-loss durability or B-06 operational acceptance.

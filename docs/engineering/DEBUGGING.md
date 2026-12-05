@@ -1158,3 +1158,21 @@ Use ProfileSession only in fixture tests or a separately reviewed and authorized
 For a diagnostic persistence interruption, retain both sibling directories and the independently retained diagnostic header digest. Read-only profile_journal.inspect reconciles the cursor chain with the diagnostic prefix; a missing completion may coexist with a cursor acceptance. Never reopen for writing, reconstruct missing timing rows or infer rejection from missing diagnostics. A malformed/torn record refuses inspection; preserve its bytes and inspect the original cursor independently. Persistence costs occur outside the measured ProfileSession cycle and affect subsequent finish gaps.
 
 Diagnostic cursor snapshot mismatch still refuses reconciliation. Both snapshots perform the complete existing inventory, canonical byte and transition validation; any observed discrepancy is terminal for the diagnostic session. The optimization does not make the snapshots atomic or establish independent anti-rollback protection.
+
+## B-06 ALT-02 offline journal diagnostics
+
+Run the fixture regressions with `PYTHONPATH=src`:
+
+```powershell
+python -m pytest -q -p no:cacheprovider tests/unit/test_b06_alt02_contracts.py tests/unit/test_b06_alt02_journal.py
+```
+
+- `rollback_detection=unavailable_no_external_anchor` means inspection scanned a structurally valid prefix but the caller supplied no previously retained anchor. A valid tail rewrite or truncation can still pass that scan.
+- `rollback_detection=unavailable_structural_inspection_failed` means inspection could not decode the current journal, so its last-acknowledged in-process anchor could not be compared. Preserve the files; do not classify this as “no anchor” or repair the bytes.
+- `rollback_detection=mismatch_supplied_anchor` means the complete scan differs from the supplied directory/header/count/tail anchor. Stop and preserve both values.
+- `persistence_outcome=uncertain` means some write/flush/fsync or post-write check failed. The writer is poisoned; never retry, reopen or treat structural readback as acknowledgement.
+- `physical_persistence_confirmed=false` is permanent in this design. A successful file `fsync` and readback do not prove parent-directory durability or power-loss survival.
+
+If the local AppContainer returns Windows error 5 while a synthetic backup test calls `os.link`, preserve that as a runner boundary. Do not change the backup implementation or skip the test; use the repository's unchanged local gate in an approved execution context and retain both receipts.
+
+ALT-03 methods ending in `_fixture` consume supplied values only. `LinuxAdapterBlocked` is an intentional fail-closed result, not a test failure to work around. See the [cross-platform matrix](B06_PLATFORM_EQUIVALENCE.md) before interpreting fixture output as OS evidence.
