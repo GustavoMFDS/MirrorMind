@@ -10,6 +10,7 @@ import stat
 import sys
 import time
 from pathlib import Path
+from time import monotonic_ns as _profile_clock
 
 from scripts import prepare_b06_direct_cursor as cur
 from scripts import prepare_b06_direct_executor as exe
@@ -17,6 +18,7 @@ from scripts import prepare_b06_direct_hcs as hcs
 from scripts import prepare_b06_direct_host_storage as host
 from scripts import prepare_b06_direct_image as direct
 from scripts import prepare_b06_direct_monitor as monitor
+from scripts import prepare_b06_direct_profile_audit as audit
 from scripts.prepare_b06_direct_client import _file_digest
 from scripts.validate_b06_build_context import _checked_stat
 
@@ -172,6 +174,91 @@ def run_cycle(cycle: cur.ObservationCycle, collect, measure, *, clock=time.monot
                    cycle.fence.started_ns + cycle.fence.plan.duration_seconds * 10**9)
     return cycle.run(lambda cursor: acquire(cursor, cycle.vm, collect, measure, deadline, clock), clock)
 
+
+class ProfileSession:
+    """Bounded in-memory diagnostic observer of one fresh observation cycle.
+
+    The original journal remains authoritative. A diagnostic failure after
+    acceptance stops this session but does not undo the journal decision.
+    Caller must persist diagnostics separately; no live adapter is enabled.
+    """
+
+    def __init__(self, cycle):
+        if (type(cycle) is not cur.ObservationCycle or cycle.journal.count
+                or cycle.journal.poisoned or cycle.fence.failure is not None):
+            raise ValueError("fresh observation cycle required")
+        self._cycle = cycle
+        self._rows = []
+        self._previous_finish = None
+        self._stopped = False
+
+    @property
+    def stopped(self):
+        return self._stopped
+
+    @property
+    def records(self):
+        # Do not expose mutable internal trace rows.
+        return json.loads(json.dumps(self._rows))
+
+    def run(self, collect, measure, *, clock=time.monotonic_ns):
+        """Measure callback receives (original deadline, fresh timing list)."""
+        if self._stopped or len(self._rows) >= audit.MAX_TRACES:
+            raise ValueError("profiling session stopped")
+        if self._cycle.journal.count != 2*len(self._rows):
+            self._stopped = True
+            raise ValueError("profiling journal count changed")
+        timings = []
+        metric_ns = None
+        start = _profile_clock()
+        accepted = False
+        result = None
+        self._stopped = True
+
+        def measured(deadline):
+            nonlocal metric_ns
+            before = _profile_clock()
+            try:
+                return measure(deadline, timings)
+            finally:
+                metric_ns = _profile_clock() - before
+
+        try:
+            result = run_cycle(self._cycle, collect, measured, clock=clock)
+            accepted = True
+        finally:
+            finish = _profile_clock()
+            row = {"timings": timings, "metric_ns": metric_ns, "cycle_ns": finish-start,
+                   "finish_gap_ns": None if self._previous_finish is None else finish-self._previous_finish,
+                   "accepted": accepted}
+            try:
+                checked = audit.audit_trace(**row)
+            except (ValueError, TypeError, KeyError):
+                # Preserve the original supervisor outcome; never retain arbitrary
+                # malformed callback payloads in diagnostic records.
+                self._rows.append({"reported_accepted": accepted, "audit": "REFUSED",
+                                   "journal_records": self._cycle.journal.count})
+            else:
+                self._rows.append({"reported_accepted": accepted, "audit": "PASS",
+                                   "journal_records": self._cycle.journal.count, "trace": checked,
+                                   "input": {"timings": [{"stage": stage["stage"],
+                                                          "elapsed_ns": stage["elapsed_ns"],
+                                                          "returned": stage["returned"]}
+                                                         for stage in checked["stages"]],
+                                             "metric_ns": metric_ns, "cycle_ns": finish-start,
+                                             "finish_gap_ns": row["finish_gap_ns"], "accepted": accepted}})
+                self._previous_finish = finish
+                self._stopped = not accepted or len(self._rows) >= audit.MAX_TRACES
+        return result
+
+    def aggregate(self):
+        """Report the audited accepted prefix only, with explicit stop status."""
+        rows = [row["input"] for row in self._rows
+                if row["audit"] == "PASS" and row["reported_accepted"]]
+        return {"attempts": len(self._rows), "stopped": self.stopped,
+                "audited_successes": len(rows),
+                "summary": audit.aggregate(rows) if rows else None,
+                "operational_release": False}
 
 def live_guest_metrics_disabled(_deadline):
     """No automatic Docker/WSL wake or operational metric acquisition."""

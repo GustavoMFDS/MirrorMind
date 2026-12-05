@@ -1652,3 +1652,5 @@ forecast claims or cross-repository changes.
 - [B-06 persistent endpoint worker](../../scripts/prepare_b06_direct_endpoint_worker.py) and [endpoint worker protocol regressions](../../tests/unit/test_b06_direct_endpoint_worker.py): expected epoch, fixed requests and fresh backend digest.
 
 - [B-06 persistent passive WSL worker](../../scripts/prepare_b06_direct_wsl_worker.py) and [protocol regressions](../../tests/unit/test_b06_direct_wsl_worker.py): fixed list command, bounded output and job-member refusal.
+
+- [B-06 diagnostic timing audit](../../scripts/prepare_b06_direct_profile_audit.py) — bounded preparation-only trace validation and aggregation; [synthetic supervisor integration and audit tests](../../tests/unit/test_b06_direct_profile_audit.py).
