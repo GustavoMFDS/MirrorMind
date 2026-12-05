@@ -1,6 +1,40 @@
 # Agent handoff - continuous engineering and documentation standard
 
-## B-06 PR #136 hosted Linux smoke follow-up — 2026-12-05
+## Current B-06 PR #136 checkpoint — 2026-12-05
+
+Owner authorized ordinary publication, PR creation and standard free GitHub
+Actions. Branch `agent/b06-alt02-platform-contracts` contains code-changing candidate
+`554d5cfbeabf1d0cfceca54bda049afc534c9723`, tree
+`b7a75df4833c1713250c2c65af7bca1421c468d9`, based on current fetched main
+`39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. Frozen Windows candidate
+`f017d48ad37ee8b8b6473998d8dc4078dd44f648` remains an ancestor. PR #136 is open
+as draft and mergeable against main; review submissions are empty. PR #135 is
+preserved separately with known documentation overlap/conflicts.
+
+The exact-head local Quality Gate passed 2,789 tests, zero skips and 10/10
+checks. Receipt
+`results/local-quality-gate-554d5cfbeabf1d0cfceca54bda049afc534c9723-b06-alt06-cgroup-cpustat.json`
+has SHA-256
+`0DE836997458C0D6BBA4EA41C7102E2967024A74D304EDD42BD2749C3C944B99`.
+GitHub run #47581298318 passed its read-only smoke on Ubuntu 26.04.1 / Python
+3.11.18 with `PASS_READ_ONLY_PREFLIGHT`. The Python 3.11/3.12/3.13 suites each
+passed 2,759 tests; 30 platform-specific Windows Job Object tests were skipped
+and one warning was reported per job. All applicable workflows/checks passed;
+conditional deploy and release-rehearsal jobs skipped.
+
+The previous safe failure code was `cgroup_cpu_stats_invalid`. The exact raw
+runner value remains unknown; a local regression reproduced rejection of a
+bounded dotted `cpu.stat` name, and the corrected smoke now passes. Keep this
+claim limited to the observed runner and the reproduced parser behavior.
+
+The exact PR head is a documentation-only descendant of 554; its local and
+official receipts are recorded in the live PR description. Keep PR #136 draft
+pending technical review. Do not merge unless normal protection requirements,
+required checks, no-conflict status and review conditions are satisfied. PR #135 remains intact. B-06 operational acceptance,
+G-04 and M4-03 are separate. No paid spend, host changes, persistent runner,
+operational cycle, release or protection change is authorized.
+
+## Historical initial PR #136 hosted Linux smoke checkpoint — 2026-12-05
 
 Owner authorized ordinary publication, draft PR, and official workflows on
 standard free GitHub-hosted runners for branch `agent/b06-alt02-platform-contracts`.
@@ -67,7 +101,7 @@ authorized PR #136 and its hosted smoke; see the current handoff section above.
 Read every gate receipt only by exact SHA. Keep B-06 operationally blocked and
 preserve the Windows candidate and every external blocker.
 
-## Current B-06 ALT-02 to ALT-05 local checkpoint — 2026-12-05
+## Historical initial B-06 ALT-02 to ALT-05 checkpoint — 2026-12-05
 
 Mission is scoped to `D:\MirrorMind\results\worktrees\b06-alt02-platform-contracts`, branch `agent/b06-alt02-platform-contracts`, base `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. Do not resume the already accepted PR #134 / M3 task. The frozen Windows candidate at `D:\MirrorMind\results\worktrees\b06-cleanup-recovery-20261204` remains untouched; never transfer its 2,619-test / 10-check evidence to this branch.
 

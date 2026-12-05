@@ -1,5 +1,15 @@
 # B-06 ALT-06 Linux operational readiness
 
+**Current hosted-readiness checkpoint — 2026-12-05.** PR #136 code head
+`554d5cfbeabf1d0cfceca54bda049afc534c9723` passed its exact-head local gate and
+the official hosted read-only smoke. The smoke reported
+`PASS_READ_ONLY_PREFLIGHT` on Ubuntu 26.04.1 / Python 3.11.18 after identity,
+procfs, stable cgroup-v2, required-controller, filesystem and permission
+observers completed. This is compatibility/observation evidence only. No
+operational target has been admitted; enforcement, events, process containment,
+external custody, recovery and B-06 acceptance remain unverified. The initial
+failure and parser correction are retained in the evidence sections below.
+
 **State: preparation only.** The first GitHub-hosted Linux smoke observed identity/procfs, then failed
 closed inside the cgroup observer. No dedicated qualification target has been
 admitted, no operational cycle was run, and no B-06 operational acceptance is
@@ -72,9 +82,10 @@ observed configuration and effective enforcement.
   no redundant workflow was added.
 - [x] Execute the first official hosted smoke and preserve its actual result;
   it failed closed inside the cgroup observer after identity/procfs checks.
-- [ ] Diagnose the exact hosted cgroup condition and validate a corrected
-  candidate without weakening the required check or converting `BLOCKED` to
-  success.
+- [x] Reproduce the bounded `cpu.stat` parser rejection locally, accept the
+  supported dotted statistic grammar without relaxing counter bounds, and
+  verify the corrected read-only smoke on hosted Linux. The exact raw runner
+  row remains unavailable; do not claim byte-level reproduction.
 - [x] Compare zero-spend infrastructure choices and document a concrete,
   reviewable ALT-06 and ALT-07 procedure.
 - [ ] Select and admit a Linux target; verify real event completeness,
@@ -88,9 +99,9 @@ observed configuration and effective enforcement.
 | --- | --- | --- | --- |
 | Existing contracts | [`prepare_b06_alt02_contracts.py`](../../../scripts/prepare_b06_alt02_contracts.py): six Protocols, `Identity`, `Resources`, `JournalAnchor` | Reused unchanged | Existing ALT-02 tests; schema 2 remains unchanged |
 | Existing fixtures | [`prepare_b06_alt03_linux.py`](../../../scripts/prepare_b06_alt03_linux.py): fixture providers and blocked live controls | Reused unchanged | Existing ALT-03 tests; fixtures are not kernel evidence |
-| Read-only implementation | [`prepare_b06_alt06_linux.py`](../../../scripts/prepare_b06_alt06_linux.py): `LinuxProcfsIdentityProvider`, `LinuxCgroupV2Observer`, `observe_filesystem`, `observe_regular_file`, `inspect_posix_custody` | Added, not wired to API/worker | Parser regressions plus first hosted Linux execution; the cgroup observer failed closed before a complete read-only observation |
+| Read-only implementation | [`prepare_b06_alt06_linux.py`](../../../scripts/prepare_b06_alt06_linux.py): `LinuxProcfsIdentityProvider`, `LinuxCgroupV2Observer`, `observe_filesystem`, `observe_regular_file`, `inspect_posix_custody` | Added, not wired to API/worker | Parser regressions plus hosted `PASS_READ_ONLY_PREFLIGHT` on code head `554d5cf`; no enforcement or operational parity |
 | Regression tests | [`test_b06_alt06_linux.py`](../../../tests/unit/test_b06_alt06_linux.py) | Added | Parser, bounds, malformed-input, platform guards, and safe error-stage redaction |
-| Read-only smoke | [`run_b06_alt06_linux_smoke.py`](../../../scripts/run_b06_alt06_linux_smoke.py) | Added; called from the existing `ci.yml` Ubuntu test job | No raw PID, boot ID, namespace value, owner ID, or path is emitted; first hosted run #47571947395 failed closed at the cgroup observer; exact errno remains unknown |
+| Read-only smoke | [`run_b06_alt06_linux_smoke.py`](../../../scripts/run_b06_alt06_linux_smoke.py) | Added; called from the existing `ci.yml` Ubuntu test job | Run #47581298318 returned `PASS_READ_ONLY_PREFLIGHT`; sanitized report contains no raw PID, boot ID, namespace value, owner ID or path. It is not enforcement or qualification evidence |
 | Operational protocol | This document | Added | Human admission and target-specific evidence still required |
 | Performance method | [ALT-07 protocol](B06_ALT07_PERFORMANCE_PROTOCOL.md) | Added | One-second sampling is a target, not achieved performance |
 | Downstream | API, worker, capabilities, existing Windows branch | No change | No new public capability or operational authority |
@@ -219,7 +230,7 @@ exists and can meet every gate below**. Do not create one under this mission.
 | Existing dedicated Linux host with Docker Engine | Owner confirms host; Linux admin establishes a disposable service identity and delegated cgroup v2 subtree. Prefer rootless engine if it supports all required controllers | Direct Linux kernel/procfs/cgroup behavior; must be dedicated, clean, no secrets or unrelated workload. Rootful Docker daemon access is effectively privileged and must not be shared with untrusted PR jobs | Zero incremental cost only if already available. Docker rootless resource flags require cgroup v2 plus systemd; otherwise resource settings can be ignored. See [Docker rootless resource limits](https://docs.docker.com/engine/security/rootless/tips/) | Best fit if it already exists and owner can provision safely; not verified available |
 | Existing dedicated Linux machine without Docker | Same as above; a systemd transient service can be evaluated for atomic containment, but implementation and unit policy still require review | Strongest direct host semantics; larger blast radius if shared or misconfigured | Zero incremental cost only if already available; no Docker dependency if cgroups/systemd are sufficient | Preferred for direct kernel qualification when existing and dedicated |
 | Existing Linux VM on a provisioned KVM/QEMU/other hypervisor | Owner provides exact VM image, kernel, cgroup delegation and console/recovery access | Avoids the problematic VHDX path if it is already stored as another supported image format. Proves guest behavior only, not hypervisor or physical power-loss guarantees | Zero incremental cost only if already provisioned; guest CPU/storage metrics are virtualized | Good isolated fallback; no VHDX dependency; availability unknown |
-| GitHub-hosted Linux runner | Public repository's active `ci.yml` already has an Ubuntu test job; candidate adds the read-only smoke there, with no redundant workflow. Standard public Linux runners are documented as free and use fresh VMs except the single-CPU container runner | Smoke can verify real Linux reader compatibility, procfs/cgroup-v2 visibility, controller names/depth, filesystem metadata and ACL observations. It cannot establish ancestor delegation, event completeness, effective enforcement, containment, independent anchor custody, or storage durability. See [runner selection](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job) and [secure use](https://docs.github.com/en/actions/reference/security/secure-use) | No workflow was run. Actual runner cgroup availability and behavior remain unknown until an authorized CI run; an operational cycle still needs separate admission | Recommended for free compatibility and read-only adapter checks only; not an ALT-06 operational target |
+| GitHub-hosted Linux runner | Public repository's active `ci.yml` already has an Ubuntu test job; candidate adds the read-only smoke there, with no redundant workflow. Standard public Linux runners are documented as free and use fresh VMs except the single-CPU container runner | Smoke can verify real Linux reader compatibility, procfs/cgroup-v2 visibility, controller names/depth, filesystem metadata and ACL observations. It cannot establish ancestor delegation, event completeness, effective enforcement, containment, independent anchor custody, or storage durability. See [runner selection](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job) and [secure use](https://docs.github.com/en/actions/reference/security/secure-use) | Run #47581298318 on hosted Ubuntu 26.04.1 completed the read-only smoke, including cgroup-v2 and filesystem/permission observers. Its evidence is one ephemeral runner only; an operational cycle still needs separate admission | Recommended for free compatibility and read-only adapter checks only; not an ALT-06 operational target |
 | Self-hosted Linux runner | Admin registration, runner token, outbound connectivity, lifecycle automation and isolated clean machine | GitHub warns self-hosted runners do not guarantee fresh ephemeral VMs and public-repository PRs can compromise the runner. See [secure use](https://docs.github.com/en/actions/reference/security/secure-use) | Hardware may already exist, but registration and maintenance have real operational cost | Not recommended for this public repository's untrusted PR workflows |
 | Native dual boot / new VM / new Linux install | Boot, disk, hypervisor, or OS changes | High blast radius and changes the host; outside authorization | May create cost or recovery burden | Prohibited in this mission |
 
@@ -481,6 +492,56 @@ a required observation. Keep exit 2 for unavailable required evidence; do
 not weaken the workflow or attribute the issue to billing without evidence.
 
 The reviewed evidence map tracks the two synthetic regressions as MM-BALT-006 and MM-BALT-007; each claim states that it does not reproduce the hosted runner condition.
+
+## Follow-up hosted Linux evidence — PR #136 code head `554d5cf`
+
+### Diagnostic, reproduction and correction
+
+The first hosted run for initial head `f4211ab` failed closed with
+`read_only_observer_unavailable`; it did not report an errno or stage. The
+follow-up diagnostic run for `f455129` reported only
+`cgroup_observation_rejected`. The next diagnostic run
+[#47580290235](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47580290235)
+for `26e8c76` reported `cgroup_cpu_stats_invalid` at
+`cgroup_v2_observation`.
+
+The exact runner `cpu.stat` row was not included in the sanitized report. Local
+red/green reproduction showed `_parse_key_values` rejected the bounded key
+`core_sched.force_idle_usec`, which Linux cgroup-v2 can emit when core
+scheduling statistics are enabled ([kernel source](https://code.googlesource.com/linux/torvalds/linux/%2B/f24ba334afafc70c3149e9db9c0cf8ecc6d52a09/kernel/cgroup/rstat.c)).
+The parser now accepts at most one bounded namespace separator and continues to
+reject malformed or multi-dot names. Duplicate keys and 63-bit counter bounds
+are unchanged. Regression
+[`test_cgroup_stats_accept_namespaced_kernel_keys_and_reject_bad_names`](../../../tests/unit/test_b06_alt06_linux.py)
+reproduces the parser failure and checks malformed forms. This establishes the
+code defect and safe grammar correction, not the exact raw row observed on the
+runner.
+
+### Corrected hosted smoke
+
+Official [Python API CI run #47581298318](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47581298318)
+ran on hosted Ubuntu 26.04.1 / Python 3.11.18. The smoke output was
+`PASS_READ_ONLY_PREFLIGHT`: identity/procfs observation succeeded, cgroup-v2
+membership was stable, required `cpu`, `memory` and `pids` controllers were
+present, and filesystem and path-permission metadata were read. The report's
+operational-control fields remained not implemented, not configured, not
+verified or not run. Runner IDs, paths, ACL rows and raw capacity values are
+not copied into this record.
+
+The Python 3.11, 3.12 and 3.13 CI jobs each passed 2,759 tests, skipped 30
+Windows Job Object tests for platform reasons, and emitted one warning. Ruff,
+coverage and artifact upload completed in the 3.11 job. All applicable checks
+succeeded; `deploy` and `release-rehearsal` were conditionally skipped. The
+exact-head local receipt on `554d5cf` records 2,789 tests, zero skips and all
+ten checks; its SHA-256 is
+`0DE836997458C0D6BBA4EA41C7102E2967024A74D304EDD42BD2749C3C944B99`. Local
+and hosted evidence remain distinct and SHA-bound.
+
+This hosted PASS is limited to a read-only smoke on one ephemeral public runner.
+It does not prove that every cgroup-v2 kernel exposes the same stat keys, that
+limits are effective through ancestors, or that any write, event, process,
+custody, recovery or operational contract works. B-06 operational acceptance
+remains blocked.
 
 ## 7. Verification, security, and maintenance
 

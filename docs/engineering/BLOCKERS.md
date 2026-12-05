@@ -2,6 +2,26 @@
 
 ## Current B-06 Linux smoke and integration state — 2026-12-05
 
+PR #136 code head `554d5cfbeabf1d0cfceca54bda049afc534c9723` passed its
+exact-head local gate and all applicable official workflow checks. The hosted
+Ubuntu 26.04.1 / Python 3.11.18 read-only smoke returned
+`PASS_READ_ONLY_PREFLIGHT`; the Python 3.11/3.12/3.13 suites each passed 2,759
+tests with 30 Windows Job Object skips. These checks validate only bounded
+read-only Linux observation. The local gate receipt and hosted runs are bound
+to their own SHAs; any documentation-only descendant needs its own local gate
+and exact-head CI; read that descendant receipt from the live PR before integration.
+
+B-06 operational acceptance remains blocked: no admitted dedicated target,
+effective resource enforcement, authoritative event continuity, contained
+process lifecycle, independent external anchor, recovery campaign or
+operational review exists. PR #136 is still draft with no review submissions.
+The live PR is mergeable against current main, but PR #135 remains separately
+open and overlaps ten engineering-document paths with seven branch-to-branch
+content conflicts. Preserve both branches; do not infer operational acceptance
+from the read-only smoke.
+
+## Historical initial B-06 Linux smoke and integration state — 2026-12-05
+
 PR #136's first hosted run (#47571947395) started on a standard GitHub-hosted
 Ubuntu 26.04.1 runner, installed locked dependencies and passed `pip check`,
 then failed at the read-only smoke. The report was `BLOCKED` with

@@ -1,5 +1,38 @@
 # Local quality gate and historical Actions fallback
 
+## PR #136 corrected cgroup parser candidate — exact head `554d5cf` (2026-12-05)
+
+The exact-head local schema-2 Quality Gate passed **2,789 tests, zero skips,
+and all 10 checks** on Python 3.13.5, with two existing warnings. Installation
+provenance is not verified. Receipt
+`results/local-quality-gate-554d5cfbeabf1d0cfceca54bda049afc534c9723-b06-alt06-cgroup-cpustat.json`
+has SHA-256
+`0DE836997458C0D6BBA4EA41C7102E2967024A74D304EDD42BD2749C3C944B99`; it records
+local evidence only.
+
+Official [Python API CI run #47581298318](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47581298318)
+passed on hosted Ubuntu 26.04.1 / Python 3.11.18. The read-only smoke emitted
+`PASS_READ_ONLY_PREFLIGHT`. Identity/procfs, stable cgroup-v2 membership,
+required controllers (`cpu`, `memory`, `pids`), filesystem observation and
+path-permission metadata all completed. The output did not include raw identity
+or paths. The operational-control fields remained not implemented, not
+configured, not verified or not run.
+
+Python 3.11, 3.12 and 3.13 each passed **2,759 tests, 30 skips and one warning**;
+the 30 skips are existing Windows Job Object tests and do not represent tests
+disabled to obtain Linux success. Twelve applicable workflow/check runs
+succeeded; the `deploy` and `release-rehearsal` jobs were skipped by conditions.
+Repository quality, docs catalog, research maintenance, public-site build and
+CodeQL checks also succeeded. None of these results qualifies B-06 operations.
+Any documentation-only descendant must receive its own exact-head local gate
+and hosted checks; this 554 receipt must not be attributed to it. See PR #136
+for the final branch head and separate receipt.
+
+The preceding diagnostic run on `26e8c76` exposed `cgroup_cpu_stats_invalid`.
+The runner's raw `cpu.stat` row was not reported; local red/green regression
+showed the parser rejected a valid bounded dotted statistic name. The fix and
+test are documented in [the ALT-06 walkthrough](changes/B06_ALT06_OPERATIONAL_READINESS.md).
+
 ## PR #136 first hosted Linux smoke — exact head `f4211ab` (2026-12-05)
 
 The exact-head local schema-2 gate passed **2,785 tests, zero skips and all

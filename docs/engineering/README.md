@@ -1,6 +1,57 @@
 # Living Engineering Knowledge
 
-## Current B-06 ALT-06 Linux validation candidate — 2026-12-05
+## Current B-06 ALT-06 Linux validation checkpoint — 2026-12-05
+
+PR #136 remains a draft on `agent/b06-alt02-platform-contracts`, based on
+`main` `39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. The code-changing
+candidate evaluated by the local gate and hosted Linux CI is
+`554d5cfbeabf1d0cfceca54bda049afc534c9723`, tree
+`b7a75df4833c1713250c2c65af7bca1421c468d9`. The documentation-only checkpoint
+on this branch is a descendant; read the final PR head from GitHub and do not
+attribute the 554 receipt to that later SHA. Frozen Windows candidate
+`f017d48ad37ee8b8b6473998d8dc4078dd44f648` remains an ancestor. At 554, GitHub
+reported 60 commits, 102 changed paths, mergeable against main, zero reviews
+and draft state. PR #135 remains open and unchanged; its ten overlapping
+engineering-document paths and seven branch-to-branch content conflicts are
+tracked separately.
+
+The exact-head local schema-2 Quality Gate passed **2,789 tests, zero skips,
+and 10/10 checks** on Python 3.13.5. It reported two existing warnings and
+installation provenance is not verified. Receipt
+`results/local-quality-gate-554d5cfbeabf1d0cfceca54bda049afc534c9723-b06-alt06-cgroup-cpustat.json`
+has SHA-256
+`0DE836997458C0D6BBA4EA41C7102E2967024A74D304EDD42BD2749C3C944B99`.
+This is local evidence and applies only to that exact SHA/tree.
+
+The official PR run [#47581298318](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47581298318)
+passed on hosted Ubuntu 26.04.1 / Python 3.11.18. Its read-only smoke returned
+`PASS_READ_ONLY_PREFLIGHT`: identity and procfs were observed; cgroup-v2
+membership stayed stable; `cpu`, `memory` and `pids` were available; filesystem
+and path-permission metadata readers completed. Python 3.11, 3.12 and 3.13 CI
+jobs each passed 2,759 tests with 30 platform-specific Windows Job Object skips
+and one warning. The other applicable checks succeeded; deploy and
+release-rehearsal jobs were conditionally skipped. No skip was added to obtain
+this result.
+
+The previous diagnostic run on `26e8c76` reported only
+`cgroup_cpu_stats_invalid` at `cgroup_v2_observation`. The exact hosted `cpu.stat`
+row was not exposed. Locally, the parser rejection was reproduced with the
+bounded kernel statistic name `core_sched.force_idle_usec`; the parser now
+accepts one bounded dotted namespace segment while still rejecting malformed
+names and preserving duplicate/counter bounds. The new hosted smoke passed on
+that correction. This supports compatibility for this runner; it does not prove
+that the exact raw row matched the local fixture or that all Linux kernels are
+covered. See the [ALT-06 walkthrough](changes/B06_ALT06_OPERATIONAL_READINESS.md)
+and [debugging note](DEBUGGING.md).
+
+This PR does not establish resource enforcement, event continuity, process
+containment, independent custody, operational equivalence or B-06 acceptance.
+The documentation-only descendant requires its own exact-head local gate
+and official workflows; its SHA-bound receipt belongs to the final PR
+description. No merge, operational cycle, paid service, persistent runner,
+host change or release has occurred.
+
+## Historical initial PR #136 candidate and first Linux run — 2026-12-05
 
 PR #136 is open as a draft from `agent/b06-alt02-platform-contracts`, based on
 `main` `39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. Published head
@@ -231,7 +282,7 @@ These conventions are shared across WorldKernel, MirrorMind and NeuroShift, but 
 
 ## B-06 ALT-06/07 operational readiness preparation
 
-[ALT-06 Linux readiness and admission protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md) compares infrastructure choices, maps all six adapters, defines independent anchor custody, and specifies preflight, smoke, recovery, evidence, and PASS/FAIL/BLOCKED rules. A sanitized read-only smoke now runs in the existing `ci.yml` Ubuntu test job; the first hosted run #47571947395 on Ubuntu 26.04.1 failed closed inside the cgroup observer; complete Linux observation remains unverified. No target is selected or admitted.
+[ALT-06 Linux readiness and admission protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md) compares infrastructure choices, maps all six adapters, defines independent anchor custody, and specifies preflight, smoke, recovery, evidence, and PASS/FAIL/BLOCKED rules. A sanitized read-only smoke runs in the existing `ci.yml` Ubuntu test job. Run #47581298318 passed the read-only identity, procfs, cgroup-v2, filesystem and permission observers on hosted Ubuntu; enforcement, events, containment, external custody and operational acceptance remain unverified. No qualification target is admitted.
 
 [ALT-07 performance protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md) defines phase timings, one-second target sampling, resource metrics, contention, concurrency and recovery measurements. The interval is a target, not a result; no SLO is set.
 

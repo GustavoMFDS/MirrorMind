@@ -1,6 +1,57 @@
 # Project status - current baseline, 2026-12-05
 
-## Current B-06 ALT-06 Linux validation candidate — 2026-12-05
+## Current B-06 ALT-06 Linux validation checkpoint — 2026-12-05
+
+PR #136 remains a draft on `agent/b06-alt02-platform-contracts`, based on
+`main` `39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. The code-changing
+candidate evaluated by the local gate and hosted Linux CI is
+`554d5cfbeabf1d0cfceca54bda049afc534c9723`, tree
+`b7a75df4833c1713250c2c65af7bca1421c468d9`. The documentation-only checkpoint
+on this branch is a descendant; read the final PR head from GitHub and do not
+attribute the 554 receipt to that later SHA. Frozen Windows candidate
+`f017d48ad37ee8b8b6473998d8dc4078dd44f648` remains an ancestor. At 554, GitHub
+reported 60 commits, 102 changed paths, mergeable against main, zero reviews
+and draft state. PR #135 remains open and unchanged; its ten overlapping
+engineering-document paths and seven branch-to-branch content conflicts are
+tracked separately.
+
+The exact-head local schema-2 Quality Gate passed **2,789 tests, zero skips,
+and 10/10 checks** on Python 3.13.5. It reported two existing warnings and
+installation provenance is not verified. Receipt
+`results/local-quality-gate-554d5cfbeabf1d0cfceca54bda049afc534c9723-b06-alt06-cgroup-cpustat.json`
+has SHA-256
+`0DE836997458C0D6BBA4EA41C7102E2967024A74D304EDD42BD2749C3C944B99`.
+This is local evidence and applies only to that exact SHA/tree.
+
+The official PR run [#47581298318](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47581298318)
+passed on hosted Ubuntu 26.04.1 / Python 3.11.18. Its read-only smoke returned
+`PASS_READ_ONLY_PREFLIGHT`: identity and procfs were observed; cgroup-v2
+membership stayed stable; `cpu`, `memory` and `pids` were available; filesystem
+and path-permission metadata readers completed. Python 3.11, 3.12 and 3.13 CI
+jobs each passed 2,759 tests with 30 platform-specific Windows Job Object skips
+and one warning. The other applicable checks succeeded; deploy and
+release-rehearsal jobs were conditionally skipped. No skip was added to obtain
+this result.
+
+The previous diagnostic run on `26e8c76` reported only
+`cgroup_cpu_stats_invalid` at `cgroup_v2_observation`. The exact hosted `cpu.stat`
+row was not exposed. Locally, the parser rejection was reproduced with the
+bounded kernel statistic name `core_sched.force_idle_usec`; the parser now
+accepts one bounded dotted namespace segment while still rejecting malformed
+names and preserving duplicate/counter bounds. The new hosted smoke passed on
+that correction. This supports compatibility for this runner; it does not prove
+that the exact raw row matched the local fixture or that all Linux kernels are
+covered. See the [ALT-06 walkthrough](changes/B06_ALT06_OPERATIONAL_READINESS.md)
+and [debugging note](DEBUGGING.md).
+
+This PR does not establish resource enforcement, event continuity, process
+containment, independent custody, operational equivalence or B-06 acceptance.
+The documentation-only descendant requires its own exact-head local gate
+and official workflows; its SHA-bound receipt belongs to the final PR
+description. No merge, operational cycle, paid service, persistent runner,
+host change or release has occurred.
+
+## Historical initial PR #136 candidate and first Linux run — 2026-12-05
 
 PR #136 is open as a draft from `agent/b06-alt02-platform-contracts`, based on
 `main` `39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. Published head
@@ -73,8 +124,8 @@ recheck `main` before publication.
 
 | Area | Current state | Evidence and boundary |
 | --- | --- | --- |
-| Read-only Linux observers | Implemented in preparation module; include controller availability and cgroup mount-relative depth | The first later hosted smoke reached identity/procfs then failed inside the cgroup observer; a complete observer pass is unverified. Ancestor ceilings and writable delegation remain unestablished. |
-| Existing CI integration | Sanitized smoke step is prepared in `.github/workflows/ci.yml`; existing Ubuntu job reused, no new workflow | At that checkpoint no remote Actions run existed; PR #136 run #47571947395 later failed at the smoke. Public-runner availability does not prove delegated controllers or target controls. |
+| Read-only Linux observers | Implemented in preparation module; include controller availability and cgroup mount-relative depth | Hosted run #47581298318 passed identity/procfs, cgroup-v2, filesystem and path-permission observers on one ephemeral runner. Ancestor ceilings, writable delegation and target parity remain unestablished. |
+| Existing CI integration | Sanitized smoke step reuses `.github/workflows/ci.yml` Ubuntu test job; no new workflow | Initial run #47571947395 and diagnostic run #47580290235 failed closed; corrected code head `554d5cf` passed its read-only smoke on run #47581298318. Public-runner success does not prove delegated controllers or target controls. |
 | Event source, enforcement, process containment, independent custody | Blocked or not implemented | Require owner/operator choice, delegated target, approved limits, separate anchor custodian and target evidence. |
 | ALT-07 performance | Measurement method only | One-second sampling is a target; no measurements or SLO. |
 | B-06 operational acceptance | Blocked | No environment admission, operational cycle, recovery evidence, independent review, or release acceptance. |
@@ -83,11 +134,11 @@ See the [ALT-06 readiness protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md),
 [ALT-07 method](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md), [platform matrix](B06_PLATFORM_EQUIVALENCE.md),
 [backlog](TASK_BACKLOG.md), and [blocker register](BLOCKERS.md).
 
-## Current local B-06 ALT-02 to ALT-05 candidate — 2026-12-05
+## B-06 ALT-02 to ALT-06 status matrix — 2026-12-05
 
-At this checkpoint the work was unpublished; it is now under review in PR #136. The branch remains based on preserved Windows candidate `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The Windows candidate on `agent/b06-cleanup-recovery-20261204` remains a separate frozen baseline; its 2,619-test / 10-check receipt is not transferred to this branch.
+At this checkpoint the work was unpublished; it was later published in PR #136. The branch remains based on preserved Windows candidate `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The Windows candidate on `agent/b06-cleanup-recovery-20261204` remains a separate frozen baseline; its 2,619-test / 10-check receipt is not transferred to this branch.
 
-ALT-02 now has immutable evidence contracts, structural reconciliation and a bounded single-use schema-2 journal. Its external-anchor comparison detects tail changes and valid-prefix truncation only when the caller separately retains and supplies the prior anchor. Write/flush/fsync failures remain uncertain and non-resumable. ALT-03 adds fixture-only Linux identity, event, cgroup and POSIX ACL analysis; live enforcement, process supervision and custody adapters remain blocked. ALT-04 records semantic differences and evidence status in [the matrix](B06_PLATFORM_EQUIVALENCE.md). ALT-05 uses synthetic fault injection, concurrency and subprocess interruption tests. No live Linux observation, operational equivalence, physical durability, public capability or release acceptance is claimed.
+ALT-02 has immutable evidence contracts, structural reconciliation and a bounded single-use schema-2 journal. Its external-anchor comparison detects tail changes and valid-prefix truncation only when the caller separately retains and supplies the prior anchor. Write/flush/fsync failures remain uncertain and non-resumable. ALT-03 adds fixture-only Linux identity, event, cgroup and POSIX ACL analysis; ALT-06 later added read-only Linux observers. Run #47581298318 passed one hosted observer smoke, but live enforcement, process supervision, independent custody and operational equivalence remain blocked. ALT-04 records semantic differences and evidence status in [the matrix](B06_PLATFORM_EQUIVALENCE.md). ALT-05 uses synthetic fault injection, concurrency and subprocess interruption tests. No claim of physical durability, public capability or release acceptance follows.
 
 One restricted composite pytest attempt produced 140 passes and one failure in the existing B-06 qualification backup regression: `os.link` returned Windows `PermissionError(13), winerror 5` inside the AppContainer temporary directory. A bounded hard-link probe reproduced the denial in both default and permitted temporary roots. The tests and backup implementation were not changed. A separate focused ALT-02/ALT-03 run passed 125 tests; scoped Ruff and catalog, atlas coverage, evidence and capability guards passed on the candidate working tree. Those are not the full gate. Any full-gate result belongs only to the exact-SHA receipt under `results/local-quality-gate-<head>.json`; neither local result implies hosted CI.
 

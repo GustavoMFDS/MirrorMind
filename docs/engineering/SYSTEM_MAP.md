@@ -1,6 +1,19 @@
 # MirrorMind — system map
 
-## Current B-06 candidate and Linux evidence — 2026-12-05
+## Current B-06 Linux smoke evidence — 2026-12-05
+
+PR #136 code head `554d5cfbeabf1d0cfceca54bda049afc534c9723` passed the local
+10-check gate and the official read-only Linux adapter smoke. The hosted smoke
+observed identity/procfs, stable cgroup-v2 membership and required controllers,
+filesystem capacity, and path-permission metadata. It did not exercise writes,
+enforcement, event collection, process control, external custody or an
+operational campaign. The preceding `26e8c76` run exposed a bounded
+`cgroup_cpu_stats_invalid` parser rejection; a regression now covers a valid
+namespaced `cpu.stat` key and malformed-dot refusals. Exact runner input remains
+unavailable, so do not claim byte-for-byte reproduction. See the
+[ALT-06 walkthrough](changes/B06_ALT06_OPERATIONAL_READINESS.md).
+
+## Historical initial B-06 candidate and Linux evidence — 2026-12-05
 
 PR #136 is under review from `agent/b06-alt02-platform-contracts`, initially
 at `f4211ab6170c1a7206fce3eca6d5e9e1e65666ff` based on main
@@ -954,10 +967,11 @@ errors; they do not reproduce the hosted kernel failure.
 The first official Linux execution on PR #136 head `f4211ab` reported identity
 and procfs checks, then failed inside `LinuxCgroupV2Observer.observe` with
 `read_only_observer_unavailable` and exit 2. The original report omitted stage
-and errno. This is evidence of a hosted read-only observer refusal, not a
-Linux PASS or billing failure. The local diagnostic descendant preserves the
-failure and adds allow-listed stage/code fields; its next exact-head run must
-identify the actual low-level condition.
+and errno. Later run `26e8c76` safely narrowed the refusal to
+`cgroup_cpu_stats_invalid`; a reproduced parser defect for a valid bounded
+namespaced key was corrected. Run `554d5cf` then passed the hosted read-only
+smoke. The exact `cpu.stat` row remains undisclosed, so the local regression
+supports but does not prove byte-level identity with the hosted condition.
 
 These readers are not wired to a qualification executor and do not modify
 resources or establish enforcement. The

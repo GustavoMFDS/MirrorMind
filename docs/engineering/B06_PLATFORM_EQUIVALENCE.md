@@ -264,14 +264,14 @@ cannot represent the required contract without redesign.
 
 | Security objective | Windows reference in frozen candidate | Linux mechanism and semantic difference | Current ALT-03/ALT-06 evidence | State / operational parity |
 | --- | --- | --- | --- | --- |
-| Host and generation identity | HCS identity and generation snapshots in direct B-06 source | Read-only boot UUID, process start ticks, namespace and storage facts mapped into existing digests; source authenticity remains unproven | `test_proc_stat_starttime_uses_final_parenthesis_and_field_22` | `IMPLEMENTED_NOT_VERIFIED`; live parity `BLOCKED` |
-| Daemon and workload identity | Existing direct worker/runtime identity contracts | Read-only provider rechecks PID start ticks and namespace identity; image/runtime role authorization remains absent | `test_proc_stat_starttime_uses_final_parenthesis_and_field_22`; parser-only | `PARTIAL`; live identity `BLOCKED` |
-| Storage identity | Windows volume and directory identity checks in direct source | Read-only path and mount metadata are sampled; filesystem identity semantics are target-specific | `test_mountinfo_decodes_paths_and_selects_most_specific_mount`; no live read | `IMPLEMENTED_NOT_VERIFIED`; target parity `BLOCKED` |
+| Host and generation identity | HCS identity and generation snapshots in direct B-06 source | Read-only boot UUID, process start ticks, namespace and storage facts mapped into existing digests; source authenticity remains unproven | Hosted smoke #47581298318 completed one live identity observation; parser regression remains synthetic | `PARTIAL`; one ephemeral-host read verified; operational identity parity `BLOCKED` |
+| Daemon and workload identity | Existing direct worker/runtime identity contracts | Read-only provider rechecks PID start ticks and namespace identity; image/runtime role authorization remains absent | Hosted smoke #47581298318 completed its read-only identity observer; role authorization remains absent | `PARTIAL`; one ephemeral-host read verified; authorized workload identity `BLOCKED` |
+| Storage identity | Windows volume and directory identity checks in direct source | Read-only path and mount metadata are sampled; filesystem identity semantics are target-specific | Hosted smoke #47581298318 completed the identity observer; target-specific storage semantics remain unproven | `PARTIAL`; one ephemeral-host read only; target parity `BLOCKED` |
 | Complete change window | Existing Windows generation/cursor acquisition path | No authoritative Linux event stream is selected; overflow and event-source coverage differ | `FixtureLinuxEventCollector` reuses sequence validator | `BLOCKED`; event-source completeness and live adapter absent |
-| Resource observation | Frozen Windows measurement and resource contracts | Read-only cgroup v2 observer samples CPU, memory, PID and OOM counters; filesystem observer is global, not per-session | `test_cgroup_counters_parse_limits_without_claiming_enforcement`; parser-only | `IMPLEMENTED_NOT_VERIFIED`; target observer `BLOCKED` |
+| Resource observation | Frozen Windows measurement and resource contracts | Read-only cgroup v2 observer samples CPU, memory, PID and OOM counters; filesystem observer is global, not per-session | Hosted smoke #47581298318 completed the cgroup observer and found required controllers; bounded parser regression is `test_cgroup_stats_accept_namespaced_kernel_keys_and_reject_bad_names` | `PARTIAL`; one ephemeral-host observation; parent limits and enforcement remain `BLOCKED` |
 | Hard CPU/memory/process enforcement | Windows native process/job controls tested on the frozen host | cgroup v2 controls require supported/enabled controllers, delegated writable tree and ancestry checks | No cgroup write adapter; fixed blocked exception | `BLOCKED` |
 | Descendant termination | Windows job assignment/kill paths in the frozen candidate | `cgroup.kill` is a cgroup-tree operation; threaded-cgroup and delegation semantics differ from a process handle | No Linux process dispatch or signal | `BLOCKED` |
-| File and journal custody | Windows direct custody and checkpoint source | Read-only path walk observes owner/mode/ACL facts; trust policy, open handles and independent anchor remain absent | `test_live_adapter_paths_reject_traversal_before_open`; no live Linux read | `PARTIAL`; observation unverified, custody verification `BLOCKED` |
+| File and journal custody | Windows direct custody and checkpoint source | Read-only path walk observes owner/mode/ACL facts; trust policy, open handles and independent anchor remain absent | Hosted smoke #47581298318 read permission metadata; its trust decision was `not_made`; no independent anchor was consulted | `PARTIAL`; one ephemeral-host metadata read; custody verification `BLOCKED` |
 | Local control transport | Existing Windows direct image/transport contracts | Pathname UNIX socket ACLs differ from abstract sockets; peer credentials are connection-time evidence | No Linux socket implementation | `BLOCKED` |
 | Egress denial | Existing fixed offline build settings are not host-wide egress proof | Network namespace isolates a network stack but requires an independent deny policy and verified membership | No adapter or namespace mutation | `BLOCKED` |
 | Deadline and suspend behavior | Existing fixed monotonic window contract | `CLOCK_MONOTONIC` excludes suspend; `CLOCK_BOOTTIME` includes it | Offline time-bound tests only | `PARTIAL`; host clock parity `BLOCKED` |
@@ -279,8 +279,8 @@ cannot represent the required contract without redesign.
 
 Windows column references the preserved candidate only. Its 2,619-test,
 10-check result remains bound to `f017d48...`; the ALT-02/03 result has its own
-exact-head receipt. Neither row-by-row similarities nor mock/fixture evidence
-approve platform equivalence or B-06.
+exact-head receipt. One successful hosted read-only smoke is limited to the
+ephemeral runner and does not establish platform equivalence or B-06 acceptance.
 
 ## Reproduction and expected observations
 

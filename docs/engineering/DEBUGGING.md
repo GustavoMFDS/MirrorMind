@@ -1,6 +1,31 @@
 # Debugging and recovery playbook
 
-## B-06 ALT-06 Linux observation refusals
+## B-06 ALT-06 cgroup `cpu.stat` parser diagnosis — 2026-12-05
+
+Run [#47580290235](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47580290235)
+on code head `26e8c76` safely reported `cgroup_cpu_stats_invalid` at
+`cgroup_v2_observation`. It did not expose the runner's raw `cpu.stat` row, so
+the exact host input remains unknown. A local regression reproduced the parser
+rejecting `core_sched.force_idle_usec`, a bounded dotted key emitted by Linux
+cgroup-v2 code when core scheduling stats are enabled
+([upstream kernel source](https://code.googlesource.com/linux/torvalds/linux/%2B/f24ba334afafc70c3149e9db9c0cf8ecc6d52a09/kernel/cgroup/rstat.c)).
+
+`_CGROUP_STAT_KEY_PATTERN` now permits one bounded `namespace.key` pair. The
+regression `test_cgroup_stats_accept_namespaced_kernel_keys_and_reject_bad_names`
+checks this input and rejects leading, trailing, repeated or excessive dots.
+Duplicate-key and numeric-counter bounds remain enforced. This is a reproduced
+parser defect and a compatible documented kernel spelling; it does not prove
+the runner contained that exact row.
+
+Follow-up [run #47581298318](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47581298318)
+completed the read-only smoke as `PASS_READ_ONLY_PREFLIGHT`; all GitHub Actions
+workflows and applicable checks for code head `554d5cf` succeeded. The result
+establishes read-only observation compatibility on that ephemeral hosted runner
+only. It says nothing about enforcement, parent limits, event completeness,
+process containment, independent custody or operations. Do not publish raw
+runner identifiers or measurements from its report.
+
+## Historical initial B-06 ALT-06 Linux observation refusal
 
 The first hosted execution of the smoke on PR #136 (run
 [47571947395](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47571947395))

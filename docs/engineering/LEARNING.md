@@ -40,6 +40,14 @@ changes the host.
     subsequent exact-head Linux run must still establish. Do not treat a
     mocked `EACCES` as the real runner cause or turn `BLOCKED` into success.
 
+11. Run `python -m pytest -q tests/unit/test_b06_alt06_linux.py -k namespaced`.
+    Explain why `core_sched.force_idle_usec` is a valid bounded `cpu.stat` key,
+    while `core_sched..force_idle_usec` and a three-segment key remain invalid.
+    The hosted failure code and this local fixture support the parser fix, but
+    do not reveal the exact raw runner row. The later hosted `PASS_READ_ONLY_PREFLIGHT`
+    proves only that the hosted runner's read-only observers completed; it does
+    not prove enforcement or compatibility with every kernel configuration.
+
 Do not invoke live readers until the target, permissions, anchor, and
 single-cycle admission are separately documented. Offline parser tests are
 not operational equivalence evidence.

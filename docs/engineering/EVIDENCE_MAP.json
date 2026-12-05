@@ -2637,5 +2637,11 @@
   "test": "tests/unit/test_b06_alt06_linux.py",
   "function": "test_linux_smoke_reports_safe_cgroup_failure_stage",
   "limitation": "A synthetic cgroup exception verifies safe stage/code propagation and output redaction; it does not execute Linux adapters or prove the hosted runner's cgroup behavior."
-}
-]
+},
+{
+  "id": "MM-BALT-008",
+  "guide": "docs/engineering/changes/B06_ALT06_OPERATIONAL_READINESS.md",
+  "test": "tests/unit/test_b06_alt06_linux.py",
+  "function": "test_cgroup_stats_accept_namespaced_kernel_keys_and_reject_bad_names",
+  "limitation": "A synthetic cpu.stat row proves the bounded parser accepts one namespaced key and rejects malformed dot forms; it does not disclose the hosted runner raw row, cover every kernel statistic, or validate live enforcement."
+}]
