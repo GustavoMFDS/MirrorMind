@@ -517,6 +517,13 @@ reproduces the parser failure and checks malformed forms. This establishes the
 code defect and safe grammar correction, not the exact raw row observed on the
 runner.
 
+The reviewed evidence map records this regression as `MM-BALT-008` and cites
+the top-level pytest function
+`test_cgroup_stats_accept_namespaced_kernel_keys_and_reject_bad_names`.
+It proves bounded acceptance and rejection behavior on synthetic input; it does
+not establish byte-level equivalence with the hosted runner row or general
+compatibility across Linux kernels.
+
 ### Corrected hosted smoke
 
 Official [Python API CI run #47581298318](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47581298318)
