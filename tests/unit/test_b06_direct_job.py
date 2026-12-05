@@ -1,10 +1,14 @@
 """Real Windows job containment; disposable Python processes only."""
+import ctypes
+import io
 import os
 import sys
 import time
+from types import SimpleNamespace
 
 import pytest
 
+from scripts import prepare_b06_direct_executor as exe
 from scripts import prepare_b06_direct_hcs_worker as worker
 from scripts import prepare_b06_direct_job as job
 
@@ -403,3 +407,100 @@ def test_natural_drain_rejects_bootstrap_opt_in(monkeypatch):
     with pytest.raises(ValueError, match="job drain requires direct launch"):
         exe._bounded_process((sys._base_executable, "-I", "-c", "pass"),
                              b"", seconds=3, stdout_limit=8192, await_job_exit=True)
+
+
+class _FixtureChild:
+    def __init__(self):
+        self.pid = 42
+        self.stdin, self.stdout, self.stderr = io.BytesIO(), io.BytesIO(b"data"), io.BytesIO()
+        self.returncode = 7
+        self.waits = 0
+        self.handle_closed = False
+
+    def poll(self):
+        return self.returncode
+
+    def wait(self, timeout):
+        self.waits += 1
+        return self.returncode
+
+    def close_handle(self):
+        self.handle_closed = True
+
+
+def _failing_job(mode):
+    """Exercise actual Job.active/terminate/close via injected API results."""
+    owned = object.__new__(job.Job)
+    owned.handle = 1  # fake handle never passed to Windows
+    calls = []
+
+    def query(_handle, info_class, buffer, _size, _returned):
+        assert info_class == 1
+        calls.append("query")
+        if mode == "query":
+            ctypes.set_last_error(5)
+            return 0
+        ctypes.cast(buffer, ctypes.POINTER(job._Accounting)).contents.active = 1
+        return 1
+
+    def terminate(*_):
+        calls.append("terminate")
+        ctypes.set_last_error(5)
+        return 0
+
+    def close(*_):
+        calls.append("close")
+        return 1
+
+    owned.k = SimpleNamespace(QueryInformationJobObject=query, TerminateJobObject=terminate,
+                              CloseHandle=close)
+    return owned, calls
+
+
+@pytest.mark.parametrize("mode", ["terminate", "query"])
+def test_direct_cleanup_api_failure_never_returns_result(monkeypatch, mode):
+    owned, calls = _failing_job(mode)
+    child = _FixtureChild()
+    launches = []
+
+    def launch(*_a, **_kw):
+        launches.append(1)
+        return child, owned
+
+    monkeypatch.setattr(job, "launch_suspended", launch)
+    with pytest.raises(OSError) as refusal:
+        exe._bounded_process(("fixture.exe",), b"", seconds=3, stdout_limit=8192,
+                             direct_launch=True, await_job_exit=True)
+    assert refusal.value.winerror == 5
+    assert launches == [1]
+    assert calls == (["query", "terminate", "close"] if mode == "terminate" else
+                     ["query", "close"])
+    assert owned.handle is None and child.waits == 1 and child.handle_closed
+
+
+@pytest.mark.parametrize("mode", ["terminate", "query"])
+def test_persistent_cleanup_api_failure_never_verifies_empty(mode):
+    owned, calls = _failing_job(mode)
+    child = _FixtureChild()
+    transport = object.__new__(worker._Transport)
+    transport.closed = False
+    transport.job_empty_verified = False
+    transport.job = owned
+    transport.child = child
+    transport.readers = []
+    transport.writer = None
+    if mode == "query":
+        # The termination API succeeds, but its accounting verification fails.
+        def terminate(*_):
+            calls.append("terminate")
+            return 1
+        owned.k.TerminateJobObject = terminate
+    with pytest.raises(OSError) as refusal:
+        transport.close()
+    assert refusal.value.winerror == 5
+    assert transport.closed and not transport.job_empty_verified
+    assert owned.handle is None and calls[-1] == "close"
+    assert child.waits == 1 and all(p.closed for p in (child.stdin, child.stdout, child.stderr))
+    prior = calls.copy()
+    transport.close()
+    assert calls == prior and not transport.job_empty_verified

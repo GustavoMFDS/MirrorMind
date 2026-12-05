@@ -124,23 +124,28 @@ class _Transport:
         if self.closed:
             return
         self.closed = True
-        if self.job is not None:
-            try:
-                self.job.terminate()
+        try:
+            if self.job is not None:
+                try:
+                    self.job.terminate()
+                finally:
+                    self.job.close()
                 self.job_empty_verified = True
-            finally:
-                self.job.close()
-        elif self.child.poll() is None:
-            self.child.kill()
-        self.child.wait(timeout=2)
-        threads = self.readers + ([self.writer] if self.writer is not None else [])
-        for thread in threads:
-            if thread.ident is not None:
-                thread.join(timeout=0.5)
-        if any(thread.is_alive() for thread in threads):
-            raise RuntimeError("worker pipe cleanup uncertain; no retry")
-        for pipe in (self.child.stdin, self.child.stdout, self.child.stderr):
-            pipe.close()
+            elif self.child.poll() is None:
+                self.child.kill()
+        finally:
+            # Even if termination/accounting failed, closing the owning job
+            # can release the child. Attempt bounded reaping; never claim
+            # success or close pipes still owned by a running thread.
+            self.child.wait(timeout=2)
+            threads = self.readers + ([self.writer] if self.writer is not None else [])
+            for thread in threads:
+                if thread.ident is not None:
+                    thread.join(timeout=0.5)
+            if any(thread.is_alive() for thread in threads):
+                raise RuntimeError("worker pipe cleanup uncertain; no retry")
+            for pipe in (self.child.stdin, self.child.stdout, self.child.stderr):
+                pipe.close()
 
 
 class HcsWorker:

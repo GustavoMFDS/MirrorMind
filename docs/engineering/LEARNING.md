@@ -1645,3 +1645,5 @@ The Windows job fixtures now exercise forced primary lookup failure with actual 
 The Windows job tests exercise suspended creation, assignment and deadline refusal before target execution, stdio handle allowlisting, binary input and environment, nonzero exit, timeout and surviving descendants. Passive WSL timing is separate from guest acquisition; it does not prove a historical survivor cause.
 
 The natural-drain fixtures use disposable Windows descendants to distinguish successful natural exit from timeout, nonzero root exit and invalid bootstrap opt-in. A marker proves the naturally exiting descendant completed without forced termination. These fixtures do not establish the behavior of actual WSL auxiliary processes.
+
+Four deterministic simulated Win32 cleanup API fault cases cover one-shot and persistent transport termination/accounting errors. The stronger persistent resource-cleanup assertions reproduced two baseline failures before the fix; both now pass. Fake handles and kernel functions never call Windows or Docker. Existing disposable real-process fixtures remain separate evidence.
