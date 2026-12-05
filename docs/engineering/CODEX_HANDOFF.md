@@ -1,6 +1,43 @@
 # Agent handoff - continuous engineering and documentation standard
 
-## B-06 ALT-06/07 smoke continuation — 2026-12-05
+## B-06 PR #136 hosted Linux smoke follow-up — 2026-12-05
+
+Owner authorized ordinary publication, draft PR, and official workflows on
+standard free GitHub-hosted runners for branch `agent/b06-alt02-platform-contracts`.
+PR #136 is open at exact head `f4211ab6170c1a7206fce3eca6d5e9e1e65666ff`,
+tree `949f87bdd0c6cae85808017a3a4192165edbb88f`, based on main
+`39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. The frozen Windows candidate
+`f017d48ad37ee8b8b6473998d8dc4078dd44f648` remains an ancestor.
+
+The full local schema-2 gate for `f4211ab` passed 2,785 tests, zero skips and
+10/10 checks with two existing warnings. Receipt
+`results/local-quality-gate-f4211ab6170c1a7206fce3eca6d5e9e1e65666ff-b06-alt06-linux-smoke.json`
+has SHA-256
+`46465F81936EC507E1F7145A17AE67C79B23F29984409A1C863EE1985B70B855`.
+Do not attribute this receipt to a later candidate.
+
+Official Python API CI run [47571947395](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47571947395),
+test job `145836559582`, ran on GitHub-hosted Ubuntu 26.04.1 with Python
+3.11.18. Setup, locked installs and `pip check` passed. The read-only smoke
+returned `BLOCKED`/exit 2 after reporting identity and procfs success; code
+order locates the failure in cgroup observation. The emitted
+`read_only_observer_unavailable` did not include errno/stage, so exact OS-level
+cause is unknown. This was a failed workload step, not evidence of billing
+exhaustion. Compatibility jobs on Python 3.12 and 3.13 and the other observed
+workflows succeeded; downstream Ruff/coverage steps in the failed test job
+were skipped.
+
+At this checkpoint, local changes added fixed, allow-listed failure-stage/error
+codes and two synthetic regressions. Run the unchanged full gate on the
+committed diagnostic descendant, preserve a SHA-bound receipt, then push
+normally and inspect the next hosted Linux output. Keep the smoke fail-closed;
+do not convert missing controllers or unavailable observers to success. Do
+not merge until required checks and technical review are satisfactory and the
+overlapping PR #135 documents are reconciled. B-06 operational acceptance is
+separate and remains blocked. No paid spend, host changes, persistent runner,
+qualification cycle, merge or release occurred.
+
+## Historical B-06 ALT-06/07 smoke preparation before PR #136 — 2026-12-05
 
 The continuation began from clean branch `agent/b06-alt02-platform-contracts`,
 HEAD `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`, tree
@@ -23,11 +60,12 @@ path exits `BLOCKED` before identity/procfs reads;
 after the caller UID check and before adapters. Neither validates Linux
 behavior. GitHub `main` at `39a48d9` was an ancestor of the starting
 candidate, 56 commits ahead with no merge-tree conflict. The existing public
-repository `ci.yml` workflow is active and already uses an Ubuntu job; the
-candidate adds the smoke there without another workflow. No Linux host or
-remote workflow was run. Read every gate receipt only by exact SHA. Keep B-06
-blocked; preserve the Windows candidate and every operational blocker. Do not
-publish, open a PR, or merge.
+repository `ci.yml` workflow was active and already used an Ubuntu job; the
+candidate added the smoke there without another workflow. At this historical
+checkpoint no Linux host or remote workflow had run. The owner later
+authorized PR #136 and its hosted smoke; see the current handoff section above.
+Read every gate receipt only by exact SHA. Keep B-06 operationally blocked and
+preserve the Windows candidate and every external blocker.
 
 ## Current B-06 ALT-02 to ALT-05 local checkpoint — 2026-12-05
 

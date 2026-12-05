@@ -2623,5 +2623,19 @@
     "test": "tests/unit/test_b06_alt03_linux.py",
     "function": "test_live_linux_controls_remain_blocked_and_fail_closed",
     "limitation": "Local tests prove the unimplemented live control entry points refuse execution; they do not demonstrate Linux enforcement, supervision, custody or operational equivalence."
+},
+{
+  "id": "MM-BALT-006",
+  "guide": "docs/engineering/changes/B06_ALT06_OPERATIONAL_READINESS.md",
+  "test": "tests/unit/test_b06_alt06_linux.py",
+  "function": "test_cgroup_read_error_uses_redacted_attribute_and_errno_code",
+  "limitation": "A mocked EACCES verifies that the cgroup pseudo-file and symbolic errno are allow-listed and the original path/message is omitted; it does not identify or reproduce the GitHub runner's original failure."
+},
+{
+  "id": "MM-BALT-007",
+  "guide": "docs/engineering/changes/B06_ALT06_OPERATIONAL_READINESS.md",
+  "test": "tests/unit/test_b06_alt06_linux.py",
+  "function": "test_linux_smoke_reports_safe_cgroup_failure_stage",
+  "limitation": "A synthetic cgroup exception verifies safe stage/code propagation and output redaction; it does not execute Linux adapters or prove the hosted runner's cgroup behavior."
 }
 ]

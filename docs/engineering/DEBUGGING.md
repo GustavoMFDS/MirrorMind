@@ -2,6 +2,19 @@
 
 ## B-06 ALT-06 Linux observation refusals
 
+The first hosted execution of the smoke on PR #136 (run
+[47571947395](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47571947395))
+reached the cgroup observer after identity/procfs checks, then emitted only
+`read_only_observer_unavailable`; the log contained no OS errno. The diagnostic
+follow-up reports a fixed `failure_stage` and allow-listed `failure_code`.
+`cgroup_attribute_<known-file>_<errno>` identifies a single pseudo-file open or
+read refusal; `cgroup_io_<errno>` identifies another cgroup I/O failure;
+`cgroup_observation_rejected` identifies a bounded invariant/parser refusal.
+These codes contain no host path or original exception text. The first run
+proves a hosted cgroup-observer refusal, not the underlying kernel cause, a
+billing problem, or a successful Linux smoke. Keep exit 2 and the required CI
+check intact until the cause is understood.
+
 The preparation-only readers in `scripts/prepare_b06_alt06_linux.py` are
 Linux-specific and read-only. A `live B-06 adapter requires Linux` refusal on
 Windows is expected; do not disable the platform guard. On Linux, a sanitized

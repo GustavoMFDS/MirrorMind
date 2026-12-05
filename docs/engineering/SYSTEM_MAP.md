@@ -1,5 +1,18 @@
 # MirrorMind — system map
 
+## Current B-06 candidate and Linux evidence — 2026-12-05
+
+PR #136 is under review from `agent/b06-alt02-platform-contracts`, initially
+at `f4211ab6170c1a7206fce3eca6d5e9e1e65666ff` based on main
+`39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. The first hosted Ubuntu 26.04.1
+smoke reported identity/procfs, then failed closed inside
+`LinuxCgroupV2Observer.observe` with exit 2. No Linux PASS or operational B-06
+acceptance is established. The local diagnostic follow-up adds only
+allow-listed stage/error codes; its own exact-head gate and hosted run remain
+required. Preserve the original candidate receipt and the frozen Windows
+candidate. See [ALT-06 readiness](changes/B06_ALT06_OPERATIONAL_READINESS.md)
+for the recorded output and limits.
+
 ## Current M3-02/03/04/05 local execution and operations path
 
 The integrated `main` baseline is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133. PR #134 is a draft at published head `90d68352f7e8904134c6520d91407c4f05f9ff73`; its local descendant corrects whole-package Linux typing for Windows-only native APIs. `job_supervisor.py` now describes the narrow `ctypes` and `msvcrt` surfaces with protocols and guards their access by platform. Local mypy checks cover Python 3.11 `linux` and `win32`; the Windows focused suite exercises actual Job Object and CRT lock paths. The candidate remains unpublished; its SHA-bound local receipt, not earlier M3 receipts, records the exact full-gate result. This type correction does not add a public route, deployed service or operational acceptance.
@@ -929,16 +942,25 @@ flowchart LR
 is the standalone CI entry point. `main()` refuses non-Linux before path
 access, checks the caller's effective UID, then passes one monotonic deadline
 to the existing readers. `_emit()` writes compact schema-versioned JSON with
-booleans, controller names, numeric capacity/size/counts, trust classification
-and stable failure codes. It never serializes identity records, raw
-process/boot/namespace IDs, UIDs/GIDs, paths or ACL entries. Exit 0 means only
-read-only preflight passed; exit 1 means malformed/unstable data or timeout;
-exit 2 means platform, privilege, procfs or required-controller preconditions
-are unavailable. Focused Windows tests cover early platform and root refusal;
-the Linux branch remains unexecuted.
+booleans, controller names, numeric capacity/size/counts, trust classification,
+`failure_stage`, and fixed allow-listed `failure_code` values. It never
+serializes identity records, raw process/boot/namespace IDs, UIDs/GIDs, paths,
+ACL entries, or exception text. Exit 0 means only read-only preflight passed;
+exit 1 means malformed/unstable data or timeout; exit 2 means platform,
+privilege, procfs, required-controller, or observer preconditions are
+unavailable. Focused tests prove safe diagnostic formatting under synthetic
+errors; they do not reproduce the hosted kernel failure.
 
-These readers are not wired to a qualification executor and were not invoked
-on Linux. They do not modify resources or establish enforcement. The
+The first official Linux execution on PR #136 head `f4211ab` reported identity
+and procfs checks, then failed inside `LinuxCgroupV2Observer.observe` with
+`read_only_observer_unavailable` and exit 2. The original report omitted stage
+and errno. This is evidence of a hosted read-only observer refusal, not a
+Linux PASS or billing failure. The local diagnostic descendant preserves the
+failure and adds allow-listed stage/code fields; its next exact-head run must
+identify the actual low-level condition.
+
+These readers are not wired to a qualification executor and do not modify
+resources or establish enforcement. The
 filesystem snapshot is global; the cgroup snapshot is not ALT-02 `Resources`;
 the ACL digest is not independent custody. Event collection, cgroup writes,
 process lifecycle, and external anchoring remain separate blocked contracts.

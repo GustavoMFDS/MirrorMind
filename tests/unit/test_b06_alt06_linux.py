@@ -1,6 +1,7 @@
 """Pure parsing regressions for ALT-06 Linux readers; no host probes run."""
 from __future__ import annotations
 
+import errno
 import json
 import struct
 
@@ -134,6 +135,56 @@ def test_linux_smoke_root_guard_records_identity_probe_only(
     assert report["reason_code"] == "unprivileged_invocation_required"
     assert report["host_reads_performed"] is True
     assert report["checks"] == {}
+
+
+def test_cgroup_read_error_uses_redacted_attribute_and_errno_code(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    def deny_open(*args, **kwargs):
+        raise PermissionError(errno.EACCES, "private path /home/runner/private")
+
+    monkeypatch.setattr(linux.os, "open", deny_open)
+
+    with pytest.raises(linux.LinuxCgroupObservationError) as caught:
+        linux._read_at(7, "memory.current")
+
+    assert caught.value.reason_code == "cgroup_attribute_memory.current_EACCES"
+    assert str(caught.value) == "Linux cgroup observation failed closed"
+    assert "private" not in str(caught.value)
+
+
+def test_linux_smoke_reports_safe_cgroup_failure_stage(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    monkeypatch.setattr(linux_smoke.sys, "platform", "linux")
+    monkeypatch.setattr(linux_smoke.os, "geteuid", lambda: 1001, raising=False)
+    monkeypatch.setattr(linux_smoke.Path, "is_file", lambda _path: True)
+    class IdentityProvider:
+        def __init__(self, **_kwargs):
+            pass
+
+        def identify(self, _deadline):
+            return True
+
+    monkeypatch.setattr(
+        linux_smoke, "LinuxProcfsIdentityProvider", IdentityProvider
+    )
+
+    def fail_cgroup(_self, _deadline):
+        raise linux.LinuxCgroupObservationError(
+            "cgroup_attribute_memory.current_EACCES"
+        )
+
+    monkeypatch.setattr(linux_smoke.LinuxCgroupV2Observer, "observe", fail_cgroup)
+
+    assert linux_smoke.main() == 2
+    output = capsys.readouterr().out
+    report = json.loads(output)
+    assert report["reason_code"] == "read_only_observer_unavailable"
+    assert report["failure_stage"] == "cgroup_v2_observation"
+    assert report["failure_code"] == "cgroup_attribute_memory.current_EACCES"
+    assert "private" not in output
+    assert "/home/runner" not in output
 
 
 def test_cgroup_counters_parse_limits_without_claiming_enforcement():

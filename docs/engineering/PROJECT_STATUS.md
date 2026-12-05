@@ -1,6 +1,48 @@
-# Project status - current baseline, 2026-12-02
+# Project status - current baseline, 2026-12-05
 
-## B-06 ALT-06/07 validation baseline and smoke continuation — 2026-12-05
+## Current B-06 ALT-06 Linux validation candidate — 2026-12-05
+
+PR #136 is open as a draft from `agent/b06-alt02-platform-contracts`, based on
+`main` `39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. Published head
+`f4211ab6170c1a7206fce3eca6d5e9e1e65666ff` has tree
+`949f87bdd0c6cae85808017a3a4192165edbb88f`; it preserves frozen Windows
+candidate `f017d48ad37ee8b8b6473998d8dc4078dd44f648` as an ancestor. Its exact
+local schema-2 gate passed 2,785 tests, zero skips and 10/10 checks with two
+existing warnings. Receipt
+`results/local-quality-gate-f4211ab6170c1a7206fce3eca6d5e9e1e65666ff-b06-alt06-linux-smoke.json`
+has SHA-256
+`46465F81936EC507E1F7145A17AE67C79B23F29984409A1C863EE1985B70B855`.
+That receipt validates only the stated SHA.
+
+The first hosted Linux execution was [Python API CI run
+47571947395](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47571947395),
+test job `145836559582`, on GitHub-hosted Ubuntu 26.04.1 / Python 3.11.18.
+Locked dependency installation and `pip check` passed; the read-only smoke
+returned exit 2 / `BLOCKED` inside `LinuxCgroupV2Observer.observe` after
+identity and procfs checks. Its output exposed only
+`read_only_observer_unavailable`, with no errno or safe failure stage. This is
+a reproduced hosted cgroup-observer refusal, but the exact OS-level cause is
+not yet established. The run is not a billing failure: the runner started,
+setup and installation completed, and the failing step was the smoke. Ruff
+and coverage steps were skipped downstream of that required-step failure;
+the Python 3.12/3.13 compatibility jobs and the other observed workflows
+succeeded.
+
+A local diagnostic follow-up adds an allow-listed `failure_stage` and
+`failure_code`, plus redaction regressions. The original `f4211ab` receipt and
+run remain historical. The diagnostic descendant still requires its own full
+local gate and hosted exact-head run; do not infer a Linux PASS or merge
+readiness from the original local gate. PR #135 remains open and overlaps
+ten documentation paths; branch-to-branch merge-tree preview reports seven
+content conflicts, while PR #136 is currently mergeable against its `main`
+base. Preserve both PRs and reconcile shared docs before any integration
+decision.
+
+B-06 operational acceptance remains blocked. No cgroup writes, process
+control, event collection, independent anchor, qualification cycle, host
+change, paid service, merge, or release occurred.
+
+## Historical B-06 ALT-06/07 baseline before PR #136 — 2026-12-05
 
 The requested starting candidate was clean at branch `agent/b06-alt02-platform-contracts`,
 HEAD `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`, tree
@@ -20,7 +62,7 @@ documented as free for public repositories. The Windows guard was exercised
 and returned sanitized `BLOCKED` with no host reads. The focused ALT-03/ALT-06
 suite, including `test_linux_smoke_blocks_other_platforms_before_host_probes`,
 and `test_linux_smoke_root_guard_records_identity_probe_only`, passed 59 tests,
-zero skips. No Linux host or remote workflow was run; the
+zero skips. At this checkpoint no Linux host or remote workflow had run; the later PR #136 smoke failed within the cgroup observer. See the current status above. The
 descendant receipt must be read by its exact SHA and must not inherit the
 starting-head result.
 
@@ -31,8 +73,8 @@ recheck `main` before publication.
 
 | Area | Current state | Evidence and boundary |
 | --- | --- | --- |
-| Read-only Linux observers | Implemented in preparation module; include controller availability and cgroup mount-relative depth | Linux execution is unverified; ancestor ceilings and writable delegation are not established. |
-| Existing CI integration | Sanitized smoke step is prepared in `.github/workflows/ci.yml`; existing Ubuntu job reused, no new workflow | GitHub reports `ci.yml` active. Remote Actions were not run. Public-runner availability does not prove delegated controllers or target controls. |
+| Read-only Linux observers | Implemented in preparation module; include controller availability and cgroup mount-relative depth | The first later hosted smoke reached identity/procfs then failed inside the cgroup observer; a complete observer pass is unverified. Ancestor ceilings and writable delegation remain unestablished. |
+| Existing CI integration | Sanitized smoke step is prepared in `.github/workflows/ci.yml`; existing Ubuntu job reused, no new workflow | At that checkpoint no remote Actions run existed; PR #136 run #47571947395 later failed at the smoke. Public-runner availability does not prove delegated controllers or target controls. |
 | Event source, enforcement, process containment, independent custody | Blocked or not implemented | Require owner/operator choice, delegated target, approved limits, separate anchor custodian and target evidence. |
 | ALT-07 performance | Measurement method only | One-second sampling is a target; no measurements or SLO. |
 | B-06 operational acceptance | Blocked | No environment admission, operational cycle, recovery evidence, independent review, or release acceptance. |
@@ -43,7 +85,7 @@ See the [ALT-06 readiness protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md),
 
 ## Current local B-06 ALT-02 to ALT-05 candidate — 2026-12-05
 
-The unpublished work remains isolated on branch `agent/b06-alt02-platform-contracts`, based on `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The Windows candidate on `agent/b06-cleanup-recovery-20261204` remains a separate frozen baseline; its 2,619-test / 10-check receipt is not transferred to this branch.
+At this checkpoint the work was unpublished; it is now under review in PR #136. The branch remains based on preserved Windows candidate `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The Windows candidate on `agent/b06-cleanup-recovery-20261204` remains a separate frozen baseline; its 2,619-test / 10-check receipt is not transferred to this branch.
 
 ALT-02 now has immutable evidence contracts, structural reconciliation and a bounded single-use schema-2 journal. Its external-anchor comparison detects tail changes and valid-prefix truncation only when the caller separately retains and supplies the prior anchor. Write/flush/fsync failures remain uncertain and non-resumable. ALT-03 adds fixture-only Linux identity, event, cgroup and POSIX ACL analysis; live enforcement, process supervision and custody adapters remain blocked. ALT-04 records semantic differences and evidence status in [the matrix](B06_PLATFORM_EQUIVALENCE.md). ALT-05 uses synthetic fault injection, concurrency and subprocess interruption tests. No live Linux observation, operational equivalence, physical durability, public capability or release acceptance is claimed.
 

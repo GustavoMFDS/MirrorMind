@@ -1,6 +1,6 @@
 ﻿# B-06 ALT-02: platform-neutral preparation contracts
 
-Status: unpublished experimental offline preparation on `agent/b06-alt02-platform-contracts`, based on `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. No operational authorization, platform installation, release, publication or spending.
+Status: experimental offline preparation, included in the published-for-review PR #136 branch `agent/b06-alt02-platform-contracts` at initial head `f4211ab6170c1a7206fce3eca6d5e9e1e65666ff`. This record documents the ALT-02 contract/journal slice; it does not grant B-06 operational-cycle acceptance, platform installation, spending or release.
 
 ## Goal and non-goals
 Preserve the Windows implementation and its exact-head evidence. Define a separate offline contract for infrastructure observations before selecting a Linux backend. Do not translate HCS-specific identities into invented Linux identities. Do not alter existing runtime, API, capability ledger, policy limits, Windows journal formats, or operational gates. ALT-02's schema-2 journal is a separate offline evidence format.
@@ -14,7 +14,7 @@ ALT-02 contracts and the version-2 offline journal are implemented in this candi
 Distinguish “no anchor supplied” from “inspection failed before the supplied anchor could be compared”; neither state may imply rollback protection. Keep the writer fail-closed after short writes, flush failures or fsync failures, including when a complete record is visible but unacknowledged. Prove that normalized evidence, identity/generation, source/policy, cursors and temporal parameters are bound into the accepted decision trace. This follows the external adversarial review findings ALT-R03, ALT-R04 and ALT-R05.
 
 ### Out of scope
-No changes to the preserved Windows candidate, its 2,619-test/10-check evidence, production runtime/API, capability ledger, policy limits or operational gates. No Linux host I/O, cgroup mutation, process dispatch, socket transport, ACL mutation, Docker/WSL setup, data acquisition, publication, merge, spending, or operational acceptance. An external anchor is only useful while independently retained; this work does not provide separate custody or physical power-loss guarantees.
+No changes to the preserved Windows candidate, its 2,619-test/10-check evidence, production runtime/API, capability ledger, policy limits or operational gates. No Linux host I/O, cgroup mutation, process dispatch, socket transport, ACL mutation, Docker/WSL setup, data acquisition, spending, Linux qualification, or operational acceptance. PR publication and the read-only hosted smoke were separately authorized and are documented in the ALT-06 record. An external anchor is only useful while independently retained; this work does not provide separate custody or physical power-loss guarantees.
 
 ### Implementation acceptance criteria
 - [x] Valid tail substitution and truncation mismatch a previously retained external anchor; absence of an anchor is reported distinctly.
@@ -66,7 +66,7 @@ No user-visible capability changes: the work remains offline, experimental prepa
 Platform event completeness cannot be inferred from synthetic sequence numbers. Linux process, namespace, filesystem and daemon identity semantics require separate review. A claimed enforcement flag is not proof of enforcement. On uncertainty stop; preserve original candidate and evidence. No independent review or operational acceptance implied.
 
 ## Evidence
-The original implementation increments below are historical. The current unpublished candidate also contains the bounded schema-2 journal, Linux fixture adapters and cross-platform evidence matrix documented in [B-06 platform equivalence](../B06_PLATFORM_EQUIVALENCE.md). The exact final local test and quality-gate evidence must be read from the SHA-bound receipt under the ignored `results/` directory. This change record does not establish Linux execution, external anchor custody, physical durability, operational equivalence, independent review or B-06 acceptance. These names remain preparation interfaces, not a public API.
+The original implementation increments below are historical. The reviewed PR #136 candidate also contains the bounded schema-2 journal, Linux fixture adapters, read-only observers and cross-platform evidence matrix documented in [B-06 platform equivalence](../B06_PLATFORM_EQUIVALENCE.md). The first hosted smoke reached identity/procfs then failed inside the cgroup observer; it did not complete a read-only pass. Exact local gate evidence remains SHA-bound under ignored `results/`. This ALT-02 record does not establish external anchor custody, physical durability, operational equivalence, independent review or B-06 acceptance. These names remain preparation interfaces, not a public API.
 
 ## Increment 1
 Six protocol declarations and immutable evidence records added. Only identity and event-window structural validation implemented; other evidence records are not validated or authenticated yet. Directed pytest: 16 passed in 0.11 s; directed Ruff passed. No live execution or review.

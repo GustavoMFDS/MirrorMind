@@ -1,5 +1,47 @@
 # Living Engineering Knowledge
 
+## Current B-06 ALT-06 Linux validation candidate — 2026-12-05
+
+PR #136 is open as a draft from `agent/b06-alt02-platform-contracts`, based on
+`main` `39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. Published head
+`f4211ab6170c1a7206fce3eca6d5e9e1e65666ff` has tree
+`949f87bdd0c6cae85808017a3a4192165edbb88f`; it preserves frozen Windows
+candidate `f017d48ad37ee8b8b6473998d8dc4078dd44f648` as an ancestor. Its exact
+local schema-2 gate passed 2,785 tests, zero skips and 10/10 checks with two
+existing warnings. Receipt
+`results/local-quality-gate-f4211ab6170c1a7206fce3eca6d5e9e1e65666ff-b06-alt06-linux-smoke.json`
+has SHA-256
+`46465F81936EC507E1F7145A17AE67C79B23F29984409A1C863EE1985B70B855`.
+That receipt validates only the stated SHA.
+
+The first hosted Linux execution was [Python API CI run
+47571947395](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47571947395),
+test job `145836559582`, on GitHub-hosted Ubuntu 26.04.1 / Python 3.11.18.
+Locked dependency installation and `pip check` passed; the read-only smoke
+returned exit 2 / `BLOCKED` inside `LinuxCgroupV2Observer.observe` after
+identity and procfs checks. Its output exposed only
+`read_only_observer_unavailable`, with no errno or safe failure stage. This is
+a reproduced hosted cgroup-observer refusal, but the exact OS-level cause is
+not yet established. The run is not a billing failure: the runner started,
+setup and installation completed, and the failing step was the smoke. Ruff
+and coverage steps were skipped downstream of that required-step failure;
+the Python 3.12/3.13 compatibility jobs and the other observed workflows
+succeeded.
+
+A local diagnostic follow-up adds an allow-listed `failure_stage` and
+`failure_code`, plus redaction regressions. The original `f4211ab` receipt and
+run remain historical. The diagnostic descendant still requires its own full
+local gate and hosted exact-head run; do not infer a Linux PASS or merge
+readiness from the original local gate. PR #135 remains open and overlaps
+ten documentation paths; branch-to-branch merge-tree preview reports seven
+content conflicts, while PR #136 is currently mergeable against its `main`
+base. Preserve both PRs and reconcile shared docs before any integration
+decision.
+
+B-06 operational acceptance remains blocked. No cgroup writes, process
+control, event collection, independent anchor, qualification cycle, host
+change, paid service, merge, or release occurred.
+
 ## Current integrated M3 baseline and preliminary M4-03 reconciliation - 2026-12-02
 
 Main `996c44b223cc4b2b5143cfbca7839388f5c2ca38` is the normal merge of PR #134 exact head `26872c8ce16239c12fa11e59faa887b1d08a8977`; tree `1cf03de5fcbf821665bfe278cefec1ccb2864985` matches the validated PR tree. All 9 post-merge checks and 4 workflows passed. Hosted Python 3.11/3.12/3.13 each passed 2011 tests, with 3 optional WorldKernel skips and one existing warning. Global coverage 86.4880059970015% and per-file summaries exactly match the PR. Post-merge receipt SHA-256 `f646bf79f137447e5ec2ca63029862b94f2f088700343e3860da8bafc5823bbc`. The scoped owner review exception is not independent review. M3 local synthetic engineering is integrated; M3-05 operational acceptance and B-06 remain open. Prior checkpoints are historical, not current remote state.
@@ -189,7 +231,7 @@ These conventions are shared across WorldKernel, MirrorMind and NeuroShift, but 
 
 ## B-06 ALT-06/07 operational readiness preparation
 
-[ALT-06 Linux readiness and admission protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md) compares infrastructure choices, maps all six adapters, defines independent anchor custody, and specifies preflight, smoke, recovery, evidence, and PASS/FAIL/BLOCKED rules. A sanitized read-only smoke now runs in the existing `ci.yml` Ubuntu test job; no remote run has been performed and the readers remain unverified on Linux. No target is selected or admitted.
+[ALT-06 Linux readiness and admission protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md) compares infrastructure choices, maps all six adapters, defines independent anchor custody, and specifies preflight, smoke, recovery, evidence, and PASS/FAIL/BLOCKED rules. A sanitized read-only smoke now runs in the existing `ci.yml` Ubuntu test job; the first hosted run #47571947395 on Ubuntu 26.04.1 failed closed inside the cgroup observer; complete Linux observation remains unverified. No target is selected or admitted.
 
 [ALT-07 performance protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md) defines phase timings, one-second target sampling, resource metrics, contention, concurrency and recovery measurements. The interval is a target, not a result; no SLO is set.
 

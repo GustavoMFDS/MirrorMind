@@ -1,6 +1,44 @@
 # Task backlog - prioritized execution register
 
-## Current B-06 ALT-06/07 readiness preparation — 2026-12-05
+## Current B-06 ALT-06 Linux smoke follow-up — 2026-12-05
+
+PR #136 is open as a draft at `f4211ab6170c1a7206fce3eca6d5e9e1e65666ff`,
+tree `949f87bdd0c6cae85808017a3a4192165edbb88f`, based on main
+`39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. Its exact-head local gate passed
+2,785 tests, zero skips and 10/10 checks (receipt SHA-256
+`46465F81936EC507E1F7145A17AE67C79B23F29984409A1C863EE1985B70B855`).
+
+The official Ubuntu 26.04.1 run #47571947395 executed the smoke and failed
+closed in the cgroup observer with exit 2. Its original report omitted a
+specific failure stage/errno; the code path localizes the failure to cgroup
+observation after identity and procfs checks, but the OS-level cause remains
+unknown. A local follow-up adds bounded, allow-listed diagnostics and two
+regression tests. That descendant has not yet received its full gate or new
+hosted run. Do not mark Linux compatibility complete or relax the required
+check.
+
+| Task | State | Next action / acceptance boundary |
+| --- | --- | --- |
+| ALT-06 read-only identity/resource/custody inspection | Implemented preparation code; first hosted execution reached identity/procfs then blocked in cgroup observer | Validate a new diagnostic candidate on GitHub-hosted Linux. A PASS proves only read-only compatibility/observation. |
+| ALT-06 failure diagnosis | In progress; original hosted report has no errno | Run the diagnostic descendant; preserve only allow-listed attribute/errno codes and fix only a reproduced implementation defect. |
+| ALT-06 event source | Blocked; no source selected | Owner/reviewer must select a kernel-backed source and approve scope, loss/gap monitoring, actor identity, privilege and retention. |
+| ALT-06 resource enforcement | Blocked; no admitted writable delegated cgroup | Owner/operator must select numeric ceilings and target; independently verify controller availability and effective inherited limits. |
+| ALT-06 process supervisor | Not implemented | Design/review atomic contained start, stable process handles, bounded termination, descendant cleanup and restart fencing after target selection. |
+| ALT-06 external anchor | Protocol designed; service/custodian not selected | Owner must identify independent storage/custodian, permissions, CAS/signature/retention and uncertain-write reconciliation; no remote service configured. |
+| ALT-06 qualification | Operational acceptance remains blocked before any cycle | Requires exact environment inventory, independent review and separate explicit one-cycle admission; 30-cycle run requires a later separate admission. |
+| ALT-07 performance | Method prepared; no measurements or SLO | Use only after ALT-06 admission; one-second sample target and max 30 sequential cycles, no invented thresholds. |
+| Infrastructure | Free GitHub-hosted Linux runner is available for this public repository; first cgroup smoke failed closed | Use hosted runner only for unprivileged compatibility/preflight and tests. A dedicated Linux machine or isolated VM remains necessary for operational semantics; no install, paid service, runner registration, or host modification. |
+
+PR #135 remains open and shares ten engineering-document paths with PR #136;
+a branch-to-branch merge-tree preview found seven content conflicts. PR #136
+has no conflict against current main. Keep both branches intact and reconcile
+shared documentation before deciding integration order.
+
+This queue does not close B-06/B-08, replace the Windows candidate, alter
+ALT-02, or imply operational acceptance. See [ALT-06](changes/B06_ALT06_OPERATIONAL_READINESS.md)
+and [ALT-07](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md).
+
+## Historical B-06 ALT-06/07 readiness preparation before first hosted run — 2026-12-05
 
 The requested starting checkpoint was `agent/b06-alt02-platform-contracts` at
 `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`, tree
@@ -8,21 +46,20 @@ The requested starting checkpoint was `agent/b06-alt02-platform-contracts` at
 `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. Its exact-head local gate passed
 2,776 tests, zero skips and 10/10 checks; receipt SHA-256 is recorded in
 [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). The previous `a10a4d15` receipt
-remains bound to its 2,744-test tree and is preserved separately. The follow-on
-smoke preparation has a 59-test focused ALT-03/ALT-06 result; it requires
-its own exact-head full gate before integration. At the starting checkpoint,
+remains bound to its 2,744-test tree and is preserved separately. At that checkpoint, the follow-on smoke preparation had a 59-test focused
+ALT-03/ALT-06 result and had not yet run on Linux. See the current PR #136 section above. At the starting checkpoint,
 current GitHub `main` `39a48d9` was an ancestor (0 behind, 56 ahead) and a
 read-only merge-tree preview found no conflict. Recheck `main` before any later
 publication.
 
 | Task | State | Next action / acceptance boundary |
 | --- | --- | --- |
-| ALT-06 read-only identity/resource/custody inspection | Implemented as preparation code; ALT-03 + ALT-06 focused suite passed 59 tests, zero skips; Ruff and Linux/win32 targeted Mypy passed | Windows and root guards plus parser behavior are covered; no Linux adapter behavior is verified. Validate on an admitted Linux runtime. |
+| ALT-06 read-only identity/resource/custody inspection | Implemented as preparation code; ALT-03 + ALT-06 focused suite passed 59 tests, zero skips; Ruff and Linux/win32 targeted Mypy passed | Windows and root guards plus parser behavior are covered; no complete smoke PASS is verified; later run #47571947395 failed inside the cgroup observer. Diagnose the exact failure without weakening the required check. |
 | ALT-06 event source | Blocked; no source selected | Owner/reviewer must select a kernel-backed source and approve scope, loss/gap monitoring, actor identity, privilege and retention |
 | ALT-06 resource enforcement | Blocked; no admitted writable delegated cgroup | Owner/operator must select numeric ceilings and target; independently verify controller availability and effective inherited limits |
 | ALT-06 process supervisor | Not implemented | Design/review an atomic contained start, pidfd or equivalent, bounded termination, descendant cleanup and restart fencing after target selection |
 | ALT-06 external anchor | Protocol designed; service/custodian not selected | Owner must identify independent storage/custodian, permissions, CAS/signature/retention and uncertain-write reconciliation; no remote service configured |
-| ALT-06 qualification | Read-only smoke is prepared in the active existing Ubuntu `ci.yml` job; no remote run. Operational qualification remains blocked before any cycle | Requires exact environment inventory, independent review and separate explicit one-cycle admission; 30-cycle run requires a later separate admission |
+| ALT-06 qualification | At this checkpoint the smoke was prepared but had no remote run; later PR #136 run #47571947395 failed closed. Operational qualification remains blocked before any cycle | Requires exact environment inventory, independent review and separate explicit one-cycle admission; 30-cycle run requires a later separate admission |
 | ALT-07 performance | Method prepared; no measurements or SLO | Use only after ALT-06 admission; one-second sample target and max 30 sequential cycles, no invented thresholds |
 | Infrastructure | Public GitHub-hosted Linux runner is available at zero runner cost for public repositories; actual cgroup controllers remain unverified | Use hosted runner only for unprivileged compatibility/preflight and tests. Human must identify an existing dedicated Linux machine or isolated Linux VM for operational semantics; no installation, paid service, runner registration, or host modification |
 
@@ -774,11 +811,11 @@ P4-D is implemented and published as [PR #120](https://github.com/GustavoMFDS/Mi
 | Slice | State | Evidence and remaining boundary |
 | --- | --- | --- |
 | ALT-02 contracts and durable journal | Implemented in the local candidate; ALT-R03/R04/R05 regressions cover external-anchor mismatch, uncertain persistence, and evidence/time/cursor binding | [Source walkthrough](changes/B06_ALT02_PLATFORM_CONTRACTS.md). External anchor custody, physical durability and operational recovery remain unimplemented. |
-| ALT-03 / ALT-06 Linux adapters | ALT-03 identity/event/cgroup/ACL fixtures remain; ALT-06 adds read-only observers for procfs identity, cgroup counters/controller availability, filesystem, regular-file and POSIX ACL facts, plus a sanitized smoke in the existing Ubuntu API CI job. | [Platform matrix](B06_PLATFORM_EQUIVALENCE.md), [ALT-06 readiness](changes/B06_ALT06_OPERATIONAL_READINESS.md) and [smoke script](../../scripts/run_b06_alt06_linux_smoke.py). Windows guard was verified; no Linux host or remote workflow was run. Live enforcement, process supervision, authoritative events, transport, egress denial and independent custody remain blocked. |
+| ALT-03 / ALT-06 Linux adapters | ALT-03 identity/event/cgroup/ACL fixtures remain; ALT-06 adds read-only observers for procfs identity, cgroup counters/controller availability, filesystem, regular-file and POSIX ACL facts, plus a sanitized smoke in the existing Ubuntu API CI job. | [Platform matrix](B06_PLATFORM_EQUIVALENCE.md), [ALT-06 readiness](changes/B06_ALT06_OPERATIONAL_READINESS.md) and [smoke script](../../scripts/run_b06_alt06_linux_smoke.py). Windows guard was verified. The first later hosted smoke run #47571947395 failed inside the cgroup observer; see the current PR #136 status above. Live enforcement, process supervision, authoritative events, transport, egress denial and independent custody remain blocked. |
 | ALT-04 security equivalence | Partial matrix; semantic differences and state are recorded per protection | No operational-equivalence row is approved from Windows tests or fixtures. Host-specific evidence and independent review remain required. |
 | ALT-05 synthetic validation | Adversarial, multi-cycle, thread/process concurrency and abrupt-exit regressions are present | Focused ALT-02/ALT-03 tests passed 125; scoped Ruff and documentation guards passed. A separate restricted composite run hit AppContainer `os.link` error 5 in an existing B-06 backup regression after 140 tests passed. Preserve both results. Any full-gate outcome is scoped to the final SHA-bound receipt; no hosted CI is claimed. |
 | ALT-06 operational readiness | Read-only preflight script prepared; operational acceptance blocked | Existing Ubuntu `ci.yml` job is the integration point; no new workflow or remote run. Linux compatibility still needs an authorized run. Event source, effective enforcement, process containment, custody, independent anchor, target admission and recovery evidence remain outstanding. |
 | ALT-07 performance protocol | Measurement method prepared; no performance result or SLO claimed | [ALT-07 protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md) defines phase timings, CPU/memory/storage samples, reconciliation overhead and recovery measurements. One-second sampling remains a target. Requires admitted target and separate cycle authorization. |
 | B-06 operational acceptance | Blocked | Keep the [operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md), target environment, owner/operator decisions, measured recovery and independent review as separate requirements. |
 
-This candidate stays unpublished and separate from the preserved Windows branch. M3 and M4 work is outside this B-06 task.
+This preparation was unpublished at this checkpoint and was later published for review as PR #136. It remains separate from the preserved Windows branch. M3 and M4 work is outside this B-06 task.

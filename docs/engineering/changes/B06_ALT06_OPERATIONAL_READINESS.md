@@ -1,8 +1,9 @@
 # B-06 ALT-06 Linux operational readiness
 
-**State: preparation only.** No Linux host has been selected or inspected, no
-live adapter was invoked, no qualification session was admitted, and no B-06
-operational acceptance is claimed. This protocol does not authorize host
+**State: preparation only.** The first GitHub-hosted Linux smoke observed identity/procfs, then failed
+closed inside the cgroup observer. No dedicated qualification target has been
+admitted, no operational cycle was run, and no B-06 operational acceptance is
+claimed. This protocol does not authorize host
 configuration, service installation, event-rule changes, process execution,
 campaigns, publication, or release.
 
@@ -14,11 +15,12 @@ ALT-02 defines typed evidence, a bounded schema-2 journal, and structural
 reconciliation. ALT-03 supplies fixture identity/event/cgroup/ACL analysis;
 the live enforcer, supervisor, and custody verifier fail closed. ALT-04 is a
 semantic comparison matrix, and ALT-05 evidence is local synthetic evidence.
-The validated starting candidate is branch `agent/b06-alt02-platform-contracts`,
+The earlier preparation checkpoint was branch `agent/b06-alt02-platform-contracts`,
 HEAD `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`, tree
 `45e768eb03e977b127de4137048151fc334df026`, based on the frozen Windows
 candidate `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. Its exact-head local gate
-passed 2,776 tests, zero skips and 10/10 checks on Python 3.13.5. Receipt
+passed 2,776 tests, zero skips and 10/10 checks on Python 3.13.5; this is
+historical evidence and does not validate PR #136. Receipt
 `results/local-quality-gate-11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1-b06-alt06-prep.json`
 has SHA-256 `E05CF24825F1D72EFF209569F4F51E7809904BDC0BCD301E31E4C881F3D3CCFF`
 and `official_github_actions_status=not_checked_by_this_script`. The older
@@ -48,10 +50,11 @@ observed configuration and effective enforcement.
 - No changes to ALT-02 schemas, journal version, Windows candidate, or public
   MirrorMind API/capability ledger.
 - No Docker/WSL/VM/runner installation or host changes.
-- No real data, secrets, commercial providers, paid services, or workflow
-  changes.
+- No real data, secrets, commercial providers, paid services, or new
+  workflow. The existing required Ubuntu API job is the only smoke integration;
+  preserve its permissions, checks, and fail-closed outcome.
 - No event socket, audit-rule installation, cgroup write, process launch or
-  termination, campaign runner, publication, merge, or operational release.
+  termination, qualification campaign, or operational release.
 - No production SLO or performance claim.
 
 ### Acceptance criteria
@@ -65,8 +68,13 @@ observed configuration and effective enforcement.
   exercise a Linux kernel.
 - [x] Run the complete 10-check gate on the exact starting HEAD and preserve its
   receipt separately from the older a10a4d15 receipt.
-- [x] Prepare a sanitized read-only smoke in the existing Ubuntu API CI job;
-  no new workflow is needed and no remote run is performed here.
+- [x] Add the sanitized read-only smoke to the existing Ubuntu API job;
+  no redundant workflow was added.
+- [x] Execute the first official hosted smoke and preserve its actual result;
+  it failed closed inside the cgroup observer after identity/procfs checks.
+- [ ] Diagnose the exact hosted cgroup condition and validate a corrected
+  candidate without weakening the required check or converting `BLOCKED` to
+  success.
 - [x] Compare zero-spend infrastructure choices and document a concrete,
   reviewable ALT-06 and ALT-07 procedure.
 - [ ] Select and admit a Linux target; verify real event completeness,
@@ -80,9 +88,9 @@ observed configuration and effective enforcement.
 | --- | --- | --- | --- |
 | Existing contracts | [`prepare_b06_alt02_contracts.py`](../../../scripts/prepare_b06_alt02_contracts.py): six Protocols, `Identity`, `Resources`, `JournalAnchor` | Reused unchanged | Existing ALT-02 tests; schema 2 remains unchanged |
 | Existing fixtures | [`prepare_b06_alt03_linux.py`](../../../scripts/prepare_b06_alt03_linux.py): fixture providers and blocked live controls | Reused unchanged | Existing ALT-03 tests; fixtures are not kernel evidence |
-| Read-only implementation | [`prepare_b06_alt06_linux.py`](../../../scripts/prepare_b06_alt06_linux.py): `LinuxProcfsIdentityProvider`, `LinuxCgroupV2Observer`, `observe_filesystem`, `observe_regular_file`, `inspect_posix_custody` | Added, not wired to API/worker | Focused parser tests only; live Linux execution remains unverified |
-| Regression tests | [`test_b06_alt06_linux.py`](../../../tests/unit/test_b06_alt06_linux.py) | Added | Parser, bounds, malformed-input and platform-guard behavior |
-| Read-only smoke | [`run_b06_alt06_linux_smoke.py`](../../../scripts/run_b06_alt06_linux_smoke.py) | Added; called from the existing `ci.yml` Ubuntu test job | No raw PID, boot ID, namespace value, owner ID, or path is emitted; remote workflow remains unrun |
+| Read-only implementation | [`prepare_b06_alt06_linux.py`](../../../scripts/prepare_b06_alt06_linux.py): `LinuxProcfsIdentityProvider`, `LinuxCgroupV2Observer`, `observe_filesystem`, `observe_regular_file`, `inspect_posix_custody` | Added, not wired to API/worker | Parser regressions plus first hosted Linux execution; the cgroup observer failed closed before a complete read-only observation |
+| Regression tests | [`test_b06_alt06_linux.py`](../../../tests/unit/test_b06_alt06_linux.py) | Added | Parser, bounds, malformed-input, platform guards, and safe error-stage redaction |
+| Read-only smoke | [`run_b06_alt06_linux_smoke.py`](../../../scripts/run_b06_alt06_linux_smoke.py) | Added; called from the existing `ci.yml` Ubuntu test job | No raw PID, boot ID, namespace value, owner ID, or path is emitted; first hosted run #47571947395 failed closed at the cgroup observer; exact errno remains unknown |
 | Operational protocol | This document | Added | Human admission and target-specific evidence still required |
 | Performance method | [ALT-07 protocol](B06_ALT07_PERFORMANCE_PROTOCOL.md) | Added | One-second sampling is a target, not achieved performance |
 | Downstream | API, worker, capabilities, existing Windows branch | No change | No new public capability or operational authority |
@@ -438,6 +446,42 @@ evidence under owner-approved retention and access control.
 | **FAIL** | A protection, integrity, continuity, limit, identity, cleanup, or recovery criterion is violated; retain evidence and freeze the session. |
 | **BLOCKED** | Admission, environment, controller delegation, event source, anchor, owner-approved limits, independent review, or required evidence is missing/ambiguous; no operational claim is made. |
 
+## Hosted Linux evidence — PR #136 initial exact head
+
+The first official run for `f4211ab6170c1a7206fce3eca6d5e9e1e65666ff` was
+[Python API CI #47571947395](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47571947395),
+test job `145836559582`. Runner reported Ubuntu 26.04.1 (`ubuntu-26.04`) and
+Python 3.11.18. Checkout, lock verification, hashed dependency installation,
+editable package installation, and `pip check` succeeded. The smoke exited 2
+with this sanitized report:
+
+```json
+{"checks":{"identity_observation":true,"procfs_available":true},"failure_class":"RuntimeError","host_reads_performed":true,"operational_controls":{"event_collection":"not_implemented","independent_anchor":"not_configured","operational_acceptance":"not_run","process_containment":"not_verified","resource_enforcement":"not_verified"},"reason_code":"read_only_observer_unavailable","result":"BLOCKED","schema_version":1,"scope":"read_only_linux_adapter_smoke"}
+```
+
+The source sets the cgroup stage immediately after identity; no cgroup output
+was present, so the failing call was `LinuxCgroupV2Observer.observe`. The
+emitted report did not contain an errno or an internal stage, and the exact
+kernel/filesystem cause is therefore **unknown** at this checkpoint. The
+workflow was scheduled, provisioned a hosted runner and reached the failing
+test step; logs provide no billing-failure evidence. Ruff, coverage and
+artifact upload were skipped because the required smoke step failed; the
+Python 3.12/3.13 compatibility jobs and the other observed workflows
+succeeded. This is a failing required-check result, not a Linux PASS.
+
+The local follow-up adds `LinuxCgroupObservationError`, whose reason codes
+contain only a reviewed cgroup pseudo-file name and symbolic errno (or fixed
+parser categories), plus smoke-level `failure_stage`. It never exposes
+exception messages or paths. `test_cgroup_read_error_uses_redacted_attribute_and_errno_code`
+and `test_linux_smoke_reports_safe_cgroup_failure_stage` exercise synthetic
+permission errors. They prove redaction and stage propagation only; they do
+not reproduce the hosted environment. Run the next exact-head workflow and
+use its safe code to decide whether a code defect exists or the runner lacks
+a required observation. Keep exit 2 for unavailable required evidence; do
+not weaken the workflow or attribute the issue to billing without evidence.
+
+The reviewed evidence map tracks the two synthetic regressions as MM-BALT-006 and MM-BALT-007; each claim states that it does not reproduce the hosted runner condition.
+
 ## 7. Verification, security, and maintenance
 
 ### Reproduce offline evidence
@@ -456,7 +500,7 @@ filesystem, regular-file, and ACL readers; no cgroup write, process launch,
 socket, network request, audit rule, or temporary file is used. The existing
 `.github/workflows/ci.yml` Python 3.11 Ubuntu job invokes the same command after
 dependency setup. Its full pytest step already runs the parser regressions.
-This task did not run GitHub Actions.
+The first hosted run is documented below; do not conflate it with the local gate.
 
 `main()` in the smoke script checks the platform before touching Linux paths,
 then checks the caller's effective UID before starting any observer. Root is
@@ -466,9 +510,11 @@ run passes one shared monotonic deadline through the existing adapters.
 `_emit()` writes one compact JSON object to stdout and returns the process exit
 code; it creates no report file and uses no network. The report includes only
 booleans, bounded controller names, numeric capacity/size/count values, a
-trust classification, stable reason codes and exception class names. It never
-serializes identity objects, PIDs, boot IDs, namespaces, UIDs, GIDs, paths or
-ACL entries.
+trust classification, stable reason codes and exception class names. The
+diagnostic descendant also emits a fixed stage and an allow-listed error code;
+it never serializes exception messages. The original f4211ab smoke run predates
+those fields. Reports never serialize identity objects, PIDs, boot IDs,
+namespaces, UIDs, GIDs, paths or ACL entries.
 
 | Result | Exit | Meaning |
 | --- | ---: | --- |
@@ -532,6 +578,10 @@ user-facing capability is exposed.
 4. Add an invalid ACL mask/order fixture and show which invariant rejects it.
 5. Describe what evidence a remote CAS anchor adds over a local hash chain,
    and why an unknown write result must freeze rather than reset the sequence.
+6. Reproduce a cgroup pseudo-file EACCES with a monkeypatch and confirm that
+   the smoke reports only an allow-listed file/errno and stage. Compare that
+   synthetic result with the first hosted run, which lacked this diagnostic;
+   do not claim the mock explains the runner failure.
 
 ### Maintenance and next steps
 

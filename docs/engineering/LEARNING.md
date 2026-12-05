@@ -33,6 +33,13 @@ changes the host.
    first emits `host_reads_performed=false`, while the root refusal reports the
    caller-identity read but leaves adapter checks empty.
 
+10. Trace `test_cgroup_read_error_uses_redacted_attribute_and_errno_code` from
+    `_read_at` through `LinuxCgroupObservationError` and `main()`. Then trace
+    `test_linux_smoke_reports_safe_cgroup_failure_stage`. Explain what the
+    original hosted run proved, what the synthetic tests prove, and what a
+    subsequent exact-head Linux run must still establish. Do not treat a
+    mocked `EACCES` as the real runner cause or turn `BLOCKED` into success.
+
 Do not invoke live readers until the target, permissions, anchor, and
 single-cycle admission are separately documented. Offline parser tests are
 not operational equivalence evidence.

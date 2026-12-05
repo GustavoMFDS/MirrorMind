@@ -1,5 +1,24 @@
 # Blocker and decision register
 
+## Current B-06 Linux smoke and integration state — 2026-12-05
+
+PR #136's first hosted run (#47571947395) started on a standard GitHub-hosted
+Ubuntu 26.04.1 runner, installed locked dependencies and passed `pip check`,
+then failed at the read-only smoke. The report was `BLOCKED` with
+`read_only_observer_unavailable` and exit 2. The code order places failure
+inside cgroup observation after identity/procfs checks; the original logs do
+not identify the exact errno. This evidence does not support a billing
+attribution. A local follow-up adds sanitized stage/code reporting and
+regression tests; its full gate and exact-head CI remain pending.
+
+B-06 operational acceptance stays blocked: no admitted dedicated target,
+event continuity source, effective enforcement, process containment,
+independent anchor, recovery campaign, or operational review exists. A passing
+hosted smoke would prove only read-only Linux compatibility. PR #135 remains
+open with overlapping engineering docs; seven branch-to-branch content
+conflicts require reconciliation before integration. Preserve all existing
+external gates and the frozen Windows candidate.
+
 ## Current local M3 consolidation checkpoint - 2026-12-01
 
 Integrated `main` remains `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. The local continuation starts from preserved `c6a4542`; the current consolidation is unpublished, and PR #132 remains untouched. The first focused M3 job/measurement run passed 81 tests and the final focused rerun passed 82 after adding the SQLite uniqueness regression. The exact-SHA local Quality Gate receipt records full validation; this note does not close, replace or weaken any blocker below.

@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from scripts.prepare_b06_alt06_linux import (
+    LinuxCgroupObservationError,
     LinuxCgroupV2Observer,
     LinuxProcfsIdentityProvider,
     inspect_posix_custody,
@@ -18,6 +19,19 @@ from scripts.prepare_b06_alt06_linux import (
 
 _REQUIRED_CONTROLLERS = ("cpu", "memory", "pids")
 _DEADLINE_NS = 10_000_000_000
+
+
+def _safe_failure_code(exc: Exception) -> str:
+    """Return fixed diagnostic vocabulary without exception text or host paths."""
+    if isinstance(exc, LinuxCgroupObservationError):
+        return exc.reason_code
+    if isinstance(exc, TimeoutError):
+        return "deadline_expired"
+    if isinstance(exc, ValueError):
+        return "observer_input_rejected"
+    if isinstance(exc, OSError):
+        return "observer_io_error"
+    return "observer_unavailable"
 
 
 def _emit(report: dict[str, Any], exit_code: int) -> int:
@@ -63,6 +77,7 @@ def main() -> int:
 
     root = Path(__file__).absolute().parent.parent
     deadline_ns = time.monotonic_ns() + _DEADLINE_NS
+    failure_stage = "identity_observation"
     try:
         identity = LinuxProcfsIdentityProvider(
             daemon_pid=os.getpid(),
@@ -73,6 +88,7 @@ def main() -> int:
         if not identity:
             raise ValueError("identity observation was empty")
 
+        failure_stage = "cgroup_v2_observation"
         cgroup = LinuxCgroupV2Observer(os.getpid()).observe(deadline_ns)
         available = list(cgroup.available_controllers)
         checks["cgroup_v2_membership_stable"] = cgroup.target_membership_stable_during_read
@@ -82,6 +98,7 @@ def main() -> int:
             name: name in available for name in _REQUIRED_CONTROLLERS
         }
 
+        failure_stage = "filesystem_observation"
         filesystem = observe_filesystem(str(root), deadline_ns)
         checks["filesystem_capacity_bytes"] = {
             "total": filesystem.total_bytes,
@@ -89,6 +106,7 @@ def main() -> int:
             "available": filesystem.available_bytes,
         }
 
+        failure_stage = "regular_file_metadata"
         file_snapshot = observe_regular_file(
             str(Path(__file__).absolute()), deadline_ns
         )
@@ -97,6 +115,7 @@ def main() -> int:
             "size_bytes": file_snapshot.file_size_bytes,
         }
 
+        failure_stage = "posix_custody_observation"
         custody = inspect_posix_custody(str(root), deadline_ns)
         checks["path_permissions"] = {
             "components_observed": custody.component_count,
@@ -111,15 +130,21 @@ def main() -> int:
         report["result"] = "FAIL"
         report["reason_code"] = "observer_rejected_or_timed_out"
         report["failure_class"] = type(exc).__name__
+        report["failure_stage"] = failure_stage
+        report["failure_code"] = _safe_failure_code(exc)
         return _emit(report, 1)
     except (OSError, RuntimeError) as exc:
         report["reason_code"] = "read_only_observer_unavailable"
         report["failure_class"] = type(exc).__name__
+        report["failure_stage"] = failure_stage
+        report["failure_code"] = _safe_failure_code(exc)
         return _emit(report, 2)
 
     missing = [name for name in _REQUIRED_CONTROLLERS if name not in available]
     if missing:
         report["reason_code"] = "required_controllers_unavailable"
+        report["failure_stage"] = "cgroup_controller_check"
+        report["failure_code"] = "required_controller_unavailable"
         report["result"] = "BLOCKED"
         return _emit(report, 2)
     report["result"] = "PASS_READ_ONLY_PREFLIGHT"

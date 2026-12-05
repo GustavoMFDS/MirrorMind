@@ -1,10 +1,34 @@
 # Local quality gate and historical Actions fallback
 
+## PR #136 first hosted Linux smoke — exact head `f4211ab` (2026-12-05)
+
+The exact-head local schema-2 gate passed **2,785 tests, zero skips and all
+10 checks**, with two existing warnings. Receipt
+`results/local-quality-gate-f4211ab6170c1a7206fce3eca6d5e9e1e65666ff-b06-alt06-linux-smoke.json`,
+SHA-256 `46465F81936EC507E1F7145A17AE67C79B23F29984409A1C863EE1985B70B855`.
+It records local evidence only.
+
+[Python API CI run #47571947395](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47571947395)
+executed the read-only smoke on Ubuntu 26.04.1 / Python 3.11.18. The required
+`test` job failed at the smoke with exit 2 / `BLOCKED`, after dependency setup
+and `pip check` passed. The report showed identity and procfs checks but only
+the generic `read_only_observer_unavailable`; code order localizes the refusal
+to cgroup observation, while exact errno remains unknown. Ruff, coverage and
+artifact steps were skipped downstream; Python 3.12/3.13 compatibility and
+the other observed workflows succeeded. The smoke failure is not evidence of
+billing exhaustion.
+
+The candidate descendant adds safe failure-stage/error codes and synthetic
+redaction regressions. The focused diagnostic suite previously reported 43
+passed with one existing pytest cache warning; scoped Ruff passed. Those are
+not the full gate for the descendant. Preserve the original receipt unchanged;
+the descendant requires its own exact-SHA local receipt and a new hosted run.
+
 ## Receipt schema 2 - current procedure
 
 The ten-check gate below supersedes the six-check procedure. All receipts and checkpoint descriptions remain tied to their exact revisions. The local gate is not official CI.
 
-## B-06 ALT-06 starting candidate — exact head `11cfdf8` (2026-12-05)
+## Historical B-06 ALT-06 starting candidate — exact head `11cfdf8` (2026-12-05)
 
 The requested starting head `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`, tree
 `45e768eb03e977b127de4137048151fc334df026`, passed the unchanged schema-2

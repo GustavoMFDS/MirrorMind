@@ -43,6 +43,24 @@ _CGROUP_FILES: Final = (
     "cgroup.controllers", "cpu.max", "cpu.stat", "memory.current",
     "memory.peak", "memory.max", "memory.events", "pids.current", "pids.max",
 )
+_SAFE_ERRNO_NAMES: Final = frozenset(errno.errorcode.values()) | {"UNKNOWN"}
+
+
+class LinuxCgroupObservationError(RuntimeError):
+    """Fail-closed cgroup error carrying only a stable, non-identifying code."""
+
+    def __init__(self, reason_code: str) -> None:
+        allowed = {"cgroup_observation_rejected"}
+        allowed.update(f"cgroup_io_{name}" for name in _SAFE_ERRNO_NAMES)
+        for attribute in _CGROUP_FILES:
+            allowed.add(f"cgroup_attribute_{attribute}_invalid")
+            allowed.update(
+                f"cgroup_attribute_{attribute}_{name}" for name in _SAFE_ERRNO_NAMES
+            )
+        if type(reason_code) is not str or reason_code not in allowed:
+            raise ValueError("invalid cgroup diagnostic code")
+        self.reason_code = reason_code
+        super().__init__("Linux cgroup observation failed closed")
 
 
 def require_linux(platform: str) -> None:
@@ -172,9 +190,25 @@ def _read_at(directory_fd: int, name: str) -> str:
     if name not in _CGROUP_FILES:
         raise ValueError("unsupported cgroup file")
     flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
-    fd = os.open(name, flags, dir_fd=directory_fd)
     try:
-        return _read_fd(fd)
+        fd = os.open(name, flags, dir_fd=directory_fd)
+    except OSError as exc:
+        error_name = errno.errorcode.get(exc.errno, "UNKNOWN")
+        raise LinuxCgroupObservationError(
+            f"cgroup_attribute_{name}_{error_name}"
+        ) from None
+    try:
+        try:
+            return _read_fd(fd)
+        except OSError as exc:
+            error_name = errno.errorcode.get(exc.errno, "UNKNOWN")
+            raise LinuxCgroupObservationError(
+                f"cgroup_attribute_{name}_{error_name}"
+            ) from None
+        except ValueError:
+            raise LinuxCgroupObservationError(
+                f"cgroup_attribute_{name}_invalid"
+            ) from None
     finally:
         os.close(fd)
 
@@ -623,8 +657,11 @@ class LinuxCgroupV2Observer:
             )
         except TimeoutError:
             raise
-        except (OSError, ValueError):
-            raise RuntimeError("Linux cgroup observation failed closed") from None
+        except OSError as exc:
+            error_name = errno.errorcode.get(exc.errno, "UNKNOWN")
+            raise LinuxCgroupObservationError(f"cgroup_io_{error_name}") from None
+        except ValueError:
+            raise LinuxCgroupObservationError("cgroup_observation_rejected") from None
 
 
 @dataclass(frozen=True)
