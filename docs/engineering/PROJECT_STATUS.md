@@ -1,27 +1,45 @@
 # Project status - current baseline, 2026-12-02
 
-## Current B-06 ALT-06/07 preparation — 2026-12-05
+## B-06 ALT-06/07 validation baseline and smoke continuation — 2026-12-05
 
-The verified starting point was branch `agent/b06-alt02-platform-contracts`,
-HEAD `a10a4d15d8a1cc6fbc2e529734b707ebdeeab499`, tree
-`5cb6fd2503a006ba844c5cd7b41b124aea454b3c`, based on the preserved Windows
-candidate `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The existing full-gate
-receipt records 2,744 passed, zero skips and 10/10 checks for that exact
-baseline only; it is not a receipt for this update. Starting worktree was
-clean. No frozen Windows files were changed.
+The requested starting candidate was clean at branch `agent/b06-alt02-platform-contracts`,
+HEAD `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`, tree
+`45e768eb03e977b127de4137048151fc334df026`, with merge-base
+`f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The complete local gate passed
+2,776 tests, zero skips and 10/10 checks in 363.37 seconds. Its receipt is
+`results/local-quality-gate-11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1-b06-alt06-prep.json`
+(SHA-256 `E05CF24825F1D72EFF209569F4F51E7809904BDC0BCD301E31E4C881F3D3CCFF`).
+The older `a10a4d15` receipt remains unchanged and applies only to its 2,744-test
+tree; see [the gate record](LOCAL_QUALITY_GATE.md). Neither receipt is hosted CI.
+
+The smoke continuation reads procfs identity, cgroup-v2 counters and available
+controllers, filesystem capacity, regular-file metadata, and ACL/permission
+summaries. It is inserted in the active existing Ubuntu API CI job; repository
+metadata confirms public visibility, and standard hosted Linux runners are
+documented as free for public repositories. The Windows guard was exercised
+and returned sanitized `BLOCKED` with no host reads. The focused ALT-03/ALT-06
+suite, including `test_linux_smoke_blocks_other_platforms_before_host_probes`,
+and `test_linux_smoke_root_guard_records_identity_probe_only`, passed 59 tests,
+zero skips. No Linux host or remote workflow was run; the
+descendant receipt must be read by its exact SHA and must not inherit the
+starting-head result.
+
+At the requested starting HEAD, GitHub `main` was `39a48d9` and an ancestor;
+the candidate was 0 commits behind and 56 ahead, and the read-only merge-tree
+preview showed no conflicts. This is integration-preparation evidence only;
+recheck `main` before publication.
 
 | Area | Current state | Evidence and boundary |
 | --- | --- | --- |
-| ALT-06 read-only Linux observations | Preparation implementation added for procfs identity, cgroup-v2 CPU/memory/PID/OOM, filesystem-wide `statvfs`, and POSIX ACL/ownership facts | Focused parser/guard tests only. No live Linux operation was run; implementation remains unverified on a Linux target. |
-| ALT-06 operational protocol | Infrastructure comparison, prerequisites, admission, stop, smoke, conditional 30-cycle limit, recovery, evidence and PASS/FAIL/BLOCKED criteria documented | Manual review protocol; no target, custodian, event source, limits, or campaign admission exists. |
-| ALT-07 performance | Method covers phase latency, one-second target sampling, CPU, memory, storage, contention, submissions and recovery | No benchmark or SLO. One second is an objective only. |
-| Event collection / enforcement / process supervision / external custody | Blocked or not implemented | Requires event-source decision and proof, admitted cgroup target/limits, contained supervisor, and independent anchor custodian. |
-| Infrastructure | No target selected or inspected | Recommend an already-provisioned dedicated Linux host or isolated Linux VM if one exists; no installation or host change is authorized. |
-| Validation | ALT-03 + ALT-06 focused suite: 50 passed, zero skips; focused Ruff passed; the new module type-checks for Linux and win32 when imports are skipped | Pytest emitted one non-fatal cache-path `WinError 5` warning under the restricted worktree. Full gate was not rerun. No CI or operational result is claimed. |
+| Read-only Linux observers | Implemented in preparation module; include controller availability and cgroup mount-relative depth | Linux execution is unverified; ancestor ceilings and writable delegation are not established. |
+| Existing CI integration | Sanitized smoke step is prepared in `.github/workflows/ci.yml`; existing Ubuntu job reused, no new workflow | GitHub reports `ci.yml` active. Remote Actions were not run. Public-runner availability does not prove delegated controllers or target controls. |
+| Event source, enforcement, process containment, independent custody | Blocked or not implemented | Require owner/operator choice, delegated target, approved limits, separate anchor custodian and target evidence. |
+| ALT-07 performance | Measurement method only | One-second sampling is a target; no measurements or SLO. |
+| B-06 operational acceptance | Blocked | No environment admission, operational cycle, recovery evidence, independent review, or release acceptance. |
 
 See the [ALT-06 readiness protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md),
-[ALT-07 performance method](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md),
-[source map](B06_PLATFORM_EQUIVALENCE.md), and [blockers](BLOCKERS.md).
+[ALT-07 method](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md), [platform matrix](B06_PLATFORM_EQUIVALENCE.md),
+[backlog](TASK_BACKLOG.md), and [blocker register](BLOCKERS.md).
 
 ## Current local B-06 ALT-02 to ALT-05 candidate — 2026-12-05
 

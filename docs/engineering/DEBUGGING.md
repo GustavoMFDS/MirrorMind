@@ -9,6 +9,16 @@ Windows is expected; do not disable the platform guard. On Linux, a sanitized
 membership, ACL, or bounded read could not be trusted. Inspect the target
 locally without printing raw PIDs, ACLs, usernames, or environment values.
 
+The read-only smoke returns `BLOCKED` on non-Linux, root invocation, or when
+required observers are unavailable. Non-Linux returns before any host probe;
+root returns after reading only the caller's effective UID, before any Linux
+adapter read. A `PASS_READ_ONLY_PREFLIGHT` means only that the selected
+readers worked and `cpu`, `memory`, and `pids` appeared in the target's
+`cgroup.controllers`; it does not prove parent ceilings or enforcement.
+Exit codes are 0 for `PASS_READ_ONLY_PREFLIGHT`, 1 for observer rejection or
+deadline expiry, and 2 for a blocked precondition. Inspect `reason_code` and
+`failure_class`; the JSON intentionally excludes raw environment identifiers.
+
 For cgroup refusals, verify the target process start-time is stable, its mount
 namespace matches the observer, `/proc/PID/cgroup` has one unified `0::`
 entry, the cgroup2 mount root contains that membership, and all required

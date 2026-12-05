@@ -40,8 +40,8 @@ _ACL_TAGS: Final = {
 }
 _NAMESPACE_NAMES: Final = ("pid", "mnt", "cgroup", "net", "user")
 _CGROUP_FILES: Final = (
-    "cpu.max", "cpu.stat", "memory.current", "memory.peak", "memory.max",
-    "memory.events", "pids.current", "pids.max",
+    "cgroup.controllers", "cpu.max", "cpu.stat", "memory.current",
+    "memory.peak", "memory.max", "memory.events", "pids.current", "pids.max",
 )
 
 
@@ -287,6 +287,18 @@ def parse_unified_cgroup(raw: str) -> str:
     return path
 
 
+def parse_cgroup_controllers(raw: str) -> tuple[str, ...]:
+    """Parse the available controller names from cgroup.controllers."""
+    if type(raw) is not str or len(raw) > 4096 or not raw.isascii():
+        raise ValueError("invalid cgroup controller list")
+    names = raw.split()
+    if (len(names) > 64 or len(set(names)) != len(names)
+            or any(re.fullmatch(r"[a-z][a-z0-9_]{0,31}", name) is None
+                   for name in names)):
+        raise ValueError("invalid cgroup controller list")
+    return tuple(sorted(names))
+
+
 def _parse_limit(raw: str) -> int | None:
     value = raw.strip()
     if value == "max":
@@ -482,6 +494,8 @@ class LinuxCgroupV2Snapshot:
     started_ns: int
     sampled_ns: int
     cgroup_mount_id: int
+    cgroup_hierarchy_depth: int
+    available_controllers: tuple[str, ...]
     cgroup_path_digest: str
     memory_current_bytes: int
     memory_peak_bytes: int
@@ -534,6 +548,7 @@ class LinuxCgroupV2Observer:
                 os.close(parent_fd)
             try:
                 values = {name: _read_at(cgroup_fd, name) for name in _CGROUP_FILES}
+                controllers_after = _read_at(cgroup_fd, "cgroup.controllers")
             finally:
                 os.close(cgroup_fd)
             membership_after = parse_unified_cgroup(
@@ -550,6 +565,9 @@ class LinuxCgroupV2Observer:
             if (start_before != start_after or membership_before != membership_after
                     or mount_before != mount_after):
                 raise ValueError("target identity or membership changed during sample")
+            available_controllers = parse_cgroup_controllers(values["cgroup.controllers"])
+            if available_controllers != parse_cgroup_controllers(controllers_after):
+                raise ValueError("available cgroup controllers changed during sample")
             cpu_quota, cpu_period = _parse_cpu_max(values["cpu.max"])
             cpu_stats = _parse_key_values(values["cpu.stat"])
             memory_events = _parse_key_values(values["memory.events"])
@@ -566,6 +584,8 @@ class LinuxCgroupV2Observer:
             oom_kill = memory_events["oom_kill"]
             path_digest = _hash({"path": membership_before})
             measurements = {
+                "cgroup_hierarchy_depth": len(relative),
+                "available_controllers": available_controllers,
                 "memory_current": memory_current,
                 "memory_peak": memory_peak,
                 "memory_limit": memory_limit,
@@ -581,6 +601,8 @@ class LinuxCgroupV2Observer:
                 started_ns=started_ns,
                 sampled_ns=sampled_ns,
                 cgroup_mount_id=mount_before.mount_id,
+                cgroup_hierarchy_depth=len(relative),
+                available_controllers=available_controllers,
                 cgroup_path_digest=path_digest,
                 memory_current_bytes=memory_current,
                 memory_peak_bytes=memory_peak,

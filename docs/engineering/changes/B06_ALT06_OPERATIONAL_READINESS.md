@@ -14,12 +14,18 @@ ALT-02 defines typed evidence, a bounded schema-2 journal, and structural
 reconciliation. ALT-03 supplies fixture identity/event/cgroup/ACL analysis;
 the live enforcer, supervisor, and custody verifier fail closed. ALT-04 is a
 semantic comparison matrix, and ALT-05 evidence is local synthetic evidence.
-The baseline is branch `agent/b06-alt02-platform-contracts`, HEAD
-`a10a4d15d8a1cc6fbc2e529734b707ebdeeab499`, tree
-`5cb6fd2503a006ba844c5cd7b41b124aea454b3c`, merged-base
-`f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The earlier 2,744-test/10-check
-receipt applies to that exact tree only; it is not evidence for this later
-preparation change.
+The validated starting candidate is branch `agent/b06-alt02-platform-contracts`,
+HEAD `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`, tree
+`45e768eb03e977b127de4137048151fc334df026`, based on the frozen Windows
+candidate `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. Its exact-head local gate
+passed 2,776 tests, zero skips and 10/10 checks on Python 3.13.5. Receipt
+`results/local-quality-gate-11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1-b06-alt06-prep.json`
+has SHA-256 `E05CF24825F1D72EFF209569F4F51E7809904BDC0BCD301E31E4C881F3D3CCFF`
+and `official_github_actions_status=not_checked_by_this_script`. The older
+2,744-test receipt remains bound to `a10a4d15d8a1cc6fbc2e529734b707ebdeeab499`
+(tree `5cb6fd2503a006ba844c5cd7b41b124aea454b3c`) with SHA-256
+`63905D15988C64E684B5401B2DEC2BFC9ECF7965188A31C48221E1D427B1894E`; neither
+receipt validates the later smoke-preparation descendant.
 
 ### Desired behavior
 
@@ -57,6 +63,10 @@ observed configuration and effective enforcement.
   ambiguous, changing, or unrepresentable state.
 - [x] Add focused parser and invalid-input regressions without pretending they
   exercise a Linux kernel.
+- [x] Run the complete 10-check gate on the exact starting HEAD and preserve its
+  receipt separately from the older a10a4d15 receipt.
+- [x] Prepare a sanitized read-only smoke in the existing Ubuntu API CI job;
+  no new workflow is needed and no remote run is performed here.
 - [x] Compare zero-spend infrastructure choices and document a concrete,
   reviewable ALT-06 and ALT-07 procedure.
 - [ ] Select and admit a Linux target; verify real event completeness,
@@ -72,6 +82,7 @@ observed configuration and effective enforcement.
 | Existing fixtures | [`prepare_b06_alt03_linux.py`](../../../scripts/prepare_b06_alt03_linux.py): fixture providers and blocked live controls | Reused unchanged | Existing ALT-03 tests; fixtures are not kernel evidence |
 | Read-only implementation | [`prepare_b06_alt06_linux.py`](../../../scripts/prepare_b06_alt06_linux.py): `LinuxProcfsIdentityProvider`, `LinuxCgroupV2Observer`, `observe_filesystem`, `observe_regular_file`, `inspect_posix_custody` | Added, not wired to API/worker | Focused parser tests only; live Linux execution remains unverified |
 | Regression tests | [`test_b06_alt06_linux.py`](../../../tests/unit/test_b06_alt06_linux.py) | Added | Parser, bounds, malformed-input and platform-guard behavior |
+| Read-only smoke | [`run_b06_alt06_linux_smoke.py`](../../../scripts/run_b06_alt06_linux_smoke.py) | Added; called from the existing `ci.yml` Ubuntu test job | No raw PID, boot ID, namespace value, owner ID, or path is emitted; remote workflow remains unrun |
 | Operational protocol | This document | Added | Human admission and target-specific evidence still required |
 | Performance method | [ALT-07 protocol](B06_ALT07_PERFORMANCE_PROTOCOL.md) | Added | One-second sampling is a target, not achieved performance |
 | Downstream | API, worker, capabilities, existing Windows branch | No change | No new public capability or operational authority |
@@ -86,14 +97,18 @@ into a stronger `Custody`, `Enforcement`, or `ProcessReceipt` claim.
 | --- | --- | --- | --- |
 | `IdentityProvider` | `FixtureLinuxIdentityProvider` maps caller-supplied boot/PID/namespace/storage values; no procfs reads | `LinuxProcfsIdentityProvider` reads boot UUID, process start ticks, namespace identities, and a no-symlink storage directory, then reuses the existing digest mapping | Run on an admitted Linux target; verify process roles and image/runtime identity are represented by approved evidence |
 | `EventCollector` | `FixtureLinuxEventCollector` replays a supplied `Window` | None; remains blocked | Select an authoritative source, prove scope/sequence/loss accounting and actor attribution; do not treat inotify alone as complete |
-| `ResourceObserver` | Cgroup parser and fixture adapter consume supplied files. ALT-02 `Resources` means free/used bytes, not CPU/memory | `LinuxCgroupV2Observer` provides CPU, memory, PID, and OOM measurements; `observe_filesystem` provides filesystem-wide bytes | Validate on target. Do not map filesystem-wide used bytes into per-session `Resources` or infer enforcement from configured values |
+| `ResourceObserver` | Cgroup parser and fixture adapter consume supplied files. ALT-02 `Resources` means free/used bytes, not CPU/memory | `LinuxCgroupV2Observer` provides CPU, memory, PID, OOM, available-controller names and relative hierarchy depth; `observe_filesystem` provides filesystem-wide bytes | Smoke checks readable controller availability and stable membership only. Parent limits/delegation and effective enforcement still require target review; never map global bytes into per-session `Resources` |
 | `ResourceEnforcer` | `BlockedLinuxResourceEnforcer` raises `LinuxAdapterBlocked` | None; remains blocked | Approved numeric limits, writable delegated subtree, parent-limit review, controller-enabled proof, containment tests, rollback and recovery |
 | `ProcessSupervisor` | `BlockedLinuxProcessSupervisor` raises `LinuxAdapterBlocked` | None; remains blocked | Atomic start inside the admitted cgroup, pidfd or equivalent stable process handles, bounded stop/kill, descendant cleanup, restart/fencing tests |
 | `CustodyVerifier` | Fixture ACL evaluator plus `BlockedLinuxCustodyVerifier` | `inspect_posix_custody` reads every path component with no-follow directory opens and hashes ownership/mode/ACL facts | Owner-approved access policy, live filesystem review and independent external anchor; local metadata alone never verifies custody |
 
 The read-only cgroup collector checks target PID start time, mount namespace,
-membership path, and selected mount identity before and after sampling. It
-reports `enforcement_status="not_verified"`. Cgroup v2 resource files are
+membership path, and selected mount identity before and after sampling. It also
+reads and rechecks the leaf `cgroup.controllers` list, recording its names and
+path depth relative to the selected cgroup mount. This establishes that the
+listed controller interfaces are available at that cgroup; it does not read
+all ancestor ceilings or prove a writable delegated subtree. It reports
+`enforcement_status="not_verified"`. Cgroup v2 resource files are
 hierarchical; parent limits and enabled controllers affect the effective
 budget, so a leaf's `cpu.max`, `memory.max`, or `pids.max` cannot by itself
 prove the bound that a workload experiences. See the [kernel cgroup v2
@@ -196,7 +211,7 @@ exists and can meet every gate below**. Do not create one under this mission.
 | Existing dedicated Linux host with Docker Engine | Owner confirms host; Linux admin establishes a disposable service identity and delegated cgroup v2 subtree. Prefer rootless engine if it supports all required controllers | Direct Linux kernel/procfs/cgroup behavior; must be dedicated, clean, no secrets or unrelated workload. Rootful Docker daemon access is effectively privileged and must not be shared with untrusted PR jobs | Zero incremental cost only if already available. Docker rootless resource flags require cgroup v2 plus systemd; otherwise resource settings can be ignored. See [Docker rootless resource limits](https://docs.docker.com/engine/security/rootless/tips/) | Best fit if it already exists and owner can provision safely; not verified available |
 | Existing dedicated Linux machine without Docker | Same as above; a systemd transient service can be evaluated for atomic containment, but implementation and unit policy still require review | Strongest direct host semantics; larger blast radius if shared or misconfigured | Zero incremental cost only if already available; no Docker dependency if cgroups/systemd are sufficient | Preferred for direct kernel qualification when existing and dedicated |
 | Existing Linux VM on a provisioned KVM/QEMU/other hypervisor | Owner provides exact VM image, kernel, cgroup delegation and console/recovery access | Avoids the problematic VHDX path if it is already stored as another supported image format. Proves guest behavior only, not hypervisor or physical power-loss guarantees | Zero incremental cost only if already provisioned; guest CPU/storage metrics are virtualized | Good isolated fallback; no VHDX dependency; availability unknown |
-| GitHub-hosted Linux runner | Standard hosted runners are documented as free for public repositories; each job uses a fresh VM except single-CPU runners | A fresh VM does not establish delegated cgroup v2 controllers, audit permissions, independent anchor custody, target-specific event coverage, or storage durability. See [runner selection](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job) and [secure use](https://docs.github.com/en/actions/reference/security/secure-use) | No paid use is proposed. Current workflow eligibility and target controls were not inspected; no workflow was run. Any synthetic smoke still needs separate admission | Possible zero-cost synthetic Linux preflight after admission; not selected as the ALT-06 operational target |
+| GitHub-hosted Linux runner | Public repository's active `ci.yml` already has an Ubuntu test job; candidate adds the read-only smoke there, with no redundant workflow. Standard public Linux runners are documented as free and use fresh VMs except the single-CPU container runner | Smoke can verify real Linux reader compatibility, procfs/cgroup-v2 visibility, controller names/depth, filesystem metadata and ACL observations. It cannot establish ancestor delegation, event completeness, effective enforcement, containment, independent anchor custody, or storage durability. See [runner selection](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job) and [secure use](https://docs.github.com/en/actions/reference/security/secure-use) | No workflow was run. Actual runner cgroup availability and behavior remain unknown until an authorized CI run; an operational cycle still needs separate admission | Recommended for free compatibility and read-only adapter checks only; not an ALT-06 operational target |
 | Self-hosted Linux runner | Admin registration, runner token, outbound connectivity, lifecycle automation and isolated clean machine | GitHub warns self-hosted runners do not guarantee fresh ephemeral VMs and public-repository PRs can compromise the runner. See [secure use](https://docs.github.com/en/actions/reference/security/secure-use) | Hardware may already exist, but registration and maintenance have real operational cost | Not recommended for this public repository's untrusted PR workflows |
 | Native dual boot / new VM / new Linux install | Boot, disk, hypervisor, or OS changes | High blast radius and changes the host; outside authorization | May create cost or recovery burden | Prohibited in this mission |
 
@@ -431,8 +446,42 @@ From the repository root in an already provisioned development environment:
 
 ```powershell
 python -m pytest -q tests/unit/test_b06_alt06_linux.py
-python -m ruff check scripts/prepare_b06_alt06_linux.py tests/unit/test_b06_alt06_linux.py
+python -m ruff check scripts/prepare_b06_alt06_linux.py scripts/run_b06_alt06_linux_smoke.py tests/unit/test_b06_alt06_linux.py
+python -m scripts.run_b06_alt06_linux_smoke
 ```
+
+The smoke command is read-only and unprivileged. Windows returns `BLOCKED`
+before probing the host. On Linux it calls only the existing identity, cgroup,
+filesystem, regular-file, and ACL readers; no cgroup write, process launch,
+socket, network request, audit rule, or temporary file is used. The existing
+`.github/workflows/ci.yml` Python 3.11 Ubuntu job invokes the same command after
+dependency setup. Its full pytest step already runs the parser regressions.
+This task did not run GitHub Actions.
+
+`main()` in the smoke script checks the platform before touching Linux paths,
+then checks the caller's effective UID before starting any observer. Root is
+refused after that single UID read; the report sets
+`host_reads_performed=true` but leaves `checks` empty. An unprivileged Linux
+run passes one shared monotonic deadline through the existing adapters.
+`_emit()` writes one compact JSON object to stdout and returns the process exit
+code; it creates no report file and uses no network. The report includes only
+booleans, bounded controller names, numeric capacity/size/count values, a
+trust classification, stable reason codes and exception class names. It never
+serializes identity objects, PIDs, boot IDs, namespaces, UIDs, GIDs, paths or
+ACL entries.
+
+| Result | Exit | Meaning |
+| --- | ---: | --- |
+| `PASS_READ_ONLY_PREFLIGHT` | 0 | All observers returned and `cpu`, `memory`, and `pids` appeared in the target leaf's controller list. No enforcement or operational acceptance follows. |
+| `FAIL` | 1 | An observer rejected malformed or unstable input, or its shared deadline expired. Preserve the reason code and exception class; do not retry inside this command. |
+| `BLOCKED` | 2 | Non-Linux platform, missing effective-identity API, root caller, missing procfs, unavailable observer, or missing required controller. No operational claim follows. |
+
+The `test_linux_smoke_blocks_other_platforms_before_host_probes` regression
+proves the Windows exit path performs no host probe. The
+`test_linux_smoke_root_guard_records_identity_probe_only` regression proves
+root is refused before any adapter probe and reports the single effective-UID
+read accurately. Neither executes Linux procfs, cgroupfs, filesystem or ACL
+readers.
 
 The regression selectors are `test_proc_stat_starttime_uses_final_parenthesis_and_field_22`,
 `test_mountinfo_decodes_paths_and_selects_most_specific_mount`,
@@ -444,14 +493,18 @@ identity/mount selection, ACL format validation, and fail-closed platform/path
 guards. They do **not** execute Linux procfs, cgroupfs, ACL syscalls, event
 collection, enforcement, process cleanup, durability, or external custody.
 
-On the 2026-12-05 preparation working tree, the focused ALT-03 + ALT-06 command
-reported **50 passed, zero skipped**. Ruff passed for the new module/test, and
-Mypy passed the new module with `--platform linux` and `--platform win32`, using
-`--follow-imports=skip` to isolate the platform adapter. Pytest emitted one
-non-fatal warning because the restricted worktree denied creation of its cache
-directory (`WinError 5`); no test was skipped or altered. These are focused
-local checks on preparation content, not a full gate or exact-head receipt. No
-hosted check or Linux execution was performed.
+The starting candidate's exact-head gate passed **2,776 tests, zero skips and
+10/10 checks** in 363.37 seconds. Receipt
+`results/local-quality-gate-11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1-b06-alt06-prep.json`
+has SHA-256 `E05CF24825F1D72EFF209569F4F51E7809904BDC0BCD301E31E4C881F3D3CCFF`;
+the old `a10a4d15` receipt remains unchanged and separately hashed above. After
+adding controller parsing and both smoke platform guards, the focused ALT-03 +
+ALT-06 suite reported **59 passed, zero skipped**. The
+`test_linux_smoke_blocks_other_platforms_before_host_probes` regression proves
+the Windows path returns `BLOCKED` before the effective-identity probe and
+marks `host_reads_performed=false`; it does not validate Linux behavior. These
+results are not Linux execution or hosted CI. The final smoke-preparation
+descendant requires its own exact-head local gate receipt.
 
 ### Failure behavior and limitations
 

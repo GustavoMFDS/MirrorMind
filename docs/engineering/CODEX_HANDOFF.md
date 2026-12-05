@@ -1,10 +1,33 @@
 # Agent handoff - continuous engineering and documentation standard
 
-## Current B-06 ALT-06/07 preparation checkpoint — 2026-12-05
+## B-06 ALT-06/07 smoke continuation — 2026-12-05
 
-The requested work is isolated to `D:\MirrorMind\results\worktrees\b06-alt02-platform-contracts`, branch `agent/b06-alt02-platform-contracts`. Verified starting HEAD/tree were `a10a4d15d8a1cc6fbc2e529734b707ebdeeab499` / `5cb6fd2503a006ba844c5cd7b41b124aea454b3c`; merge-base and frozen Windows candidate remain `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The old 2,744-test/10-check receipt is exact to that baseline and is not evidence for new edits. Do not resume M3, publish, merge, install tools, change the host, or touch the frozen Windows worktree.
+The continuation began from clean branch `agent/b06-alt02-platform-contracts`,
+HEAD `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`, tree
+`45e768eb03e977b127de4137048151fc334df026`, based on frozen Windows candidate
+`f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The exact starting-head gate
+passed 2,776 tests, zero skips, all 10 checks; receipt
+`results/local-quality-gate-11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1-b06-alt06-prep.json`
+has SHA-256 `E05CF24825F1D72EFF209569F4F51E7809904BDC0BCD301E31E4C881F3D3CCFF`.
+The older `a10a4d15` receipt remains separate. This is local validation, not
+official CI or Linux behavior.
 
-ALT-06 adds standalone read-only Linux procfs identity, cgroup-v2, `statvfs`, and POSIX ACL inspectors plus a reviewable manual admission/recovery protocol. ALT-07 defines a one-second target sampling method, not achieved performance. Focused ALT-03 + ALT-06 tests passed 50, zero skips; focused Ruff and Mypy for Linux/win32 targets passed. Pytest reported one non-fatal cache-path `WinError 5` warning. The full baseline gate was not rerun and these focused outcomes are not a gate receipt. Live Linux calls, event collection, cgroup writes, process control, external anchor, and operational acceptance remain unverified or blocked. See [ALT-06](changes/B06_ALT06_OPERATIONAL_READINESS.md), [ALT-07](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md), [platform matrix](B06_PLATFORM_EQUIVALENCE.md), [status](PROJECT_STATUS.md), [backlog](TASK_BACKLOG.md), and [blockers](BLOCKERS.md).
+The current continuation prepares a sanitized, unprivileged, read-only smoke
+for the existing Ubuntu API CI job and adds controller availability to the
+cgroup observation. Its focused ALT-03/ALT-06 suite passed 59 tests, zero
+skips; Ruff, Linux-targeted Mypy, win32-targeted Mypy, and all four document
+guards passed after the latest doc/test edits.
+`test_linux_smoke_blocks_other_platforms_before_host_probes` proves the Windows
+path exits `BLOCKED` before identity/procfs reads;
+`test_linux_smoke_root_guard_records_identity_probe_only` proves root stops
+after the caller UID check and before adapters. Neither validates Linux
+behavior. GitHub `main` at `39a48d9` was an ancestor of the starting
+candidate, 56 commits ahead with no merge-tree conflict. The existing public
+repository `ci.yml` workflow is active and already uses an Ubuntu job; the
+candidate adds the smoke there without another workflow. No Linux host or
+remote workflow was run. Read every gate receipt only by exact SHA. Keep B-06
+blocked; preserve the Windows candidate and every operational blocker. Do not
+publish, open a PR, or merge.
 
 ## Current B-06 ALT-02 to ALT-05 local checkpoint — 2026-12-05
 

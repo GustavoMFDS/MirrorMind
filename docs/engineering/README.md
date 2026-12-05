@@ -31,7 +31,7 @@ This is the entry point for **understanding, changing, testing and maintaining**
   acceptance, tests, truthful capability status and owner review.
 - [Blocker register](BLOCKERS.md) — explicit external approval gates,
   safe independent work and evidence required to resolve blockers.
-- [B-06 cross-platform preparation and equivalence map](B06_PLATFORM_EQUIVALENCE.md) — ALT-02 offline identity/evidence contracts and journal, ALT-03 Linux fixtures, ALT-04 semantic parity matrix and ALT-05 adversarial tests; not operational acceptance.
+- [B-06 cross-platform preparation and equivalence map](B06_PLATFORM_EQUIVALENCE.md) — ALT-02 contracts/journal, ALT-03 Linux fixtures, ALT-04 parity matrix, ALT-05 adversarial tests and ALT-06 read-only adapter status; not operational acceptance.
 
 ## Start here
 - [System map](SYSTEM_MAP.md) — what runs, key modules, entrypoints, boundaries and cross-project relationships.
@@ -189,7 +189,7 @@ These conventions are shared across WorldKernel, MirrorMind and NeuroShift, but 
 
 ## B-06 ALT-06/07 operational readiness preparation
 
-[ALT-06 Linux readiness and admission protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md) compares infrastructure choices, maps all six adapters, defines independent anchor custody, and specifies preflight, smoke, recovery, evidence, and PASS/FAIL/BLOCKED rules. Read-only procfs, cgroup-v2, filesystem, and POSIX ACL inspection code is unverified on Linux. No target is selected or admitted.
+[ALT-06 Linux readiness and admission protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md) compares infrastructure choices, maps all six adapters, defines independent anchor custody, and specifies preflight, smoke, recovery, evidence, and PASS/FAIL/BLOCKED rules. A sanitized read-only smoke now runs in the existing `ci.yml` Ubuntu test job; no remote run has been performed and the readers remain unverified on Linux. No target is selected or admitted.
 
 [ALT-07 performance protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md) defines phase timings, one-second target sampling, resource metrics, contention, concurrency and recovery measurements. The interval is a target, not a result; no SLO is set.
 

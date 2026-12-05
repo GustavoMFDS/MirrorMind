@@ -219,7 +219,9 @@ No wall-clock value is substituted for a monotonic deadline.
 facts and maps them through the existing ALT-03 digest representation.
 `LinuxCgroupV2Observer` samples selected cgroup v2 CPU, memory, PID and OOM
 counters after checking PID start time, mount namespace, membership and mount
-identity before and after the read. `observe_filesystem()` reads filesystem-wide
+identity before and after the read. It also captures the stable leaf
+`cgroup.controllers` set and relative hierarchy depth; it does not walk parent
+ceilings or establish delegated write authority. `observe_filesystem()` reads filesystem-wide
 capacity counters; `observe_regular_file()` checks regular-file metadata without
 reading the file contents; `inspect_posix_custody()` hashes owner, mode and
 access/default ACL metadata across no-follow path traversal. These are local
@@ -238,10 +240,14 @@ verification.
 
 The focused regressions include
 `test_proc_stat_starttime_uses_final_parenthesis_and_field_22`,
+`test_cgroup_controller_list_is_sorted_and_bounded`,
+`test_cgroup_controller_list_rejects_invalid_values`,
 `test_mountinfo_decodes_paths_and_selects_most_specific_mount`,
 `test_cgroup_counters_parse_limits_without_claiming_enforcement`,
 `test_live_adapter_platform_guard_fails_closed_off_linux`, and
-`test_live_adapter_paths_reject_traversal_before_open` in
+`test_live_adapter_paths_reject_traversal_before_open`,
+`test_linux_smoke_blocks_other_platforms_before_host_probes`, and
+`test_linux_smoke_root_guard_records_identity_probe_only` in
 [`test_b06_alt06_linux.py`](../../tests/unit/test_b06_alt06_linux.py). They prove
 parsing and fail-closed input behavior only; they do not prove observations on a
 Linux kernel or operational equivalence.

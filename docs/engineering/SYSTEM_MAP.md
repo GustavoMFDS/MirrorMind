@@ -899,7 +899,8 @@ standalone read-only system collectors. `LinuxProcfsIdentityProvider` reads
 boot ID, PID start ticks, namespace references and storage mount identity, then
 reuses the ALT-03 fixture digest mapping to preserve ALT-02 `Identity` shape.
 `LinuxCgroupV2Observer` brackets cgroup v2 files with process start-time,
-membership, namespace and mount checks. `observe_filesystem` reads global
+membership, namespace and mount checks, and records the available controller
+set and relative hierarchy depth. `observe_filesystem` reads global
 `statvfs` counters; `observe_regular_file` records one file's metadata/size
 without reading content. `inspect_posix_custody` walks every directory
 component by file descriptor with no-follow opens and hashes
@@ -923,6 +924,18 @@ flowchart LR
   PROCCTL[process control] --> BLOCK3[blocked pending contained supervisor]
   ANCHOR[external anchor] --> BLOCK4[blocked pending independent custodian]
 ```
+
+[`run_b06_alt06_linux_smoke.py`](../../scripts/run_b06_alt06_linux_smoke.py)
+is the standalone CI entry point. `main()` refuses non-Linux before path
+access, checks the caller's effective UID, then passes one monotonic deadline
+to the existing readers. `_emit()` writes compact schema-versioned JSON with
+booleans, controller names, numeric capacity/size/counts, trust classification
+and stable failure codes. It never serializes identity records, raw
+process/boot/namespace IDs, UIDs/GIDs, paths or ACL entries. Exit 0 means only
+read-only preflight passed; exit 1 means malformed/unstable data or timeout;
+exit 2 means platform, privilege, procfs or required-controller preconditions
+are unavailable. Focused Windows tests cover early platform and root refusal;
+the Linux branch remains unexecuted.
 
 These readers are not wired to a qualification executor and were not invoked
 on Linux. They do not modify resources or establish enforcement. The

@@ -4,6 +4,23 @@
 
 The ten-check gate below supersedes the six-check procedure. All receipts and checkpoint descriptions remain tied to their exact revisions. The local gate is not official CI.
 
+## B-06 ALT-06 starting candidate — exact head `11cfdf8` (2026-12-05)
+
+The requested starting head `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`, tree
+`45e768eb03e977b127de4137048151fc334df026`, passed the unchanged schema-2
+local gate: **2,776 tests, zero skips and all ten checks** in 363.37 seconds
+on Python 3.13.5. Receipt
+`results/local-quality-gate-11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1-b06-alt06-prep.json`,
+SHA-256 `E05CF24825F1D72EFF209569F4F51E7809904BDC0BCD301E31E4C881F3D3CCFF`.
+The receipt records preserved integrity and
+`official_github_actions_status=not_checked_by_this_script`.
+
+The previous baseline receipt for `a10a4d15d8a1cc6fbc2e529734b707ebdeeab499`
+remains unchanged: 2,744 tests, zero skips, ten checks, SHA-256
+`63905D15988C64E684B5401B2DEC2BFC9ECF7965188A31C48221E1D427B1894E`. Do not
+transfer either result to a later smoke-preparation descendant; that candidate
+requires its own exact-head receipt.
+
 ## Current consolidated local M3 candidate
 
 The unpublished continuation starts from preserved candidate c6a4542935d95f5216f115051f8c915d2c054715. The focused suite progressed from 81 tests to 82 after the SQLite uniqueness regression and to 86 after budget lifecycle regressions.

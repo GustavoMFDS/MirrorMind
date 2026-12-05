@@ -46,19 +46,21 @@ security-equivalence matrix, adversarial tests and the remaining operational
 acceptance boundary. This offline work neither resolves B-06 nor changes the
 main milestone sequence.
 
-## Current B-06 ALT-06/07 preparation — 2026-12-05
+## B-06 ALT-06/07 validation baseline — 2026-12-05
 
-The baseline branch remains `agent/b06-alt02-platform-contracts` at the
-verified `a10a4d15d8a1cc6fbc2e529734b707ebdeeab499` checkpoint with clean tree
-`5cb6fd2503a006ba844c5cd7b41b124aea454b3c`; its earlier 2,744-test/10-check
-receipt applies only to that tree. ALT-06 now has preparation-only read-only
-Linux identity, cgroup-v2, filesystem and ACL readers plus an admission
-protocol. ALT-07 has a measurement methodology only. No Linux runtime result,
-host inventory, event source, writable enforcement, process supervisor,
-external anchor, or operational approval is established. Keep B-06 blocked;
-preserve the frozen Windows candidate and the main milestone sequence. See the
-[ALT-06 readiness protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md) and
-[ALT-07 performance protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md).
+The requested starting candidate at `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`
+(tree `45e768eb03e977b127de4137048151fc334df026`) passed the complete local
+gate: 2,776 tests, zero skips, all ten checks. Its receipt and SHA-256 are
+recorded in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). The earlier 2,744-test
+receipt remains bound to `a10a4d15`; no count is transferred between heads.
+
+The follow-on preparation adds a sanitized read-only adapter smoke to the
+existing Ubuntu API CI job, adds `cgroup.controllers` availability and relative
+hierarchy depth to the read-only snapshot, and preserves all operational
+blocks. The smoke is not an ALT-06 operational cycle. Linux execution and
+hosted workflow results remain unverified; current descendants require their
+own exact-head receipt. Keep the frozen Windows candidate and the main
+milestone sequence unchanged.
 
 ## 1. Product goal and scope
 

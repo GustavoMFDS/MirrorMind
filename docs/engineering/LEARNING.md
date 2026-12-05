@@ -25,6 +25,13 @@ changes the host.
 7. Explain what `observe_regular_file` proves about journal byte size and why
    its digest and link count do not prove content integrity or exclusive
    custody.
+8. Run `python -m scripts.run_b06_alt06_linux_smoke` only on an admitted,
+   unprivileged Linux runner. Explain why a listed `cgroup.controllers` value
+   and path depth do not reveal inherited parent limits or establish enforcement.
+9. Compare `test_linux_smoke_blocks_other_platforms_before_host_probes` with
+   `test_linux_smoke_root_guard_records_identity_probe_only`. Explain why the
+   first emits `host_reads_performed=false`, while the root refusal reports the
+   caller-identity read but leaves adapter checks empty.
 
 Do not invoke live readers until the target, permissions, anchor, and
 single-cycle admission are separately documented. Offline parser tests are

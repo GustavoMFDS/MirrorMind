@@ -1,11 +1,13 @@
 """Pure parsing regressions for ALT-06 Linux readers; no host probes run."""
 from __future__ import annotations
 
+import json
 import struct
 
 import pytest
 
 from scripts import prepare_b06_alt06_linux as linux
+from scripts import run_b06_alt06_linux_smoke as linux_smoke
 
 
 def _proc_stat(pid: int, command: str, start_ticks: int) -> str:
@@ -80,6 +82,58 @@ def test_unified_cgroup_rejects_v1_ambiguous_or_traversal(raw: str):
 def test_unified_cgroup_rejects_noncanonical_paths(raw: str):
     with pytest.raises(ValueError, match="unsafe"):
         linux.parse_unified_cgroup(raw)
+
+
+def test_cgroup_controller_list_is_sorted_and_bounded():
+    assert linux.parse_cgroup_controllers("pids cpu memory\n") == (
+        "cpu", "memory", "pids"
+    )
+    assert linux.parse_cgroup_controllers("\n") == ()
+
+
+@pytest.mark.parametrize("raw", [
+    "cpu cpu",
+    "cpu+memory",
+    "CPU",
+    "controller_name_that_is_far_too_long_to_accept",
+    "cpu\x00memory",
+    "\N{SNOWMAN}",
+])
+def test_cgroup_controller_list_rejects_invalid_values(raw: str):
+    with pytest.raises(ValueError):
+        linux.parse_cgroup_controllers(raw)
+
+
+def test_linux_smoke_blocks_other_platforms_before_host_probes(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    monkeypatch.setattr(linux_smoke.sys, "platform", "win32")
+    monkeypatch.setattr(
+        linux_smoke.os,
+        "geteuid",
+        lambda: pytest.fail("non-Linux guard must run before identity probe"),
+        raising=False,
+    )
+
+    assert linux_smoke.main() == 2
+    report = json.loads(capsys.readouterr().out)
+    assert report["result"] == "BLOCKED"
+    assert report["reason_code"] == "linux_runtime_required"
+    assert report["host_reads_performed"] is False
+
+
+def test_linux_smoke_root_guard_records_identity_probe_only(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    monkeypatch.setattr(linux_smoke.sys, "platform", "linux")
+    monkeypatch.setattr(linux_smoke.os, "geteuid", lambda: 0, raising=False)
+
+    assert linux_smoke.main() == 2
+    report = json.loads(capsys.readouterr().out)
+    assert report["result"] == "BLOCKED"
+    assert report["reason_code"] == "unprivileged_invocation_required"
+    assert report["host_reads_performed"] is True
+    assert report["checks"] == {}
 
 
 def test_cgroup_counters_parse_limits_without_claiming_enforcement():

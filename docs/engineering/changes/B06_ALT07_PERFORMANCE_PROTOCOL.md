@@ -35,12 +35,15 @@ owner-approved synthetic fixture and the ALT-06 cycle cap.
 | Recovery | Time from injected/observed failure to frozen state, custody reconciliation, and approved new session | Separate monotonic spans plus external receipt times | Never resume the failed nonce. Report recovery phases and unresolved/unknown outcomes; no RTO is defined here |
 
 The current [`LinuxCgroupV2Observer`](../../../scripts/prepare_b06_alt06_linux.py)
-provides read-only CPU, memory, PID, and OOM observations.
+provides read-only CPU, memory, PID, and OOM observations plus the target leaf's
+available controllers and relative cgroup-mount depth. Parent limits remain
+unobserved by this snapshot.
 `observe_filesystem` reports filesystem-wide counters, while
 `observe_regular_file` records exact file metadata/size without reading file
-content. No current module collects events, measures persistence subphases,
-or submits concurrent work. These Linux methods are not exercised on the
-current Windows host.
+content. The sanitized read-only smoke is wired into the existing Ubuntu API CI job;
+it is not executed on this Windows host. No current module collects events,
+measures persistence subphases, or submits concurrent work. These Linux methods
+remain unverified until the authorized job or an admitted Linux target runs.
 
 ## 3. Clock and sampling procedure
 

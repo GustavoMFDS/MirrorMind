@@ -873,12 +873,18 @@ do not duplicate or prematurely approve them here.
 
 ### ALT-06/07 readiness dependencies — 2026-12-05
 
-Read-only Linux identity, cgroup-v2, filesystem, and POSIX ACL inspectors and
-manual ALT-06/ALT-07 protocols are prepared in the local B-06 worktree. No
-Linux host or VM was identified, selected, or inspected. The old 2,744-test
-receipt remains bound to its original SHA; the focused parser tests do not
-establish Linux runtime behavior. B-06 remains blocked and B-08 remains under
-the existing zero-spend restriction.
+Read-only Linux identity, cgroup-v2, filesystem, and POSIX ACL inspectors,
+manual ALT-06/ALT-07 protocols, and a sanitized smoke are prepared in the local
+B-06 worktree. The requested starting HEAD `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`
+passed 2,776 tests and 10/10 local checks; the prior 2,744-test receipt for
+`a10a4d15` remains bound to its original SHA. The follow-on focused suite passed
+59 tests, including Windows and root refusal guards. Neither result establishes
+Linux runtime behavior. Public repository metadata and the active existing
+`ci.yml` Ubuntu job make GitHub-hosted Linux a viable zero-runner-cost path for
+read-only compatibility checks under GitHub's current public-runner policy;
+no workflow was triggered and account-level eligibility was not tested. No
+dedicated Linux host or VM was identified, selected, or inspected. B-06 remains
+blocked and B-08 remains under the existing zero-spend restriction.
 
 Human/external prerequisites: identify an already-provisioned dedicated Linux
 machine or isolated Linux VM; approve target owner/operator and exact kernel,
