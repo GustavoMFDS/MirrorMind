@@ -46,17 +46,14 @@ def _load(path, limit):
 
 
 def _cursor_rows(path, header):
-    state, count = cur._read(path, header)
+    first = cur._read_snapshot(path, header, retain_rows=True)
+    state, count, rows = first
     if count > 2*audit.MAX_TRACES:
         raise ValueError("cursor count exceeds diagnostic bound")
-    rows = [header] + [_load(path / f"{n:04d}.json", cur.MAX_RECORD)
-                       for n in range(1, count+1)]
-    # Check that the second read still represents the validated cursor chain.
-    if direct._hash(rows[-1]) != state["last_digest"] or cur._read(path, header) != (state, count):
+    # Both snapshots independently validate every transition and canonical file.
+    # Retain the first pass's validated rows instead of reopening them in a third pass.
+    if cur._read_snapshot(path, header, retain_rows=True) != first:
         raise ValueError("cursor changed during diagnostic inspection")
-    for n in range(1, len(rows)):
-        if rows[n]["previous"] != direct._hash(rows[n-1]):
-            raise ValueError("cursor prefix changed during inspection")
     return rows, state
 
 

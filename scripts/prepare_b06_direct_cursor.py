@@ -65,7 +65,8 @@ def _write(path, value):
         os.fsync(f.fileno())
 
 
-def _read(path, header):
+def _read_snapshot(path, header, *, retain_rows=False):
+    """Validate the full cursor chain, optionally retaining the validated rows."""
     _directory(path)
     entries = []
     for p in path.iterdir():
@@ -78,13 +79,21 @@ def _read(path, header):
         raise ValueError("cursor header mismatch")
     state = {"cursor": header["cursor"], "last_digest": direct._hash(header),
              "at": header["start"], "pending": False, "terminal": False, "accepted": 0}
+    rows = [header] if retain_rows else None
     for n in range(1, len(entries)):
         raw = _read_regular(path / f"{n:04d}.json", MAX_RECORD)
         row = json.loads(raw)
         if _canonical(row) != raw:
             raise ValueError("noncanonical cursor record")
         _advance(header, state, row)
-    return state, len(entries) - 1
+        if rows is not None:
+            rows.append(row)
+    return state, len(entries) - 1, rows
+
+
+def _read(path, header):
+    state, count, _ = _read_snapshot(path, header)
+    return state, count
 
 
 def _advance(header, state, row):

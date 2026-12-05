@@ -260,3 +260,71 @@ def test_record_size_bound(tmp_path):
     with pytest.raises(ValueError, match="bound"):
         diag._write(path, {"large": "x"*diag.MAX_RECORD})
     assert not path.exists()
+
+
+@pytest.mark.parametrize("phase", ["empty", "pending", "accept", "refuse"])
+def test_validated_snapshot_matches_legacy_state(tmp_path, phase):
+    j = journal(tmp_path)
+    if phase != "empty":
+        j.append("intent", 1, CURSOR)
+    if phase in ("accept", "refuse"):
+        j.append(phase, 2, CURSOR, "a"*64)
+    expected = [j.header] + [json.loads((j.path / f"{n:04d}.json").read_bytes())
+                              for n in range(1, j.count+1)]
+    state, count, rows = cur._read_snapshot(j.path, j.header, retain_rows=True)
+    assert (state, count) == cur._read(j.path, j.header) == (j.state, j.count)
+    assert rows == expected
+    assert cur._read_snapshot(j.path, j.header) == (state, count, None)
+    assert diag._cursor_rows(j.path, j.header) == (expected, state)
+
+
+def test_two_independent_full_snapshots_no_third_traversal(tmp_path, monkeypatch):
+    j = journal(tmp_path)
+    j.append("intent", 1, CURSOR)
+    j.append("accept", 2, CURSOR, "a"*64)
+    original = cur._read_regular
+    calls = []
+
+    def counted(path, limit):
+        calls.append(path.name)
+        return original(path, limit)
+
+    monkeypatch.setattr(cur, "_read_regular", counted)
+    monkeypatch.setattr(diag, "_load", lambda *_: pytest.fail("third traversal"))
+    rows, state = diag._cursor_rows(j.path, j.header)
+    assert len(rows) == 3 and state == j.state
+    assert calls == ["0000.json", "0001.json", "0002.json"]*2
+
+
+@pytest.mark.parametrize("mutation", ["valid_changed_evidence", "append", "noncanonical", "missing", "oversize"])
+def test_cursor_change_between_snapshots_refused(tmp_path, monkeypatch, mutation):
+    j = journal(tmp_path)
+    j.append("intent", 1, CURSOR)
+    j.append("accept", 2, CURSOR, "a"*64)
+    original = cur._read_snapshot
+    calls = []
+
+    def changed(path, header, **kwargs):
+        result = original(path, header, **kwargs)
+        calls.append(1)
+        if len(calls) == 1:
+            target = path / "0002.json"
+            if mutation == "valid_changed_evidence":
+                row = json.loads(target.read_bytes())
+                row["evidence"] = "b"*64
+                target.write_bytes(cur._canonical(row))
+            elif mutation == "append":
+                row = {"phase": "intent", "at": 3, "cursor": j.header["cursor"],
+                       "evidence": None, "previous": j.state["last_digest"]}
+                (path / "0003.json").write_bytes(cur._canonical(row))
+            elif mutation == "noncanonical":
+                target.write_bytes(target.read_bytes()+b" ")
+            elif mutation == "missing":
+                target.unlink()
+            else:
+                target.write_bytes(b"x"*(cur.MAX_RECORD+1))
+        return result
+
+    monkeypatch.setattr(cur, "_read_snapshot", changed)
+    with pytest.raises(ValueError):
+        diag._cursor_rows(j.path, j.header)
