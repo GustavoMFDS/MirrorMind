@@ -31,6 +31,7 @@ This is the entry point for **understanding, changing, testing and maintaining**
   acceptance, tests, truthful capability status and owner review.
 - [Blocker register](BLOCKERS.md) — explicit external approval gates,
   safe independent work and evidence required to resolve blockers.
+- [B-06 cross-platform preparation and equivalence map](B06_PLATFORM_EQUIVALENCE.md) — ALT-02 contracts/journal, ALT-03 Linux fixtures, ALT-04 parity matrix, ALT-05 adversarial tests and ALT-06 read-only adapter status; not operational acceptance.
 
 ## Start here
 - [System map](SYSTEM_MAP.md) — what runs, key modules, entrypoints, boundaries and cross-project relationships.
@@ -177,3 +178,21 @@ These conventions are shared across WorldKernel, MirrorMind and NeuroShift, but 
 - [Experimental P6 temporal pooling](CENSUS_TEMPORAL_POOL.md) - bounded chronological complete-law combination, local only.
 
 - [M4-01 synthetic maintenance domain selection](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md) — owner-selected second-domain proposal and explicit M4-02 synthetic-only scope; no maintenance runtime capability is implemented.
+
+## B-06 decision preparation (proposal only)
+
+[B-06 operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md) separates a proposed bounded synthetic qualification from actual production acceptance. All values remain unapproved; no deployment or release.
+
+## B-06 offline image preparation
+
+[B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md) defines the unapproved dedicated Linux preparation image and exact-input offline construction protocol. No image is built or authorized.
+
+## B-06 ALT-06/07 operational readiness preparation
+
+[ALT-06 Linux readiness and admission protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md) compares infrastructure choices, maps all six adapters, defines independent anchor custody, and specifies preflight, smoke, recovery, evidence, and PASS/FAIL/BLOCKED rules. A sanitized read-only smoke now runs in the existing `ci.yml` Ubuntu test job; no remote run has been performed and the readers remain unverified on Linux. No target is selected or admitted.
+
+[ALT-07 performance protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md) defines phase timings, one-second target sampling, resource metrics, contention, concurrency and recovery measurements. The interval is a target, not a result; no SLO is set.
+
+## B-06 builder isolation preparation
+
+[B-06 builder isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md) documents the inert plan, recovery requirements and unresolved daemon-level isolation.

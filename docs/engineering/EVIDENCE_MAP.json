@@ -2588,5 +2588,40 @@
   "test": "tests/unit/test_durable_jobs.py",
   "function": "test_windows_native_api_adapters_are_platform_guarded",
   "limitation": "The test checks Windows API and CRT-lock exports on Windows and fail-closed adapter access elsewhere; separate mypy targets verify static platform names. It does not validate Linux subprocess cleanup or hosted checks for the corrected descendant."
+  },
+  {
+    "id": "MM-BALT-001",
+    "guide": "docs/engineering/B06_PLATFORM_EQUIVALENCE.md",
+    "test": "tests/unit/test_b06_alt02_journal.py",
+    "function": "test_truncated_history_is_detected_by_count_and_tail",
+    "limitation": "A caller-retained anchor detects a valid shorter prefix in this local journal fixture; the test does not implement durable external anchor custody or prove rollback detection after losing that reference."
+  },
+  {
+    "id": "MM-BALT-002",
+    "guide": "docs/engineering/B06_PLATFORM_EQUIVALENCE.md",
+    "test": "tests/unit/test_b06_alt02_journal.py",
+    "function": "test_integrated_flush_failure_is_uncertain_and_poisoned",
+    "limitation": "An injected local flush exception leaves the integrated journal uncertain and non-resumable; it does not model process power loss, filesystem crash consistency or device-cache behavior."
+  },
+  {
+    "id": "MM-BALT-003",
+    "guide": "docs/engineering/B06_PLATFORM_EQUIVALENCE.md",
+    "test": "tests/unit/test_b06_alt02_journal.py",
+    "function": "test_integrated_acceptance_trace_binds_evidence_and_time_context",
+    "limitation": "Canonical synthetic evidence and caller-supplied time parameters are bound to the decision trace; a digest does not attest source authenticity, truth or trusted clock provenance."
+  },
+  {
+    "id": "MM-BALT-004",
+    "guide": "docs/engineering/B06_PLATFORM_EQUIVALENCE.md",
+    "test": "tests/unit/test_b06_alt03_linux.py",
+    "function": "test_linux_fixture_identity_binds_boot_process_namespaces_and_storage",
+    "limitation": "The adapter hashes caller-supplied Linux identity fixture fields; no kernel values, host identity, process namespace or storage mount were observed."
+  },
+  {
+    "id": "MM-BALT-005",
+    "guide": "docs/engineering/B06_PLATFORM_EQUIVALENCE.md",
+    "test": "tests/unit/test_b06_alt03_linux.py",
+    "function": "test_live_linux_controls_remain_blocked_and_fail_closed",
+    "limitation": "Local tests prove the unimplemented live control entry points refuse execution; they do not demonstrate Linux enforcement, supervision, custody or operational equivalence."
 }
 ]

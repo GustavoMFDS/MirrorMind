@@ -1,5 +1,44 @@
 # Agent handoff - continuous engineering and documentation standard
 
+## B-06 ALT-06/07 smoke continuation — 2026-12-05
+
+The continuation began from clean branch `agent/b06-alt02-platform-contracts`,
+HEAD `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`, tree
+`45e768eb03e977b127de4137048151fc334df026`, based on frozen Windows candidate
+`f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The exact starting-head gate
+passed 2,776 tests, zero skips, all 10 checks; receipt
+`results/local-quality-gate-11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1-b06-alt06-prep.json`
+has SHA-256 `E05CF24825F1D72EFF209569F4F51E7809904BDC0BCD301E31E4C881F3D3CCFF`.
+The older `a10a4d15` receipt remains separate. This is local validation, not
+official CI or Linux behavior.
+
+The current continuation prepares a sanitized, unprivileged, read-only smoke
+for the existing Ubuntu API CI job and adds controller availability to the
+cgroup observation. Its focused ALT-03/ALT-06 suite passed 59 tests, zero
+skips; Ruff, Linux-targeted Mypy, win32-targeted Mypy, and all four document
+guards passed after the latest doc/test edits.
+`test_linux_smoke_blocks_other_platforms_before_host_probes` proves the Windows
+path exits `BLOCKED` before identity/procfs reads;
+`test_linux_smoke_root_guard_records_identity_probe_only` proves root stops
+after the caller UID check and before adapters. Neither validates Linux
+behavior. GitHub `main` at `39a48d9` was an ancestor of the starting
+candidate, 56 commits ahead with no merge-tree conflict. The existing public
+repository `ci.yml` workflow is active and already uses an Ubuntu job; the
+candidate adds the smoke there without another workflow. No Linux host or
+remote workflow was run. Read every gate receipt only by exact SHA. Keep B-06
+blocked; preserve the Windows candidate and every operational blocker. Do not
+publish, open a PR, or merge.
+
+## Current B-06 ALT-02 to ALT-05 local checkpoint — 2026-12-05
+
+Mission is scoped to `D:\MirrorMind\results\worktrees\b06-alt02-platform-contracts`, branch `agent/b06-alt02-platform-contracts`, base `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. Do not resume the already accepted PR #134 / M3 task. The frozen Windows candidate at `D:\MirrorMind\results\worktrees\b06-cleanup-recovery-20261204` remains untouched; never transfer its 2,619-test / 10-check evidence to this branch.
+
+ALT-02 contains typed offline records, `OfflineSession`, and a bounded schema-2 `Journal`/`DurableSession`. `JournalAnchor` binds directory identity, header digest, record count and chain tail. Detection of rollback across restart requires the caller to retain and supply the anchor outside the journal. Failed or unconfirmed writes keep the last acknowledged state separate, poison the writer and deny resume. ALT-03 has fixture-only Linux identity, event, cgroup and ACL analysis; live resource enforcement, process supervision and custody remain fail-closed. ALT-04 is a semantic matrix, not parity approval. ALT-05 uses synthetic tests, thread/process contention and a real local child-process exit; it does not test a Linux kernel or power loss. See [ALT-02 walkthrough](changes/B06_ALT02_PLATFORM_CONTRACTS.md), [matrix](B06_PLATFORM_EQUIVALENCE.md), [system map](SYSTEM_MAP.md), [debugging](DEBUGGING.md), [learning exercises](LEARNING.md) and [evidence map](EVIDENCE_MAP.json).
+
+The restricted composite test attempt returned 140 passed and one failure in the existing qualification backup test when Windows `os.link` returned `PermissionError(13), winerror 5` in the AppContainer temp root. A separate hard-link probe reproduced the denial in both default and permitted temp directories. No test, timeout or backup protection was changed. The separate focused ALT-02/ALT-03 suite passed 125 tests, and scoped Ruff plus catalog, atlas coverage, evidence and capability guards passed. Preserve the negative environment result separately from any exact-head gate receipt in `results/`. Use only the repository's unchanged gate; do not alter host configuration or tests.
+
+No source download, real data, Docker/WSL/Hyper-V configuration, OS ACL/service change, spend, host workload, push, PR update, merge or operational acceptance is in scope. Preserve B-01 through B-09, Census option B, the UCI #352 no-reread boundary, G-04 and every external blocker. After the exact candidate is committed and gated, store its SHA, tree, test outcomes, receipt path/hash and remaining limitations in an ignored `results/b06-alt02-alt05-checkpoint-<head>.json`; do not modify tracked files after that exact-head gate.
+
 ## Current integrated M3 baseline and preliminary M4-03 reconciliation - 2026-12-02
 
 Main `996c44b223cc4b2b5143cfbca7839388f5c2ca38` is the normal merge of PR #134 exact head `26872c8ce16239c12fa11e59faa887b1d08a8977`; tree `1cf03de5fcbf821665bfe278cefec1ccb2864985` matches the validated PR tree. All 9 post-merge checks and 4 workflows passed. Hosted Python 3.11/3.12/3.13 each passed 2011 tests, with 3 optional WorldKernel skips and one existing warning. Global coverage 86.4880059970015% and per-file summaries exactly match the PR. Post-merge receipt SHA-256 `f646bf79f137447e5ec2ca63029862b94f2f088700343e3860da8bafc5823bbc`. The scoped owner review exception is not independent review. M3 local synthetic engineering is integrated; M3-05 operational acceptance and B-06 remain open. Prior checkpoints are historical, not current remote state.
@@ -1157,3 +1196,47 @@ Owner-approved [resource authorization](changes/M3_01_RESOURCE_AUTHORIZATION_AND
 ## Historical M3-02 B1 checkpoint
 
 [Local fenced result persistence](changes/M3_02_DURABLE_SYNTHETIC_JOBS.md) passes 131 targeted regressions. Schema 3 rejects prior unreleased schemas; completion and owner read validate canonical versioned result. No actual worker launch; next B2 must implement the supervisor and process lifecycle with bounded output and real cancellation/reaping.
+
+## B-06 local preparation (unpublished)
+
+Owner approved B-06 local preparation only. See [proposal and evidence](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md). Preparation module has no campaign executor; target selection, isolation instrumentation and protocol approval remain pending. Do not publish, run cohorts or change blockers. PR #135 remains separate.
+
+## B-06 offline image preparation
+
+B-06 owner authorized image specification only. [Offline image protocol](changes/B06_OFFLINE_IMAGE_PREPARATION.md) is not build authorization. Preserve exact input review and all blockers; do not download, build or execute containers.
+
+## B-06 context validation (preparation only)
+
+B-06 static context and wheel-byte validation prepared. No real artifacts admitted, no downloads, builds, container execution or campaigns. See [offline image protocol](changes/B06_OFFLINE_IMAGE_PREPARATION.md) for remaining independent review and explicit approvals.
+
+Exact image and all 38 wheels acquired under separate owner authority, no install/build/run. Literal-parentheses archive compatibility fixed and 38/38 structural checks passed. Preserve the frozen receipts and require provenance, license, startup and ABI review before any build authorization.
+
+## B-06 builder isolation preparation
+
+B-06 owner authorized preparation only. [Reversible isolation planner and protocol](changes/B06_BUILDER_ISOLATION_PREPARATION.md) are inert; no rule executor or watchdog is implemented. Do not apply rules, change host settings, run probes/builds or promote REV-05.
+
+B-06 fictional SQLite journal and watchdog decision model prepared; actual privileged adapter and independent watchdog remain unimplemented. No live rule or probe authorization. See [isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
+
+B-06 fixed fake adapter and recovery coordination prepared; 46 cumulative isolation tests pass. Actual privileged operations and process-independent recovery remain unimplemented and unauthorized.
+
+B-06 sequential cross-process fictional recovery validated (53 cumulative isolation tests, six new process-exit cases). Actual watchdog, privileged adapter, independent review and local operator remain prerequisites. No rule/build/probe authority.
+
+B-06 synthetic isolation preparation exit: 59 cumulative targeted tests. Do not extend simulations indefinitely. Require exact privileged implementation/recovery review and local operator before live work; no host mutation, probes or build approved.
+
+B-06 owner approved operational source preparation only. Locked adapter and partial watchdog source passed 34 static/fictional PowerShell checks and 59 existing isolation regressions. Protected journal/dispatch, actual baseline equivalence, fencing and independently reviewed recovery remain incomplete. No live execution, settings changes, service/task registration, build or probe.
+
+B-06 locked journal representation and recovery plan source: 65 static/fictional PowerShell checks, 59 Python regressions. Protected file source is unexecuted; external checkpoint/key custody, shared controller/watchdog fencing and actual recovery dispatch remain open. No operational activation.
+
+B-06 authenticated checkpoint source and guarded pair persistence prepared, 88 PowerShell checks. Independent checkpoint CAS/custody is not provisioned; live recovery remains blocked. Do not equate same-host DPAPI with independent administration. Decide custody and isolation target before activation.
+
+B-06 owner authorized direct-image protocol implementation only. Planner and static/fictional tests passed (35 new, 94 cumulative); real stage mapping 167 inputs to 166 destinations verified. Executor, independent revised REV-05, artifact admission and execution authorization remain open. No new VM or Docker mutations.
+
+B-06 bounded transfer prepared: 28 new tests, 122 cumulative. Real stage generated identical in-memory TAR twice (166 files); no Docker transport. Actual executor and resource enforcement, independent revised REV-05 and artifact admission remain open.
+
+B-06 locked transport and inspection increment: 37 new tests, 159 cumulative; real acquired OCI config digest verified. Do not expand fictional tests indefinitely. Resolve writable-layer quota, streamed export, daemon reconciliation and revised independent review; no live Docker authorization.
+
+B-06 streamed fixture export implemented (6 new, 165 cumulative). Engine 29.10.1 uses containerd overlayfs; individual hard writable-layer quota NOT_VERIFIED. Resolve preparation-only storage budget versus hard quota before further implementation; independent REV-05/artifact review, daemon reconciliation and exact execution approval still required.
+
+B-06 owner approved option A design direction only. Monitor/ID recovery proposals prepared; 36 new tests, 201 cumulative. Actual measurement and daemon reconciliation, independent REV-05/artifact review, full local gate and explicit execution approval remain open. No live Docker actions.
+
+B-06 unified fictional controller passed 16 new tests, 217 cumulative. Parser and hash validators integrated; live execution and admission remain false. Consolidate candidate, resolve actual measurement/transport/custody and independent review; no further scope expansion.

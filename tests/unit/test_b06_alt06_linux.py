@@ -1,0 +1,213 @@
+"""Pure parsing regressions for ALT-06 Linux readers; no host probes run."""
+from __future__ import annotations
+
+import json
+import struct
+
+import pytest
+
+from scripts import prepare_b06_alt06_linux as linux
+from scripts import run_b06_alt06_linux_smoke as linux_smoke
+
+
+def _proc_stat(pid: int, command: str, start_ticks: int) -> str:
+    fields = ["S"] + ["0"] * 18 + [str(start_ticks)]
+    return f"{pid} ({command}) " + " ".join(fields)
+
+
+def _acl(*entries: tuple[int, int, int]) -> bytes:
+    return struct.pack("<I", 2) + b"".join(
+        struct.pack("<HHI", tag, permissions, qualifier)
+        for tag, permissions, qualifier in entries
+    )
+
+
+def test_proc_stat_starttime_uses_final_parenthesis_and_field_22():
+    raw = _proc_stat(321, "worker ) pool (blue)", 987654)
+    assert linux.parse_proc_stat_starttime(raw, 321) == 987654
+
+
+@pytest.mark.parametrize("raw,pid", [
+    (_proc_stat(321, "worker", 55), 322),
+    ("321 worker S " + " ".join(["0"] * 19), 321),
+    (_proc_stat(321, "worker", 0), 321),
+    (_proc_stat(321, "worker", 10**20), 321),
+])
+def test_proc_stat_starttime_rejects_pid_or_start_boundary(raw: str, pid: int):
+    with pytest.raises(ValueError):
+        linux.parse_proc_stat_starttime(raw, pid)
+
+
+def test_mountinfo_decodes_paths_and_selects_most_specific_mount():
+    raw = (
+        "1 0 8:1 / / rw - ext4 /dev/root rw\n"
+        "8 1 8:2 / /srv/alt\\040work rw - ext4 /dev/data rw\n"
+        "9 8 8:3 / /srv/alt\\040work/run rw - ext4 /dev/run rw\n"
+    )
+    mounts = linux.parse_mountinfo(raw)
+    selected = linux.mount_for_path(mounts, "/srv/alt work/run/output")
+    assert (selected.mount_id, selected.device_major, selected.device_minor) == (9, 8, 3)
+
+
+@pytest.mark.parametrize("raw", [
+    ("1 0 8:1 / / rw - ext4 /dev/root rw\n"
+     "1 0 8:2 / /data rw - ext4 /dev/data rw\n"),
+    "not mountinfo",
+    "1 0 8:1 / /bad\\077path rw - ext4 /dev/root rw\n",
+    "1 0 12345678901:1 / /bad rw - ext4 /dev/root rw\n",
+])
+def test_mountinfo_rejects_duplicate_ids_and_malformed_escapes(raw: str):
+    with pytest.raises(ValueError):
+        linux.parse_mountinfo(raw)
+
+
+def test_unified_cgroup_requires_one_safe_v2_membership():
+    assert linux.parse_unified_cgroup("7:cpu:/legacy\n0::/user.slice/job-1\n") == (
+        "/user.slice/job-1"
+    )
+
+
+@pytest.mark.parametrize("raw", [
+    "2:cpu:/legacy\n",
+    "0::/one\n0::/two\n",
+    "0::/a/../b\n",
+    "0::relative\n",
+])
+def test_unified_cgroup_rejects_v1_ambiguous_or_traversal(raw: str):
+    with pytest.raises(ValueError):
+        linux.parse_unified_cgroup(raw)
+
+
+@pytest.mark.parametrize("raw", ["0::/a//b\n", "0::/a/\n"])
+def test_unified_cgroup_rejects_noncanonical_paths(raw: str):
+    with pytest.raises(ValueError, match="unsafe"):
+        linux.parse_unified_cgroup(raw)
+
+
+def test_cgroup_controller_list_is_sorted_and_bounded():
+    assert linux.parse_cgroup_controllers("pids cpu memory\n") == (
+        "cpu", "memory", "pids"
+    )
+    assert linux.parse_cgroup_controllers("\n") == ()
+
+
+@pytest.mark.parametrize("raw", [
+    "cpu cpu",
+    "cpu+memory",
+    "CPU",
+    "controller_name_that_is_far_too_long_to_accept",
+    "cpu\x00memory",
+    "\N{SNOWMAN}",
+])
+def test_cgroup_controller_list_rejects_invalid_values(raw: str):
+    with pytest.raises(ValueError):
+        linux.parse_cgroup_controllers(raw)
+
+
+def test_linux_smoke_blocks_other_platforms_before_host_probes(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    monkeypatch.setattr(linux_smoke.sys, "platform", "win32")
+    monkeypatch.setattr(
+        linux_smoke.os,
+        "geteuid",
+        lambda: pytest.fail("non-Linux guard must run before identity probe"),
+        raising=False,
+    )
+
+    assert linux_smoke.main() == 2
+    report = json.loads(capsys.readouterr().out)
+    assert report["result"] == "BLOCKED"
+    assert report["reason_code"] == "linux_runtime_required"
+    assert report["host_reads_performed"] is False
+
+
+def test_linux_smoke_root_guard_records_identity_probe_only(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    monkeypatch.setattr(linux_smoke.sys, "platform", "linux")
+    monkeypatch.setattr(linux_smoke.os, "geteuid", lambda: 0, raising=False)
+
+    assert linux_smoke.main() == 2
+    report = json.loads(capsys.readouterr().out)
+    assert report["result"] == "BLOCKED"
+    assert report["reason_code"] == "unprivileged_invocation_required"
+    assert report["host_reads_performed"] is True
+    assert report["checks"] == {}
+
+
+def test_cgroup_counters_parse_limits_without_claiming_enforcement():
+    assert linux._parse_cpu_max("200000 100000\n") == (200000, 100000)
+    assert linux._parse_cpu_max("max 100000\n") == (None, 100000)
+    assert linux._parse_key_values("usage_usec 123\nuser_usec 90\n") == {
+        "usage_usec": 123,
+        "user_usec": 90,
+    }
+
+
+@pytest.mark.parametrize("raw", [
+    "0 100000",
+    "0 0",
+    "max 0",
+    "1 100000 trailing",
+])
+def test_cgroup_cpu_limit_rejects_invalid_or_zero_period(raw: str):
+    with pytest.raises(ValueError):
+        linux._parse_cpu_max(raw)
+
+
+@pytest.mark.parametrize("raw", [
+    "usage_usec 1\nusage_usec 2\n",
+    "usage_usec -1\n",
+    "usage_usec 999999999999999999999\n",
+])
+def test_cgroup_key_values_reject_duplicates_and_overflow(raw: str):
+    with pytest.raises(ValueError):
+        linux._parse_key_values(raw)
+
+
+def test_posix_acl_xattr_decodes_base_acl_and_named_entry_mask():
+    raw = _acl(
+        (0x01, 6, 0xFFFFFFFF),
+        (0x02, 4, 1001),
+        (0x04, 4, 0xFFFFFFFF),
+        (0x10, 4, 0xFFFFFFFF),
+        (0x20, 0, 0xFFFFFFFF),
+    )
+    decoded = linux.decode_posix_acl_xattr(raw)
+    assert [(entry.tag, entry.qualifier, entry.permissions) for entry in decoded] == [
+        ("user_obj", None, "rw-"),
+        ("user", "1001", "r--"),
+        ("group_obj", None, "r--"),
+        ("mask", None, "r--"),
+        ("other", None, "---"),
+    ]
+    linux._validate_acl_mode(decoded, 0o640)
+    with pytest.raises(ValueError, match="disagree"):
+        linux._validate_acl_mode(decoded, 0o660)
+
+
+@pytest.mark.parametrize("raw", [
+    b"",
+    struct.pack("<I", 9) + struct.pack("<HHI", 1, 6, 0xFFFFFFFF),
+    _acl((0x01, 6, 0xFFFFFFFF), (0x02, 6, 1001),
+         (0x04, 4, 0xFFFFFFFF), (0x20, 0, 0xFFFFFFFF)),
+    _acl((0x04, 4, 0xFFFFFFFF), (0x01, 6, 0xFFFFFFFF),
+         (0x20, 0, 0xFFFFFFFF)),
+])
+def test_posix_acl_xattr_rejects_invalid_version_mask_and_order(raw: bytes):
+    with pytest.raises(ValueError):
+        linux.decode_posix_acl_xattr(raw)
+
+
+def test_live_adapter_platform_guard_fails_closed_off_linux():
+    linux.require_linux("linux")
+    with pytest.raises(RuntimeError, match="requires Linux"):
+        linux.require_linux("win32")
+
+
+def test_live_adapter_paths_reject_traversal_before_open():
+    with pytest.raises(ValueError, match="traversal"):
+        linux._absolute_components("/srv/work/../escape")
+    with pytest.raises(ValueError, match="canonical"):
+        linux._absolute_components("/srv//work")

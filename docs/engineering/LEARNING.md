@@ -1,5 +1,42 @@
 # Learning while building
 
+## B-06 ALT-06/07 investigation exercises
+
+Read the [ALT-06 readiness walkthrough](changes/B06_ALT06_OPERATIONAL_READINESS.md),
+[`prepare_b06_alt06_linux.py`](../../scripts/prepare_b06_alt06_linux.py), and
+[`test_b06_alt06_linux.py`](../../tests/unit/test_b06_alt06_linux.py). These
+tests use bounded synthetic kernel-record strings; none probes Linux or
+changes the host.
+
+1. In `parse_proc_stat_starttime`, explain why the final closing parenthesis
+   matters and identify the index of field 22 relative to field 3.
+2. Extend `parse_mountinfo` with a malformed major/minor device number and
+   show that the reader rejects it before producing an identity digest.
+3. Trace the before/after checks in `LinuxCgroupV2Observer`. List races they
+   catch and races that still require an admitted supervisor/cgroup policy.
+4. Compare mode bits with an extended POSIX ACL. Explain what the ACL mask
+   limits and why a digest cannot decide whether an owner is trusted.
+5. In the [ALT-07 method](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md), derive
+   core-equivalents from two `cpu.stat` values and show why the ratio can
+   exceed one.
+6. Design an external-anchor CAS retry for a timeout. Identify the exact
+   condition under which retry is safe and why an ambiguous result freezes the
+   session nonce.
+7. Explain what `observe_regular_file` proves about journal byte size and why
+   its digest and link count do not prove content integrity or exclusive
+   custody.
+8. Run `python -m scripts.run_b06_alt06_linux_smoke` only on an admitted,
+   unprivileged Linux runner. Explain why a listed `cgroup.controllers` value
+   and path depth do not reveal inherited parent limits or establish enforcement.
+9. Compare `test_linux_smoke_blocks_other_platforms_before_host_probes` with
+   `test_linux_smoke_root_guard_records_identity_probe_only`. Explain why the
+   first emits `host_reads_performed=false`, while the root refusal reports the
+   caller-identity read but leaves adapter checks empty.
+
+Do not invoke live readers until the target, permissions, anchor, and
+single-cycle admission are separately documented. Offline parser tests are
+not operational equivalence evidence.
+
 ## M4-02 exercise: synthetic risk and paired policies
 
 Read [maintenance guide](M4_SYNTHETIC_MAINTENANCE.md). Work through 28 completed exposure days crossing an age band, and reproduce the seven-day survival product on hand-authored counts. Delay a preceding record in a test fixture and explain abstention. Force a final-day failure and explain why pending repair is not charged. Do not modify or tune the frozen experiment; use separate hand-authored fixtures.
@@ -1555,3 +1592,116 @@ Explain nearest-rank percentiles for small samples and inspect the sample counts
 ## M4-03 compatibility exercise
 
 Read the [M4-03 acceptance record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md). Trace both CLI entrypoints and the denial sentinel in the runner regression. Explain why a valid ScenarioSpec is not an authorized engine mapping and why PEP 610 pin metadata, source release byte equality and installed-wheel compatibility are distinct claims.
+
+## B-06 local preparation (unpublished)
+
+Read [B-06 preparation instrumentation](../../scripts/prepare_b06_qualification.py): distinguish a validated charged reservation from billing, a numerical comparison from acceptance, and an unavailable host metric from zero.
+
+Compare cgroup-charged memory with process RSS and distinguish parsed limits from verified enforcement. Explain why interruption after a committed claim but before dispatch is different from termination of an active worker.
+
+## B-06 offline image preparation
+
+Read [B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md): distinguish a lock hash, actual artifact hash, target ABI, provenance and executed build evidence.
+
+## B-06 context validation (preparation only)
+
+[B-06 staged-context validator](../../scripts/validate_b06_build_context.py) illustrates the difference between a trusted Git blob, staged byte equivalence, wheel internal integrity and provenance.
+
+## B-06 builder isolation preparation
+
+[B-06 isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md) distinguishes a rule plan, a journaled mutation, actual network enforcement and independently verified restoration. A simulated rollback is not host evidence.
+
+A durable intention is not observed ownership. [B-06 journal model](../../scripts/prepare_b06_isolation_journal.py) preserves uncertainty instead of inferring a successful rule mutation after controller loss.
+
+A [fictional recovery coordinator](../../scripts/prepare_b06_isolation_adapter.py) can reopen a journal but is not independent of the shared fake backend or host clock.
+
+Separate-process recovery from persisted state is distinct from an autonomous watchdog with live privileges, independent recovery and enforced timing. See [B-06 isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
+
+Autonomous fixture supervision is not independent privileged host recovery. See [preparation exit criteria](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
+
+An observed CIM instance and fingerprint do not by themselves establish journaled ownership or atomic Windows compare-and-delete. See [operational source limitations](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
+
+Separate authenticated bytes, trusted checkpoint, actual durable file custody and privileged dispatch; none follows automatically from the others. See [B-06 journal preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
+
+Checkpoint authentication, immutable local files, independent anti-rollback custody and actual privileged recovery are distinct requirements. See [B-06 isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md).
+
+Avoid conflating no-pull and container-network isolation with daemon-wide egress prevention. See [direct preparation limitations](changes/B06_OFFLINE_IMAGE_PREPARATION.md).
+
+A deterministic verified transfer archive and a bounded fictional deadline do not establish actual container custody, storage quota or runtime termination. See [B-06 transfer preparation](changes/B06_OFFLINE_IMAGE_PREPARATION.md).
+
+A matching inspection is not proof of image contents, runtime enforcement, or daemon-wide offline behavior. See [direct preparation exit gates](changes/B06_OFFLINE_IMAGE_PREPARATION.md).
+
+Distinguish a hard cap on exported bytes from a hard cap on the container writable layer. A monitored disk budget has residual risk and requires explicit review.
+
+Owner approved a monitored preparation budget subject to independent review. Qualification hard resource bounds remain unchanged; monitor and recovery decisions are not operational evidence.
+
+Completing a fictional nine-step sequence does not establish operational readiness, image contents or actual resource enforcement. See [direct controller preparation](changes/B06_OFFLINE_IMAGE_PREPARATION.md).
+
+Exercise: in [direct intent tests](../../tests/unit/test_b06_direct_intent.py), compare a committed create intent before abrupt process exit to a validated create completion. Explain why neither an unkeyed digest chain nor a confirmed fictional ID authorizes recovery or proves rollback resistance.
+
+Exercise: compare the two client verifier outcomes in [client tests](../../tests/unit/test_b06_direct_client.py): matching bytes with no extra runtime metadata versus matching bytes with telemetry metadata. Explain why neither identifies the process serving the named pipe.
+
+Exercise: in [profile regressions](../../tests/unit/test_b06_direct_profile.py), inject a fictional inherited variable or extra credential file and contrast the new explicit environment with inventory refusal. Explain why neither proves Windows ACL or daemon isolation.
+
+Exercise: use [descriptor tests](../../tests/unit/test_b06_direct_custody.py) to compare a read-only grant, an inheritance-only ACE, and an ancestor delete-child grant. Explain why even a clean DACL screen is not proof of exclusive token access, resistance to privileged processes, or authenticated persistence.
+
+Exercise: run the [admission comparison regressions](../../tests/unit/test_b06_direct_admission.py) on fixture stages; mutate the receipt, source, destination or inventory. Explain why deterministic bytes are necessary but insufficient for provenance or operational admission.
+
+Exercise: use [host volume regressions](../../tests/unit/test_b06_direct_host_storage.py) to distinguish caller-available space from total free space, and compare same-volume and separate-volume budget requirements. Explain why a candidate VHDX path is not a daemon binding.
+
+Exercise: use [VHDX geometry tests](../../tests/unit/test_b06_direct_vhdx.py) to distinguish virtual size, physical file length, sector/block geometry and unknown guest free bytes.
+
+Exercise: replay a detach with an unchanged daemon ID through the [generation tests](../../tests/unit/test_b06_direct_generation.py); explain why log completeness and a trusted classification source are separate prerequisites from the pure state machine.
+
+Exercise: run the [HCS fixture tests](../../tests/unit/test_b06_direct_hcs.py) and explain why checking an event cursor and anchor is distinct from independently authenticating the log, why the entire target VM is conservatively fenced, and why historical samples cannot establish current capacity.
+
+Exercise: run [cursor regressions](../../tests/unit/test_b06_direct_cursor.py), including abrupt process exit and failed persistence, and distinguish persisted intent from completed observations, NTFS descriptor screening from independent custody, and file flush from power-loss guarantees.
+
+Exercise: run [supervisor fixtures](../../tests/unit/test_b06_direct_supervisor.py), and distinguish bounded output and late-result refusal from a hard cancellation deadline, HCS log bracketing from continuous attestation, and host capacity from actual guest capacity.
+
+Exercise: run [guest adapter fixtures](../../tests/unit/test_b06_direct_guest.py). Explain the difference between a passive running-state check and a lease; compare actual historical decoding with simulated dispatch and a real stopped-state refusal.
+
+Exercise: run [endpoint epoch fixtures](../../tests/unit/test_b06_direct_endpoint.py) and distinguish PID reuse from process creation time, file hashes from loaded process image attestation, and repeated point-in-time pipe observations from continuous runtime authority.
+
+Exercise: run [persistent worker fixtures](../../tests/unit/test_b06_direct_hcs_worker.py). Compare cold and warm passive query latency and distinguish bounded request/response framing from process-tree containment and operational authorization.
+
+Exercise: run the [Windows job regressions](../../tests/unit/test_b06_direct_job.py). Distinguish verified job membership before worker dispatch, normal termination and timeout, kill-on-close semantics, and the separate problem of work performed outside the process tree.
+
+The [job fixtures](../../tests/unit/test_b06_direct_job.py) also test one-shot transport timeout, a successful child leaving a descendant, exact binary input and isolated cwd/env, and assignment refusal. These exercise actual Windows process containment, not Docker service cancellation.
+
+The job and guest fixtures now distinguish a reproduced live-descendant refusal from an unattributed historical failure. The stage-label tests cover initial WSL and endpoint, first daemon, guest, host and second daemon failure; the Windows diagnostic-failure fixture verifies that cleanup remains mandatory.
+
+Exercise: run [host worker regressions](../../tests/unit/test_b06_direct_host_worker.py), comparing real Windows file/volume observations in separate versus warmed processes. Compare identity and conservative capacity screening, not exact free-space counters across time. Host-only timing is not a full acquisition guarantee.
+
+The [endpoint worker fixtures](../../tests/unit/test_b06_direct_endpoint_worker.py) verify sequential requests, repeated native invocation via a fake, no query before a valid frame, approval and epoch refusal. Compare a full backend hash in separate versus persistent processes without connecting to Docker; distinguish measured proxy cost from actual endpoint acquisition.
+
+The [WSL worker fixtures](../../tests/unit/test_b06_direct_wsl_worker.py) exercise distinct fresh list responses, invalid frames, exact binding and refusal on an unexpected job member count. The guest fixture retains eleven guards. Compare real passive list queries and a separately labeled combined proxy; an elapsed proxy below the deadline does not establish full-cycle feasibility.
+
+The Windows job fixtures now exercise forced primary lookup failure with actual native fallback on a disposable live descendant, forced dual failure, path redaction and verified zero-active cleanup. The historical WSL survivor still lacks a proven identity. No grace period or retry is introduced.
+
+The Windows job tests exercise suspended creation, assignment and deadline refusal before target execution, stdio handle allowlisting, binary input and environment, nonzero exit, timeout and surviving descendants. Passive WSL timing is separate from guest acquisition; it does not prove a historical survivor cause.
+
+The natural-drain fixtures use disposable Windows descendants to distinguish successful natural exit from timeout, nonzero root exit and invalid bootstrap opt-in. A marker proves the naturally exiting descendant completed without forced termination. These fixtures do not establish the behavior of actual WSL auxiliary processes.
+
+Four deterministic simulated Win32 cleanup API fault cases cover one-shot and persistent transport termination/accounting errors. The stronger persistent resource-cleanup assertions reproduced two baseline failures before the fix; both now pass. Fake handles and kernel functions never call Windows or Docker. Existing disposable real-process fixtures remain separate evidence.
+
+Deterministic fixtures compare timed and untimed metrics and dispatch order for both one-shot and persistent worker modes, validate fixed stage durations, partial refusal without retry, invalid sinks, endpoint drift after a normal return and deadline refusal after a complete trace. Fixture timings validate the instrumentation, not real WSL performance. Historical aggregate latency alone cannot identify a specific slow collector.
+
+Diagnostic arithmetic and journal authority are distinct. A 30-cycle synthetic session verifies the cap and per-position duplicate-label disambiguation. Tests distinguish a partial trace, pre-metric HCS refusal, late metric refusal, malformed or late diagnostics after journal acceptance, and external journal advancement. These are synthetic timing tests, not real performance measurements. The optional wrapper assumes serialized use and a functioning monotonic clock; in-memory records are not durable evidence.
+
+Synthetic acquisition tests exercise exclusive trace persistence, exact cursor prefix binding, 30 attempts, failures before dispatch and after cursor acceptance, torn writes, substituted outcomes, external cursor progress and actual abrupt child exits during acquisition and after cursor acceptance. Readback and fsync are local evidence, not authenticated custody, anti-rollback, atomic handle binding or power-loss proof. Independent acceptance, live profiling and durable operational recovery remain unverified.
+
+The repeated offline persistence benchmark used 180 synthetic cycles with real local file I/O per version, deterministic fixture clocks and instrumented wall-clock timing. Durable mean decreased from 266.91 to 237.11 ms; paired incremental cost from 214.10 to 182.92 ms (14.56%). Across each 30-cycle durable run, full cursor validations remained 420, fsync calls remained 120 and intermediate diagnostic _load calls fell from 8130 to 3600. Comparison is to a historical baseline with the same method, not randomized version interleaving or live collector qualification.
+
+## Guided exercise — B-06 platform evidence versus operational proof
+
+Start with [the ALT-02/ALT-05 change walkthrough](changes/B06_ALT02_PLATFORM_CONTRACTS.md), the [cross-platform matrix](B06_PLATFORM_EQUIVALENCE.md), and tests under `tests/unit/test_b06_alt02_*` / `test_b06_alt03_linux.py`.
+
+1. Follow `DurableSession.reconcile()` from normalization through `intent`, `OfflineSession`, and `accept`. Explain why the cursor advances only after the terminal row is acknowledged.
+2. Run `test_tail_substitution_is_detected_by_supplied_anchor` with and without `expected_anchor`. Identify what a hash chain detects internally and what only an independently retained external reference detects.
+3. Compare `test_integrated_flush_failure_is_uncertain_and_poisoned` with `test_integrated_fsync_failure_keeps_unacknowledged_outcome_uncertain`. Explain why visible bytes do not make an unacknowledged result complete.
+4. Change a normalized resource value in a fixture and check `normalized_evidence_digest`. Trace how cycle time, identity/generation, source, policy, event count and cursor delta enter the decision record.
+5. Inspect `FixtureLinuxIdentityProvider`, `FixtureLinuxCgroupV2Observer`, and `evaluate_posix_acl_fixture`. For each, list inputs that are fixtures and host facts that remain unverified.
+6. Read the ALT-04 matrix row for process termination. Explain why `cgroup.kill` and a Windows job object cannot be treated as equivalent merely because both can terminate descendants.
+
+Expected learning outcome: tests prove bounded local contracts and fail-closed behavior; they do not prove Linux observation, privileged controls, separate anchor custody, power-loss durability or B-06 operational acceptance.

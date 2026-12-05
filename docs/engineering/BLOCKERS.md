@@ -866,3 +866,37 @@ actual PR/SHA and observed check state.
 
 Keep approved architectural decisions in [DECISIONS](../DECISIONS.md);
 do not duplicate or prematurely approve them here.
+
+## B-06 decision preparation (proposal only)
+
+[B-06 operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md) records candidate targets and required owner/operator/reviewer decisions. It does not change blocker status, authorize a campaign or establish a production SLO.
+
+### ALT-06/07 readiness dependencies — 2026-12-05
+
+Read-only Linux identity, cgroup-v2, filesystem, and POSIX ACL inspectors,
+manual ALT-06/ALT-07 protocols, and a sanitized smoke are prepared in the local
+B-06 worktree. The requested starting HEAD `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`
+passed 2,776 tests and 10/10 local checks; the prior 2,744-test receipt for
+`a10a4d15` remains bound to its original SHA. The follow-on focused suite passed
+59 tests, including Windows and root refusal guards. Neither result establishes
+Linux runtime behavior. Public repository metadata and the active existing
+`ci.yml` Ubuntu job make GitHub-hosted Linux a viable zero-runner-cost path for
+read-only compatibility checks under GitHub's current public-runner policy;
+no workflow was triggered and account-level eligibility was not tested. No
+dedicated Linux host or VM was identified, selected, or inspected. B-06 remains
+blocked and B-08 remains under the existing zero-spend restriction.
+
+Human/external prerequisites: identify an already-provisioned dedicated Linux
+machine or isolated Linux VM; approve target owner/operator and exact kernel,
+image, cgroup delegation and filesystem policy; review and accept or reject the
+proposed Linux Audit event source and its privileged ruleset/loss handling (or
+select another source with measurable loss/gap semantics); approve numeric resource ceilings;
+implement/review atomic process containment and cleanup; designate an
+independent anchor custodian/storage with append/CAS/retention/uncertain-write
+rules; independently review target evidence; and admit the one-cycle smoke
+test in writing. The optional campaign of at most 30 cycles requires separate
+admission after smoke review. No runner registration, purchase, installation,
+host change, external service configuration, publication, or operational run
+is authorized by this preparation.
+
+The separate local candidate on `agent/b06-alt02-platform-contracts` advances ALT-02 through ALT-05 as offline engineering preparation. ALT-02's schema-2 journal and regressions distinguish an externally supplied anchor from structural validity and keep uncertain writes non-resumable. ALT-03 uses caller-supplied Linux fixtures only; ALT-04 remains partial; ALT-05 has adversarial local tests. The focused ALT-02/ALT-03 suite passed 125 tests and scoped Ruff and documentation guards passed. One restricted pytest attempt reproduced AppContainer `os.link` denial (`winerror 5`) in the existing synthetic backup test after 140 tests passed. This does not resolve B-06 or establish host behavior. Keep any exact-head gate receipt, negative environment observation and frozen Windows candidate separate; no Linux host, filesystem controls, service, campaign, spend, publication or operational release was authorized.

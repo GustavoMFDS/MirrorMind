@@ -1,5 +1,56 @@
 # Project status - current baseline, 2026-12-02
 
+## B-06 ALT-06/07 validation baseline and smoke continuation — 2026-12-05
+
+The requested starting candidate was clean at branch `agent/b06-alt02-platform-contracts`,
+HEAD `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`, tree
+`45e768eb03e977b127de4137048151fc334df026`, with merge-base
+`f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The complete local gate passed
+2,776 tests, zero skips and 10/10 checks in 363.37 seconds. Its receipt is
+`results/local-quality-gate-11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1-b06-alt06-prep.json`
+(SHA-256 `E05CF24825F1D72EFF209569F4F51E7809904BDC0BCD301E31E4C881F3D3CCFF`).
+The older `a10a4d15` receipt remains unchanged and applies only to its 2,744-test
+tree; see [the gate record](LOCAL_QUALITY_GATE.md). Neither receipt is hosted CI.
+
+The smoke continuation reads procfs identity, cgroup-v2 counters and available
+controllers, filesystem capacity, regular-file metadata, and ACL/permission
+summaries. It is inserted in the active existing Ubuntu API CI job; repository
+metadata confirms public visibility, and standard hosted Linux runners are
+documented as free for public repositories. The Windows guard was exercised
+and returned sanitized `BLOCKED` with no host reads. The focused ALT-03/ALT-06
+suite, including `test_linux_smoke_blocks_other_platforms_before_host_probes`,
+and `test_linux_smoke_root_guard_records_identity_probe_only`, passed 59 tests,
+zero skips. No Linux host or remote workflow was run; the
+descendant receipt must be read by its exact SHA and must not inherit the
+starting-head result.
+
+At the requested starting HEAD, GitHub `main` was `39a48d9` and an ancestor;
+the candidate was 0 commits behind and 56 ahead, and the read-only merge-tree
+preview showed no conflicts. This is integration-preparation evidence only;
+recheck `main` before publication.
+
+| Area | Current state | Evidence and boundary |
+| --- | --- | --- |
+| Read-only Linux observers | Implemented in preparation module; include controller availability and cgroup mount-relative depth | Linux execution is unverified; ancestor ceilings and writable delegation are not established. |
+| Existing CI integration | Sanitized smoke step is prepared in `.github/workflows/ci.yml`; existing Ubuntu job reused, no new workflow | GitHub reports `ci.yml` active. Remote Actions were not run. Public-runner availability does not prove delegated controllers or target controls. |
+| Event source, enforcement, process containment, independent custody | Blocked or not implemented | Require owner/operator choice, delegated target, approved limits, separate anchor custodian and target evidence. |
+| ALT-07 performance | Measurement method only | One-second sampling is a target; no measurements or SLO. |
+| B-06 operational acceptance | Blocked | No environment admission, operational cycle, recovery evidence, independent review, or release acceptance. |
+
+See the [ALT-06 readiness protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md),
+[ALT-07 method](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md), [platform matrix](B06_PLATFORM_EQUIVALENCE.md),
+[backlog](TASK_BACKLOG.md), and [blocker register](BLOCKERS.md).
+
+## Current local B-06 ALT-02 to ALT-05 candidate — 2026-12-05
+
+The unpublished work remains isolated on branch `agent/b06-alt02-platform-contracts`, based on `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The Windows candidate on `agent/b06-cleanup-recovery-20261204` remains a separate frozen baseline; its 2,619-test / 10-check receipt is not transferred to this branch.
+
+ALT-02 now has immutable evidence contracts, structural reconciliation and a bounded single-use schema-2 journal. Its external-anchor comparison detects tail changes and valid-prefix truncation only when the caller separately retains and supplies the prior anchor. Write/flush/fsync failures remain uncertain and non-resumable. ALT-03 adds fixture-only Linux identity, event, cgroup and POSIX ACL analysis; live enforcement, process supervision and custody adapters remain blocked. ALT-04 records semantic differences and evidence status in [the matrix](B06_PLATFORM_EQUIVALENCE.md). ALT-05 uses synthetic fault injection, concurrency and subprocess interruption tests. No live Linux observation, operational equivalence, physical durability, public capability or release acceptance is claimed.
+
+One restricted composite pytest attempt produced 140 passes and one failure in the existing B-06 qualification backup regression: `os.link` returned Windows `PermissionError(13), winerror 5` inside the AppContainer temporary directory. A bounded hard-link probe reproduced the denial in both default and permitted temporary roots. The tests and backup implementation were not changed. A separate focused ALT-02/ALT-03 run passed 125 tests; scoped Ruff and catalog, atlas coverage, evidence and capability guards passed on the candidate working tree. Those are not the full gate. Any full-gate result belongs only to the exact-SHA receipt under `results/local-quality-gate-<head>.json`; neither local result implies hosted CI.
+
+The candidate is local-only. Preserve B-01 through B-09, the production B-06 blocker, zero spend, no host mutation, no publication, no merge and the frozen Windows evidence. See [ALT-02 source walkthrough](changes/B06_ALT02_PLATFORM_CONTRACTS.md), [task backlog](TASK_BACKLOG.md), [blocker register](BLOCKERS.md) and [continuous handoff](CODEX_HANDOFF.md).
+
 ## Current integrated M3 baseline and preliminary M4-03 reconciliation - 2026-12-02
 
 Main `996c44b223cc4b2b5143cfbca7839388f5c2ca38` is the normal merge of PR #134 exact head `26872c8ce16239c12fa11e59faa887b1d08a8977`; tree `1cf03de5fcbf821665bfe278cefec1ccb2864985` matches the validated PR tree. All 9 post-merge checks and 4 workflows passed. Hosted Python 3.11/3.12/3.13 each passed 2011 tests, with 3 optional WorldKernel skips and one existing warning. Global coverage 86.4880059970015% and per-file summaries exactly match the PR. Post-merge receipt SHA-256 `f646bf79f137447e5ec2ca63029862b94f2f088700343e3860da8bafc5823bbc`. The scoped owner review exception is not independent review. M3 local synthetic engineering is integrated; M3-05 operational acceptance and B-06 remain open. Prior checkpoints are historical, not current remote state.
@@ -1141,3 +1192,7 @@ finished because test counts increased.
 ## M3-01 local resource checkpoint - 2026-12-01
 
 The [synthetic resource composition](changes/M3_01_RESOURCE_AUTHORIZATION_AND_JOB_HANDOFF.md) is implemented locally with targeted regressions; no public routes, tenant database or production readiness claim. Full exact-head gate and integration pending.
+
+## B-06 local preparation (unpublished)
+
+B-06 preparation-only candidate: explicit synthetic ledger composition, aggregate evidence and pure metric evaluation, four focused tests passed. No qualification campaign, target acceptance or operational release. See [proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md). Remote main and PR #135 are unchanged.
