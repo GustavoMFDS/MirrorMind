@@ -10,6 +10,7 @@ import re
 import stat
 import time
 from pathlib import Path
+from time import monotonic_ns as _timing_clock
 
 from scripts import prepare_b06_direct_cursor as cur
 from scripts import prepare_b06_direct_endpoint as endpoint
@@ -170,12 +171,18 @@ def reconcile(expected, vm, controller, attachment, daemon, guest, host):
 
 
 def measure(profile, expected, vm, controller, attachment, backing, export, wsl_sha256, deadline,
-            *, expected_endpoint=None, wake_race_accepted=False, clock=time.monotonic_ns, host_worker=None, endpoint_worker=None, wsl_worker=None):
+            *, expected_endpoint=None, wake_race_accepted=False, clock=time.monotonic_ns, host_worker=None, endpoint_worker=None, wsl_worker=None,
+            timings=None):
     """Explicitly scoped read-only dispatch, not a guarantee of no WSL wake.
 
     A caller must obtain separate owner approval for the race. This boolean is
     not an authorization system. No automatic retries or mutating commands.
+    Optional timings must be an empty list owned by this invocation. Stage
+    return is not acceptance; only the original checks and deadline decide.
     """
+    # Diagnostics are caller-owned and opt-in; no arbitrary observer callback.
+    if timings is not None and (type(timings) is not list or timings):
+        raise ValueError("an empty timing list is required")
     if type(profile) is not prof.IsolatedClient or type(expected) is not gen.Generation:
         raise ValueError("invalid metric binding")
     expected.validate()
@@ -191,9 +198,22 @@ def measure(profile, expected, vm, controller, attachment, backing, export, wsl_
         if type(wsl_worker) is not WslWorker or wsl_worker.wsl_sha256 != wsl_sha256:
             raise ValueError("exact bound WSL worker required")
 
+    def timed(stage, call):
+        if timings is None:
+            return call()
+        start = _timing_clock()
+        returned = False
+        try:
+            result = call()
+            returned = True
+            return result
+        finally:
+            timings.append({"stage": stage, "elapsed_ns": _timing_clock() - start,
+                            "returned": returned})
+
     def query(stage, call):
         try:
-            return call()
+            return timed(stage, call)
         except exe.TransportRefusal as exc:
             raise exe.TransportRefusal(f"{stage}: {exc}") from exc
 
@@ -215,7 +235,7 @@ def measure(profile, expected, vm, controller, attachment, backing, export, wsl_
         if type(endpoint_worker) is not EndpointWorker:
             raise ValueError("exact endpoint worker required")
         endpoint.compare(expected_endpoint, endpoint_worker.expected)
-    profile.verify_fixture_binding()
+    timed("initial profile", profile.verify_fixture_binding)
     def attest(stage):
         if not running_at(stage + " WSL state"):
             raise ValueError("WSL stopped before endpoint observation")
@@ -240,7 +260,7 @@ def measure(profile, expected, vm, controller, attachment, backing, export, wsl_
         attest(stage + " after")
         return result.stdout
     first = info("first")
-    decode_daemon(first)
+    timed("first daemon decode", lambda: decode_daemon(first))
     if not running_at("guest WSL state"):
         raise ValueError("WSL stopped before guest query")
     guest = query("guest", lambda: exe._bounded_process(
@@ -251,13 +271,14 @@ def measure(profile, expected, vm, controller, attachment, backing, export, wsl_
     host = query("host", lambda: sup.read_host(profile.plan, backing, export, deadline, clock=clock)
                  if host_worker is None else host_worker.read(profile.plan, backing, export, deadline))
     second = info("second")
-    if decode_daemon(first) != decode_daemon(second):
+    if not timed("daemon comparison", lambda: decode_daemon(first) == decode_daemon(second)):
         raise ValueError("daemon changed during acquisition")
-    profile.verify_fixture_binding()
+    timed("final profile", profile.verify_fixture_binding)
     if not running_at("final WSL state"):
         raise ValueError("WSL stopped after acquisition")
     attest("final")
-    metrics = reconcile(expected, vm, controller, attachment, first, guest.stdout, host)
+    metrics = timed("reconcile", lambda: reconcile(expected, vm, controller, attachment,
+                                                  first, guest.stdout, host))
     sup._remaining(deadline, clock)
     return cur.Metrics(metrics.generation, metrics.backing_free, metrics.export_free,
                        metrics.guest_free, expected_endpoint.digest)

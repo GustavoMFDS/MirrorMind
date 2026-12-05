@@ -276,3 +276,144 @@ def test_bound_wsl_worker_preserves_all_guards(isolated, monkeypatch):
                            expected_endpoint=ENDPOINT, wake_race_accepted=True,
                            wsl_worker=worker, clock=lambda: 1)
     assert result.generation == g and calls == ["WSL"]*11
+
+
+TIMED_STAGES = (
+    "initial WSL state", "initial profile", "initial WSL state", "initial endpoint",
+    "first WSL state", "first before WSL state", "first before endpoint",
+    "first daemon", "first after WSL state", "first after endpoint", "first daemon decode",
+    "guest WSL state", "guest", "host",
+    "second WSL state", "second before WSL state", "second before endpoint",
+    "second daemon", "second after WSL state", "second after endpoint",
+    "daemon comparison", "final profile", "final WSL state", "final WSL state",
+    "final endpoint", "reconcile",
+)
+
+
+def _timing_fixture(isolated, monkeypatch, *, persistent, failure=None):
+    from scripts.prepare_b06_direct_endpoint_worker import EndpointWorker
+    from scripts.prepare_b06_direct_host_worker import HostWorker
+    from scripts.prepare_b06_direct_wsl_worker import WslWorker
+
+    g, obs = context()
+    calls = []
+    monkeypatch.setattr(guest, "DOCKER_EXE", isolated.executable)
+
+    def record(label, value):
+        calls.append(label)
+        if label == failure:
+            raise guest.exe.TransportRefusal("fixture confidential payload")
+        return value
+
+    def transport(argv, data, **kw):
+        if argv[0] == str(guest.WSL):
+            assert data == guest.GUEST and kw["direct_launch"] and kw["await_job_exit"]
+            return record("guest", guest.exe.ProcessResult(GUEST, b"", 0))
+        assert not data and argv[5:7] == ("info", "--format")
+        return record("daemon", guest.exe.ProcessResult(INFO, b"", 0))
+
+    monkeypatch.setattr(guest.exe, "_bounded_process", transport)
+    workers = {}
+    if persistent:
+        w = object.__new__(WslWorker)
+        w.wsl_sha256 = "a"*64
+        e = object.__new__(EndpointWorker)
+        e.expected = ENDPOINT
+        h = object.__new__(HostWorker)
+        h.plan, h.backing, h.export = isolated.plan, None, None
+        def wsl_read(self, sha, deadline):
+            assert sha == "a"*64 and deadline == 100
+            return record("wsl", True)
+        def endpoint_read(self, expected, deadline, *, wake_race_accepted):
+            assert expected == ENDPOINT and deadline == 100 and wake_race_accepted is True
+            return record("endpoint", ENDPOINT)
+        def host_read(self, p, backing, export, deadline):
+            assert (p, backing, export, deadline) == (isolated.plan, None, None, 100)
+            return record("host", obs)
+        monkeypatch.setattr(WslWorker, "read", wsl_read)
+        monkeypatch.setattr(EndpointWorker, "read", endpoint_read)
+        monkeypatch.setattr(HostWorker, "read", host_read)
+        monkeypatch.setattr(guest, "passive_state", lambda *a, **kw: pytest.fail("fallback"))
+        monkeypatch.setattr(guest.endpoint, "read", lambda *a, **kw: pytest.fail("fallback"))
+        monkeypatch.setattr(guest.sup, "read_host", lambda *a, **kw: pytest.fail("fallback"))
+        workers = {"wsl_worker": w, "endpoint_worker": e, "host_worker": h}
+    else:
+        monkeypatch.setattr(guest, "passive_state", lambda *a, **kw: record("wsl", True))
+        monkeypatch.setattr(guest.endpoint, "read", lambda *a, **kw: record("endpoint", ENDPOINT))
+        monkeypatch.setattr(guest.sup, "read_host", lambda *a, **kw: record("host", obs))
+
+    def run(*, clock=lambda: 1, **kw):
+        return guest.measure(isolated, g, VM, CONTROLLER, 11127, None, None, "a"*64, 100,
+                             expected_endpoint=ENDPOINT, wake_race_accepted=True,
+                             clock=clock, **workers, **kw)
+    return run, calls
+
+
+@pytest.mark.parametrize("persistent", [False, True])
+def test_opt_in_timings_preserve_sequence_and_metrics(isolated, monkeypatch, persistent):
+    run, calls = _timing_fixture(isolated, monkeypatch, persistent=persistent)
+    monkeypatch.setattr(guest, "_timing_clock", lambda: pytest.fail("disabled clock read"))
+    baseline = run()
+    original = calls.copy()
+    calls.clear()
+    ticks = iter(range(0, 1000, 7))
+    monkeypatch.setattr(guest, "_timing_clock", lambda: next(ticks))
+    timings = []
+    observed = run(timings=timings)
+    assert observed == baseline and calls == original
+    assert {name: calls.count(name) for name in set(calls)} == {
+        "wsl": 11, "endpoint": 6, "daemon": 2, "guest": 1, "host": 1}
+    assert timings == [{"stage": stage, "elapsed_ns": 7, "returned": True}
+                       for stage in TIMED_STAGES]
+
+
+@pytest.mark.parametrize("failure,stage", [("endpoint", "initial endpoint"),
+                                          ("guest", "guest"), ("host", "host")])
+def test_timings_partial_refusal_no_retry(isolated, monkeypatch, failure, stage):
+    run, calls = _timing_fixture(isolated, monkeypatch, persistent=True, failure=failure)
+    ticks = iter(range(0, 1000, 11))
+    monkeypatch.setattr(guest, "_timing_clock", lambda: next(ticks))
+    timings = []
+    with pytest.raises(guest.exe.TransportRefusal, match=f"^{stage}:"):
+        run(timings=timings)
+    expected = TIMED_STAGES[:TIMED_STAGES.index(stage)+1]
+    assert timings == [{"stage": name, "elapsed_ns": 11, "returned": name != stage}
+                       for name in expected]
+    assert calls[-1] == failure and calls.count(failure) == 1
+    assert "confidential" not in json.dumps(timings)
+
+
+@pytest.mark.parametrize("sink", [(), {}, [None]])
+def test_invalid_timing_sink_refused_before_dispatch(isolated, monkeypatch, sink):
+    run, calls = _timing_fixture(isolated, monkeypatch, persistent=False)
+    with pytest.raises(ValueError, match="empty timing list"):
+        run(timings=sink)
+    assert not calls
+
+
+def test_timing_return_is_not_endpoint_acceptance(isolated, monkeypatch):
+    from dataclasses import replace
+
+    run, calls = _timing_fixture(isolated, monkeypatch, persistent=False)
+    monkeypatch.setattr(guest.endpoint, "read", lambda *a, **kw: replace(ENDPOINT, pid=999))
+    ticks = iter(range(0, 1000, 7))
+    monkeypatch.setattr(guest, "_timing_clock", lambda: next(ticks))
+    timings = []
+    with pytest.raises(ValueError, match="epoch changed"):
+        run(timings=timings)
+    assert calls == ["wsl", "wsl"]
+    assert timings[-1] == {"stage": "initial endpoint", "elapsed_ns": 7, "returned": True}
+    assert len(timings) == 4
+
+
+def test_complete_timings_do_not_override_deadline(isolated, monkeypatch):
+    run, calls = _timing_fixture(isolated, monkeypatch, persistent=True)
+    deadline_ticks = iter((1, 1, 1, 101))
+    timing_ticks = iter(range(0, 1000, 7))
+    monkeypatch.setattr(guest, "_timing_clock", lambda: next(timing_ticks))
+    timings = []
+    with pytest.raises(ValueError, match="deadline"):
+        run(timings=timings, clock=lambda: next(deadline_ticks))
+    assert len(calls) == 21
+    assert [row["stage"] for row in timings] == list(TIMED_STAGES)
+    assert all(row["returned"] for row in timings)
