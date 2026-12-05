@@ -1654,3 +1654,5 @@ forecast claims or cross-repository changes.
 - [B-06 persistent passive WSL worker](../../scripts/prepare_b06_direct_wsl_worker.py) and [protocol regressions](../../tests/unit/test_b06_direct_wsl_worker.py): fixed list command, bounded output and job-member refusal.
 
 - [B-06 diagnostic timing audit](../../scripts/prepare_b06_direct_profile_audit.py) — bounded preparation-only trace validation and aggregation; [synthetic supervisor integration and audit tests](../../tests/unit/test_b06_direct_profile_audit.py).
+
+- [B-06 durable profile journal](../../scripts/prepare_b06_direct_profile_journal.py) — exclusive diagnostic intent/completion writer and read-only cursor reconciliation; [persistence and interruption fixtures](../../tests/unit/test_b06_direct_profile_journal.py).
