@@ -187,6 +187,12 @@ These conventions are shared across WorldKernel, MirrorMind and NeuroShift, but 
 
 [B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md) defines the unapproved dedicated Linux preparation image and exact-input offline construction protocol. No image is built or authorized.
 
+## B-06 ALT-06/07 operational readiness preparation
+
+[ALT-06 Linux readiness and admission protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md) compares infrastructure choices, maps all six adapters, defines independent anchor custody, and specifies preflight, smoke, recovery, evidence, and PASS/FAIL/BLOCKED rules. Read-only procfs, cgroup-v2, filesystem, and POSIX ACL inspection code is unverified on Linux. No target is selected or admitted.
+
+[ALT-07 performance protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md) defines phase timings, one-second target sampling, resource metrics, contention, concurrency and recovery measurements. The interval is a target, not a result; no SLO is set.
+
 ## B-06 builder isolation preparation
 
 [B-06 builder isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md) documents the inert plan, recovery requirements and unresolved daemon-level isolation.

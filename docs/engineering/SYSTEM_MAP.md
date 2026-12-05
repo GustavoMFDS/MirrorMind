@@ -890,4 +890,44 @@ flowchart LR
   B[Live enforcer/supervisor/custody] --> X[Fixed fail-closed adapters]
 ```
 
-The detail map is [B06_PLATFORM_EQUIVALENCE](B06_PLATFORM_EQUIVALENCE.md). Its matrix distinguishes fixture/parser behavior from live observation and operational parity. None of these modules is imported by the API or worker entrypoints.
+The detail map is [B06_PLATFORM_EQUIVALENCE](B06_PLATFORM_EQUIVALENCE.md). Its matrix distinguishes fixture/parser behavior from live observation and operational parity. None of these ALT-02/ALT-03 fixture modules is imported by the API or worker entrypoints.
+
+## B-06 ALT-06 read-only Linux preparation
+
+[`prepare_b06_alt06_linux.py`](../../scripts/prepare_b06_alt06_linux.py) adds
+standalone read-only system collectors. `LinuxProcfsIdentityProvider` reads
+boot ID, PID start ticks, namespace references and storage mount identity, then
+reuses the ALT-03 fixture digest mapping to preserve ALT-02 `Identity` shape.
+`LinuxCgroupV2Observer` brackets cgroup v2 files with process start-time,
+membership, namespace and mount checks. `observe_filesystem` reads global
+`statvfs` counters; `observe_regular_file` records one file's metadata/size
+without reading content. `inspect_posix_custody` walks every directory
+component by file descriptor with no-follow opens and hashes
+owner/mode/access/default ACL facts. Raw identifiers and ACL data are not
+returned or logged.
+
+```mermaid
+flowchart LR
+  PROC[/proc/PID] --> ID[LinuxProcfsIdentityProvider]
+  CG[/sys/fs/cgroup v2] --> OBS[LinuxCgroupV2Observer]
+  FS[filesystem descriptor] --> STAT[observe_filesystem]
+  FILE[regular journal descriptor] --> SIZE[observe_regular_file]
+  ACL[ancestor directory descriptors] --> CUST[inspect_posix_custody]
+  ID --> D[bounded identity digests]
+  OBS --> M[CPU/memory/PID/OOM snapshot]
+  STAT --> S[filesystem-wide bytes]
+  SIZE --> BYTES[exact file size]
+  CUST --> A[local ACL evidence digest]
+  EV[authoritative events] --> BLOCK[blocked pending source and loss proof]
+  LIMIT[resource writes] --> BLOCK2[blocked pending target and limits]
+  PROCCTL[process control] --> BLOCK3[blocked pending contained supervisor]
+  ANCHOR[external anchor] --> BLOCK4[blocked pending independent custodian]
+```
+
+These readers are not wired to a qualification executor and were not invoked
+on Linux. They do not modify resources or establish enforcement. The
+filesystem snapshot is global; the cgroup snapshot is not ALT-02 `Resources`;
+the ACL digest is not independent custody. Event collection, cgroup writes,
+process lifecycle, and external anchoring remain separate blocked contracts.
+See [ALT-06 readiness](changes/B06_ALT06_OPERATIONAL_READINESS.md) and
+[ALT-07 measurement protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md).

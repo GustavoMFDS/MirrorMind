@@ -109,7 +109,7 @@ The complete journal is capped at 300 cycles, 601 files including its header,
 Inspection refuses gaps, noncanonical bytes, bad digests, invalid phase order,
 clock regressions, context drift, oversized files and excess inventory.
 
-## ALT-03 Linux fixture adapters
+## ALT-03 Linux fixtures and fail-closed controls
 
 ### Identity
 
@@ -206,11 +206,45 @@ No Linux socket, firewall, namespace or ACL setup exists in this candidate.
 ### Time
 
 ALT-02 accepts monotonic nanosecond values and bounds each window to three
-seconds; ALT-03 does not yet choose or call a Linux clock. Linux
+seconds; Neither ALT-03 nor ALT-06 chooses or calls a Linux clock. Linux
 `CLOCK_MONOTONIC` does not count suspended time, while `CLOCK_BOOTTIME` does.
 The eventual protocol must state whether host suspend consumes a deadline,
 bind all measurements to one clock domain, and reject boot/generation changes.
 No wall-clock value is substituted for a monotonic deadline.
+
+## ALT-06 native read-only Linux adapters
+
+`prepare_b06_alt06_linux.py` adds bounded, read-only Linux observations.
+`LinuxProcfsIdentityProvider` reads boot/process/namespace and storage identity
+facts and maps them through the existing ALT-03 digest representation.
+`LinuxCgroupV2Observer` samples selected cgroup v2 CPU, memory, PID and OOM
+counters after checking PID start time, mount namespace, membership and mount
+identity before and after the read. `observe_filesystem()` reads filesystem-wide
+capacity counters; `observe_regular_file()` checks regular-file metadata without
+reading the file contents; `inspect_posix_custody()` hashes owner, mode and
+access/default ACL metadata across no-follow path traversal. These are local
+implementations, not Linux qualification evidence.
+
+Only the cgroup and procfs parsers, bounds, malformed-input and non-Linux/path
+guards were exercised in the focused Windows run. No live Linux syscall was
+executed. Identity and resource readers remain `IMPLEMENTED_NOT_VERIFIED`;
+filesystem and ACL observations remain `PARTIAL` until an admitted Linux target
+confirms filesystem, namespace, ACL and mount semantics. The new readers neither
+write cgroups nor launch/stop processes. They do not implement an authoritative
+event source, enforcement, process supervision, control transport, egress
+denial, independent anchor custody, or a custody trust decision. The event
+collector remains fixture-only. Custody observation is not custody
+verification.
+
+The focused regressions include
+`test_proc_stat_starttime_uses_final_parenthesis_and_field_22`,
+`test_mountinfo_decodes_paths_and_selects_most_specific_mount`,
+`test_cgroup_counters_parse_limits_without_claiming_enforcement`,
+`test_live_adapter_platform_guard_fails_closed_off_linux`, and
+`test_live_adapter_paths_reject_traversal_before_open` in
+[`test_b06_alt06_linux.py`](../../tests/unit/test_b06_alt06_linux.py). They prove
+parsing and fail-closed input behavior only; they do not prove observations on a
+Linux kernel or operational equivalence.
 
 ## Cross-platform security matrix
 
@@ -222,16 +256,16 @@ contract covers only some of the control. `BLOCKED` means required live
 authority or target evidence is absent. `UNSUPPORTED` means the mechanism
 cannot represent the required contract without redesign.
 
-| Security objective | Windows reference in frozen candidate | Linux mechanism and semantic difference | Current ALT-03 evidence | State / operational parity |
+| Security objective | Windows reference in frozen candidate | Linux mechanism and semantic difference | Current ALT-03/ALT-06 evidence | State / operational parity |
 | --- | --- | --- | --- | --- |
-| Host and generation identity | HCS identity and generation snapshots in direct B-06 source | Boot UUID plus daemon/process start times and namespace references; fixtures cannot authenticate values | `test_linux_fixture_identity_binds_boot_process_namespaces_and_storage` | `VERIFIED_OFFLINE` for hashing; parity `BLOCKED` |
-| Daemon and workload identity | Existing direct worker/runtime identity contracts | PID is namespace-relative and reusable; start ticks and namespace references are needed, with trusted host-side observation | Identity fixture validates shapes only | `PARTIAL`; live identity `BLOCKED` |
-| Storage identity | Windows volume and directory identity checks in direct source | Device major/minor, mount ID, filesystem/inode; `STATX_MNT_ID` availability varies and the unique form is newer | Fixture digest binds supplied tuple | `PARTIAL`; target filesystem behavior `BLOCKED` |
-| Complete change window | Existing Windows generation/cursor acquisition path | No universal Linux event stream is selected; overflow and event-source coverage differ | `FixtureLinuxEventCollector` reuses sequence validator | `PARTIAL`; event-source completeness `BLOCKED` |
-| Resource observation | Frozen Windows measurement and resource contracts | cgroup limits are hierarchical; parser has configured memory/CPU/task limits but no live membership or current CPU/task sample | Existing parser regressions plus ALT-03 fixture observer | `VERIFIED_OFFLINE` for parser; full observer `PARTIAL` |
+| Host and generation identity | HCS identity and generation snapshots in direct B-06 source | Read-only boot UUID, process start ticks, namespace and storage facts mapped into existing digests; source authenticity remains unproven | `test_proc_stat_starttime_uses_final_parenthesis_and_field_22` | `IMPLEMENTED_NOT_VERIFIED`; live parity `BLOCKED` |
+| Daemon and workload identity | Existing direct worker/runtime identity contracts | Read-only provider rechecks PID start ticks and namespace identity; image/runtime role authorization remains absent | `test_proc_stat_starttime_uses_final_parenthesis_and_field_22`; parser-only | `PARTIAL`; live identity `BLOCKED` |
+| Storage identity | Windows volume and directory identity checks in direct source | Read-only path and mount metadata are sampled; filesystem identity semantics are target-specific | `test_mountinfo_decodes_paths_and_selects_most_specific_mount`; no live read | `IMPLEMENTED_NOT_VERIFIED`; target parity `BLOCKED` |
+| Complete change window | Existing Windows generation/cursor acquisition path | No authoritative Linux event stream is selected; overflow and event-source coverage differ | `FixtureLinuxEventCollector` reuses sequence validator | `BLOCKED`; event-source completeness and live adapter absent |
+| Resource observation | Frozen Windows measurement and resource contracts | Read-only cgroup v2 observer samples CPU, memory, PID and OOM counters; filesystem observer is global, not per-session | `test_cgroup_counters_parse_limits_without_claiming_enforcement`; parser-only | `IMPLEMENTED_NOT_VERIFIED`; target observer `BLOCKED` |
 | Hard CPU/memory/process enforcement | Windows native process/job controls tested on the frozen host | cgroup v2 controls require supported/enabled controllers, delegated writable tree and ancestry checks | No cgroup write adapter; fixed blocked exception | `BLOCKED` |
 | Descendant termination | Windows job assignment/kill paths in the frozen candidate | `cgroup.kill` is a cgroup-tree operation; threaded-cgroup and delegation semantics differ from a process handle | No Linux process dispatch or signal | `BLOCKED` |
-| File and journal custody | Windows direct custody and checkpoint source | POSIX ACL mask, inherited defaults, mount/user namespace and parent traversal matter | ACL fixture evaluator covers normalized entry semantics | `PARTIAL`; live custody `BLOCKED` |
+| File and journal custody | Windows direct custody and checkpoint source | Read-only path walk observes owner/mode/ACL facts; trust policy, open handles and independent anchor remain absent | `test_live_adapter_paths_reject_traversal_before_open`; no live Linux read | `PARTIAL`; observation unverified, custody verification `BLOCKED` |
 | Local control transport | Existing Windows direct image/transport contracts | Pathname UNIX socket ACLs differ from abstract sockets; peer credentials are connection-time evidence | No Linux socket implementation | `BLOCKED` |
 | Egress denial | Existing fixed offline build settings are not host-wide egress proof | Network namespace isolates a network stack but requires an independent deny policy and verified membership | No adapter or namespace mutation | `BLOCKED` |
 | Deadline and suspend behavior | Existing fixed monotonic window contract | `CLOCK_MONOTONIC` excludes suspend; `CLOCK_BOOTTIME` includes it | Offline time-bound tests only | `PARTIAL`; host clock parity `BLOCKED` |
@@ -344,3 +378,31 @@ operational campaign remain separate approvals.
 - [Linux `acl(5)`](https://man7.org/linux/man-pages/man5/acl.5.html) — ACL mask and mode-bit correspondence.
 - [Linux `unix(7)`](https://man7.org/linux/man-pages/man7/unix.7.html) — pathname and abstract socket permission differences and peer credentials.
 - [Linux `clock_gettime(2)`](https://man7.org/linux/man-pages/man2/clock_gettime.2.html) — `CLOCK_MONOTONIC` and suspend-aware `CLOCK_BOOTTIME`.
+
+## ALT-06/07 preparation update — 2026-12-05
+
+The current baseline SHA/tree and prior receipt are recorded in the
+[ALT-06 readiness protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md). That
+receipt does not cover the new preparation code or documentation.
+
+The existing six ALT-02 protocols remain unchanged. New standalone read-only
+code collects procfs identity, cgroup v2 resource measurements, filesystem
+capacity, single-file metadata/size, and POSIX ACL/ownership metadata. It is
+not imported by the API or worker and was not invoked against Linux.
+`LinuxCgroupV2Observer` and `observe_filesystem` deliberately do not implement
+ALT-02 `Resources`: one is CPU/memory/PID cgroup data, the other is
+filesystem-wide usage rather than per-session storage. `observe_regular_file`
+measures one file's size without reading its content; it is not total
+session-storage accounting. The local ACL inspector does not implement
+external custody. Event collection, resource enforcement, and process
+supervision remain fail-closed.
+
+The infrastructure comparison, no-install/no-host-change constraints,
+independent anchor design, manually executable ALT-06 preflight/smoke/recovery
+protocol, and objective result rules are in the [ALT-06 document](changes/B06_ALT06_OPERATIONAL_READINESS.md).
+The one-second sampling objective and phase/CPU/memory/storage/contention/
+concurrency/recovery method are in the [ALT-07 document](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md).
+
+No host was inventoried or selected; no Linux operation, external service,
+event source, campaign, or performance measurement occurred. B-06, B-08, the
+frozen Windows candidate, and all owner/operator gates remain unchanged.

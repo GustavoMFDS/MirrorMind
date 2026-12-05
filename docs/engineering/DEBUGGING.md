@@ -1,5 +1,37 @@
 # Debugging and recovery playbook
 
+## B-06 ALT-06 Linux observation refusals
+
+The preparation-only readers in `scripts/prepare_b06_alt06_linux.py` are
+Linux-specific and read-only. A `live B-06 adapter requires Linux` refusal on
+Windows is expected; do not disable the platform guard. On Linux, a sanitized
+`... observation failed closed` error means an input, identity, mount,
+membership, ACL, or bounded read could not be trusted. Inspect the target
+locally without printing raw PIDs, ACLs, usernames, or environment values.
+
+For cgroup refusals, verify the target process start-time is stable, its mount
+namespace matches the observer, `/proc/PID/cgroup` has one unified `0::`
+entry, the cgroup2 mount root contains that membership, and all required
+files are readable. `cpu.max`/`memory.max`/`pids.max` are configuration
+observations only; inspect every parent controller and limit separately.
+Never change `cgroup.subtree_control` as a debugging step.
+
+For custody refusals, check that every absolute path component is a directory
+opened without following symlinks, the mount table remains stable, and the
+filesystem exposes readable access/default ACL metadata. Missing or
+unsupported ACL metadata is not proof of safe permissions. The digest does not
+replace an external anchor or owner-approved policy. See the
+[ALT-06 stop and recovery procedure](changes/B06_ALT06_OPERATIONAL_READINESS.md).
+
+## B-06 ALT-07 measurement anomalies
+
+Do not smooth a missed one-second sample or convert failed resource reads to
+zero. Record actual monotonic intervals, missing ticks, counter resets,
+identity changes, and `unknown_persistence` separately. A negative cgroup CPU
+delta or a changed cgroup path invalidates that interval; a high-water memory
+counter belongs to the cgroup lifetime and is not reset by the observer. See
+the [ALT-07 measurement method](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md).
+
 ## M4-02 candidate debugging
 
 Follow [maintenance guide](M4_SYNTHETIC_MAINTENANCE.md): validate both clocks, immediate predecessor and exposure counts before risk; check planned/corrective service and pending repairs before costs. Compare protocol and report digests on a mismatch; never adjust frozen parameters to improve observed metrics. No operational writes to recover.

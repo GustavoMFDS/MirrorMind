@@ -1,5 +1,28 @@
 # Project status - current baseline, 2026-12-02
 
+## Current B-06 ALT-06/07 preparation — 2026-12-05
+
+The verified starting point was branch `agent/b06-alt02-platform-contracts`,
+HEAD `a10a4d15d8a1cc6fbc2e529734b707ebdeeab499`, tree
+`5cb6fd2503a006ba844c5cd7b41b124aea454b3c`, based on the preserved Windows
+candidate `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The existing full-gate
+receipt records 2,744 passed, zero skips and 10/10 checks for that exact
+baseline only; it is not a receipt for this update. Starting worktree was
+clean. No frozen Windows files were changed.
+
+| Area | Current state | Evidence and boundary |
+| --- | --- | --- |
+| ALT-06 read-only Linux observations | Preparation implementation added for procfs identity, cgroup-v2 CPU/memory/PID/OOM, filesystem-wide `statvfs`, and POSIX ACL/ownership facts | Focused parser/guard tests only. No live Linux operation was run; implementation remains unverified on a Linux target. |
+| ALT-06 operational protocol | Infrastructure comparison, prerequisites, admission, stop, smoke, conditional 30-cycle limit, recovery, evidence and PASS/FAIL/BLOCKED criteria documented | Manual review protocol; no target, custodian, event source, limits, or campaign admission exists. |
+| ALT-07 performance | Method covers phase latency, one-second target sampling, CPU, memory, storage, contention, submissions and recovery | No benchmark or SLO. One second is an objective only. |
+| Event collection / enforcement / process supervision / external custody | Blocked or not implemented | Requires event-source decision and proof, admitted cgroup target/limits, contained supervisor, and independent anchor custodian. |
+| Infrastructure | No target selected or inspected | Recommend an already-provisioned dedicated Linux host or isolated Linux VM if one exists; no installation or host change is authorized. |
+| Validation | ALT-03 + ALT-06 focused suite: 50 passed, zero skips; focused Ruff passed; the new module type-checks for Linux and win32 when imports are skipped | Pytest emitted one non-fatal cache-path `WinError 5` warning under the restricted worktree. Full gate was not rerun. No CI or operational result is claimed. |
+
+See the [ALT-06 readiness protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md),
+[ALT-07 performance method](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md),
+[source map](B06_PLATFORM_EQUIVALENCE.md), and [blockers](BLOCKERS.md).
+
 ## Current local B-06 ALT-02 to ALT-05 candidate — 2026-12-05
 
 The unpublished work remains isolated on branch `agent/b06-alt02-platform-contracts`, based on `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The Windows candidate on `agent/b06-cleanup-recovery-20261204` remains a separate frozen baseline; its 2,619-test / 10-check receipt is not transferred to this branch.

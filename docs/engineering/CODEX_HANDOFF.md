@@ -1,5 +1,11 @@
 # Agent handoff - continuous engineering and documentation standard
 
+## Current B-06 ALT-06/07 preparation checkpoint — 2026-12-05
+
+The requested work is isolated to `D:\MirrorMind\results\worktrees\b06-alt02-platform-contracts`, branch `agent/b06-alt02-platform-contracts`. Verified starting HEAD/tree were `a10a4d15d8a1cc6fbc2e529734b707ebdeeab499` / `5cb6fd2503a006ba844c5cd7b41b124aea454b3c`; merge-base and frozen Windows candidate remain `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The old 2,744-test/10-check receipt is exact to that baseline and is not evidence for new edits. Do not resume M3, publish, merge, install tools, change the host, or touch the frozen Windows worktree.
+
+ALT-06 adds standalone read-only Linux procfs identity, cgroup-v2, `statvfs`, and POSIX ACL inspectors plus a reviewable manual admission/recovery protocol. ALT-07 defines a one-second target sampling method, not achieved performance. Focused ALT-03 + ALT-06 tests passed 50, zero skips; focused Ruff and Mypy for Linux/win32 targets passed. Pytest reported one non-fatal cache-path `WinError 5` warning. The full baseline gate was not rerun and these focused outcomes are not a gate receipt. Live Linux calls, event collection, cgroup writes, process control, external anchor, and operational acceptance remain unverified or blocked. See [ALT-06](changes/B06_ALT06_OPERATIONAL_READINESS.md), [ALT-07](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md), [platform matrix](B06_PLATFORM_EQUIVALENCE.md), [status](PROJECT_STATUS.md), [backlog](TASK_BACKLOG.md), and [blockers](BLOCKERS.md).
+
 ## Current B-06 ALT-02 to ALT-05 local checkpoint — 2026-12-05
 
 Mission is scoped to `D:\MirrorMind\results\worktrees\b06-alt02-platform-contracts`, branch `agent/b06-alt02-platform-contracts`, base `f017d48ad37ee8b8b6473998d8dc4078dd44f648`. Do not resume the already accepted PR #134 / M3 task. The frozen Windows candidate at `D:\MirrorMind\results\worktrees\b06-cleanup-recovery-20261204` remains untouched; never transfer its 2,619-test / 10-check evidence to this branch.

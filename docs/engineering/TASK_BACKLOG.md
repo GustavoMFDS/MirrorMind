@@ -1,5 +1,30 @@
 # Task backlog - prioritized execution register
 
+## Current B-06 ALT-06/07 readiness preparation — 2026-12-05
+
+Starting checkpoint: `agent/b06-alt02-platform-contracts` at
+`a10a4d15d8a1cc6fbc2e529734b707ebdeeab499`, tree
+`5cb6fd2503a006ba844c5cd7b41b124aea454b3c`, merge-base
+`f017d48ad37ee8b8b6473998d8dc4078dd44f648`. The prior full gate is valid only
+for that SHA (2,744 passed, zero skips, 10 checks). Do not transfer it to new
+changes or repeat it without a concrete reason.
+
+| Task | State | Next action / acceptance boundary |
+| --- | --- | --- |
+| ALT-06 read-only identity/resource/custody inspection | Implemented as preparation code; ALT-03 + ALT-06 focused suite passed 50 tests, zero skips; Ruff and Linux/win32 targeted Mypy passed | Validate the readers on an admitted Linux target; no Linux behavior is verified locally. Pytest reported a non-fatal cache-path `WinError 5` warning. |
+| ALT-06 event source | Blocked; no source selected | Owner/reviewer must select a kernel-backed source and approve scope, loss/gap monitoring, actor identity, privilege and retention |
+| ALT-06 resource enforcement | Blocked; no admitted writable delegated cgroup | Owner/operator must select numeric ceilings and target; independently verify controller availability and effective inherited limits |
+| ALT-06 process supervisor | Not implemented | Design/review an atomic contained start, pidfd or equivalent, bounded termination, descendant cleanup and restart fencing after target selection |
+| ALT-06 external anchor | Protocol designed; service/custodian not selected | Owner must identify independent storage/custodian, permissions, CAS/signature/retention and uncertain-write reconciliation; no remote service configured |
+| ALT-06 qualification | Protocol prepared; blocked before smoke | Requires exact environment inventory, independent review and separate explicit one-cycle admission; 30-cycle run requires a later separate admission |
+| ALT-07 performance | Method prepared; no measurements or SLO | Use only after ALT-06 admission; one-second sample target and max 30 sequential cycles, no invented thresholds |
+| Infrastructure | No available target verified | Human must identify an existing dedicated Linux machine or isolated Linux VM; no installation, paid service, runner registration, or host modification |
+
+This queue consolidates current B-06 preparation; it does not close B-06/B-08,
+replace the Windows candidate, alter ALT-02, or authorize publication. See
+[ALT-06](changes/B06_ALT06_OPERATIONAL_READINESS.md) and
+[ALT-07](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md).
+
 ## Current PR #134 local correction checkpoint - 2026-12-02
 
 Integrated `main` remains `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. PR #134 is a draft at published head `90d68352f7e8904134c6520d91407c4f05f9ff73`; its official Repository Quality run failed at Linux whole-package mypy on Windows-only API attributes. The local descendant adds narrow runtime-guarded protocols for `ctypes` and `msvcrt`; the platform-targeted Python 3.11 checks pass on both `linux` and `win32`. The runtime adapter regression and jobs/authorization/API suite pass locally (138 tests, one pre-existing deprecation warning). No hosted rerun or publication occurred; read the exact-SHA local gate receipt for the final candidate. Preserve PR #132 and all external blockers.
@@ -738,14 +763,16 @@ Publish only after disposition of full P3-F replay; no default promotion.
 ### P4 experimental integration
 P4-D is implemented and published as [PR #120](https://github.com/GustavoMFDS/MirrorMind/pull/120), stacked on [PR #119](https://github.com/GustavoMFDS/MirrorMind/pull/119). It freezes observed P3 pool weights and partition/intensity posteriors, preserves redrawn, expert-persistent and full-persistent semantics, and exposes an opt-in offline synthetic lab mode. The complete P4-B native replay passed on core `4aa0e18`; guard code `6cd8ea8` adds malformed-history validation, and documentation status-refresh head `36aedb6` passed 1,633 tests, zero skips and all six local checks. The replay was not repeated on the guard-only descendant. PR #120 remains draft pending independent review and the #119 integration decision. Do not promote a winner or repeat the bounded experiment without a new frozen protocol.
 
-## B-06 ALT-02 to ALT-05 local candidate — 2026-12-05
+## B-06 ALT-02 to ALT-07 local preparation — 2026-12-05
 
 | Slice | State | Evidence and remaining boundary |
 | --- | --- | --- |
 | ALT-02 contracts and durable journal | Implemented in the local candidate; ALT-R03/R04/R05 regressions cover external-anchor mismatch, uncertain persistence, and evidence/time/cursor binding | [Source walkthrough](changes/B06_ALT02_PLATFORM_CONTRACTS.md). External anchor custody, physical durability and operational recovery remain unimplemented. |
-| ALT-03 Linux adapters | Partial, fixture-only: identity, event, cgroup v2 snapshot and normalized ACL analysis; live enforcer, process supervisor and custody verifier remain blocked | [Platform matrix](B06_PLATFORM_EQUIVALENCE.md). No Linux host, daemon, namespace, process or ACL was read or changed. |
+| ALT-03 / ALT-06 Linux adapters | ALT-03 identity/event/cgroup/ACL fixtures remain; ALT-06 adds bounded read-only procfs identity, cgroup v2, filesystem, regular-file and POSIX ACL observations. Live enforcement, process supervision, authoritative events, transport, egress denial and independent custody remain blocked. | [Platform matrix](B06_PLATFORM_EQUIVALENCE.md) and [ALT-06 readiness](changes/B06_ALT06_OPERATIONAL_READINESS.md). Focused parser/guard checks only; no Linux host, daemon, namespace, process or ACL was read or changed. |
 | ALT-04 security equivalence | Partial matrix; semantic differences and state are recorded per protection | No operational-equivalence row is approved from Windows tests or fixtures. Host-specific evidence and independent review remain required. |
 | ALT-05 synthetic validation | Adversarial, multi-cycle, thread/process concurrency and abrupt-exit regressions are present | Focused ALT-02/ALT-03 tests passed 125; scoped Ruff and documentation guards passed. A separate restricted composite run hit AppContainer `os.link` error 5 in an existing B-06 backup regression after 140 tests passed. Preserve both results. Any full-gate outcome is scoped to the final SHA-bound receipt; no hosted CI is claimed. |
+| ALT-06 operational readiness | Offline implementation/protocol preparation complete; operational acceptance blocked | Read-only Linux observers are unverified on Linux. Event source, effective enforcement, process containment, custody, independent anchor, target admission and recovery evidence remain outstanding. No operational run was started. |
+| ALT-07 performance protocol | Measurement method prepared; no performance result or SLO claimed | [ALT-07 protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md) defines phase timings, CPU/memory/storage samples, reconciliation overhead and recovery measurements. One-second sampling remains a target. Requires admitted target and separate cycle authorization. |
 | B-06 operational acceptance | Blocked | Keep the [operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md), target environment, owner/operator decisions, measured recovery and independent review as separate requirements. |
 
 This candidate stays unpublished and separate from the preserved Windows branch. M3 and M4 work is outside this B-06 task.

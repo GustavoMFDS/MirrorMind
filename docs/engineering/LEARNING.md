@@ -1,5 +1,35 @@
 # Learning while building
 
+## B-06 ALT-06/07 investigation exercises
+
+Read the [ALT-06 readiness walkthrough](changes/B06_ALT06_OPERATIONAL_READINESS.md),
+[`prepare_b06_alt06_linux.py`](../../scripts/prepare_b06_alt06_linux.py), and
+[`test_b06_alt06_linux.py`](../../tests/unit/test_b06_alt06_linux.py). These
+tests use bounded synthetic kernel-record strings; none probes Linux or
+changes the host.
+
+1. In `parse_proc_stat_starttime`, explain why the final closing parenthesis
+   matters and identify the index of field 22 relative to field 3.
+2. Extend `parse_mountinfo` with a malformed major/minor device number and
+   show that the reader rejects it before producing an identity digest.
+3. Trace the before/after checks in `LinuxCgroupV2Observer`. List races they
+   catch and races that still require an admitted supervisor/cgroup policy.
+4. Compare mode bits with an extended POSIX ACL. Explain what the ACL mask
+   limits and why a digest cannot decide whether an owner is trusted.
+5. In the [ALT-07 method](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md), derive
+   core-equivalents from two `cpu.stat` values and show why the ratio can
+   exceed one.
+6. Design an external-anchor CAS retry for a timeout. Identify the exact
+   condition under which retry is safe and why an ambiguous result freezes the
+   session nonce.
+7. Explain what `observe_regular_file` proves about journal byte size and why
+   its digest and link count do not prove content integrity or exclusive
+   custody.
+
+Do not invoke live readers until the target, permissions, anchor, and
+single-cycle admission are separately documented. Offline parser tests are
+not operational equivalence evidence.
+
 ## M4-02 exercise: synthetic risk and paired policies
 
 Read [maintenance guide](M4_SYNTHETIC_MAINTENANCE.md). Work through 28 completed exposure days crossing an age band, and reproduce the seven-day survival product on hand-authored counts. Delay a preceding record in a test fixture and explain abstention. Force a final-day failure and explain why pending repair is not charged. Do not modify or tune the frozen experiment; use separate hand-authored fixtures.

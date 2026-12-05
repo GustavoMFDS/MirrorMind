@@ -46,6 +46,20 @@ security-equivalence matrix, adversarial tests and the remaining operational
 acceptance boundary. This offline work neither resolves B-06 nor changes the
 main milestone sequence.
 
+## Current B-06 ALT-06/07 preparation — 2026-12-05
+
+The baseline branch remains `agent/b06-alt02-platform-contracts` at the
+verified `a10a4d15d8a1cc6fbc2e529734b707ebdeeab499` checkpoint with clean tree
+`5cb6fd2503a006ba844c5cd7b41b124aea454b3c`; its earlier 2,744-test/10-check
+receipt applies only to that tree. ALT-06 now has preparation-only read-only
+Linux identity, cgroup-v2, filesystem and ACL readers plus an admission
+protocol. ALT-07 has a measurement methodology only. No Linux runtime result,
+host inventory, event source, writable enforcement, process supervisor,
+external anchor, or operational approval is established. Keep B-06 blocked;
+preserve the frozen Windows candidate and the main milestone sequence. See the
+[ALT-06 readiness protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md) and
+[ALT-07 performance protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md).
+
 ## 1. Product goal and scope
 
 MirrorMind is a domain-neutral, evidence-driven decision intelligence
