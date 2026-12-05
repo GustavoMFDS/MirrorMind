@@ -30,6 +30,9 @@ _MAX_TEXT_BYTES: Final = 64 * 1024
 _MAX_COUNTER: Final = (1 << 63) - 1
 _MAX_ACL_ENTRIES: Final = 64
 _POSIX_ACL_XATTR_VERSION: Final = 0x0002
+_CGROUP_STAT_KEY_PATTERN: Final = re.compile(
+    r"[a-z_][a-z0-9_]{0,31}(?:\.[a-z_][a-z0-9_]{0,31})?"
+)
 _ACL_TAGS: Final = {
     0x01: ("user_obj", 0),
     0x02: ("user", 1),
@@ -377,7 +380,8 @@ def _parse_key_values(raw: str) -> dict[str, int]:
     values: dict[str, int] = {}
     for line in raw.splitlines():
         fields = line.split()
-        if len(fields) != 2 or re.fullmatch(r"[a-z_]{1,32}", fields[0]) is None:
+        if (len(fields) != 2
+                or _CGROUP_STAT_KEY_PATTERN.fullmatch(fields[0]) is None):
             raise ValueError("invalid cgroup key/value row")
         if fields[0] in values:
             raise ValueError("duplicate cgroup key")

@@ -214,6 +214,24 @@ def test_cgroup_counters_parse_limits_without_claiming_enforcement():
     }
 
 
+def test_cgroup_stats_accept_namespaced_kernel_keys_and_reject_bad_names():
+    assert linux._parse_key_values(
+        "usage_usec 123\ncore_sched.force_idle_usec 7\n"
+    ) == {
+        "usage_usec": 123,
+        "core_sched.force_idle_usec": 7,
+    }
+
+    for raw in (
+        ".usage_usec 1",
+        "usage_usec. 1",
+        "core_sched..force_idle_usec 1",
+        "core_sched.force_idle_usec.extra 1",
+    ):
+        with pytest.raises(ValueError):
+            linux._parse_key_values(raw)
+
+
 @pytest.mark.parametrize("raw", [
     "0 100000",
     "0 0",
