@@ -44,6 +44,15 @@ _CGROUP_FILES: Final = (
     "memory.peak", "memory.max", "memory.events", "pids.current", "pids.max",
 )
 _SAFE_ERRNO_NAMES: Final = frozenset(errno.errorcode.values()) | {"UNKNOWN"}
+_CGROUP_OBSERVATION_STAGES: Final = (
+    "target_namespace", "process_identity_before", "membership_before",
+    "mount_table_before", "mount_resolution_before", "relative_path",
+    "cgroup_directory", "cgroup_files", "membership_after", "mount_table_after",
+    "mount_resolution_after", "process_identity_after", "sample_consistency",
+    "controller_list", "controller_consistency", "cpu_max", "cpu_stats",
+    "memory_events", "required_counters", "memory_current", "memory_peak",
+    "memory_limit", "pids_current", "pids_limit", "snapshot_assembly",
+)
 
 
 class LinuxCgroupObservationError(RuntimeError):
@@ -52,6 +61,9 @@ class LinuxCgroupObservationError(RuntimeError):
     def __init__(self, reason_code: str) -> None:
         allowed = {"cgroup_observation_rejected"}
         allowed.update(f"cgroup_io_{name}" for name in _SAFE_ERRNO_NAMES)
+        allowed.update(
+            f"cgroup_{stage}_invalid" for stage in _CGROUP_OBSERVATION_STAGES
+        )
         for attribute in _CGROUP_FILES:
             allowed.add(f"cgroup_attribute_{attribute}_invalid")
             allowed.update(
@@ -562,60 +574,85 @@ class LinuxCgroupV2Observer:
         if started_ns >= deadline_ns:
             raise TimeoutError("Linux cgroup observation deadline expired")
         proc = self._proc_root
+        stage = "target_namespace"
         try:
             target_ns = _namespace_ref(proc, self._target_pid, "mnt")
             if target_ns != _namespace_ref(proc, os.getpid(), "mnt"):
                 raise ValueError("target mount namespace differs")
+            stage = "process_identity_before"
             start_before = _proc_starttime(proc, self._target_pid)
+            stage = "membership_before"
             membership_before = parse_unified_cgroup(
                 _read_text(proc / str(self._target_pid) / "cgroup")
             )
+            stage = "mount_table_before"
             mounts_before = parse_mountinfo(
                 _read_text(proc / str(self._target_pid) / "mountinfo", 2 * 1024 * 1024)
             )
+            stage = "mount_resolution_before"
             mount_before = _mount_for_cgroup(mounts_before, membership_before)
+            stage = "relative_path"
             relative = _relative_cgroup_path(mount_before, membership_before)
+            stage = "cgroup_directory"
             parent_fd = _open_directory(mount_before.mountpoint)
             try:
                 cgroup_fd = _open_relative_directory(parent_fd, relative)
             finally:
                 os.close(parent_fd)
             try:
+                stage = "cgroup_files"
                 values = {name: _read_at(cgroup_fd, name) for name in _CGROUP_FILES}
                 controllers_after = _read_at(cgroup_fd, "cgroup.controllers")
             finally:
                 os.close(cgroup_fd)
+            stage = "membership_after"
             membership_after = parse_unified_cgroup(
                 _read_text(proc / str(self._target_pid) / "cgroup")
             )
+            stage = "mount_table_after"
             mounts_after = parse_mountinfo(
                 _read_text(proc / str(self._target_pid) / "mountinfo", 2 * 1024 * 1024)
             )
+            stage = "mount_resolution_after"
             mount_after = _mount_for_cgroup(mounts_after, membership_after)
+            stage = "process_identity_after"
             start_after = _proc_starttime(proc, self._target_pid)
             sampled_ns = time.monotonic_ns()
             if sampled_ns >= deadline_ns:
                 raise TimeoutError("Linux cgroup observation deadline expired")
+            stage = "sample_consistency"
             if (start_before != start_after or membership_before != membership_after
                     or mount_before != mount_after):
                 raise ValueError("target identity or membership changed during sample")
+            stage = "controller_list"
             available_controllers = parse_cgroup_controllers(values["cgroup.controllers"])
+            stage = "controller_consistency"
             if available_controllers != parse_cgroup_controllers(controllers_after):
                 raise ValueError("available cgroup controllers changed during sample")
+            stage = "cpu_max"
             cpu_quota, cpu_period = _parse_cpu_max(values["cpu.max"])
+            stage = "cpu_stats"
             cpu_stats = _parse_key_values(values["cpu.stat"])
+            stage = "memory_events"
             memory_events = _parse_key_values(values["memory.events"])
+            stage = "required_counters"
             if ("usage_usec" not in cpu_stats
                     or not {"oom", "oom_kill"}.issubset(memory_events)):
                 raise ValueError("required cgroup counters are missing")
+            stage = "memory_current"
             memory_current = _parse_counter(values["memory.current"])
+            stage = "memory_peak"
             memory_peak = _parse_counter(values["memory.peak"])
+            stage = "memory_limit"
             memory_limit = _parse_limit(values["memory.max"])
             cpu_usage = cpu_stats["usage_usec"]
+            stage = "pids_current"
             pids_current = _parse_counter(values["pids.current"])
+            stage = "pids_limit"
             pids_limit = _parse_limit(values["pids.max"])
             oom = memory_events["oom"]
             oom_kill = memory_events["oom_kill"]
+            stage = "snapshot_assembly"
             path_digest = _hash({"path": membership_before})
             measurements = {
                 "cgroup_hierarchy_depth": len(relative),
@@ -661,7 +698,7 @@ class LinuxCgroupV2Observer:
             error_name = errno.errorcode.get(exc.errno, "UNKNOWN")
             raise LinuxCgroupObservationError(f"cgroup_io_{error_name}") from None
         except ValueError:
-            raise LinuxCgroupObservationError("cgroup_observation_rejected") from None
+            raise LinuxCgroupObservationError(f"cgroup_{stage}_invalid") from None
 
 
 @dataclass(frozen=True)

@@ -153,6 +153,24 @@ def test_cgroup_read_error_uses_redacted_attribute_and_errno_code(
     assert "private" not in str(caught.value)
 
 
+def test_cgroup_observer_classifies_parser_rejection_without_raw_details(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    monkeypatch.setattr(linux, "require_linux", lambda _platform: None)
+    monkeypatch.setattr(linux, "_namespace_ref", lambda *_args: "same-namespace")
+    monkeypatch.setattr(linux, "_proc_starttime", lambda *_args: 123)
+    monkeypatch.setattr(linux, "_read_text", lambda *_args: "private malformed data")
+    monkeypatch.setattr(linux.time, "monotonic_ns", lambda: 1)
+
+    observer = linux.LinuxCgroupV2Observer(target_pid=123)
+    with pytest.raises(linux.LinuxCgroupObservationError) as caught:
+        observer.observe(deadline_ns=10)
+
+    assert caught.value.reason_code == "cgroup_membership_before_invalid"
+    assert str(caught.value) == "Linux cgroup observation failed closed"
+    assert "private" not in str(caught.value)
+
+
 def test_linux_smoke_reports_safe_cgroup_failure_stage(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ):
