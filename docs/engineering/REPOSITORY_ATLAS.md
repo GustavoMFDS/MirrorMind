@@ -1666,3 +1666,7 @@ forecast claims or cross-repository changes.
 - [B-06 ALT-07 performance protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md): phase timings, one-second target samples, resource/contention/concurrency/recovery method; no SLO or measured result.
 - [B-06 cross-platform preparation and ALT-04 equivalence matrix](B06_PLATFORM_EQUIVALENCE.md): component walkthrough, semantic differences, ALT-05 regression map, reproducible commands and non-operational limits.
 - [PR #136 audit correction walkthrough](changes/PR136_AUDIT_CORRECTIONS.md): seven finding-by-finding reproductions, code paths, regressions, security limits, and learning exercises; local preparation evidence only.
+
+## G-02 process interruption
+
+- [G-02 process interruption recovery](changes/G02_PROCESS_CRASH_RECOVERY.md): test-only local registry crash boundary, acceptance and limitations.

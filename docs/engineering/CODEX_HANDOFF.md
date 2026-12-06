@@ -1,6 +1,14 @@
 # Agent handoff - continuous engineering and documentation standard
 
-## PR #136 REV-136-002 follow-up handoff — local candidate in progress
+## Current handoff — 2026-12-06
+
+Main is 978cd0fe7d60e7db435d9f1de257f04d841df97a, normal PR #136 merge, tree 3a9f6d9f4a177d38f4aa2c8ce560d899d821de56. The merged head matches the reviewed candidate. Its local gate passed 2,819 tests, zero skips and 10/10 checks (receipt SHA-256 baf3174f306b38bd0935963ab7c9c008ff4a90508d7a0f13d6ebdcba3aa97129). Official pre-merge workflows and all three post-merge workflows succeeded; the actual Ubuntu smoke was PASS_READ_ONLY_PREFLIGHT. It did not validate enforcement or qualify B-06 operations. The technical opinion was AI-assisted only; no human review was fabricated.
+
+Continue the separately authorized PR #135 reconciliation on codex/pr135-reconcile-136-20261206 in D:\MirrorMind\results\worktrees\g02-crash-recovery-20261202. Published PR #135 remains at decf37bfcd74306f2d5d819c422b5476b7c14119 and draft. Preserve all B-06 additions from main and the three PR #135 exclusive paths: G-02 change record, M4-03 note, and atomic publisher regression. The reconciled candidate exact-head receipt is authoritative; do not transfer results from the old PR SHA. Do not push, update the PR, or merge it without applicable authorization.
+
+Preserve the old Windows candidate, all SHA-bound receipts, the operational blockers and zero-spend constraints. G-04, B-06 operational acceptance, and final M4-03 acceptance remain separate.
+
+## Historical PR #136 REV-136-002 follow-up handoff — pre-review
 
 Continue from baseline `1e9ac600c7326f6f91018e479beb5b5f3b8cc735` on `agent/b06-alt02-platform-contracts`; preserve frozen Windows candidate `f017d48ad37ee8b8b6473998d8dc4078dd44f648` and PR #135. The [audit walkthrough](changes/PR136_AUDIT_CORRECTIONS.md) now records the supervised Linux smoke contract. Read-only observation runs in a fixed helper over the existing bounded process transport. Parent acceptance and supervisor wait share one monotonic deadline; cleanup wait/pipe drain are separate. No hard syscall or hard real-time guarantee is made. Unverified cleanup must remain BLOCKED, recovery-required and non-reusable. A prior receipt or hosted run cannot validate this candidate; only evidence bound to its own exact SHA applies. Do not publish or merge before final review.
 

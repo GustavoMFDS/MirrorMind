@@ -1,6 +1,14 @@
 # Blocker and decision register
 
-## PR #136 REV-136-002 follow-up — local candidate in progress
+## Current integration and operational blockers — 2026-12-06
+
+PR #136 merged normally at 978cd0fe7d60e7db435d9f1de257f04d841df97a; its integrated tree matches the reviewed candidate. Local exact-head evidence was 2,819 passed, zero skips and ten checks. Applicable hosted checks, including the read-only Ubuntu preflight and all three post-merge workflows, succeeded. The AI-assisted technical assessment was explicitly not an independent human review.
+
+PR #135 remains open/draft at published head decf37bfcd74306f2d5d819c422b5476b7c14119; its separate local reconciliation branch preserves the published head and current main ancestry. The candidate is local only. Its SHA-bound receipt records local validation; independent review, publication and integration decisions remain separate. No remote PR state has been changed.
+
+B-06 operational acceptance remains blocked on effective resource enforcement, authoritative event continuity, verified process containment/recovery, independent anchor custody, an admitted target and operational review. The hosted smoke proves read-only Linux compatibility only. G-04 and final M4-03 acceptance remain separate. No operational capability, deployment, paid resource or protection change is authorized.
+
+## Historical PR #136 REV-136-002 follow-up checkpoint — pre-review
 
 The fixed Linux smoke now isolates potentially blocking read-only observations in a supervised helper. The parent applies a shared monotonic evidence/wait deadline, rejects late or malformed responses, and attempts to terminate only the child it launched. Cleanup confirmation is separate: a child that cannot be reaped, an unclosed pipe reader, or another uncertain state produces BLOCKED, recovery-required status, and no retry. The OS may leave a SIGKILLed task in uninterruptible kernel sleep; this design does not claim a hard syscall deadline. B-06 still lacks effective enforcement, authoritative event continuity, approved process containment, independent anchor custody, an admitted target, recovery campaign, and operational review. Image digest syntax does not prove provenance; wheel hashes do not prove publisher or executable safety. PR #135 remains untouched.
 

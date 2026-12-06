@@ -1752,3 +1752,7 @@ Read [the audit correction walkthrough](changes/PR136_AUDIT_CORRECTIONS.md), the
 5. Compare wheel RECORD/hash integrity with publisher provenance, license, ABI and execution safety. Identify which facts the preparation code reports false.
 6. Run `test_first_cycle_journal_clock_matches_integrated_session`; compare journal append/scan with `OfflineSession` and `DurableSession` using the same first-cycle times.
 7. Mutate a nested field returned by `Journal.acknowledged_state` and inspect why the internal phase remains unchanged.
+
+## G-02 process interruption
+
+Read the [G-02 process interruption regression](changes/G02_PROCESS_CRASH_RECOVERY.md) and explain why checking an open transaction before abrupt exit differs from a denied COMMIT or normal exception, and why comparing two local files is not external trust.

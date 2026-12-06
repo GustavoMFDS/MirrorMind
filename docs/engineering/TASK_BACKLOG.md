@@ -1,6 +1,14 @@
 # Task backlog - prioritized execution register
 
-## PR #136 REV-136-002 follow-up — local candidate in progress
+## Current integration queue — 2026-12-06
+
+PR #136 is integrated normally at 978cd0fe7d60e7db435d9f1de257f04d841df97a; exact candidate tree 3a9f6d9f4a177d38f4aa2c8ce560d899d821de56 is preserved. Its 2,819-test, zero-skip, 10-check local receipt and official pre/post-merge results are SHA-bound and documented in the current project status and local gate record.
+
+PR #135 remains open/draft at its published decf37bfcd74306f2d5d819c422b5476b7c14119 head. A separate local reconciliation branch preserves the original head and integrates current main. Its change remains test/documentation-only. Read the final candidate exact-head receipt; do not infer a result from the old PR receipt. Publication, hosted checks, independent review and merge are separate decisions.
+
+Preserve G-04, B-06 operational acceptance, M4-03 final acceptance and every external data, privacy, spend and release boundary. Do not create disconnected feature work while this review candidate is unresolved.
+
+## Historical PR #136 REV-136-002 follow-up checkpoint — pre-review
 
 The seven prior findings remain implemented on baseline `1e9ac600c7326f6f91018e479beb5b5f3b8cc735`. The active increment reuses the B-06 bounded process executor for one-shot Linux observation, with a shared monotonic acceptance/wait deadline, strict bounded IPC, direct-child identity binding, no retry, and a terminal failure state when cleanup is uncertain. New adversarial tests and documentation are being consolidated; the final acceptance evidence must come from a Quality Gate bound to the consolidated candidate exact SHA. Do not attribute the earlier 2,801-test receipt to this increment. Operational B-06 blockers and PR #135 remain unchanged.
 
@@ -704,7 +712,7 @@ coordination.
 | --- | --- | --- | --- | --- |
 | DOC-01 | P0 | ready | None | Reconcile stale introductory status, semantic map and current source/ledger; preserve dated evidence, resolve conflicting instructions, verify linked atlas. |
 | G-01 | P0 | integrated (experimental) | PR #50 | PR #61, consolidated by PR #66, implements the bounded read-only in-process signed current-head responder and typed store contract with clock/store failure regressions. No route, persistence, authentication, nonce ledger, deployed authority or live deployment is included; see the exact merged-state gate in the current checkpoint above. |
-| G-02 | P0 | in progress (experimental) | G-01 | PR #125 integrated the denied-COMMIT rollback/reopen regression; local signed CAS and concurrent single-winner behavior are covered. Authenticated service mutation, process-crash and hardware durability, and external trust remain unproven. |
+| G-02 | P0 | locally reconciled; receipt is SHA-bound | G-01 | PR #135 preserves the test-only pre-COMMIT process-exit regression and documentation. Read the exact candidate receipt before any publication. No power-loss durability, authenticated service mutation or independent authority is established. |
 | G-03 | P0 | integrated normally at `86c1d88` | G-01, G-02 | Test-only HTTPS integration in [G-03](changes/G03_LOOPBACK_HTTPS_INTEGRATION.md) sends the existing urllib client through real loopback TLS to the in-process responder, using generated trust and a hostname-scoped resolver. Positive/adverse selectors cover exact-head equality/no grants, signed mismatch, expiry, HTTP 503/store failure, stopped-server refusal, fresh nonces and unchanged local state. Exact PR head `ba264e5` passed 1,812 tests/zero skips/ten local checks; five PR workflows and nine post-merge check runs succeeded. Owner-authorized exact-head exception; no independent review claim. No production listener, remote persistence or independent authority. |
 | G-04 | P1 | blocked | G-03, B-03 | Operational trust review: separately administered storage, key custody, identities, monitoring, authenticated access and restore evidence. Do not deploy or claim independence without approval. |
 | ENG-01 | P1 | ready | None | Keep canonical checkout clean; record exact gates, check remote CI and improve reproducibility without lowering protections. Review dependency and warning changes separately. |

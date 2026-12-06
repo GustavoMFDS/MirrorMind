@@ -1020,3 +1020,7 @@ the ACL digest is not independent custody. Event collection, cgroup writes,
 process lifecycle, and external anchoring remain separate blocked contracts.
 See [ALT-06 readiness](changes/B06_ALT06_OPERATIONAL_READINESS.md) and
 [ALT-07 measurement protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md).
+
+## G-02 process interruption
+
+The [G-02 process interruption regression](changes/G02_PROCESS_CRASH_RECOVERY.md) exercises the existing registry transaction across an abrupt child exit before COMMIT and verifies replay of the predecessor before a signed retry. The path is test-only: no new transport, production worker, authorization or external authority is introduced.

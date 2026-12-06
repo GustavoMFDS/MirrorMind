@@ -1,6 +1,12 @@
 # Living Engineering Knowledge
 
-## PR #136 REV-136-002 follow-up — local candidate in progress
+## Current baseline — 2026-12-06
+
+Main 978cd0fe7d60e7db435d9f1de257f04d841df97a integrates PR #136 normally; its tree matches reviewed candidate f67d5083d84febd47b9159133da38d41f9b927aa. The exact local gate passed 2,819 tests, zero skips and ten checks. The applicable hosted checks succeeded, including a read-only Ubuntu preflight. These results do not establish B-06 operational acceptance.
+
+PR #135 remains open/draft at its original published head while a separate local reconciliation preserves its test and documentation additions. See the [G-02 process interruption walkthrough](changes/G02_PROCESS_CRASH_RECOVERY.md). Its synthetic SQLite result is process-exit evidence only, not power-loss durability or external trust.
+
+## Historical PR #136 REV-136-002 follow-up checkpoint — pre-review
 
 The prior audit fixes are recorded in the [audit walkthrough](changes/PR136_AUDIT_CORRECTIONS.md); baseline is `1e9ac600c7326f6f91018e479beb5b5f3b8cc735`. The Linux smoke now runs read-only observers in a fixed one-shot helper using the existing bounded process transport. The parent enforces one monotonic acceptance/wait deadline, validates a bounded session-bound response, and refuses reuse after any result. Cleanup has a separate one-second child wait and up to three 0.1-second pipe joins. These are best-effort process bounds, not hard real-time or syscall-cancellation guarantees. The final review must use a receipt bound to the corrected candidate exact SHA; prior receipts remain bound to their own SHAs. B-06 enforcement, event continuity, containment, independent custody and operational acceptance remain blocked. PR #135 and the frozen Windows candidate are preserved; no publication or merge is implied.
 

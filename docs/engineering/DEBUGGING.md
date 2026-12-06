@@ -1282,3 +1282,7 @@ ALT-03 methods ending in `_fixture` consume supplied values only. `LinuxAdapterB
 ## PR #136 audit regressions
 
 Use [the audit walkthrough](changes/PR136_AUDIT_CORRECTIONS.md) to investigate the seven findings against baseline `86546e4`. For a late Linux read, run `test_linux_reader_rejects_bytes_returned_after_deadline`, then compare `O_NONBLOCK` and regular-file checks in `prepare_b06_alt06_linux.py`; the test rejects late-returned bytes but cannot reproduce a syscall that never returns. For cycle-one mismatch, run `test_first_cycle_journal_clock_matches_integrated_session` and trace `validate_session_time` through `Journal._append`, `_scan`, and `DurableSession.reconcile`. For state mutation, run `test_acknowledged_state_nested_values_are_detached_from_writer` and inspect the deep-copy boundary under the journal lock. For controller races, run `test_concurrent_begin_calls_serialize_and_fail_closed`; `RLock` is per object and process. Image/wheel static checks do not build or install artifacts.
+
+## G-02 process interruption
+
+For the [G-02 process interruption regression](changes/G02_PROCESS_CRASH_RECOVERY.md), run python -m pytest -q -rs tests/unit/test_atomic_governed_publisher.py -k process_exit_before_commit. Exit 73 and the flushed marker must occur only after the actual uncommitted successor is visible in the child connection. If not, retain the failure; do not reinterpret an early exception as crash recovery.

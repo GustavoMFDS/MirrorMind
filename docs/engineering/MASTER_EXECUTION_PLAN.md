@@ -1,5 +1,19 @@
 # MirrorMind master execution plan
 
+## Current execution checkpoint — 2026-12-06
+
+Main is 978cd0fe7d60e7db435d9f1de257f04d841df97a, the normal PR #136 merge, with tree 3a9f6d9f4a177d38f4aa2c8ce560d899d821de56 matching exact candidate f67d5083d84febd47b9159133da38d41f9b927aa. Its exact-head local gate passed 2,819 tests, zero skips and ten checks; receipt SHA-256 baf3174f306b38bd0935963ab7c9c008ff4a90508d7a0f13d6ebdcba3aa97129. The five applicable pre-merge workflows and three post-merge workflows succeeded. Linux evidence is limited to PASS_READ_ONLY_PREFLIGHT, not B-06 operational qualification. The recorded technical opinion was AI-assisted, not independent human review.
+
+PR #135 remains open/draft at published head decf37bfcd74306f2d5d819c422b5476b7c14119. Its separate local reconciliation branch preserves that head and merges current main; its test-only G-02 process-interruption regression and documentation are retained. The reconciled tree preserves all three exclusive paths. Its exact-head local result is recorded in the SHA-bound receipt named in the local gate record. No push, PR update, or merge of #135 is implied here.
+
+Keep B-06 operational controls, G-04 and final M4-03 acceptance blocked as separate gates. Preserve the frozen Windows candidate, all existing source/spend/privacy restrictions, main protections and prior receipts. This plan does not promote any operational capability.
+
+## Historical integrated M3/M4 baseline and local G-02 continuation - 2026-12-02
+
+Main `39a48d9b31bc14b8616f4e152cdf781ba1bc9443` is the normal merge of PR #132 exact head `8be0efe1cda2a06f362351d4ba9d95251692ea26`, with prior main `996c44b223cc4b2b5143cfbca7839388f5c2ca38` as first parent and exact validated tree `a8de6304ca0bbb702033d7c689e6d8bc080a3e04`. All 12 active PR checks and nine post-merge checks passed; hosted Python 3.11/3.12/3.13 each reported 2013 passes, three optional engine skips and one existing warning. Post-merge combined coverage returned to 86.4880059970015%, with the exact three lines and two branches missing from the PR run recovered; the cause of variability is not established. Post-merge receipt SHA-256 `effb114698ed40eb5b08730469681bacf375f509a914eab562629eb40242a0cc`. The local PR gate passed 2016 tests and all ten checks; earlier receipts remain SHA-bound. The scoped owner review exception is not independent review. No open PRs were observed at this checkpoint. M3 engineering and preliminary M4-03 compatibility are integrated, not operational acceptance or release.
+
+Continue locally with [G-02 process interruption regression](changes/G02_PROCESS_CRASH_RECOVERY.md): test-only synthetic signed SQLite registry recovery before COMMIT, with exact predecessor preservation and successful retry. Focused pre-commit suite: 54 passed, no skips. Fresh exact-head local gate and separate publication decision remain pending. No runtime, dependency, workflow or capability changes. Keep M3-05/B-06, G-04/B-03, B-01/B-02, B-04/B-05/B-08 and all existing source, spend and release restrictions. Earlier checkpoints are historical.
+
 This is the cross-milestone execution index, **not** a claim of delivered
 capabilities. Read [the agent handoff](CODEX_HANDOFF.md), [current project
 status](PROJECT_STATUS.md), [task backlog](TASK_BACKLOG.md), [definition
@@ -8,7 +22,7 @@ The [accepted decisions](../DECISIONS.md) and [AGENTS.md](../../AGENTS.md)
 govern changes; this plan does not silently approve new architecture,
 external permissions, financial expenditure or deployment.
 
-## Current implementation checkpoint — 2026-12-01
+## Historical implementation checkpoint — 2026-12-01
 
 The current `main` checkpoint is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` (PR #133). M3-01's local resource
 authorization is integrated as experimental code. M3-02 A1/A2/B1 and the

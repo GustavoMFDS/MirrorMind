@@ -1,6 +1,12 @@
 # Local quality gate and historical Actions fallback
 
-## PR #136 audit corrections — exact-head evidence required
+## Current reconciliation gate — PR #135
+
+PR #136 is integrated at 978cd0fe7d60e7db435d9f1de257f04d841df97a. Its prior exact-head receipt remains bound to candidate f67d5083d84febd47b9159133da38d41f9b927aa; no result transfers to the PR #135 reconciliation.
+
+For the local PR #135 reconciliation, use the unchanged schema-2 gate on the final committed candidate and preserve the ignored receipt as results/local-quality-gate-<final-head>-pr135-reconciliation.json. Verify the receipt's head, tree, checks, counts, integrity and SHA-256. A local pass is not official CI, independent review, publication or operational acceptance. Do not edit tracked files after the gate and then attribute its receipt to the new SHA.
+
+## Historical PR #136 audit-correction gate checkpoint
 
 The historical `554d5cf` receipt below does not cover the later review corrections. Use the unchanged gate against the final committed candidate and preserve its SHA-bound receipt. The audit walkthrough explains the new regressions and their limits. A passing local gate is local engineering evidence only and does not satisfy B-06 operational acceptance or replace official CI.
 
