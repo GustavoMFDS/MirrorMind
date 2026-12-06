@@ -1,7 +1,10 @@
 """Static B-06 image input tests; no engine, network, installation or wheel execution."""
+import re
+
 import pytest
 
 from scripts import check_b06_build_inputs as inputs
+from scripts import prepare_b06_direct_image as direct_image
 
 DIGEST = "a" * 64
 
@@ -61,6 +64,11 @@ def test_wheel_inventory_hash_match_is_not_provenance_or_abi_acceptance():
 
 def test_base_reference_has_no_mutable_tag_or_arbitrary_registry():
     inputs.validate_base_reference("python@sha256:" + DIGEST)
+    assert re.fullmatch(r"sha256:[0-9a-f]{64}", direct_image.BASE)
+    plan = direct_image.make_plan("a" * 40, "b" * 32)
+    assert plan.base == direct_image.BASE
+    assert direct_image.BASE in plan.create_argv
+    direct_image.validate_plan(plan)
     inputs.validate_base_reference("docker.io/library/python@sha256:" + DIGEST)
     for reference in ("python:3.11-slim", "python:latest", "", "python@sha256:bad",
                       "other.invalid/python@sha256:" + DIGEST):
@@ -70,7 +78,8 @@ def test_base_reference_has_no_mutable_tag_or_arbitrary_registry():
 
 def test_docker_recipe_is_status_only_and_offline_install():
     recipe = (inputs._ROOT / "docker/b06/Dockerfile").read_text(encoding="utf-8")
-    assert "ARG BASE_IMAGE\nFROM ${BASE_IMAGE}\n" in recipe
+    assert "ARG BASE_IMAGE_DIGEST\nFROM python@sha256:${BASE_IMAGE_DIGEST}\n" in recipe
+    assert "FROM ${BASE_IMAGE}" not in recipe
     assert "RUN --network=none python -m pip --isolated install" in recipe
     for flag in ("--no-index", "--require-hashes", "--only-binary=:all:", "--ignore-installed"):
         assert flag in recipe
@@ -78,3 +87,16 @@ def test_docker_recipe_is_status_only_and_offline_install():
     assert 'ENTRYPOINT ["python", "-m", "scripts.prepare_b06_qualification"]' in recipe
     assert "EXPOSE" not in recipe and "uvicorn" not in recipe
     assert "COPY . " not in recipe
+
+
+def test_docker_recipe_cannot_accept_mutable_or_unreviewed_base_reference():
+    recipe = (inputs._ROOT / "docker/b06/Dockerfile").read_text(encoding="utf-8")
+    references = [
+        line.removeprefix("FROM ").split()[0]
+        for line in recipe.splitlines()
+        if line.startswith("FROM ")
+    ]
+    assert references == ["python@sha256:${BASE_IMAGE_DIGEST}"]
+    assert "ARG BASE_IMAGE\n" not in recipe
+    assert "FROM python:" not in recipe
+    inputs.validate_base_reference("python@sha256:" + DIGEST)

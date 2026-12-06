@@ -122,24 +122,54 @@ def _deadline(deadline_ns: int) -> None:
         raise TimeoutError("Linux observation deadline expired")
 
 
-def _read_text(path: Path, limit: int = _MAX_TEXT_BYTES) -> str:
+def _check_deadline(deadline_ns: int | None) -> None:
+    if deadline_ns is not None:
+        _deadline(deadline_ns)
+
+
+def _read_text(
+    path: Path,
+    limit: int = _MAX_TEXT_BYTES,
+    *,
+    deadline_ns: int | None = None,
+) -> str:
+    """Read one regular pseudo-file without waiting on FIFO/device semantics.
+
+    Deadline checks reject results returned late; Python cannot preempt a
+    synchronous kernel syscall that never returns.
+    """
     if type(limit) is not int or not 1 <= limit <= 2 * 1024 * 1024:
         raise ValueError("invalid Linux read bound")
-    with path.open("rb") as stream:
-        raw = stream.read(limit + 1)
-    if len(raw) > limit:
-        raise ValueError("Linux observation exceeds byte bound")
+    flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0)
+    flags |= getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    _check_deadline(deadline_ns)
+    fd = os.open(path, flags)
     try:
-        return raw.decode("ascii")
-    except UnicodeDecodeError:
-        raise ValueError("Linux observation is not ASCII") from None
+        _check_deadline(deadline_ns)
+        if not stat.S_ISREG(_fstat(fd, deadline_ns=deadline_ns).st_mode):
+            raise ValueError("Linux observation must be a regular file")
+        return _read_fd(fd, limit, deadline_ns=deadline_ns)
+    finally:
+        os.close(fd)
 
 
-def _read_fd(fd: int, limit: int = _MAX_TEXT_BYTES) -> str:
+def _read_fd(
+    fd: int,
+    limit: int = _MAX_TEXT_BYTES,
+    *,
+    deadline_ns: int | None = None,
+) -> str:
+    """Read a bounded descriptor and reject bytes returned after its deadline.
+
+    The caller must open pseudo-files with O_NONBLOCK. Python cannot interrupt a
+    synchronous kernel read that does not return.
+    """
     chunks: list[bytes] = []
     total = 0
     while total <= limit:
+        _check_deadline(deadline_ns)
         chunk = os.read(fd, min(8192, limit + 1 - total))
+        _check_deadline(deadline_ns)
         if not chunk:
             break
         chunks.append(chunk)
@@ -168,45 +198,91 @@ def _absolute_components(path: str | os.PathLike[str]) -> tuple[str, ...]:
     return tuple(part for part in parts if part)
 
 
-def _open_directory(path: str | os.PathLike[str]) -> int:
+def _open_directory(
+    path: str | os.PathLike[str],
+    *,
+    deadline_ns: int | None = None,
+) -> int:
     """Open each path component with O_NOFOLLOW, closing path races at use."""
     flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
     flags |= getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
+    _check_deadline(deadline_ns)
     current = os.open("/", flags)
     try:
+        _check_deadline(deadline_ns)
         for component in _absolute_components(path):
+            _check_deadline(deadline_ns)
             next_fd = os.open(component, flags, dir_fd=current)
-            os.close(current)
+            try:
+                _check_deadline(deadline_ns)
+            except BaseException:
+                os.close(next_fd)
+                raise
+            previous = current
             current = next_fd
+            os.close(previous)
         return current
     except BaseException:
         os.close(current)
         raise
 
 
-def _open_relative_directory(parent_fd: int, components: tuple[str, ...]) -> int:
+def _open_at(
+    directory_fd: int,
+    name: str,
+    flags: int,
+    *,
+    deadline_ns: int | None = None,
+) -> int:
+    _check_deadline(deadline_ns)
+    fd = os.open(name, flags, dir_fd=directory_fd)
+    try:
+        _check_deadline(deadline_ns)
+    except BaseException:
+        os.close(fd)
+        raise
+    return fd
+
+
+def _open_relative_directory(
+    parent_fd: int,
+    components: tuple[str, ...],
+    *,
+    deadline_ns: int | None = None,
+) -> int:
     flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
     flags |= getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
+    _check_deadline(deadline_ns)
     current = os.dup(parent_fd)
     try:
+        _check_deadline(deadline_ns)
         for component in components:
             if not component or component in {".", ".."} or "/" in component:
                 raise ValueError("invalid Linux path component")
-            next_fd = os.open(component, flags, dir_fd=current)
-            os.close(current)
+            next_fd = _open_at(current, component, flags, deadline_ns=deadline_ns)
+            previous = current
             current = next_fd
+            os.close(previous)
         return current
     except BaseException:
         os.close(current)
         raise
 
 
-def _read_at(directory_fd: int, name: str) -> str:
+def _read_at(
+    directory_fd: int,
+    name: str,
+    *,
+    deadline_ns: int | None = None,
+) -> str:
     if name not in _CGROUP_FILES:
         raise ValueError("unsupported cgroup file")
     flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
+    flags |= getattr(os, "O_NONBLOCK", 0)
     try:
-        fd = os.open(name, flags, dir_fd=directory_fd)
+        fd = _open_at(directory_fd, name, flags, deadline_ns=deadline_ns)
+    except TimeoutError:
+        raise
     except OSError as exc:
         error_name = errno.errorcode.get(exc.errno, "UNKNOWN")
         raise LinuxCgroupObservationError(
@@ -214,7 +290,9 @@ def _read_at(directory_fd: int, name: str) -> str:
         ) from None
     try:
         try:
-            return _read_fd(fd)
+            return _read_fd(fd, deadline_ns=deadline_ns)
+        except TimeoutError:
+            raise
         except OSError as exc:
             error_name = errno.errorcode.get(exc.errno, "UNKNOWN")
             raise LinuxCgroupObservationError(
@@ -227,6 +305,26 @@ def _read_at(directory_fd: int, name: str) -> str:
     finally:
         os.close(fd)
 
+
+def _fstat(fd: int, *, deadline_ns: int | None = None) -> os.stat_result:
+    _check_deadline(deadline_ns)
+    result = os.fstat(fd)
+    _check_deadline(deadline_ns)
+    return result
+
+
+def _stat(path: Path, *, deadline_ns: int | None = None) -> os.stat_result:
+    _check_deadline(deadline_ns)
+    result = os.stat(path)
+    _check_deadline(deadline_ns)
+    return result
+
+
+def _fstatvfs(api: _LinuxOSAPI, fd: int, *, deadline_ns: int | None = None) -> _StatVFS:
+    _check_deadline(deadline_ns)
+    result = api.fstatvfs(fd)
+    _check_deadline(deadline_ns)
+    return result
 
 def parse_proc_stat_starttime(raw: str, expected_pid: int) -> int:
     """Read field 22 after final ')' so spaces/parentheses in comm are safe."""
@@ -418,14 +516,26 @@ def _relative_cgroup_path(mount: MountInfo, cgroup_path: str) -> tuple[str, ...]
     return parts
 
 
-def _proc_starttime(proc_root: Path, pid: int) -> int:
-    return parse_proc_stat_starttime(_read_text(proc_root / str(pid) / "stat"), pid)
+def _proc_starttime(
+    proc_root: Path,
+    pid: int,
+    *,
+    deadline_ns: int | None = None,
+) -> int:
+    raw = _read_text(proc_root / str(pid) / "stat", deadline_ns=deadline_ns)
+    return parse_proc_stat_starttime(raw, pid)
 
 
-def _namespace_ref(proc_root: Path, pid: int, name: str) -> NamespaceRef:
+def _namespace_ref(
+    proc_root: Path,
+    pid: int,
+    name: str,
+    *,
+    deadline_ns: int | None = None,
+) -> NamespaceRef:
     if name not in _NAMESPACE_NAMES:
         raise ValueError("unsupported Linux namespace")
-    info = os.stat(proc_root / str(pid) / "ns" / name)
+    info = _stat(proc_root / str(pid) / "ns" / name, deadline_ns=deadline_ns)
     return NamespaceRef(_linux_os_api().major(info.st_dev), info.st_ino)
 
 
@@ -455,28 +565,28 @@ class LinuxProcfsIdentityProvider:
         _deadline(deadline_ns)
         proc = self._proc_root
         try:
-            boot_id = _read_text(proc / "sys/kernel/random/boot_id", 128).strip()
-            daemon_start = _proc_starttime(proc, self._daemon_pid)
-            supervisor_start = _proc_starttime(proc, self._supervisor_pid)
+            boot_id = _read_text(proc / "sys/kernel/random/boot_id", 128, deadline_ns=deadline_ns).strip()
+            daemon_start = _proc_starttime(proc, self._daemon_pid, deadline_ns=deadline_ns)
+            supervisor_start = _proc_starttime(proc, self._supervisor_pid, deadline_ns=deadline_ns)
             daemon_ns = {
-                name: _namespace_ref(proc, self._daemon_pid, name)
+                name: _namespace_ref(proc, self._daemon_pid, name, deadline_ns=deadline_ns)
                 for name in _NAMESPACE_NAMES
             }
             supervisor_ns = {
-                name: _namespace_ref(proc, self._supervisor_pid, name)
+                name: _namespace_ref(proc, self._supervisor_pid, name, deadline_ns=deadline_ns)
                 for name in _NAMESPACE_NAMES
             }
             if daemon_ns != supervisor_ns:
                 raise ValueError("daemon and supervisor namespaces differ")
-            if _namespace_ref(proc, os.getpid(), "mnt") != daemon_ns["mnt"]:
+            if _namespace_ref(proc, os.getpid(), "mnt", deadline_ns=deadline_ns) != daemon_ns["mnt"]:
                 raise ValueError("storage path is outside daemon mount namespace")
-            storage_fd = _open_directory(self._storage_root)
+            storage_fd = _open_directory(self._storage_root, deadline_ns=deadline_ns)
             try:
-                storage_stat = os.fstat(storage_fd)
+                storage_stat = _fstat(storage_fd, deadline_ns=deadline_ns)
             finally:
                 os.close(storage_fd)
             mounts = parse_mountinfo(
-                _read_text(proc / str(self._daemon_pid) / "mountinfo", 2 * 1024 * 1024)
+                _read_text(proc / str(self._daemon_pid) / "mountinfo", 2 * 1024 * 1024, deadline_ns=deadline_ns)
             )
             mount = mount_for_path(mounts, self._storage_root)
             api = _linux_os_api()
@@ -484,24 +594,24 @@ class LinuxProcfsIdentityProvider:
                 mount.device_major, mount.device_minor
             ):
                 raise ValueError("storage device disagrees with mount table")
-            boot_id_after = _read_text(proc / "sys/kernel/random/boot_id", 128).strip()
-            daemon_start_after = _proc_starttime(proc, self._daemon_pid)
-            supervisor_start_after = _proc_starttime(proc, self._supervisor_pid)
+            boot_id_after = _read_text(proc / "sys/kernel/random/boot_id", 128, deadline_ns=deadline_ns).strip()
+            daemon_start_after = _proc_starttime(proc, self._daemon_pid, deadline_ns=deadline_ns)
+            supervisor_start_after = _proc_starttime(proc, self._supervisor_pid, deadline_ns=deadline_ns)
             daemon_ns_after = {
-                name: _namespace_ref(proc, self._daemon_pid, name)
+                name: _namespace_ref(proc, self._daemon_pid, name, deadline_ns=deadline_ns)
                 for name in _NAMESPACE_NAMES
             }
             supervisor_ns_after = {
-                name: _namespace_ref(proc, self._supervisor_pid, name)
+                name: _namespace_ref(proc, self._supervisor_pid, name, deadline_ns=deadline_ns)
                 for name in _NAMESPACE_NAMES
             }
-            storage_fd_after = _open_directory(self._storage_root)
+            storage_fd_after = _open_directory(self._storage_root, deadline_ns=deadline_ns)
             try:
-                storage_stat_after = os.fstat(storage_fd_after)
+                storage_stat_after = _fstat(storage_fd_after, deadline_ns=deadline_ns)
             finally:
                 os.close(storage_fd_after)
             mounts_after = parse_mountinfo(
-                _read_text(proc / str(self._daemon_pid) / "mountinfo", 2 * 1024 * 1024)
+                _read_text(proc / str(self._daemon_pid) / "mountinfo", 2 * 1024 * 1024, deadline_ns=deadline_ns)
             )
             if (boot_id != boot_id_after or daemon_start != daemon_start_after
                     or supervisor_start != supervisor_start_after
@@ -580,47 +690,47 @@ class LinuxCgroupV2Observer:
         proc = self._proc_root
         stage = "target_namespace"
         try:
-            target_ns = _namespace_ref(proc, self._target_pid, "mnt")
-            if target_ns != _namespace_ref(proc, os.getpid(), "mnt"):
+            target_ns = _namespace_ref(proc, self._target_pid, "mnt", deadline_ns=deadline_ns)
+            if target_ns != _namespace_ref(proc, os.getpid(), "mnt", deadline_ns=deadline_ns):
                 raise ValueError("target mount namespace differs")
             stage = "process_identity_before"
-            start_before = _proc_starttime(proc, self._target_pid)
+            start_before = _proc_starttime(proc, self._target_pid, deadline_ns=deadline_ns)
             stage = "membership_before"
             membership_before = parse_unified_cgroup(
-                _read_text(proc / str(self._target_pid) / "cgroup")
+                _read_text(proc / str(self._target_pid) / "cgroup", deadline_ns=deadline_ns)
             )
             stage = "mount_table_before"
             mounts_before = parse_mountinfo(
-                _read_text(proc / str(self._target_pid) / "mountinfo", 2 * 1024 * 1024)
+                _read_text(proc / str(self._target_pid) / "mountinfo", 2 * 1024 * 1024, deadline_ns=deadline_ns)
             )
             stage = "mount_resolution_before"
             mount_before = _mount_for_cgroup(mounts_before, membership_before)
             stage = "relative_path"
             relative = _relative_cgroup_path(mount_before, membership_before)
             stage = "cgroup_directory"
-            parent_fd = _open_directory(mount_before.mountpoint)
+            parent_fd = _open_directory(mount_before.mountpoint, deadline_ns=deadline_ns)
             try:
-                cgroup_fd = _open_relative_directory(parent_fd, relative)
+                cgroup_fd = _open_relative_directory(parent_fd, relative, deadline_ns=deadline_ns)
             finally:
                 os.close(parent_fd)
             try:
                 stage = "cgroup_files"
-                values = {name: _read_at(cgroup_fd, name) for name in _CGROUP_FILES}
-                controllers_after = _read_at(cgroup_fd, "cgroup.controllers")
+                values = {name: _read_at(cgroup_fd, name, deadline_ns=deadline_ns) for name in _CGROUP_FILES}
+                controllers_after = _read_at(cgroup_fd, "cgroup.controllers", deadline_ns=deadline_ns)
             finally:
                 os.close(cgroup_fd)
             stage = "membership_after"
             membership_after = parse_unified_cgroup(
-                _read_text(proc / str(self._target_pid) / "cgroup")
+                _read_text(proc / str(self._target_pid) / "cgroup", deadline_ns=deadline_ns)
             )
             stage = "mount_table_after"
             mounts_after = parse_mountinfo(
-                _read_text(proc / str(self._target_pid) / "mountinfo", 2 * 1024 * 1024)
+                _read_text(proc / str(self._target_pid) / "mountinfo", 2 * 1024 * 1024, deadline_ns=deadline_ns)
             )
             stage = "mount_resolution_after"
             mount_after = _mount_for_cgroup(mounts_after, membership_after)
             stage = "process_identity_after"
-            start_after = _proc_starttime(proc, self._target_pid)
+            start_after = _proc_starttime(proc, self._target_pid, deadline_ns=deadline_ns)
             sampled_ns = time.monotonic_ns()
             if sampled_ns >= deadline_ns:
                 raise TimeoutError("Linux cgroup observation deadline expired")
@@ -727,21 +837,21 @@ def observe_filesystem(path: str, deadline_ns: int) -> LinuxFilesystemSnapshot:
     if started_ns >= deadline_ns:
         raise TimeoutError("filesystem observation deadline expired")
     try:
-        fd = _open_directory(path)
+        fd = _open_directory(path, deadline_ns=deadline_ns)
         try:
             mounts_before = parse_mountinfo(
-                _read_text(Path("/proc/self/mountinfo"), 2 * 1024 * 1024)
+                _read_text(Path("/proc/self/mountinfo"), 2 * 1024 * 1024, deadline_ns=deadline_ns)
             )
             mount_before = mount_for_path(mounts_before, path)
             api = _linux_os_api()
-            info = api.fstatvfs(fd)
-            file_info = os.fstat(fd)
+            info = _fstatvfs(api, fd, deadline_ns=deadline_ns)
+            file_info = _fstat(fd, deadline_ns=deadline_ns)
             if (api.major(file_info.st_dev), api.minor(file_info.st_dev)) != (
                 mount_before.device_major, mount_before.device_minor
             ):
                 raise ValueError("filesystem device disagrees with mount table")
             mounts_after = parse_mountinfo(
-                _read_text(Path("/proc/self/mountinfo"), 2 * 1024 * 1024)
+                _read_text(Path("/proc/self/mountinfo"), 2 * 1024 * 1024, deadline_ns=deadline_ns)
             )
             if mount_for_path(mounts_after, path) != mount_before:
                 raise ValueError("filesystem mount changed during observation")
@@ -809,15 +919,16 @@ def observe_regular_file(path: str, deadline_ns: int) -> LinuxRegularFileSnapsho
     try:
         proc_root = Path("/proc")
         mounts_before = parse_mountinfo(
-            _read_text(proc_root / "self/mountinfo", 2 * 1024 * 1024)
+            _read_text(proc_root / "self/mountinfo", 2 * 1024 * 1024, deadline_ns=deadline_ns)
         )
         mount_before = mount_for_path(mounts_before, path)
-        parent_fd = _open_directory(parent_path)
+        parent_fd = _open_directory(parent_path, deadline_ns=deadline_ns)
         flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
+        flags |= getattr(os, "O_NONBLOCK", 0)
         first_fd = second_fd = -1
         try:
-            first_fd = os.open(leaf, flags, dir_fd=parent_fd)
-            first = os.fstat(first_fd)
+            first_fd = _open_at(parent_fd, leaf, flags, deadline_ns=deadline_ns)
+            first = _fstat(first_fd, deadline_ns=deadline_ns)
             if not stat.S_ISREG(first.st_mode) or first.st_size < 0:
                 raise ValueError("observed object is not a bounded regular file")
             api = _linux_os_api()
@@ -826,12 +937,12 @@ def observe_regular_file(path: str, deadline_ns: int) -> LinuxRegularFileSnapsho
             ):
                 raise ValueError("file device disagrees with mount table")
             mounts_after = parse_mountinfo(
-                _read_text(proc_root / "self/mountinfo", 2 * 1024 * 1024)
+                _read_text(proc_root / "self/mountinfo", 2 * 1024 * 1024, deadline_ns=deadline_ns)
             )
             if mount_for_path(mounts_after, path) != mount_before:
                 raise ValueError("file mount changed during observation")
-            second_fd = os.open(leaf, flags, dir_fd=parent_fd)
-            second = os.fstat(second_fd)
+            second_fd = _open_at(parent_fd, leaf, flags, deadline_ns=deadline_ns)
+            second = _fstat(second_fd, deadline_ns=deadline_ns)
             if (first.st_dev, first.st_ino, first.st_size, first.st_nlink) != (
                 second.st_dev, second.st_ino, second.st_size, second.st_nlink
             ):
@@ -952,9 +1063,17 @@ class LinuxPosixCustodyObservation:
     trust_decision: str = "not_made"
 
 
-def _acl_xattr(fd: int, name: str) -> bytes | None:
+def _acl_xattr(
+    fd: int,
+    name: str,
+    *,
+    deadline_ns: int | None = None,
+) -> bytes | None:
     try:
-        return _linux_os_api().getxattr(fd, name)
+        _check_deadline(deadline_ns)
+        value = _linux_os_api().getxattr(fd, name)
+        _check_deadline(deadline_ns)
+        return value
     except OSError as exc:
         if exc.errno == errno.ENODATA:
             return None
@@ -971,18 +1090,18 @@ def inspect_posix_custody(path: str, deadline_ns: int) -> LinuxPosixCustodyObser
     components = _absolute_components(path)
     if not components:
         raise ValueError("custody path cannot be filesystem root")
-    root_fd = _open_directory("/")
+    root_fd = _open_directory("/", deadline_ns=deadline_ns)
     descriptors: list[tuple[int, str]] = [(root_fd, "/")]
     try:
         proc_root = Path("/proc")
-        mount_namespace_before = _namespace_ref(proc_root, os.getpid(), "mnt")
+        mount_namespace_before = _namespace_ref(proc_root, os.getpid(), "mnt", deadline_ns=deadline_ns)
         mounts_before = parse_mountinfo(
-            _read_text(proc_root / "self/mountinfo", 2 * 1024 * 1024)
+            _read_text(proc_root / "self/mountinfo", 2 * 1024 * 1024, deadline_ns=deadline_ns)
         )
 
         def capture(fd: int, component_path: str,
                     mounts: tuple[MountInfo, ...]) -> dict[str, object]:
-            info = os.fstat(fd)
+            info = _fstat(fd, deadline_ns=deadline_ns)
             if not stat.S_ISDIR(info.st_mode):
                 raise ValueError("custody path component is not a directory")
             mount = mount_for_path(mounts, component_path)
@@ -991,8 +1110,8 @@ def inspect_posix_custody(path: str, deadline_ns: int) -> LinuxPosixCustodyObser
                 mount.device_major, mount.device_minor
             ):
                 raise ValueError("custody path device disagrees with mount table")
-            access = _acl_xattr(fd, "system.posix_acl_access")
-            default = _acl_xattr(fd, "system.posix_acl_default")
+            access = _acl_xattr(fd, "system.posix_acl_access", deadline_ns=deadline_ns)
+            default = _acl_xattr(fd, "system.posix_acl_default", deadline_ns=deadline_ns)
             if access is not None:
                 _validate_acl_mode(decode_posix_acl_xattr(access), info.st_mode)
             if default is not None:
@@ -1017,13 +1136,13 @@ def inspect_posix_custody(path: str, deadline_ns: int) -> LinuxPosixCustodyObser
             current_path += "/" + component
             flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
             flags |= getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
-            next_fd = os.open(component, flags, dir_fd=descriptors[-1][0])
+            next_fd = _open_at(descriptors[-1][0], component, flags, deadline_ns=deadline_ns)
             descriptors.append((next_fd, current_path))
             evidence.append(capture(next_fd, current_path, mounts_before))
         mounts_after = parse_mountinfo(
-            _read_text(proc_root / "self/mountinfo", 2 * 1024 * 1024)
+            _read_text(proc_root / "self/mountinfo", 2 * 1024 * 1024, deadline_ns=deadline_ns)
         )
-        if _namespace_ref(proc_root, os.getpid(), "mnt") != mount_namespace_before:
+        if _namespace_ref(proc_root, os.getpid(), "mnt", deadline_ns=deadline_ns) != mount_namespace_before:
             raise ValueError("mount namespace changed during custody inspection")
         after = [capture(fd, item, mounts_after) for fd, item in descriptors]
         if after != evidence:

@@ -1,6 +1,10 @@
 # Agent handoff - continuous engineering and documentation standard
 
-## Current B-06 PR #136 checkpoint — 2026-12-05
+## PR #136 audit correction handoff — baseline `86546e4`
+
+Use [the audit walkthrough](changes/PR136_AUDIT_CORRECTIONS.md) as the source map for the seven reproduced findings, code paths, tests, and limitations. The earlier `554d5cf` local receipt and hosted Linux smoke are historical and cannot validate this descendant. The review corrections do not grant operational authority or clear B-06. Preserve PR #135; do not infer a hard Linux syscall deadline, image provenance, wheel safety, or operational acceptance. The new correction candidate must be judged by its own exact-HEAD gate and review.
+
+## Historical B-06 PR #136 Linux checkpoint — exact code head `554d5cf`
 
 Owner authorized ordinary publication, PR creation and standard free GitHub
 Actions. Branch `agent/b06-alt02-platform-contracts` contains code-changing candidate

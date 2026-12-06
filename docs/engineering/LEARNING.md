@@ -1720,3 +1720,15 @@ Start with [the ALT-02/ALT-05 change walkthrough](changes/B06_ALT02_PLATFORM_CON
 6. Read the ALT-04 matrix row for process termination. Explain why `cgroup.kill` and a Windows job object cannot be treated as equivalent merely because both can terminate descendants.
 
 Expected learning outcome: tests prove bounded local contracts and fail-closed behavior; they do not prove Linux observation, privileged controls, separate anchor custody, power-loss durability or B-06 operational acceptance.
+
+## PR #136 audit investigation exercises
+
+Read [the audit correction walkthrough](changes/PR136_AUDIT_CORRECTIONS.md), the relevant scripts, and the tests it cross-references.
+
+1. In `test_docker_recipe_cannot_accept_mutable_or_unreviewed_base_reference`, explain why a digest-shaped build argument pins the expected reference syntax but still does not identify a selected publisher or built image.
+2. In `test_linux_reader_rejects_bytes_returned_after_deadline`, distinguish rejecting a late return from bounding syscall duration. Explain why a timed-out Python thread would not cancel a blocked syscall.
+3. Trace the three admission facts in `test_full_sequence_checks_artifact_bytes_and_never_authorizes`. Find the disabled live-execution entry point and verify no `src/` caller imports the fictional controller.
+4. Use `test_concurrent_begin_calls_serialize_and_fail_closed` to explain lock scope, reentrancy and why a second process requires another coordination contract.
+5. Compare wheel RECORD/hash integrity with publisher provenance, license, ABI and execution safety. Identify which facts the preparation code reports false.
+6. Run `test_first_cycle_journal_clock_matches_integrated_session`; compare journal append/scan with `OfflineSession` and `DurableSession` using the same first-cycle times.
+7. Mutate a nested field returned by `Journal.acknowledged_state` and inspect why the internal phase remains unchanged.

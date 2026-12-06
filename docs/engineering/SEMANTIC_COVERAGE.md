@@ -544,3 +544,7 @@ structural annotations only. Shared masks, rolling preparation and
 grouped exact predictions are internal optimizations of the existing
 experimental [temporal pool](CENSUS_TEMPORAL_POOL.md); they add no
 capability, validation guarantee, or real-data authority.
+
+## B-06 PR #136 audit correction coverage
+
+The [audit walkthrough](changes/PR136_AUDIT_CORRECTIONS.md) maps the preparation-only image, Linux observer, journal and fictional controller paths to targeted tests. This is source-guided coverage of static contracts and local fixtures, not operational evidence: Linux tests use fake descriptors/clocks, controller tests are in-process, image tests do not build, and wheel tests do not install or execute code. A passing test or local gate cannot clear B-06 operational blockers.

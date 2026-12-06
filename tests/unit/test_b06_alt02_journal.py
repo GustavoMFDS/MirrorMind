@@ -182,6 +182,54 @@ def test_cycle_clock_cannot_regress(tmp_path):
     assert j.inspect(path, writer.header_digest)["accepted"] == 1
 
 
+def test_first_cycle_journal_clock_matches_integrated_session(tmp_path):
+    from dataclasses import replace
+
+    from tests.unit.test_b06_alt02_contracts import acquisition
+
+    offset = j.c.MAX_WINDOW_NS
+    record = acquisition()
+    shifted = replace(
+        record,
+        before=replace(record.before, started_ns=offset + 100, finished_ns=offset + 110),
+        resources=replace(record.resources, sampled_ns=offset + 150),
+        enforcement=replace(record.enforcement, sampled_ns=offset + 160),
+        cleanup=replace(record.cleanup, finished_ns=offset + 170),
+        custody=replace(record.custody, sampled_ns=offset + 180),
+        after=replace(record.after, started_ns=offset + 230, finished_ns=offset + 240),
+    )
+    raw_path = tmp_path / "raw"
+    writer = j.Journal(raw_path, IDENTITY_OBJECT, SOURCE, POLICY, 10, 0, 1000, 10)
+    with pytest.raises(ValueError, match="invalid journal transition"):
+        writer.append("intent", 10, 10, trace(started=offset, now=offset + 250))
+    assert writer.poisoned
+    assert not (raw_path / "0001.json").exists()
+
+    session = durable(tmp_path)
+    with pytest.raises(ValueError, match="acquisition refused"):
+        session.reconcile(shifted, offset, offset + 300, offset + 250)
+
+    status = session.status
+    assert status["accepted"] == 0
+    assert status["refused"] is False
+    assert status["stopped"] is True
+    assert not (tmp_path / "durable" / "0001.json").exists()
+
+
+def test_acknowledged_state_nested_values_are_detached_from_writer(tmp_path):
+    path, writer = make(tmp_path)
+    item = trace()
+    writer.append("intent", 10, 10, item)
+
+    exposed = writer.acknowledged_state
+    assert exposed["pending_trace"]["started_ns"] == 0
+    exposed["pending_trace"]["started_ns"] = 1
+
+    assert writer.acknowledged_state["pending_trace"]["started_ns"] == 0
+    writer.append("accept", 10, 11, item)
+    assert j.inspect(path, writer.header_digest)["accepted"] == 1
+
+
 def test_competing_threads_cannot_create_two_intents(tmp_path):
     path, writer = make(tmp_path)
     barrier = Barrier(3)

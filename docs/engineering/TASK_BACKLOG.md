@@ -1,6 +1,10 @@
 # Task backlog - prioritized execution register
 
-## Current B-06 ALT-06 Linux validation checkpoint — 2026-12-05
+## PR #136 audit corrections — baseline `86546e4`
+
+The requested review findings are addressed in [PR136 audit corrections](changes/PR136_AUDIT_CORRECTIONS.md): immutable B-06 image references, late Linux-read rejection, explicit non-authority, serialized experimental-controller transitions, preserved wheel limitations, shared first-cycle time validation, and detached journal snapshots. The final exact-head local gate remains the acceptance evidence for this correction set. B-06 operational blockers and PR #135 remain unchanged.
+
+## Historical B-06 ALT-06 Linux validation checkpoint — exact code head `554d5cf`
 
 PR #136 remains a draft on `agent/b06-alt02-platform-contracts`, based on
 `main` `39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. The code-changing

@@ -234,3 +234,9 @@ means the current bytes could not be scanned and compared; `mismatch_supplied_an
 means a completed scan disagreed with the supplied reference; `uncertain` means
 the writer cannot claim the latest state as safely acknowledged. None grants
 resume authority.
+
+## PR #136 temporal consistency and snapshot isolation review
+
+The later adversarial audit found that the first durable cycle had a weaker time-window predicate than the in-memory session: when no prior `now_ns` existed, the journal could admit an intent whose `now_ns - last_ns` exceeded the cycle window. `validate_session_time` now supplies one predicate to in-memory acceptance and journal append/scan; `DurableSession.reconcile` checks it before writing. Reproduce with `tests/unit/test_b06_alt02_journal.py::test_first_cycle_journal_clock_matches_integrated_session`. Caller timestamps remain untrusted.
+
+`Journal.acknowledged_state` now returns a deep-copied snapshot while holding the lock. `test_acknowledged_state_nested_values_are_detached_from_writer` mutates a nested `pending_trace` value and proves the writer can still accept and inspect the original transition. This protects against accidental same-process aliasing; it is not authorization or process isolation. The full finding-by-finding audit is in [PR136 audit corrections](PR136_AUDIT_CORRECTIONS.md).

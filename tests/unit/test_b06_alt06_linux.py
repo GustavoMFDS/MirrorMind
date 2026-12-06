@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import errno
 import json
+import stat
 import struct
+from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -22,6 +25,86 @@ def _acl(*entries: tuple[int, int, int]) -> bytes:
         for tag, permissions, qualifier in entries
     )
 
+
+@pytest.mark.parametrize("reader", ["path", "descriptor"])
+def test_linux_reader_rejects_bytes_returned_after_deadline(monkeypatch, reader):
+    clock = [10]
+    monkeypatch.setattr(linux, "time", SimpleNamespace(monotonic_ns=lambda: clock[0]))
+    reads = []
+
+    def delayed_read(fd, size):
+        reads.append((fd, size))
+        clock[0] = 101
+        return b"late payload"
+
+    fake_os = SimpleNamespace(
+        O_RDONLY=1,
+        O_CLOEXEC=2,
+        O_NOFOLLOW=4,
+        O_NONBLOCK=8,
+        read=delayed_read,
+        close=lambda _fd: None,
+    )
+    if reader == "path":
+        fake_os.open = lambda *_args, **_kwargs: 17
+        fake_os.fstat = lambda _fd: SimpleNamespace(st_mode=stat.S_IFREG)
+        monkeypatch.setattr(linux, "os", fake_os)
+        with pytest.raises(TimeoutError, match="deadline expired"):
+            linux._read_text(Path("/synthetic/proc"), deadline_ns=100)
+    else:
+        monkeypatch.setattr(linux, "os", fake_os)
+        with pytest.raises(TimeoutError, match="deadline expired"):
+            linux._read_fd(17, deadline_ns=100)
+    assert len(reads) == 1
+
+
+@pytest.mark.parametrize("reader", ["procfs", "cgroup"])
+def test_linux_virtual_file_reads_use_nonblocking_descriptors(monkeypatch, reader):
+    fake_nonblocking = 0x8000
+    opened = []
+    reads = []
+    fake_os = SimpleNamespace(
+        O_RDONLY=1,
+        O_CLOEXEC=2,
+        O_NOFOLLOW=4,
+        O_NONBLOCK=fake_nonblocking,
+        open=lambda *args, **kwargs: (opened.append((args, kwargs)) or 17),
+        fstat=lambda _fd: SimpleNamespace(st_mode=stat.S_IFREG),
+        read=lambda _fd, _size: (reads.append(1) or b""),
+        close=lambda _fd: None,
+    )
+    monkeypatch.setattr(linux, "os", fake_os)
+
+    if reader == "procfs":
+        assert linux._read_text(Path("/synthetic/proc/stat")) == ""
+    else:
+        assert linux._read_at(9, "cgroup.controllers") == ""
+
+    assert len(opened) == 1
+    assert opened[0][0][1] & fake_nonblocking
+    assert reads == [1]
+
+
+@pytest.mark.parametrize("mode", [stat.S_IFIFO, stat.S_IFCHR, stat.S_IFBLK])
+def test_linux_text_reader_rejects_nonregular_path_before_read(monkeypatch, mode):
+    opened = []
+    reads = []
+    fake_os = SimpleNamespace(
+        O_RDONLY=1,
+        O_CLOEXEC=2,
+        O_NOFOLLOW=4,
+        O_NONBLOCK=0x8000,
+        open=lambda *args, **kwargs: (opened.append((args, kwargs)) or 17),
+        fstat=lambda _fd: SimpleNamespace(st_mode=mode),
+        read=lambda *_args: reads.append(1),
+        close=lambda _fd: None,
+    )
+    monkeypatch.setattr(linux, "os", fake_os)
+
+    with pytest.raises(ValueError, match="regular file"):
+        linux._read_text(Path("/synthetic/proc/stat"))
+    assert reads == []
+    assert opened
 
 def test_proc_stat_starttime_uses_final_parenthesis_and_field_22():
     raw = _proc_stat(321, "worker ) pool (blue)", 987654)
@@ -157,9 +240,9 @@ def test_cgroup_observer_classifies_parser_rejection_without_raw_details(
     monkeypatch: pytest.MonkeyPatch,
 ):
     monkeypatch.setattr(linux, "require_linux", lambda _platform: None)
-    monkeypatch.setattr(linux, "_namespace_ref", lambda *_args: "same-namespace")
-    monkeypatch.setattr(linux, "_proc_starttime", lambda *_args: 123)
-    monkeypatch.setattr(linux, "_read_text", lambda *_args: "private malformed data")
+    monkeypatch.setattr(linux, "_namespace_ref", lambda *_args, **_kwargs: "same-namespace")
+    monkeypatch.setattr(linux, "_proc_starttime", lambda *_args, **_kwargs: 123)
+    monkeypatch.setattr(linux, "_read_text", lambda *_args, **_kwargs: "private malformed data")
     monkeypatch.setattr(linux.time, "monotonic_ns", lambda: 1)
 
     observer = linux.LinuxCgroupV2Observer(target_pid=123)
@@ -298,3 +381,35 @@ def test_live_adapter_paths_reject_traversal_before_open():
         linux._absolute_components("/srv/work/../escape")
     with pytest.raises(ValueError, match="canonical"):
         linux._absolute_components("/srv//work")
+
+
+def test_linux_file_observer_uses_nonblocking_open_before_type_check(monkeypatch):
+    opened = []
+    closed = []
+    fake_os = SimpleNamespace(
+        O_RDONLY=1, O_CLOEXEC=2, O_NOFOLLOW=4, O_NONBLOCK=8, close=closed.append,
+    )
+    mount = SimpleNamespace(mount_id=1, device_major=0, device_minor=1)
+    monkeypatch.setattr(linux, "os", fake_os)
+    monkeypatch.setattr(linux, "require_linux", lambda _platform: None)
+    monkeypatch.setattr(linux, "_absolute_components", lambda _path: ("tmp", "candidate"))
+    monkeypatch.setattr(linux, "_read_text", lambda *_args, **_kwargs: "synthetic mounts")
+    monkeypatch.setattr(linux, "parse_mountinfo", lambda _raw: (mount,))
+    monkeypatch.setattr(linux, "mount_for_path", lambda *_args: mount)
+    monkeypatch.setattr(linux, "_open_directory", lambda *_args, **_kwargs: 20)
+
+    def open_at(_directory_fd, _name, flags, **_kwargs):
+        opened.append(flags)
+        return 21
+
+    monkeypatch.setattr(linux, "_open_at", open_at)
+    monkeypatch.setattr(
+        linux, "_fstat",
+        lambda *_args, **_kwargs: SimpleNamespace(st_mode=stat.S_IFIFO, st_size=0),
+    )
+
+    with pytest.raises(RuntimeError, match="file observation failed closed"):
+        linux.observe_regular_file("/tmp/candidate", deadline_ns=2**63 - 1)
+
+    assert opened == [1 | 2 | 4 | 8]
+    assert closed == [21, 20]

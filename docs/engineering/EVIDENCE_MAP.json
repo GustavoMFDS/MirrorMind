@@ -2644,4 +2644,89 @@
   "test": "tests/unit/test_b06_alt06_linux.py",
   "function": "test_cgroup_stats_accept_namespaced_kernel_keys_and_reject_bad_names",
   "limitation": "A synthetic cpu.stat row proves the bounded parser accepts one namespaced key and rejects malformed dot forms; it does not disclose the hosted runner raw row, cover every kernel statistic, or validate live enforcement."
-}]
+},
+  {
+    "id": "MM-BALT-009",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_build_inputs.py",
+    "function": "test_docker_recipe_cannot_accept_mutable_or_unreviewed_base_reference",
+    "limitation": "The test statically rejects mutable or arbitrary FROM references; it does not build an image, select a digest, or attest registry provenance."
+  },
+  {
+    "id": "MM-BALT-010",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_build_inputs.py",
+    "function": "test_base_reference_has_no_mutable_tag_or_arbitrary_registry",
+    "limitation": "The test validates a digest reference and fixed local image ID in an inert plan; it does not execute Docker or verify a local image exists."
+  },
+  {
+    "id": "MM-BALT-011",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_reader_rejects_bytes_returned_after_deadline",
+    "limitation": "A fake clock proves late-returned bytes are refused before parsing; it cannot interrupt or reproduce a syscall that never returns."
+  },
+  {
+    "id": "MM-BALT-012",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_virtual_file_reads_use_nonblocking_descriptors",
+    "limitation": "Fake descriptors prove O_NONBLOCK is requested for virtual-file reads; the test does not observe a live kernel or establish a hard syscall deadline."
+  },
+  {
+    "id": "MM-BALT-013",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_text_reader_rejects_nonregular_path_before_read",
+    "limitation": "Synthetic FIFO/device modes are refused before content reads; no host device or procfs behavior is exercised."
+  },
+  {
+    "id": "MM-BALT-014",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_direct_controller.py",
+    "function": "test_full_sequence_checks_artifact_bytes_and_never_authorizes",
+    "limitation": "A fictional in-process sequence preserves false authority fields and disabled execution; source review is a snapshot and cannot prove future consumers remain absent."
+  },
+  {
+    "id": "MM-BALT-015",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_direct_controller.py",
+    "function": "test_concurrent_begin_calls_serialize_and_fail_closed",
+    "limitation": "Barrier-controlled threads serialize one controller instance; no cross-process lock, isolation or operational controller is tested."
+  },
+  {
+    "id": "MM-BALT-016",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_build_inputs.py",
+    "function": "test_wheel_inventory_hash_match_is_not_provenance_or_abi_acceptance",
+    "limitation": "Matching synthetic hashes leave ABI, provenance and build authorization false; publisher, license and executable safety are not assessed."
+  },
+  {
+    "id": "MM-BALT-017",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_build_context.py",
+    "function": "test_wheel_record_checks_bytes_without_executing_startup_file",
+    "limitation": "Synthetic ZIP and RECORD bytes are inspected without extraction or execution; the test does not prove arbitrary wheel code is safe to install."
+  },
+  {
+    "id": "MM-BALT-018",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt02_journal.py",
+    "function": "test_first_cycle_journal_clock_matches_integrated_session",
+    "limitation": "Caller-supplied first-cycle timestamps are refused consistently before persistence; trusted clock provenance and physical durability are not established."
+  },
+  {
+    "id": "MM-BALT-019",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt02_journal.py",
+    "function": "test_acknowledged_state_nested_values_are_detached_from_writer",
+    "limitation": "Mutating a nested returned snapshot does not alter the in-process journal; the test does not provide authorization or cross-process isolation."
+  },
+  {
+    "id": "MM-BALT-020",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_file_observer_uses_nonblocking_open_before_type_check",
+    "limitation": "A synthetic FIFO replacement verifies O_NONBLOCK is requested before the file-type check; it does not exercise a live filesystem race or prove syscall cancellation."
+  }
+]

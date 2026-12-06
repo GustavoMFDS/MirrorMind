@@ -1,7 +1,7 @@
 # Preparation-only image recipe. Build only from a separately reviewed staged context.
-# BASE_IMAGE has deliberately no default; require a locally available immutable digest.
-ARG BASE_IMAGE
-FROM ${BASE_IMAGE}
+# Pass only an owner-reviewed immutable digest for the official Python image.
+ARG BASE_IMAGE_DIGEST
+FROM python@sha256:${BASE_IMAGE_DIGEST}
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app/src PIP_NO_INDEX=1 PIP_DISABLE_PIP_VERSION_CHECK=1

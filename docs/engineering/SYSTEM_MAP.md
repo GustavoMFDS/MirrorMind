@@ -1,6 +1,10 @@
 # MirrorMind — system map
 
-## Current B-06 Linux smoke evidence — 2026-12-05
+## PR #136 audit correction architecture — baseline `86546e4`
+
+The [correction walkthrough](changes/PR136_AUDIT_CORRECTIONS.md) covers five connected boundaries: immutable B-06 image references, bounded Linux observation, fictional controller serialization, shared temporal validation across memory and journal paths, and detached journal snapshots. Linux operations are checked before and after synchronous syscalls; late results are rejected, but a syscall that never returns cannot be interrupted by this implementation. Digest pins and wheel byte hashes establish input identity only, not origin or safety. None of these preparation modules is wired into runtime authorization. B-06 operational blockers remain open.
+
+## Historical B-06 Linux smoke evidence — exact code head `554d5cf`
 
 PR #136 code head `554d5cfbeabf1d0cfceca54bda049afc534c9723` passed the local
 10-check gate and the official read-only Linux adapter smoke. The hosted smoke

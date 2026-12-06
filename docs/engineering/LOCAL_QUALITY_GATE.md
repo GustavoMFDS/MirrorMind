@@ -1,5 +1,9 @@
 # Local quality gate and historical Actions fallback
 
+## PR #136 audit corrections — exact-head evidence required
+
+The historical `554d5cf` receipt below does not cover the later review corrections. Use the unchanged gate against the final committed candidate and preserve its SHA-bound receipt. The audit walkthrough explains the new regressions and their limits. A passing local gate is local engineering evidence only and does not satisfy B-06 operational acceptance or replace official CI.
+
 ## PR #136 corrected cgroup parser candidate — exact head `554d5cf` (2026-12-05)
 
 The exact-head local schema-2 Quality Gate passed **2,789 tests, zero skips,

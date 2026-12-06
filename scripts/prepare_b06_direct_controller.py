@@ -3,8 +3,12 @@ from __future__ import annotations
 
 import hashlib
 import sqlite3
+from collections.abc import Callable
 from dataclasses import dataclass
+from functools import wraps
 from pathlib import Path
+from threading import RLock
+from typing import TypeVar
 
 from scripts import prepare_b06_direct_executor as executor
 from scripts import prepare_b06_direct_image as direct
@@ -61,11 +65,24 @@ def verify_export_file(path: Path, limit: int):
     return count, digest.hexdigest()
 
 
-class Controller:
-    """One in-memory fictional operation at a time, with one global deadline.
+_Result = TypeVar("_Result")
 
-    No caller-supplied evidence is trusted as operational enforcement. Optional intent
-    persistence is not durable custody. Never use this class as a live executor.
+
+def _serialized(method: Callable[..., _Result]) -> Callable[..., _Result]:
+    @wraps(method)
+    def invoke(self: Controller, *args: object, **kwargs: object) -> _Result:
+        with self._lock:
+            return method(self, *args, **kwargs)
+
+    return invoke
+
+
+class Controller:
+    """One in-memory fictional operation, serialized per controller instance.
+
+    The reentrant lock protects state transitions within this process only.
+    Caller evidence is not operational enforcement; optional intent persistence
+    is not durable custody. Live execution remains disabled.
     """
 
     def __init__(self, plan: direct.Plan, identity: monitor.StorageIdentity, started_ns: int,
@@ -76,6 +93,7 @@ class Controller:
             raise ValueError("invalid storage identity")
         identity.validate()
         monitor._uint(started_ns)
+        self._lock = RLock()
         self.plan = plan
         self.identity = identity
         self.started_ns = self.last_ns = started_ns
@@ -122,6 +140,7 @@ class Controller:
             raise ValueError("global deadline or clock regression")
         self.last_ns = now
 
+    @_serialized
     def begin(self, step: str, now: int, *, preflight: Preflight | None = None):
         try:
             self._clock(now)
@@ -145,6 +164,7 @@ class Controller:
             self._fail(self.pending or (step if step in direct.STEPS else "review"), now)
         return self.status()
 
+    @_serialized
     def observe(self, sample: monitor.Sample, now: int):
         try:
             self._clock(now)
@@ -155,6 +175,7 @@ class Controller:
             self._fail(self.pending or "review", now)
         return self.status()
 
+    @_serialized
     def tick(self, now: int):
         try:
             self._clock(now)
@@ -164,6 +185,7 @@ class Controller:
             self._fail(self.pending or "review", now)
         return self.status()
 
+    @_serialized
     def finish(self, step: str, evidence: dict, now: int, *, sample: monitor.Sample | None = None,
                artifacts: dict | None = None):
         try:
@@ -224,14 +246,17 @@ class Controller:
             self._fail(self.pending or (step if step in direct.STEPS else "review"), now)
         return self.status()
 
+    @_serialized
     def abort(self, now: int):
         self._fail(self.pending or "review", now)
 
+    @_serialized
     def recovery(self, observed: monitor.Observation | None, now: int):
         if self.interrupted is None:
             raise ValueError("no interrupted operation")
         return monitor.recovery_decision(self.plan, self.interrupted, observed, now)
 
+    @_serialized
     def status(self):
         return {"completed": list(self.coordinator.state.completed), "pending": self.pending,
                 "terminal_failure": self.failure, "transfer_sha256": self.transfer_digest,
@@ -241,5 +266,6 @@ class Controller:
                 "actual_enforcement_verified": False, "artifact_admission": False,
                 "execution_authorized": False, "campaign_authorized": False, "operational_release": False}
 
+    @_serialized
     def live_execute(self):
         raise RuntimeError("B-06 live controller disabled")

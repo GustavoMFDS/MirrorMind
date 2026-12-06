@@ -673,3 +673,7 @@ never remove the blocked behavior to make a test pass.
 - [Docker rootless resource-control requirements](https://docs.docker.com/engine/security/rootless/tips/)
 - [GitHub runner selection](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job)
 - [GitHub secure use of self-hosted runners](https://docs.github.com/en/actions/reference/security/secure-use)
+
+## PR #136 bounded Linux reads — cooperative deadline limitation
+
+The follow-up audit passes a monotonic deadline into path and descriptor reads. `O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC`, a regular-file check, and before/after time checks prevent FIFO wait semantics, final-component symlink substitution, and acceptance of bytes returned after the deadline. Regressions are `test_linux_reader_rejects_bytes_returned_after_deadline`, `test_linux_virtual_file_reads_use_nonblocking_descriptors`, `test_linux_text_reader_rejects_nonregular_path_before_read`, and `test_linux_file_observer_uses_nonblocking_open_before_type_check` in `tests/unit/test_b06_alt06_linux.py`. Python cannot cancel a synchronous `open`, `fstat`, `read`, or `fstatvfs` already blocked in the kernel; these readers therefore do not establish a hard execution-time bound or operational readiness. See the [PR #136 audit record](PR136_AUDIT_CORRECTIONS.md).

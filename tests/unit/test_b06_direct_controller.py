@@ -3,6 +3,7 @@ import hashlib
 import json
 import tarfile
 from dataclasses import replace
+from threading import Barrier, BrokenBarrierError, Thread
 
 import pytest
 from test_b06_direct_executor import BASE_CONFIG, container, encoded, image
@@ -105,10 +106,47 @@ def test_full_sequence_checks_artifact_bytes_and_never_authorizes(bundle):
     assert result["fictional_complete"] and result["completed"] == list(direct.STEPS)
     assert result["monitor"]["fictional_samples"] == 8
     assert result["transfer_sha256"] == hashlib.sha256(a["transfer"]["archive"]).hexdigest()
-    assert not any(result[k] for k in ("actual_enforcement_verified", "durable_intent_verified",
-                                      "execution_authorized", "artifact_admission", "operational_release"))
+    assert not any(result[k] for k in (
+        "durable_intent_verified", "live_executor_implemented", "actual_enforcement_verified",
+        "artifact_admission", "execution_authorized", "campaign_authorized", "operational_release",
+    ))
     with pytest.raises(RuntimeError, match="disabled"):
         c.live_execute()
+
+
+def test_concurrent_begin_calls_serialize_and_fail_closed(bundle, monkeypatch):
+    c, _, _ = bundle
+    preflight_barrier = Barrier(2)
+
+    def synchronized_preflight(*_args):
+        try:
+            preflight_barrier.wait(timeout=0.2)
+        except BrokenBarrierError:
+            pass
+
+    monkeypatch.setattr(control, "_preflight", synchronized_preflight)
+    start_barrier = Barrier(3)
+    outcomes = []
+
+    def begin():
+        start_barrier.wait(timeout=2)
+        try:
+            c.begin("review", TICK, preflight=preflight(TICK))
+        except ValueError:
+            outcomes.append("refused")
+        else:
+            outcomes.append("started")
+
+    threads = [Thread(target=begin) for _ in range(2)]
+    for thread in threads:
+        thread.start()
+    start_barrier.wait(timeout=2)
+    for thread in threads:
+        thread.join(timeout=3)
+
+    assert all(not thread.is_alive() for thread in threads)
+    assert sorted(outcomes) == ["refused", "started"]
+    assert c.status()["terminal_failure"] == "review"
 
 
 @pytest.mark.parametrize("bad", ["missing", "stale", "reserve", "identity"])

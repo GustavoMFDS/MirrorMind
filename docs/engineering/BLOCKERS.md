@@ -1,6 +1,10 @@
 # Blocker and decision register
 
-## Current B-06 Linux smoke and integration state — 2026-12-05
+## PR #136 review findings — baseline `86546e4`
+
+See [the correction record](changes/PR136_AUDIT_CORRECTIONS.md) for reproductions and regression tests. Local fixes do not close B-06: synchronous kernel calls cannot be forcibly stopped by the observer's cooperative deadline; no effective enforcement, authoritative event source, process containment, independent external anchor custody, admitted target, recovery campaign, or operational review is evidenced. Image digest syntax does not prove image provenance, and wheel hashes do not prove publisher or executable safety. PR #135 remains untouched.
+
+## Historical B-06 Linux smoke and integration evidence — exact code head `554d5cf`
 
 PR #136 code head `554d5cfbeabf1d0cfceca54bda049afc534c9723` passed its
 exact-head local gate and all applicable official workflow checks. The hosted

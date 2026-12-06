@@ -1,6 +1,10 @@
 # Project status - current baseline, 2026-12-05
 
-## Current B-06 ALT-06 Linux validation checkpoint — 2026-12-05
+## PR #136 technical review follow-up — audit baseline `86546e4`
+
+The seven findings and their local corrections are documented in the dedicated [audit walkthrough](changes/PR136_AUDIT_CORRECTIONS.md). The `554d5cf` gate receipt and hosted smoke apply only to that earlier candidate. The new corrections add no operational capability: Linux deadlines remain cooperative, the controller is experimental, and B-06 still lacks enforcement, authoritative event continuity, process containment, independent anchor custody, and operational acceptance. PR #135 remains separate and untouched. Consult the final candidate's own local receipt before relying on these edits.
+
+## Historical B-06 ALT-06 Linux validation checkpoint — exact code head `554d5cf`
 
 PR #136 remains a draft on `agent/b06-alt02-platform-contracts`, based on
 `main` `39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. The code-changing

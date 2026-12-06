@@ -8,7 +8,36 @@ from typing import Literal, Protocol
 from scripts.prepare_b06_direct_image import _hex
 
 MAX_WINDOW_NS = 3_000_000_000
+MAX_SESSION_NS = 300_000_000_000
 MAX_EVENTS = 1000
+
+
+def validate_session_time(
+    session_started_ns: int,
+    last_ns: int,
+    accepted: int,
+    started_ns: int,
+    deadline_ns: int,
+    now_ns: int,
+) -> None:
+    """Validate the same monotonic-time contract for memory and journal paths.
+
+    Timestamps are caller-supplied measurements, not a trusted clock. The
+    shared rule prevents durable intent from accepting a cycle the in-memory
+    session would reject.
+    """
+    for value in (session_started_ns, last_ns, started_ns, deadline_ns, now_ns):
+        _uint(value)
+    if type(accepted) is not int or accepted < 0:
+        raise ValueError("invalid accepted cycle count")
+    if (
+        not last_ns <= started_ns <= now_ns < deadline_ns
+        or now_ns - last_ns > MAX_WINDOW_NS
+        or deadline_ns - started_ns > MAX_WINDOW_NS
+        or deadline_ns - session_started_ns > MAX_SESSION_NS
+        or (accepted > 0 and now_ns == last_ns)
+    ):
+        raise ValueError("session time boundary")
 
 
 def _uint(value: int) -> None:
@@ -233,6 +262,16 @@ class OfflineSession:
             return {**offline_status(), "refused": self._refused,
                     "accepted": self._accepted, "cursor": self._cursor}
 
+    def validate_time(self, started_ns: int, deadline_ns: int, now_ns: int) -> None:
+        """Validate the next cycle clock without advancing evidence or cursor state."""
+        with self._lock:
+            if self._refused:
+                raise ValueError("session permanently refused")
+            validate_session_time(
+                self._started, self._last, self._accepted,
+                started_ns, deadline_ns, now_ns,
+            )
+
     def reconcile(self, record: OfflineAcquisition, started_ns: int,
                   deadline_ns: int, now_ns: int) -> None:
         with self._lock:
@@ -253,13 +292,10 @@ class OfflineSession:
 
     def _check(self, record: OfflineAcquisition, started_ns: int,
                deadline_ns: int, now_ns: int) -> None:
-        for value in (started_ns, deadline_ns, now_ns):
-            _uint(value)
-        if (not self._last <= started_ns <= now_ns < deadline_ns
-                or now_ns - self._last > MAX_WINDOW_NS
-                or deadline_ns - self._started > 300_000_000_000
-                or (self._accepted and now_ns == self._last)):
-            raise ValueError("session time boundary")
+        validate_session_time(
+            self._started, self._last, self._accepted,
+            started_ns, deadline_ns, now_ns,
+        )
         if type(record) is not OfflineAcquisition:
             raise ValueError("invalid acquisition")
         for identity in (record.initial_identity, record.final_identity):

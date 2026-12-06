@@ -147,6 +147,7 @@ See the [execution plan](docs/engineering/MASTER_EXECUTION_PLAN.md),
 ## Documentation
 
 - [Engineering hub](docs/engineering/README.md) — start here for source walkthroughs.
+- [PR #136 audit correction walkthrough](docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md) — reproduced findings, regression evidence and remaining B-06 limits.
 - [Synthetic decision workflow](docs/engineering/M1_RETAIL_SYNTHETIC_DECISION_WORKFLOW.md) — follow a complete experiment.
 - [Interactive report](docs/engineering/PORTFOLIO_DEMO.md) — reproduce and inspect the demo.
 - [System map](docs/engineering/SYSTEM_MAP.md) and [repository atlas](docs/engineering/REPOSITORY_ATLAS.md) — navigate the code.

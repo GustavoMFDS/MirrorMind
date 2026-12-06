@@ -5,6 +5,7 @@ rollback only when the caller preserves that anchor independently.
 """
 from __future__ import annotations
 
+import copy
 import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -17,7 +18,7 @@ from scripts.validate_b06_build_context import _read_regular
 
 MAX_RECORD = 4096
 MAX_CYCLES = 300
-MAX_SESSION_NS = 300_000_000_000
+MAX_SESSION_NS = c.MAX_SESSION_NS
 MAX_NORMALIZED_EVIDENCE = 131_072
 _HEADER_KEYS = {
     "schema", "identity_digest", "generation_digest", "source_digest",
@@ -231,6 +232,23 @@ def _validate_header(header: object, header_digest: str,
         raise ValueError("journal directory identity mismatch")
 
 
+def _valid_intent_time(
+    row: dict[str, object],
+    header: dict[str, object],
+    last_now: int | None,
+    cycle: int,
+) -> bool:
+    previous = header["session_started_ns"] if last_now is None else last_now
+    try:
+        c.validate_session_time(
+            header["session_started_ns"], previous, int(cycle > 0),
+            row["started_ns"], row["deadline_ns"], row["now_ns"],
+        )
+    except (TypeError, ValueError):
+        return False
+    return True
+
+
 def _validate_trace_fields(row: dict[str, object], header: dict[str, object]) -> None:
     for key in ("cycle", "started_ns", "deadline_ns", "now_ns"):
         c._uint(row[key])
@@ -302,9 +320,7 @@ def _scan(path: Path, header_digest: str) -> dict[str, object]:
                     or row["cursor_before"] != cursor
                     or row["cursor_after"] != cursor
                     or row["refusal_code"] is not None
-                    or (last_now is not None and (
-                        row["started_ns"] < last_now or row["now_ns"] <= last_now
-                        or row["now_ns"] - last_now > c.MAX_WINDOW_NS))):
+                    or not _valid_intent_time(row, header, last_now, cycle)):
                 raise ValueError("invalid intent transition")
             pending_trace = {key: row[key] for key in _TRACE_FIELDS}
             pending = True
@@ -420,8 +436,9 @@ class Journal:
 
     @property
     def acknowledged_state(self) -> dict[str, object]:
+        """Return a detached snapshot so callers cannot mutate writer state."""
         with self._lock:
-            return dict(self._state)
+            return copy.deepcopy(self._state)
 
     @property
     def last_acknowledged_anchor(self) -> JournalAnchor:
@@ -483,11 +500,8 @@ class Journal:
                 not state["pending"] and trace.cycle == state["cycle"] + 1
                 and cursor_before == state["cursor"] and cursor_after == cursor_before
                 and refusal_code is None
-                and (state["count"] == 0 or (
-                    trace.started_ns >= state["last_now"]
-                    and trace.now_ns > state["last_now"]
-                    and trace.now_ns - state["last_now"] <= c.MAX_WINDOW_NS
-                ))
+                and _valid_intent_time(candidate, self._header,
+                                       state["last_now"], state["cycle"])
             )
         elif phase in ("accept", "refuse"):
             pending_trace = state["pending_trace"]
@@ -597,6 +611,11 @@ class DurableSession:
         with self._lock:
             if self._stopped:
                 raise ValueError("durable session stopped")
+            try:
+                self._session.validate_time(started_ns, deadline_ns, now_ns)
+            except ValueError:
+                self._stopped = True
+                raise ValueError("acquisition refused") from None
             try:
                 evidence = normalized_evidence(record)
                 evidence_digest = _hash(evidence)
