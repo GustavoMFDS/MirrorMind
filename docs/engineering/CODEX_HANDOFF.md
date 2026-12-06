@@ -1,8 +1,8 @@
 # Agent handoff - continuous engineering and documentation standard
 
-## PR #136 audit correction handoff — baseline `86546e4`
+## PR #136 REV-136-002 follow-up handoff — local candidate in progress
 
-Use [the audit walkthrough](changes/PR136_AUDIT_CORRECTIONS.md) as the source map for the seven reproduced findings, code paths, tests, and limitations. The earlier `554d5cf` local receipt and hosted Linux smoke are historical and cannot validate this descendant. The review corrections do not grant operational authority or clear B-06. Preserve PR #135; do not infer a hard Linux syscall deadline, image provenance, wheel safety, or operational acceptance. The new correction candidate must be judged by its own exact-HEAD gate and review.
+Continue from baseline `1e9ac600c7326f6f91018e479beb5b5f3b8cc735` on `agent/b06-alt02-platform-contracts`; preserve frozen Windows candidate `f017d48ad37ee8b8b6473998d8dc4078dd44f648` and PR #135. The [audit walkthrough](changes/PR136_AUDIT_CORRECTIONS.md) now records the supervised Linux smoke contract. Read-only observation runs in a fixed helper over the existing bounded process transport. Parent acceptance and supervisor wait share one monotonic deadline; cleanup wait/pipe drain are separate. No hard syscall or hard real-time guarantee is made. Unverified cleanup must remain BLOCKED, recovery-required and non-reusable. A prior receipt or hosted run cannot validate this candidate; only evidence bound to its own exact SHA applies. Do not publish or merge before final review.
 
 ## Historical B-06 PR #136 Linux checkpoint — exact code head `554d5cf`
 

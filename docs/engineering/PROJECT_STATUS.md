@@ -1,8 +1,8 @@
-# Project status - current baseline, 2026-12-05
+# Project status - current baseline, 2026-12-06
 
-## PR #136 technical review follow-up — audit baseline `86546e4`
+## PR #136 REV-136-002 follow-up — local candidate in progress
 
-The seven findings and their local corrections are documented in the dedicated [audit walkthrough](changes/PR136_AUDIT_CORRECTIONS.md). The `554d5cf` gate receipt and hosted smoke apply only to that earlier candidate. The new corrections add no operational capability: Linux deadlines remain cooperative, the controller is experimental, and B-06 still lacks enforcement, authoritative event continuity, process containment, independent anchor custody, and operational acceptance. PR #135 remains separate and untouched. Consult the final candidate's own local receipt before relying on these edits.
+The seven previous findings remain corrected on baseline `1e9ac600c7326f6f91018e479beb5b5f3b8cc735`; their exact-head receipt still applies only to that SHA. The new increment moves read-only Linux observations into a fixed one-shot child using the existing B-06 bounded process transport. The parent shares one monotonic evidence/wait deadline, caps and validates the structured response, and confirms child/pipe cleanup separately. A blocked kernel operation may outlive the deadline; if the child cannot be reaped or pipe ownership is uncertain, the report is BLOCKED and the session cannot retry. No Linux runtime or operational acceptance is implied. Do not transfer the earlier receipt; validation evidence must bind to the final candidate SHA. PR #135 and the frozen Windows candidate are preserved.
 
 ## Historical B-06 ALT-06 Linux validation checkpoint — exact code head `554d5cf`
 

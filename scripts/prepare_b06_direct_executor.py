@@ -28,10 +28,27 @@ class ProcessResult:
     exit_code: int
     job_drain_initial_active: int = 0
     job_drain_ns: int = 0
+    process_id: int = 0
+    cleanup_verified: bool = False
 
 
 class TransportRefusal(RuntimeError):
     """Fixed bounded transport diagnostic; never an acceptance result."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        process_id: int | None = None,
+        cleanup_verified: bool = False,
+        failure_code: str = "bounded_transport_failed",
+        termination_attempted: bool = False,
+    ):
+        super().__init__(message)
+        self.process_id = process_id
+        self.cleanup_verified = cleanup_verified
+        self.failure_code = failure_code
+        self.termination_attempted = termination_attempted
 
 
 class _ExclusiveExport:
@@ -62,17 +79,52 @@ class _ExclusiveExport:
                 "actual_image_exported": False, "execution_authorized": False}
 
 
-def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdout_limit: int, export: _ExclusiveExport | None = None, cwd=None, env=None, direct_launch=False, await_job_exit=False) -> ProcessResult:
+def _bounded_process(
+    argv: tuple[str, ...],
+    data: bytes,
+    *,
+    seconds: float,
+    stdout_limit: int,
+    export: _ExclusiveExport | None = None,
+    cwd=None,
+    env=None,
+    direct_launch=False,
+    await_job_exit=False,
+    absolute_deadline_ns: int | None = None,
+    cleanup_timeout_seconds: float = 5,
+    pipe_join_seconds: float = 1,
+) -> ProcessResult:
     """Private primitive: fixed callers only; bounded pipes, no shell.
 
     On Windows, contains released worker descendants in a private job.
     External services and non-Windows descendants are not covered.
     """
-    if type(data) is not bytes or len(data) > MAX_ARCHIVE or not 0 < seconds <= 300 or not 0 < stdout_limit <= direct.OUTPUT_MAX:
+    if (
+        type(data) is not bytes
+        or len(data) > MAX_ARCHIVE
+        or type(seconds) not in (int, float)
+        or not 0 < seconds <= 300
+        or type(stdout_limit) is not int
+        or not 0 < stdout_limit <= direct.OUTPUT_MAX
+        or type(cleanup_timeout_seconds) not in (int, float)
+        or not 0 < cleanup_timeout_seconds <= 5
+        or type(pipe_join_seconds) not in (int, float)
+        or not 0 < pipe_join_seconds <= 1
+    ):
         raise ValueError("transport bounds")
     if type(await_job_exit) is not bool or (await_job_exit and not direct_launch):
         raise ValueError("job drain requires direct launch")
-    deadline_ns = time.monotonic_ns() + int(seconds * 1e9)
+    start_ns = time.monotonic_ns()
+    if absolute_deadline_ns is None:
+        deadline_ns = start_ns + int(seconds * 1e9)
+    elif (
+        type(absolute_deadline_ns) is not int
+        or absolute_deadline_ns <= start_ns
+        or absolute_deadline_ns > start_ns + int(seconds * 1e9)
+    ):
+        raise ValueError("absolute transport deadline")
+    else:
+        deadline_ns = absolute_deadline_ns
     deadline = deadline_ns / 1e9
     owned_job = None
     if os.name == "nt":
@@ -125,6 +177,7 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
     drain_initial_active = 0
     drain_ns = 0
     drain_members = ""
+    termination_attempted = False
     try:
         for thread in threads:
             thread.start()
@@ -167,44 +220,80 @@ def _bounded_process(argv: tuple[str, ...], data: bytes, *, seconds: float, stdo
                     reason = reason or "unexpected surviving job processes"
                     try:
                         members = owned_job.refusal_members(
-                            min(deadline_ns, time.monotonic_ns() + 50_000_000))
+                            min(deadline_ns, time.monotonic_ns() + 50_000_000)
+                        )
                     except Exception:  # noqa: BLE001 - diagnostics cannot bypass termination
                         members = "unavailable"
                     role = "direct_pid" if direct_launch else "bootstrap"
                     diagnostic = f"; active={active}; members={members}; {role}={child.pid}"
+                    termination_attempted = True
                     owned_job.terminate()
                 if owned_job.active() != 0:
                     raise RuntimeError("job cleanup uncertain; no retry")
                 if drain_started is not None and reason is not None:
-                    diagnostic += f"; drain_initial={drain_initial_active}; drain_members={drain_members}"
+                    diagnostic += (
+                        f"; drain_initial={drain_initial_active}; "
+                        f"drain_members={drain_members}"
+                    )
                 if diagnostic:
                     diagnostic += "; cleanup=empty"
             elif child.poll() is None:
+                termination_attempted = True
                 child.kill()
         finally:
             try:
                 if owned_job is not None:
                     owned_job.close()
-                child.wait(timeout=5)
+                child.wait(timeout=cleanup_timeout_seconds)
                 for thread in threads:
                     if thread.ident is not None:
-                        thread.join(timeout=1)
+                        thread.join(timeout=pipe_join_seconds)
             finally:
                 if direct_launch and os.name == "nt":
                     child.close_handle()
+    cleanup_verified = child.poll() is not None
     if any(t.is_alive() for t in threads):
+        cleanup_verified = False
         raise RuntimeError("pipe ownership unresolved; no retry")
+    if not cleanup_verified:
+        raise RuntimeError("process cleanup uncertain; no retry")
     if reason is not None or failures:
         name = Path(argv[0]).name
         if not re.fullmatch(r"[A-Za-z0-9_.-]{1,48}", name):
             name = "unknown"
-        raise TransportRefusal(f"{reason or 'transport failed; no retry'}; exe={name}{diagnostic}")
+        if any("output bound exceeded" in failure for failure in failures):
+            failure_code = "helper_response_oversized"
+        elif reason == "transport deadline exceeded":
+            failure_code = "helper_wait_deadline_expired"
+        elif child.returncode not in (None, 0):
+            failure_code = "helper_exited_unexpectedly"
+        else:
+            failure_code = "helper_transport_failed"
+        raise TransportRefusal(
+            f"{reason or 'transport failed; no retry'}; exe={name}{diagnostic}",
+            process_id=child.pid,
+            cleanup_verified=cleanup_verified,
+            failure_code=failure_code,
+            termination_attempted=termination_attempted,
+        )
     if time.monotonic() >= deadline:
-        raise RuntimeError("transport deadline exceeded")
+        raise TransportRefusal(
+            "transport deadline exceeded; late response refused",
+            process_id=child.pid,
+            cleanup_verified=cleanup_verified,
+            failure_code="helper_wait_deadline_expired",
+            termination_attempted=termination_attempted,
+        )
     if child.returncode != 0:
-        raise RuntimeError("child failed; no retry")
+        raise TransportRefusal(
+            "child failed; no retry",
+            process_id=child.pid,
+            cleanup_verified=cleanup_verified,
+            failure_code="helper_exited_unexpectedly",
+            termination_attempted=termination_attempted,
+        )
     return ProcessResult(bytes(output), bytes(errors), child.returncode,
-                         drain_initial_active, drain_ns)
+                         drain_initial_active, drain_ns, child.pid, cleanup_verified)
 
 
 _FIXTURES = {

@@ -2,9 +2,10 @@
 
 ## 1. Goal, status, and boundaries
 
-This record addresses seven findings against PR #136 candidate
-86546e4c8831b115684293c703a22b8e4f540b24. This is a preparation-only
-correction. B-06 operational acceptance, external custody, process containment,
+This record documents seven findings against PR #136 candidate
+86546e4c8831b115684293c703a22b8e4f540b24 and the REV-136-002 follow-up from
+baseline 1e9ac600c7326f6f91018e479beb5b5f3b8cc735. Code remains preparation
+only. B-06 operational acceptance, external custody, workload containment,
 resource enforcement, event continuity, qualification, and release remain
 separate and blocked.
 
@@ -30,8 +31,15 @@ claim repository-wide immutable image provenance.
   local image ID; tag-only inputs are rejected.
 - Linux observations use bounded, nonblocking opens for pseudo-files, reject
   unexpected file types, and reject data returned after the deadline.
-- Documentation says Python cannot cancel a synchronous syscall that never
-  returns; no hard syscall deadline is claimed.
+- The integrated Linux smoke uses a fixed one-shot helper and the existing
+  bounded process transport. Evidence acceptance and supervisor wait share one
+  absolute monotonic deadline; cleanup has separate finite child/pipe waits.
+- The helper protocol is bounded, strict, session-bound and non-retrying.
+  Unverified cleanup yields BLOCKED, unknown host-read status, recovery-required
+  state and permanent invalidation of that session.
+- Documentation distinguishes parent acceptance/wait limits from process
+  termination and cleanup. It does not claim that Python or Linux can enforce
+  a hard syscall or hard real-time deadline.
 - Controller transitions serialize on one instance and authority flags remain
   false.
 - Journal and in-memory session apply one shared cycle/session clock rule.
@@ -39,6 +47,8 @@ claim repository-wide immutable image provenance.
 - Wheel checks do not claim publisher provenance, license, executable safety,
   target ABI, or admission.
 - Exact-head local validation is distinct from earlier receipts and official CI.
+- Controlled-process regressions cover response timing, malformed/oversized
+  output, identity binding, cleanup uncertainty and session reuse.
 
 ### Impact map and capability status
 
@@ -171,8 +181,11 @@ test_linux_file_observer_uses_nonblocking_open_before_type_check.
 **Remaining limitation.** These changes reject late results and prevent FIFO
 wait semantics, but cannot cancel a synchronous kernel syscall that never
 returns. Regular filesystem and kernel metadata operations can still outlive
-the nominal deadline. This is a cooperative evidence deadline, not a hard
-execution-time bound. B-06 operational acceptance remains blocked.
+the reader-local nominal deadline. Section 11 records the added process
+boundary for the integrated smoke. The boundary limits evidence acceptance and
+supervisor waiting, and requires separate cleanup confirmation; it still cannot
+promise physical interruption of a kernel task in uninterruptible sleep. B-06
+operational acceptance remains blocked.
 
 ### REV-136-003 — experimental evidence and operational authorization
 
@@ -340,14 +353,17 @@ claim CI success.
 
 ## 8. Evolution and follow-up
 
-A true hard observer deadline needs an execution boundary capable of
-terminating or abandoning a blocked kernel operation with bounded resource
-cleanup. A thread timeout alone would leave a stuck thread and descriptor, so
-it is not presented as a safe fix. A stronger Linux observation runner needs a
-separate design/review and must retain nonblocking opens, redaction, byte
-bounds, and fail-closed results. The root application image needs a separate
-reviewed base digest and build-contract decision. No blocker is cleared by
-these local corrections.
+The integrated smoke now uses a supervised one-shot helper and the existing
+B-06 bounded process transport. This bounds parent evidence acceptance and
+waiting against one absolute monotonic timestamp and gives termination and
+pipe cleanup their own finite attempts. It does not create hard real-time
+behavior: process creation, signal delivery and Linux uninterruptible tasks may
+outlast those attempts. If cleanup cannot be confirmed, the result is BLOCKED,
+host-read state is unknown, the session is invalidated and recovery is required.
+A thread timeout remains an unsafe substitute because it would leave a stuck
+thread and descriptor in the supervisor. The root application image still
+needs its separate reviewed base digest and build-contract decision. No B-06
+operational blocker is cleared by this correction.
 
 ## 9. Evidence-map crosswalk
 
@@ -367,6 +383,11 @@ The reviewed evidence ledger binds each claim to one top-level regression and st
 | `MM-BALT-017` | `test_wheel_record_checks_bytes_without_executing_startup_file` | Synthetic wheel bytes; no install/import or executable safety proof. |
 | `MM-BALT-018` | `test_first_cycle_journal_clock_matches_integrated_session` | Caller timestamps in temporary journal; no trusted clock provenance. |
 | `MM-BALT-019` | `test_acknowledged_state_nested_values_are_detached_from_writer` | Same-process nested mutation; no authorization or cross-process isolation. |
+| `MM-BALT-021` | `test_linux_smoke_supervisor_rejects_late_or_missing_result_and_reaps_child` | Controlled child processes prove late/silent helper refusal and cleanup confirmation on the local OS; they do not reproduce kernel uninterruptible sleep or prove Linux hosted behavior. |
+| `MM-BALT-022` | `test_linux_smoke_supervisor_rejects_untrusted_helper_responses` | Controlled helpers prove partial, mistyped, semantically inconsistent, mismatched and oversized responses are refused while prior test evidence remains intact; they do not exercise Linux host observers. |
+| `MM-BALT-023` | `test_linux_smoke_supervisor_blocks_uncertain_cleanup_without_retry` | Injected cleanup uncertainty proves BLOCKED, recovery-required and one-shot state handling; it does not cause or prove an actual OS termination failure. |
+| `MM-BALT-024` | `test_linux_smoke_worker_rejects_malformed_or_oversized_request_before_observation` | Duplicate-key, boolean-version and oversized-whitespace fixtures prove invalid request framing is refused before observation; no compromised process isolation is established. |
+| `MM-BALT-025` | `test_linux_smoke_supervisor_rejects_response_validated_at_deadline` | A fake monotonic clock crosses the deadline during schema validation; the parent refuses the frame, without proving hard real-time scheduling or syscall interruption. |
 
 ## 10. Independent reproduction
 
@@ -378,4 +399,69 @@ python -m pytest -q tests/unit/test_b06_alt02_journal.py::test_first_cycle_journ
 python -m pytest -q tests/unit/test_b06_direct_controller.py::test_concurrent_begin_calls_serialize_and_fail_closed
 ~~~
 
-The focused command in section 5 covers all seven implicated modules. The unchanged repository Quality Gate is the separate exact-HEAD acceptance step.
+The focused command in section 5 covers the seven prior findings. Section 11 lists the new deadline and transport regressions. The unchanged repository Quality Gate is the separate exact-HEAD acceptance step.
+
+## 11. REV-136-002 final follow-up — supervised Linux smoke
+
+**Current candidate.** This follow-up starts at baseline
+`1e9ac600c7326f6f91018e479beb5b5f3b8cc735`. Earlier gate receipts and the
+frozen Windows candidate remain unchanged. This section describes the local
+source correction; it is not a Linux-runtime result or operational admission.
+
+**Original failure mode.** The previous `main()` called Linux observers in the
+same process that was responsible for checking elapsed time. If a synchronous
+kernel call never returned, that process could not reach its post-call check.
+The fake-clock regression reproduced only late-returned bytes, not a stuck
+syscall. The process helper closes that control-flow gap for the smoke, not the
+kernel cancellation gap.
+
+**Implementation and contracts.** `_LinuxSmokeSession` is one-shot
+(`ready -> running -> completed|invalidated`). It constructs one absolute
+`time.monotonic_ns()` deadline before launching and passes the same value in
+the bounded JSON request and to
+`prepare_b06_direct_executor._bounded_process`. The fixed `-I -B` bootstrap
+imports the repository worker; request content cannot select code, paths,
+commands or retries. The request and response use exact schemas; duplicate
+fields, partial/multiple frames, oversized output, non-finite or non-numeric
+measurements, unsafe controller strings, unknown keys, token/PID mismatch and
+late arrival are refused. The child reports its PID and random per-session
+token; on Linux the parent compares that PID with the direct child PID returned
+by the executor. The parent returns only sanitized fields, never the token,
+PID, paths, raw IDs, ACL bytes or exception text.
+
+Evidence acceptance and supervisor waiting share the global deadline. On
+refusal, the existing executor attempts to terminate only the owned helper and
+waits at most one second; each of its three pipe threads receives a separate
+0.1-second join. Successful child reaping and closed pipe readers confirm
+cleanup. A termination exception, live reader, wait timeout or unknown
+executor state yields `BLOCKED`, `recovery_required: true`,
+`host_reads_performed: null`, and terminal invalidation. A confirmed cleanup
+after timeout is a failed preflight, not accepted evidence. No automatic retry
+exists.
+
+**OS limit.** Parent-side acceptance and wait attempts are bounded in normal
+userspace control flow. Python cannot guarantee immediate interruption of
+`open`, `read`, `fstatvfs`, process creation, signal delivery or reaping when
+the kernel does not return control; Linux may leave an uninterruptible process
+alive despite SIGKILL. Therefore no hard end-to-end wall-clock or syscall
+deadline is claimed. When child exit or pipe ownership cannot be proven, the
+smoke reports BLOCKED and requires external environment recovery. This helper
+does not supervise an ALT-06 qualification workload, contain descendants on
+Linux, implement enforcement, establish event continuity or clear operational
+gates.
+
+**Reproduction.** Run the focused command in
+[`B06_ALT06_OPERATIONAL_READINESS.md`](B06_ALT06_OPERATIONAL_READINESS.md#bounded-execution-of-the-read-only-smoke).
+The regressions use controlled Python children for timely response, late
+response, silence, unexpected exit, partial/invalid/oversized JSON, token and
+numeric-deadline type mismatch, semantically incomplete PASS claims, session
+reuse and prior-receipt preservation. PASS requires the complete observer field
+set, the fixed scope note and evidence that host reads ran. A separate worker
+test rejects duplicate-key, boolean-version and over-limit whitespace-padded
+requests before any observer runs. Cleanup uncertainty is
+injected because deliberately leaving a live process is unsafe; the executor
+timeout regression separately launches and reaps a real controlled child.
+These tests do not hang the kernel or reproduce an uninterruptible syscall.
+The current Windows development host can validate transport and protocol
+behavior but cannot validate the Linux observer runtime. A hosted Linux smoke
+would be new evidence only for the exact candidate on which it runs.

@@ -1,8 +1,8 @@
 # Living Engineering Knowledge
 
-## PR #136 audit follow-up — baseline `86546e4`
+## PR #136 REV-136-002 follow-up — local candidate in progress
 
-The technical review corrections are tracked in the [audit walkthrough](changes/PR136_AUDIT_CORRECTIONS.md). The earlier `554d5cf` receipt and hosted Linux smoke remain historical evidence for that exact candidate. This correction set does not change B-06 operational status: read-only observers still use cooperative deadlines, and enforcement, authoritative event continuity, process containment, independent custody, and operational acceptance remain blocked. PR #135 is preserved and untouched. The final correction SHA and local gate receipt are reported separately; no merge is implied.
+The prior audit fixes are recorded in the [audit walkthrough](changes/PR136_AUDIT_CORRECTIONS.md); baseline is `1e9ac600c7326f6f91018e479beb5b5f3b8cc735`. The Linux smoke now runs read-only observers in a fixed one-shot helper using the existing bounded process transport. The parent enforces one monotonic acceptance/wait deadline, validates a bounded session-bound response, and refuses reuse after any result. Cleanup has a separate one-second child wait and up to three 0.1-second pipe joins. These are best-effort process bounds, not hard real-time or syscall-cancellation guarantees. The final review must use a receipt bound to the corrected candidate exact SHA; prior receipts remain bound to their own SHAs. B-06 enforcement, event continuity, containment, independent custody and operational acceptance remain blocked. PR #135 and the frozen Windows candidate are preserved; no publication or merge is implied.
 
 ## Historical B-06 ALT-06 Linux validation checkpoint — exact code head `554d5cf`
 

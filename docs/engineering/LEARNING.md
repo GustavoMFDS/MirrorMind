@@ -1,5 +1,25 @@
 # Learning while building
 
+## B-06 Linux helper deadline exercise
+
+Trace `_LinuxSmokeSession.run()` in
+`scripts/run_b06_alt06_linux_smoke.py`. Follow the request token and absolute
+monotonic deadline into `_worker_main()`, then through
+`_collect_observations()` and back through the bounded executor. Draw the
+state transitions `ready -> running -> completed|invalidated`; identify why
+the parent, rather than the child, decides whether evidence arrived in time.
+
+Run the tests listed in the
+[ALT-06 helper contract](changes/B06_ALT06_OPERATIONAL_READINESS.md#bounded-execution-of-the-read-only-smoke).
+Change a controlled fixture to delay past its deadline and check that the
+parent rejects its output, attempts termination, and confirms cleanup before
+reporting a completed failure. Change it to emit partial or oversized JSON and
+observe that no partial report is accepted. Inject an unverified cleanup result
+and confirm that the session becomes terminal, reports `BLOCKED`, and requires
+recovery. Do not replace these fixtures with a real hung kernel call: neither
+Python nor Linux userspace can promise that SIGKILL interrupts an uninterruptible
+syscall at a precise wall-clock time.
+
 ## B-06 ALT-06/07 investigation exercises
 
 Read the [ALT-06 readiness walkthrough](changes/B06_ALT06_OPERATIONAL_READINESS.md),

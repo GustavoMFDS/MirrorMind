@@ -1,8 +1,8 @@
 # Blocker and decision register
 
-## PR #136 review findings — baseline `86546e4`
+## PR #136 REV-136-002 follow-up — local candidate in progress
 
-See [the correction record](changes/PR136_AUDIT_CORRECTIONS.md) for reproductions and regression tests. Local fixes do not close B-06: synchronous kernel calls cannot be forcibly stopped by the observer's cooperative deadline; no effective enforcement, authoritative event source, process containment, independent external anchor custody, admitted target, recovery campaign, or operational review is evidenced. Image digest syntax does not prove image provenance, and wheel hashes do not prove publisher or executable safety. PR #135 remains untouched.
+The fixed Linux smoke now isolates potentially blocking read-only observations in a supervised helper. The parent applies a shared monotonic evidence/wait deadline, rejects late or malformed responses, and attempts to terminate only the child it launched. Cleanup confirmation is separate: a child that cannot be reaped, an unclosed pipe reader, or another uncertain state produces BLOCKED, recovery-required status, and no retry. The OS may leave a SIGKILLed task in uninterruptible kernel sleep; this design does not claim a hard syscall deadline. B-06 still lacks effective enforcement, authoritative event continuity, approved process containment, independent anchor custody, an admitted target, recovery campaign, and operational review. Image digest syntax does not prove provenance; wheel hashes do not prove publisher or executable safety. PR #135 remains untouched.
 
 ## Historical B-06 Linux smoke and integration evidence — exact code head `554d5cf`
 

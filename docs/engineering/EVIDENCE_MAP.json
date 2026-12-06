@@ -2728,5 +2728,40 @@
     "test": "tests/unit/test_b06_alt06_linux.py",
     "function": "test_linux_file_observer_uses_nonblocking_open_before_type_check",
     "limitation": "A synthetic FIFO replacement verifies O_NONBLOCK is requested before the file-type check; it does not exercise a live filesystem race or prove syscall cancellation."
+  },
+  {
+    "id": "MM-BALT-021",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_smoke_supervisor_rejects_late_or_missing_result_and_reaps_child",
+    "limitation": "Controlled Python children prove the parent rejects late and absent responses and confirms local child cleanup; they do not reproduce uninterruptible Linux kernel sleep or establish a hard syscall deadline."
+  },
+  {
+    "id": "MM-BALT-022",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_smoke_supervisor_rejects_untrusted_helper_responses",
+    "limitation": "Controlled helpers prove partial, invalid, semantically inconsistent, mistyped and oversized responses are rejected while prior test evidence remains intact; they do not exercise Linux host observers."
+  },
+  {
+    "id": "MM-BALT-023",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_smoke_supervisor_blocks_uncertain_cleanup_without_retry",
+    "limitation": "Injected cleanup uncertainty proves terminal BLOCKED and recovery-required handling; it does not produce an actual process kill failure."
+  },
+  {
+    "id": "MM-BALT-024",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_smoke_worker_rejects_malformed_or_oversized_request_before_observation",
+    "limitation": "Duplicate-key, boolean-version and oversized-whitespace fixtures prove invalid request framing is rejected before observation; they do not establish process isolation against compromised code."
+  },
+  {
+    "id": "MM-BALT-025",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_smoke_supervisor_rejects_response_validated_at_deadline",
+    "limitation": "A deterministic clock crosses the deadline during schema validation and proves the parent refuses the response; it does not establish hard real-time scheduling or kernel-call interruption."
   }
 ]

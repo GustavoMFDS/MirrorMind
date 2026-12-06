@@ -660,6 +660,76 @@ contract rather than overloading ALT-02 `Resources`. Replace a blocked adapter
 only with a real kernel-backed implementation and exact-target evidence;
 never remove the blocked behavior to make a test pass.
 
+### Bounded execution of the read-only smoke
+
+PR #136 REV-136-002 moves the existing Linux readers behind a one-shot helper
+process. `main()` performs only platform/effective-UID admission checks and
+creates `_LinuxSmokeSession`; its `run()` method makes a random 128-bit
+session token, creates a strict JSON request, and calls the existing
+`prepare_b06_direct_executor._bounded_process`. The command is fixed to the
+current Python executable, isolated mode, bytecode suppression, and a short
+bootstrap that imports this repository's worker entrypoint. The child cannot
+choose a command or request a retry. The helper's request validator rejects
+duplicate JSON keys, unknown fields, non-hex tokens, excessive bytes and an
+expired monotonic deadline before any observer runs.
+
+`_worker_main()` calls `_collect_observations(deadline_ns)`, which contains
+the same read-only identity, cgroup-v2, filesystem, file metadata and custody
+observers described above. It emits one JSON line with protocol version,
+session token, helper PID, shared deadline, observation exit code and sanitized
+report. The parent caps stdout at 64 KiB, stderr at the executor's existing
+bound, rejects partial/multiple frames, duplicate keys, unrecognized report
+fields, unsafe controller names and any report that could carry raw paths or
+identifiers. A `PASS_READ_ONLY_PREFLIGHT` also requires every expected observer
+field, the fixed scope note, and `host_reads_performed=true`; the deadline is
+checked again after complete parsing and validation. On Linux the helper PID
+must match the owned direct child PID. The
+worker command is fixed and its observed call graph does not create processes.
+No process-group kill is used; termination targets only the process object the
+parent launched.
+
+| Clock/state | Contract | Observable result |
+| --- | --- | --- |
+| Evidence acceptance | Parent rejects a report at or after its absolute `time.monotonic_ns()` deadline, checking after complete frame decoding and schema validation | Late report is not emitted as accepted |
+| Supervisor wait | `_bounded_process` uses the same absolute deadline; it does not extend it when launch starts | Deadline refusal is terminal; no retry |
+| Process termination | On refusal, executor attempts to terminate its owned child/job; Linux helper cleanup waits at most 1 second | If termination was attempted but exit is not confirmed, return `BLOCKED` |
+| Pipe cleanup | Three pipe threads each receive a bounded 0.1-second join after termination | A live reader means ownership is uncertain and recovery is required |
+| Recovery | Every session transitions from `ready` to `completed` or `invalidated`; a terminal session cannot run again | No automatic restart can reuse the prior token or evidence |
+
+The parent emits `host_reads_performed: null` for helper errors because
+observers may have read host state before a timeout or malformed response.
+This unknown value must not be interpreted as false. Exit 0 means a valid
+read-only preflight passed; exit 1 means a completed read was refused or failed;
+exit 2 means the result is blocked or not trustworthy. All outcomes remain
+preflight only.
+
+The OS may delay process creation, signal delivery, or reaping. In particular,
+a SIGKILL does not make Linux guarantee immediate exit for a process stuck in
+uninterruptible kernel sleep. The one-second wait and pipe joins are bounded
+supervisor attempts, not a hard wall-clock guarantee. If the child or its pipe
+owners cannot be confirmed gone, the smoke returns `BLOCKED`, marks recovery
+required and invalidates the session; an operator must inspect/recover the
+environment before starting another smoke. This does not contain a real
+qualification workload, establish resource enforcement, or clear B-06.
+
+Focused regressions use isolated controlled Python children:
+
+- `tests/unit/test_b06_alt06_linux.py::test_linux_smoke_supervisor_accepts_bound_helper_result_and_is_one_shot`
+- `tests/unit/test_b06_alt06_linux.py::test_linux_smoke_supervisor_rejects_late_or_missing_result_and_reaps_child`
+- `tests/unit/test_b06_alt06_linux.py::test_linux_smoke_supervisor_rejects_untrusted_helper_responses`
+- `tests/unit/test_b06_alt06_linux.py::test_linux_smoke_supervisor_rejects_response_validated_at_deadline`
+- `tests/unit/test_b06_alt06_linux.py::test_linux_smoke_worker_rejects_malformed_or_oversized_request_before_observation`
+- `tests/unit/test_b06_alt06_linux.py::test_linux_smoke_supervisor_blocks_uncertain_cleanup_without_retry`
+- `tests/unit/test_b06_alt06_linux.py::test_linux_smoke_worker_binds_response_to_request_and_helper_process`
+- `tests/unit/test_b06_direct_executor.py::test_bounded_process_uses_absolute_deadline_and_reports_cleanup`
+
+Run `python -m pytest -q tests/unit/test_b06_alt06_linux.py tests/unit/test_b06_direct_executor.py`
+to reproduce the protocol tests. They do not hang the kernel, run a Linux
+observer in CI tests, or prove behavior on a Linux host. A platform check of
+the fixed bootstrap on Windows only proves it imports and refuses before Linux
+reads; Linux runner validation must be performed on the exact published head
+and remains separate from B-06 operational acceptance.
+
 ## 8. Primary references
 
 - [Linux cgroup v2 kernel documentation](https://docs.kernel.org/admin-guide/cgroup-v2.html)
@@ -675,5 +745,12 @@ never remove the blocked behavior to make a test pass.
 - [GitHub secure use of self-hosted runners](https://docs.github.com/en/actions/reference/security/secure-use)
 
 ## PR #136 bounded Linux reads — cooperative deadline limitation
+
+This section describes reader-local deadline checks. The integrated smoke now
+runs those observers in a supervised helper through the existing bounded
+executor; parent acceptance, supervisor wait, process termination and cleanup
+are separate as described in the [smoke helper contract](B06_ALT06_OPERATIONAL_READINESS.md#bounded-execution-of-the-read-only-smoke).
+The helper bounds the parent's wait attempt but cannot guarantee a hard syscall
+deadline or immediate Linux process exit.
 
 The follow-up audit passes a monotonic deadline into path and descriptor reads. `O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC`, a regular-file check, and before/after time checks prevent FIFO wait semantics, final-component symlink substitution, and acceptance of bytes returned after the deadline. Regressions are `test_linux_reader_rejects_bytes_returned_after_deadline`, `test_linux_virtual_file_reads_use_nonblocking_descriptors`, `test_linux_text_reader_rejects_nonregular_path_before_read`, and `test_linux_file_observer_uses_nonblocking_open_before_type_check` in `tests/unit/test_b06_alt06_linux.py`. Python cannot cancel a synchronous `open`, `fstat`, `read`, or `fstatvfs` already blocked in the kernel; these readers therefore do not establish a hard execution-time bound or operational readiness. See the [PR #136 audit record](PR136_AUDIT_CORRECTIONS.md).

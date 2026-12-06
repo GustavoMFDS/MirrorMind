@@ -1,5 +1,27 @@
 # Debugging and recovery playbook
 
+## PR #136 Linux smoke deadline and cleanup
+
+The smoke has two evidence outcomes after its fixed worker starts:
+
+- `helper_wait_deadline_expired` with `cleanup_confirmation: verified`: the
+  parent refused late/missing evidence and confirmed direct-child/pipe cleanup.
+  The session is terminal. Do not retry within that session; start a new smoke
+  only after checking that no previous helper remains.
+- `helper_cleanup_unverified` with `recovery_required: true`: child termination,
+  reaping, or pipe ownership could not be proven. Treat the environment as
+  BLOCKED; inspect the process/runner state and recover it before another
+  attempt. The report keeps no raw PID and sets `host_reads_performed: null`
+  because the child may have completed some host reads before failure.
+
+`helper_response_incomplete`, `helper_response_invalid`,
+`helper_response_oversized`, and `helper_identity_mismatch` reject the
+entire helper report. They never preserve partial output as evidence and do not
+trigger an automatic retry. A passing read-only preflight says nothing about
+enforcement or operational acceptance. Process wait and pipe joins are bounded
+attempts; they cannot prove a hard syscall deadline if Linux holds a task in
+uninterruptible sleep. See the detailed [ALT-06 helper contract](changes/B06_ALT06_OPERATIONAL_READINESS.md#bounded-execution-of-the-read-only-smoke).
+
 ## B-06 ALT-06 cgroup `cpu.stat` parser diagnosis — 2026-12-05
 
 Run [#47580290235](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47580290235)

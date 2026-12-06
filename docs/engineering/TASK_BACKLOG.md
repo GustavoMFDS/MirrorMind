@@ -1,8 +1,8 @@
 # Task backlog - prioritized execution register
 
-## PR #136 audit corrections — baseline `86546e4`
+## PR #136 REV-136-002 follow-up — local candidate in progress
 
-The requested review findings are addressed in [PR136 audit corrections](changes/PR136_AUDIT_CORRECTIONS.md): immutable B-06 image references, late Linux-read rejection, explicit non-authority, serialized experimental-controller transitions, preserved wheel limitations, shared first-cycle time validation, and detached journal snapshots. The final exact-head local gate remains the acceptance evidence for this correction set. B-06 operational blockers and PR #135 remain unchanged.
+The seven prior findings remain implemented on baseline `1e9ac600c7326f6f91018e479beb5b5f3b8cc735`. The active increment reuses the B-06 bounded process executor for one-shot Linux observation, with a shared monotonic acceptance/wait deadline, strict bounded IPC, direct-child identity binding, no retry, and a terminal failure state when cleanup is uncertain. New adversarial tests and documentation are being consolidated; the final acceptance evidence must come from a Quality Gate bound to the consolidated candidate exact SHA. Do not attribute the earlier 2,801-test receipt to this increment. Operational B-06 blockers and PR #135 remain unchanged.
 
 ## Historical B-06 ALT-06 Linux validation checkpoint — exact code head `554d5cf`
 

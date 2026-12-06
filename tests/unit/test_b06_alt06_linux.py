@@ -1,10 +1,14 @@
-"""Pure parsing regressions for ALT-06 Linux readers; no host probes run."""
+"""Linux parser and controlled-helper regressions; no host probes run."""
 from __future__ import annotations
 
 import errno
+import io
 import json
+import os
 import stat
 import struct
+import sys
+import time
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -278,10 +282,12 @@ def test_linux_smoke_reports_safe_cgroup_failure_stage(
 
     monkeypatch.setattr(linux_smoke.LinuxCgroupV2Observer, "observe", fail_cgroup)
 
-    assert linux_smoke.main() == 2
-    output = capsys.readouterr().out
-    report = json.loads(output)
+    report, exit_code = linux_smoke._collect_observations(
+        time.monotonic_ns() + 1_000_000_000
+    )
+    output = json.dumps(report)
     assert report["reason_code"] == "read_only_observer_unavailable"
+    assert exit_code == 2
     assert report["failure_stage"] == "cgroup_v2_observation"
     assert report["failure_code"] == "cgroup_attribute_memory.current_EACCES"
     assert "private" not in output
@@ -413,3 +419,345 @@ def test_linux_file_observer_uses_nonblocking_open_before_type_check(monkeypatch
 
     assert opened == [1 | 2 | 4 | 8]
     assert closed == [21, 20]
+
+
+_SUPERVISOR_FIXTURE = r"""
+import json, os, sys, time
+request = json.loads(sys.stdin.buffer.read(4097))
+mode = sys.argv[1]
+if mode == "late":
+    time.sleep(0.35)
+elif mode == "silent":
+    time.sleep(60)
+elif mode == "exit":
+    raise SystemExit(9)
+report = {
+    "schema_version": 1,
+    "scope": "read_only_linux_adapter_smoke",
+    "result": "PASS_READ_ONLY_PREFLIGHT",
+    "checks": {
+        "procfs_available": True,
+        "identity_observation": True,
+        "cgroup_v2_membership_stable": True,
+        "cgroup_hierarchy_depth": 0,
+        "available_controllers": ["cpu", "memory", "pids"],
+        "required_controllers_available": {"cpu": True, "memory": True, "pids": True},
+        "filesystem_capacity_bytes": {"total": 1, "used": 0, "available": 1},
+        "smoke_script_metadata": {"readable_regular_file": True, "size_bytes": 1},
+        "path_permissions": {
+            "components_observed": 1,
+            "access_acl_components": 0,
+            "default_acl_components": 0,
+            "group_or_other_writable_components": 0,
+            "trust_decision": "not_made",
+        },
+    },
+    "operational_controls": {
+        "event_collection": "not_implemented",
+        "resource_enforcement": "not_verified",
+        "process_containment": "not_verified",
+        "independent_anchor": "not_configured",
+        "operational_acceptance": "not_run",
+    },
+    "host_reads_performed": True,
+    "scope_note": (
+        "This result validates read-only adapter compatibility only; it does not "
+        "verify parent limits, enforcement, events, containment, custody, or operations."
+    ),
+}
+if mode == "partial":
+    sys.stdout.buffer.write(b'{"protocol_version":1')
+elif mode == "invalid":
+    sys.stdout.buffer.write(b'[]\n')
+elif mode == "oversized":
+    sys.stdout.buffer.write(b'x' * 70000)
+else:
+    response = {
+        "protocol_version": 1,
+        "session_token": request["session_token"],
+        "helper_pid": os.getpid(),
+        "deadline_monotonic_ns": request["deadline_monotonic_ns"],
+        "helper_exit_code": 0,
+        "report": report,
+    }
+    if mode == "wrong_token":
+        response["session_token"] = "0" * 32
+    if mode == "float_deadline":
+        response["deadline_monotonic_ns"] = float(request["deadline_monotonic_ns"])
+    if mode == "incomplete_pass":
+        response["report"]["checks"].pop("procfs_available")
+    sys.stdout.write(json.dumps(response, separators=(",", ":")) + "\n")
+"""
+
+
+def _smoke_session(tmp_path, mode: str, *, timeout_ns: int = 2_000_000_000):
+    command = (
+        sys.executable,
+        "-I",
+        "-B",
+        "-c",
+        _SUPERVISOR_FIXTURE,
+        mode,
+    )
+    return linux_smoke._LinuxSmokeSession(
+        tmp_path,
+        timeout_ns=timeout_ns,
+        command=command,
+    )
+
+
+def test_linux_smoke_supervisor_rejects_response_validated_at_deadline(
+    tmp_path, monkeypatch
+):
+    from scripts.prepare_b06_direct_executor import ProcessResult
+
+    clock = {"now": 1_000}
+    monkeypatch.setattr(linux_smoke.time, "monotonic_ns", lambda: clock["now"])
+    deadline_ns = clock["now"] + 100
+    report_value = {
+        "schema_version": 1,
+        "scope": "read_only_linux_adapter_smoke",
+        "result": "PASS_READ_ONLY_PREFLIGHT",
+        "checks": {},
+        "operational_controls": {
+            "event_collection": "not_implemented",
+            "resource_enforcement": "not_verified",
+            "process_containment": "not_verified",
+            "independent_anchor": "not_configured",
+            "operational_acceptance": "not_run",
+        },
+        "host_reads_performed": True,
+    }
+
+    def runner(_command, request_bytes, **_kwargs):
+        request = json.loads(request_bytes)
+        envelope = {
+            "protocol_version": 1,
+            "session_token": request["session_token"],
+            "helper_pid": 4321,
+            "deadline_monotonic_ns": request["deadline_monotonic_ns"],
+            "helper_exit_code": 0,
+            "report": report_value,
+        }
+        return ProcessResult(
+            json.dumps(envelope, separators=(",", ":")).encode() + b"\n",
+            b"",
+            0,
+            process_id=4321,
+            cleanup_verified=True,
+        )
+
+    def finish_at_deadline(_report):
+        clock["now"] = deadline_ns
+        return True
+
+    monkeypatch.setattr(linux_smoke, "_validate_report", finish_at_deadline)
+    session = linux_smoke._LinuxSmokeSession(
+        tmp_path,
+        timeout_ns=100,
+        command=(sys.executable, "-I", "-B", "-c", "pass"),
+        process_runner=runner,
+    )
+
+    result, exit_code = session.run()
+
+    assert exit_code == 1
+    assert result["reason_code"] == "helper_wait_deadline_expired"
+    assert result["host_reads_performed"] is None
+    assert result["supervision"]["cleanup_confirmation"] == "verified"
+    assert session.state == "invalidated"
+
+
+def test_linux_smoke_supervisor_accepts_bound_helper_result_and_is_one_shot(tmp_path):
+    session = _smoke_session(tmp_path, "valid")
+
+    report, exit_code = session.run()
+
+    assert exit_code == 0
+    assert report["result"] == "PASS_READ_ONLY_PREFLIGHT"
+    assert report["supervision"]["helper_identity_verified"] is True
+    assert report["supervision"]["cleanup_confirmation"] == "verified"
+    assert session.state == "completed"
+    with pytest.raises(RuntimeError, match="terminal"):
+        session.run()
+
+
+def test_linux_smoke_worker_binds_response_to_request_and_helper_process(monkeypatch):
+    token = "a" * 32
+    deadline_ns = time.monotonic_ns() + 2_000_000_000
+    request = json.dumps(
+        {
+            "protocol_version": 1,
+            "session_token": token,
+            "deadline_monotonic_ns": deadline_ns,
+        },
+        separators=(",", ":"),
+    ).encode()
+    output = io.BytesIO()
+    report = {
+        "schema_version": 1,
+        "scope": "read_only_linux_adapter_smoke",
+        "result": "FAIL",
+        "checks": {},
+        "operational_controls": {
+            "event_collection": "not_implemented",
+            "resource_enforcement": "not_verified",
+            "process_containment": "not_verified",
+            "independent_anchor": "not_configured",
+            "operational_acceptance": "not_run",
+        },
+        "host_reads_performed": False,
+    }
+    monkeypatch.setattr(
+        linux_smoke.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(request))
+    )
+    monkeypatch.setattr(
+        linux_smoke.sys, "stdout", SimpleNamespace(buffer=output)
+    )
+    monkeypatch.setattr(
+        linux_smoke, "_collect_observations", lambda _deadline: (report, 1)
+    )
+
+    assert linux_smoke._worker_main() == 0
+    envelope = json.loads(output.getvalue())
+    assert envelope["session_token"] == token
+    assert envelope["deadline_monotonic_ns"] == deadline_ns
+    assert envelope["helper_pid"] == os.getpid()
+    assert envelope["helper_exit_code"] == 1
+    assert envelope["report"] == report
+
+
+@pytest.mark.parametrize(
+    "malformed", ["duplicate", "boolean_version", "oversized_whitespace"]
+)
+def test_linux_smoke_worker_rejects_malformed_or_oversized_request_before_observation(
+    monkeypatch, malformed
+):
+    valid = json.dumps(
+        {
+            "protocol_version": 1,
+            "session_token": "a" * 32,
+            "deadline_monotonic_ns": 9999999999999999,
+        },
+        separators=(",", ":"),
+    ).encode()
+    if malformed == "duplicate":
+        request = (
+            b'{"protocol_version":1,"protocol_version":1,'
+            b'"session_token":"' + b"a" * 32 + b'","deadline_monotonic_ns":9999999999999999}'
+        )
+    elif malformed == "boolean_version":
+        request = valid.replace(b'"protocol_version":1', b'"protocol_version":true')
+    else:
+        request = valid + b" " * (linux_smoke._MAX_REQUEST_BYTES + 1 - len(valid))
+        assert len(request) == linux_smoke._MAX_REQUEST_BYTES + 1
+    output = io.BytesIO()
+    monkeypatch.setattr(
+        linux_smoke.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(request))
+    )
+    monkeypatch.setattr(
+        linux_smoke.sys, "stdout", SimpleNamespace(buffer=output)
+    )
+    monkeypatch.setattr(
+        linux_smoke,
+        "_collect_observations",
+        lambda *_args: pytest.fail("invalid request must not run observations"),
+    )
+
+    assert linux_smoke._worker_main() == 2
+    assert output.getvalue() == b""
+
+
+@pytest.mark.parametrize(
+    ("mode", "reason"),
+    [
+        ("late", "helper_wait_deadline_expired"),
+        ("silent", "helper_wait_deadline_expired"),
+    ],
+)
+def test_linux_smoke_supervisor_rejects_late_or_missing_result_and_reaps_child(
+    tmp_path, mode, reason
+):
+    session = _smoke_session(tmp_path, mode, timeout_ns=150_000_000)
+
+    report, exit_code = session.run()
+
+    assert exit_code != 0
+    assert report["reason_code"] == reason
+    assert report["host_reads_performed"] is None
+    assert report["supervision"]["cleanup_confirmation"] == "verified"
+    assert report["supervision"]["recovery_required"] is False
+    assert session.state == "invalidated"
+    with pytest.raises(RuntimeError, match="terminal"):
+        session.run()
+
+
+@pytest.mark.parametrize(
+    ("mode", "reason"),
+    [
+        ("exit", "helper_exited_unexpectedly"),
+        ("partial", "helper_response_incomplete"),
+        ("invalid", "helper_response_invalid"),
+        ("wrong_token", "helper_identity_mismatch"),
+        ("float_deadline", "helper_response_invalid"),
+        ("incomplete_pass", "helper_response_invalid"),
+        ("oversized", "helper_response_oversized"),
+    ],
+)
+def test_linux_smoke_supervisor_rejects_untrusted_helper_responses(
+    tmp_path, mode, reason
+):
+    prior_receipt = tmp_path / "prior-evidence.json"
+    prior_bytes = b'{"result":"preserved"}\n'
+    prior_receipt.write_bytes(prior_bytes)
+    session = _smoke_session(tmp_path, mode)
+
+    report, exit_code = session.run()
+
+    assert exit_code != 0
+    assert report["reason_code"] == reason
+    assert report["supervision"]["cleanup_confirmation"] == "verified"
+    assert report["supervision"]["automatic_retries"] is False
+    assert session.state == "invalidated"
+    assert prior_receipt.read_bytes() == prior_bytes
+
+
+@pytest.mark.parametrize(
+    "failure_code", ["helper_termination_failed", "helper_cleanup_unverified"]
+)
+def test_linux_smoke_supervisor_blocks_uncertain_cleanup_without_retry(
+    tmp_path, failure_code
+):
+    from scripts.prepare_b06_direct_executor import TransportRefusal
+
+    def uncertain_cleanup(*_args, **_kwargs):
+        raise TransportRefusal(
+            "controlled cleanup uncertainty",
+            process_id=987,
+            cleanup_verified=False,
+            failure_code=failure_code,
+            termination_attempted=failure_code == "helper_termination_failed",
+        )
+
+    session = linux_smoke._LinuxSmokeSession(
+        tmp_path,
+        timeout_ns=1_000_000_000,
+        process_runner=uncertain_cleanup,
+        command=(sys.executable, "-I", "-B", "-c", "pass"),
+    )
+
+    report, exit_code = session.run()
+
+    assert exit_code == 2
+    assert report["result"] == "BLOCKED"
+    assert report["reason_code"] == "helper_cleanup_unverified"
+    assert report["supervision"]["cleanup_confirmation"] == "unverified"
+    assert report["supervision"]["recovery_required"] is True
+    assert report["supervision"]["automatic_retries"] is False
+    assert report["supervision"]["process_termination"] == (
+        "attempted" if failure_code == "helper_termination_failed" else "not_required"
+    )
+    assert report["host_reads_performed"] is None
+    assert session.state == "invalidated"
+    with pytest.raises(RuntimeError, match="terminal"):
+        session.run()

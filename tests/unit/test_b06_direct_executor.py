@@ -1,6 +1,8 @@
 """Fixed child-process fixtures and fictional inspection JSON only."""
 import hashlib
 import json
+import sys
+import time
 
 import pytest
 
@@ -72,6 +74,36 @@ def test_fixed_fixture_binary_echo():
     data = b"\x00\xff\r\n" * 32
     result = executor.run_fixture("echo", data)
     assert result.stdout == data and not result.stderr and result.exit_code == 0
+
+
+def test_bounded_process_uses_absolute_deadline_and_reports_cleanup():
+    payload = b"bounded helper request"
+    response = executor._bounded_process(
+        (sys.executable, "-I", "-B", "-c",
+         "import sys;sys.stdout.buffer.write(sys.stdin.buffer.read())"),
+        payload,
+        seconds=3,
+        absolute_deadline_ns=time.monotonic_ns() + 3_000_000_000,
+        stdout_limit=4096,
+    )
+    assert response.stdout == payload
+    assert response.process_id > 0
+    assert response.cleanup_verified is True
+
+    deadline_ns = time.monotonic_ns() + 1_000_000_000
+    with pytest.raises(executor.TransportRefusal) as caught:
+        executor._bounded_process(
+            (sys.executable, "-I", "-B", "-c", "import time;time.sleep(30)"),
+            b"",
+            seconds=3,
+            absolute_deadline_ns=deadline_ns,
+            stdout_limit=4096,
+            cleanup_timeout_seconds=1,
+            pipe_join_seconds=0.1,
+        )
+    assert caught.value.failure_code == "helper_wait_deadline_expired"
+    assert caught.value.process_id is not None
+    assert caught.value.cleanup_verified is True
 
 
 @pytest.mark.parametrize("mode", ["timeout", "stdout", "stderr", "failure"])

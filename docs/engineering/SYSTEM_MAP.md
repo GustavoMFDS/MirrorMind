@@ -956,17 +956,53 @@ flowchart LR
 ```
 
 [`run_b06_alt06_linux_smoke.py`](../../scripts/run_b06_alt06_linux_smoke.py)
-is the standalone CI entry point. `main()` refuses non-Linux before path
-access, checks the caller's effective UID, then passes one monotonic deadline
-to the existing readers. `_emit()` writes compact schema-versioned JSON with
-booleans, controller names, numeric capacity/size/counts, trust classification,
-`failure_stage`, and fixed allow-listed `failure_code` values. It never
-serializes identity records, raw process/boot/namespace IDs, UIDs/GIDs, paths,
-ACL entries, or exception text. Exit 0 means only read-only preflight passed;
-exit 1 means malformed/unstable data or timeout; exit 2 means platform,
-privilege, procfs, required-controller, or observer preconditions are
-unavailable. Focused tests prove safe diagnostic formatting under synthetic
-errors; they do not reproduce the hosted kernel failure.
+is the standalone read-only CI entry point. `main()` rejects non-Linux and
+root execution before launching a helper. On Linux it creates a one-shot
+`_LinuxSmokeSession`, which invokes the existing
+[`_bounded_process`](../../scripts/prepare_b06_direct_executor.py) transport
+with a fixed isolated Python bootstrap, a bounded JSON request and one absolute
+monotonic deadline. The worker runs the existing read-only observers and emits
+one bounded JSON response containing a random session token, its PID, the
+deadline and the sanitized report. The parent accepts only one complete
+newline-terminated frame before that same deadline, checks the session token
+and direct-child PID, validates the report's fixed key/value vocabulary, and
+requires executor-confirmed process and pipe cleanup. On Windows the smoke
+entrypoint refuses before execution; the executor's Job Object remains the
+owner boundary for its existing non-Linux callers.
+
+The acceptance deadline and supervisor wait share one timestamp. A separate
+one-second child wait and three bounded 0.1-second pipe joins are allowed after
+refusal to attempt termination and prove cleanup. These bounds do not make
+process creation, signal delivery, or an uninterruptible Linux syscall hard
+real-time. If the child or pipe cleanup is uncertain, the parent emits
+`BLOCKED`, marks host reads as unknown (`null`), requires recovery, and
+invalidates the session; it does not retry. No PID, token, boot/namespace ID,
+UID/GID, path, ACL bytes or exception text is returned. Helper failure reports
+use `host_reads_performed: null` because the child may have read host state
+before failing. Only exit 0 means the read-only preflight passed; exit 1 is a
+completed but failed observation; exit 2 is blocked or lacks trustworthy
+evidence. None of these outcomes verifies operational enforcement.
+
+```mermaid
+sequenceDiagram
+  participant CLI as Smoke parent
+  participant B as Existing bounded executor
+  participant H as Fixed helper child
+  participant O as Read-only Linux observers
+  CLI->>B: bounded JSON request + absolute monotonic deadline
+  B->>H: launch fixed isolated Python command
+  H->>O: identity, cgroup, filesystem and custody reads
+  O-->>H: sanitized bounded report
+  H-->>B: one JSON frame with token, PID and deadline
+  B-->>CLI: process result + cleanup confirmation
+  Note over CLI,O: Late, incomplete or invalid data is refused. Cleanup uncertainty yields BLOCKED and no retry.
+```
+
+Controlled-process regressions cover late/silent child, unexpected exit,
+partial/invalid/oversized response, semantically incomplete PASS claims,
+post-validation deadline expiry, session mismatch and uncertain cleanup.
+They do not reproduce a kernel task stuck in uninterruptible sleep or establish
+the hosted runner's runtime behavior.
 
 The first official Linux execution on PR #136 head `f4211ab` reported identity
 and procfs checks, then failed inside `LinuxCgroupV2Observer.observe` with
