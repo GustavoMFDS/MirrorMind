@@ -1,6 +1,14 @@
 # MirrorMind master execution plan
 
-## Integrated M3/M4 baseline and local G-02 continuation - 2026-12-02
+## Current execution checkpoint — 2026-12-06
+
+Main is 978cd0fe7d60e7db435d9f1de257f04d841df97a, the normal PR #136 merge, with tree 3a9f6d9f4a177d38f4aa2c8ce560d899d821de56 matching exact candidate f67d5083d84febd47b9159133da38d41f9b927aa. Its exact-head local gate passed 2,819 tests, zero skips and ten checks; receipt SHA-256 baf3174f306b38bd0935963ab7c9c008ff4a90508d7a0f13d6ebdcba3aa97129. The five applicable pre-merge workflows and three post-merge workflows succeeded. Linux evidence is limited to PASS_READ_ONLY_PREFLIGHT, not B-06 operational qualification. The recorded technical opinion was AI-assisted, not independent human review.
+
+PR #135 remains open/draft at published head decf37bfcd74306f2d5d819c422b5476b7c14119. Its separate local reconciliation branch preserves that head and merges current main; its test-only G-02 process-interruption regression and documentation are retained. The reconciled tree preserves all three exclusive paths. Its exact-head local result is recorded in the SHA-bound receipt named in the local gate record. No push, PR update, or merge of #135 is implied here.
+
+Keep B-06 operational controls, G-04 and final M4-03 acceptance blocked as separate gates. Preserve the frozen Windows candidate, all existing source/spend/privacy restrictions, main protections and prior receipts. This plan does not promote any operational capability.
+
+## Historical integrated M3/M4 baseline and local G-02 continuation - 2026-12-02
 
 Main `39a48d9b31bc14b8616f4e152cdf781ba1bc9443` is the normal merge of PR #132 exact head `8be0efe1cda2a06f362351d4ba9d95251692ea26`, with prior main `996c44b223cc4b2b5143cfbca7839388f5c2ca38` as first parent and exact validated tree `a8de6304ca0bbb702033d7c689e6d8bc080a3e04`. All 12 active PR checks and nine post-merge checks passed; hosted Python 3.11/3.12/3.13 each reported 2013 passes, three optional engine skips and one existing warning. Post-merge combined coverage returned to 86.4880059970015%, with the exact three lines and two branches missing from the PR run recovered; the cause of variability is not established. Post-merge receipt SHA-256 `effb114698ed40eb5b08730469681bacf375f509a914eab562629eb40242a0cc`. The local PR gate passed 2016 tests and all ten checks; earlier receipts remain SHA-bound. The scoped owner review exception is not independent review. No open PRs were observed at this checkpoint. M3 engineering and preliminary M4-03 compatibility are integrated, not operational acceptance or release.
 
@@ -43,6 +51,30 @@ Linux process evidence remains unavailable locally (WSL exposes only the
 Docker utility distribution and the Docker Linux engine is not running); B-08
 blocks hosted Actions under the zero-spend rule. B-06 keeps environment,
 budget, measured-goal and release acceptance with the owner/operator.
+
+The unpublished B-06 ALT-02 to ALT-05 preparation candidate is tracked
+separately on `agent/b06-alt02-platform-contracts`, based on
+`f017d48ad37ee8b8b6473998d8dc4078dd44f648`. See the [platform preparation
+map](B06_PLATFORM_EQUIVALENCE.md) for fixture-only Linux adapters, the partial
+security-equivalence matrix, adversarial tests and the remaining operational
+acceptance boundary. This offline work neither resolves B-06 nor changes the
+main milestone sequence.
+
+## B-06 ALT-06/07 validation baseline — 2026-12-05
+
+The requested starting candidate at `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`
+(tree `45e768eb03e977b127de4137048151fc334df026`) passed the complete local
+gate: 2,776 tests, zero skips, all ten checks. Its receipt and SHA-256 are
+recorded in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). The earlier 2,744-test
+receipt remains bound to `a10a4d15`; no count is transferred between heads.
+
+The follow-on preparation adds a sanitized read-only adapter smoke to the
+existing Ubuntu API CI job, adds `cgroup.controllers` availability and relative
+hierarchy depth to the read-only snapshot, and preserves all operational
+blocks. The smoke is not an ALT-06 operational cycle. Linux execution and
+hosted workflow results remain unverified; current descendants require their
+own exact-head receipt. Keep the frozen Windows candidate and the main
+milestone sequence unchanged.
 
 ## 1. Product goal and scope
 

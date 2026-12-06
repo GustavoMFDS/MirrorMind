@@ -1,5 +1,35 @@
 # MirrorMind — system map
 
+## PR #136 audit correction architecture — baseline `86546e4`
+
+The [correction walkthrough](changes/PR136_AUDIT_CORRECTIONS.md) covers five connected boundaries: immutable B-06 image references, bounded Linux observation, fictional controller serialization, shared temporal validation across memory and journal paths, and detached journal snapshots. Linux operations are checked before and after synchronous syscalls; late results are rejected, but a syscall that never returns cannot be interrupted by this implementation. Digest pins and wheel byte hashes establish input identity only, not origin or safety. None of these preparation modules is wired into runtime authorization. B-06 operational blockers remain open.
+
+## Historical B-06 Linux smoke evidence — exact code head `554d5cf`
+
+PR #136 code head `554d5cfbeabf1d0cfceca54bda049afc534c9723` passed the local
+10-check gate and the official read-only Linux adapter smoke. The hosted smoke
+observed identity/procfs, stable cgroup-v2 membership and required controllers,
+filesystem capacity, and path-permission metadata. It did not exercise writes,
+enforcement, event collection, process control, external custody or an
+operational campaign. The preceding `26e8c76` run exposed a bounded
+`cgroup_cpu_stats_invalid` parser rejection; a regression now covers a valid
+namespaced `cpu.stat` key and malformed-dot refusals. Exact runner input remains
+unavailable, so do not claim byte-for-byte reproduction. See the
+[ALT-06 walkthrough](changes/B06_ALT06_OPERATIONAL_READINESS.md).
+
+## Historical initial B-06 candidate and Linux evidence — 2026-12-05
+
+PR #136 is under review from `agent/b06-alt02-platform-contracts`, initially
+at `f4211ab6170c1a7206fce3eca6d5e9e1e65666ff` based on main
+`39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. The first hosted Ubuntu 26.04.1
+smoke reported identity/procfs, then failed closed inside
+`LinuxCgroupV2Observer.observe` with exit 2. No Linux PASS or operational B-06
+acceptance is established. The local diagnostic follow-up adds only
+allow-listed stage/error codes; its own exact-head gate and hosted run remain
+required. Preserve the original candidate receipt and the frozen Windows
+candidate. See [ALT-06 readiness](changes/B06_ALT06_OPERATIONAL_READINESS.md)
+for the recorded output and limits.
+
 ## Current M3-02/03/04/05 local execution and operations path
 
 The integrated `main` baseline is `334dbcbe25a3a48057230f3b29cff0b2228a0bd3` after PR #133. PR #134 is a draft at published head `90d68352f7e8904134c6520d91407c4f05f9ff73`; its local descendant corrects whole-package Linux typing for Windows-only native APIs. `job_supervisor.py` now describes the narrow `ctypes` and `msvcrt` surfaces with protocols and guards their access by platform. Local mypy checks cover Python 3.11 `linux` and `win32`; the Windows focused suite exercises actual Job Object and CRT lock paths. The candidate remains unpublished; its SHA-bound local receipt, not earlier M3 receipts, records the exact full-gate result. This type correction does not add a public route, deployed service or operational acceptance.
@@ -772,6 +802,225 @@ uses synthetic data and an ephemeral SQLite store. Measurement v2 reports concur
 
 The [compatibility acceptance record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md) verifies the two default synthetic CLI paths independently of the opposite domain and optional engine; shared contracts remain unchanged. Only explicit retail mappings use the pinned worker. M3-05 and release acceptance remain separate.
 
+## B-06 local preparation (unpublished)
+
+The [B-06 preparation module](../../scripts/prepare_b06_qualification.py) composes fictional principals and explicit local ledger policy, and evaluates proposed numeric thresholds. No service or campaign entrypoint is added.
+
+The preparation module now includes a bounded cgroup v2 snapshot decoder and monotonic interval helper. Neither reads the host nor launches a campaign; membership, ACLs, egress and enforced limits remain unverified.
+
+## B-06 offline image preparation
+
+The [B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md) separates build inputs from runtime evidence; its recipe has no API or campaign entrypoint.
+
+## B-06 context validation (preparation only)
+
+[B-06 context validator](../../scripts/validate_b06_build_context.py) is a read-only local preparation utility; source Git object and ZIP/RECORD checks emit a manifest with no build or campaign authority.
+
+## B-06 builder isolation preparation
+
+The [B-06 builder isolation planner](../../scripts/prepare_b06_builder_isolation.py) is a pure preparation utility. It models exact rule scope and rollback observations; no OS adapter, host settings change or build is available.
+
+The [B-06 fictional journal](../../scripts/prepare_b06_isolation_journal.py) persists plan-bound preparation transitions; it emits no OS mutation or actual watchdog action.
+
+[B-06 fake operation coordinator](../../scripts/prepare_b06_isolation_adapter.py) composes fictional rules and SQLite journal transitions; no privileged adapter or actual watchdog.
+
+The [persistent fictional backend](../../scripts/prepare_b06_isolation_adapter.py) can be reopened by a separate process after the fixture parent reaps the controller. No autonomous timer or actual OS adapter.
+
+The [fictional supervisor](../../scripts/prepare_b06_isolation_supervisor.py) owns a fixed spawned fixture child and reopens temporary fake stores after reaping. It is not a privileged watchdog.
+
+[Windows firewall adapter source](../../scripts/B06WindowsFirewallAdapter.psm1) contains private, unconditionally blocked NetSecurity branches; [watchdog source](../../scripts/B06WindowsIsolationWatchdog.ps1) has no protected-journal dispatch or armed execution.
+
+The [locked B-06 Windows adapter](../../scripts/B06WindowsFirewallAdapter.psm1) authenticates fictional journal bytes and produces nonauthorizing recovery candidates. Private local file/mutex/dispatch branches remain blocked.
+
+The [B-06 Windows adapter](../../scripts/B06WindowsFirewallAdapter.psm1) now binds recovery candidates to authenticated checkpoint generations. The private file and DPAPI paths are unexecuted, and the independent checkpoint advance gate always refuses.
+
+The [direct image protocol](../../scripts/prepare_b06_direct_image.py) is an inert alternative to BuildKit; it freezes reviewed input mapping and proposed command arguments without executing them.
+
+[Direct transfer preparation](../../scripts/prepare_b06_direct_transfer.py) constructs and verifies bounded archive bytes and provides a fictional receipt coordinator with a locked live entrypoint.
+
+[Direct executor preparation](../../scripts/prepare_b06_direct_executor.py) binds inspection expectations to exact acquired OCI config bytes; live Docker dispatch is disabled and daemon-side reconciliation is not implemented.
+
+The locked direct transport can stream fictional bytes to an exclusive bounded output file; no actual image export, writable-layer quota or daemon-side cancellation is verified.
+
+[Direct preparation monitor](../../scripts/prepare_b06_direct_monitor.py) implements preparation-only budget decisions and latched refusal; it does not measure actual storage or dispatch Docker commands.
+
+[Unified direct controller](../../scripts/prepare_b06_direct_controller.py) integrates preflight, monitored preparation, transfer/readback, image configuration and recovery decisions in a nonexecuting fixture path.
+
+[Direct intent journal](../../scripts/prepare_b06_direct_intent.py) optionally precedes fixture controller begin and follows validated finish with FULL-synchronous SQLite events. Read-only reopen identifies interrupted operations but never resumes or authorizes dispatch.
+
+[Local client binding](../../scripts/prepare_b06_direct_client.py) optionally binds the executable/context digest to the intent journal and rechecks it before fictional begin/finish. Extra context runtime metadata blocks binding; daemon identity and protected custody remain unverified.
+
+[Exclusive client profile](../../scripts/prepare_b06_direct_profile.py) creates only new session-specific config/home/temp/work directories, verifies the exact inventory and fixed bytes, and optionally binds their digest to the controller journal. Command proposals are inert; host ACL, daemon identity and egress are unverified.
+
+[B-06 custody survey](../../scripts/observe_b06_direct_custody.ps1) enumerates exact profile/client paths and ancestors and acquires raw owner/DACL observations. The [classifier](../../scripts/prepare_b06_direct_custody.py) rejects unreviewed mutating grants, unreviewed owners and incomplete or uncertain descriptors without granting operational authority.
+
+[Read-only stage admission preparation](../../scripts/prepare_b06_direct_admission.py) pins the historical staging receipt and verifies exact deterministic archive bytes; the future source/destination comparison is nonauthorizing and checks all staged files, including the nontransferred Dockerfile.
+
+[Host storage observation](../../scripts/prepare_b06_direct_host_storage.py) resolves the candidate VHDX and custody directory to Windows volume GUIDs, reads caller-available and total free bytes, and compares two observations under the preparation deadline policy. It never creates an operational preflight or claims guest capacity.
+
+[VHDX observation](../../scripts/prepare_b06_direct_vhdx.py) uses Windows OpenVirtualDisk with GET_INFO access and GetVirtualDiskInformation; validates metadata against the existing file and checks identity before/after. It does not attach a disk, establish guest filesystem space or bind a live daemon.
+
+The preparation-only [generation fence](../../scripts/prepare_b06_direct_generation.py) binds normalized storage observations to the plan, guest/host identities and attachment epoch. It is not yet wired to live dispatch or a trusted collector; an unbroken sequence of accepted normalized windows does not establish operational custody.
+
+The [HCS event reader](../../scripts/observe_b06_hcs_events.ps1) collects a bounded contiguous event window, with anchor and tail readback. The [validator](../../scripts/prepare_b06_direct_hcs.py) binds normalized events to the generation fence. Target-VM events and unknown VM identities refuse continuity; unrelated event payloads are omitted. The caller must independently protect the cursor and establish complete acquisition; no live controller or continuous custody claim.
+
+The preparation-only [cursor journal and observation cycle](../../scripts/prepare_b06_direct_cursor.py) persists acquisition intent and decision, validates normalized HCS events and supplied generation/metrics, and refuses retries after failure. The callback must enforce its own I/O deadline; neither journal nor cycle authenticates metrics or permits Docker dispatch.
+
+The preparation-only [acquisition supervisor](../../scripts/prepare_b06_direct_supervisor.py) brackets supplied metrics with two exact HCS windows, refuses before metrics on a blocking event, and applies a common monotonic deadline. The HCS reader and host-only probe use fixed bounded child processes; guest/daemon metric dispatch remains disabled. This is not operational monitoring or continuous identity proof.
+
+The [daemon/guest adapter](../../scripts/prepare_b06_direct_guest.py) provides a candidate metric callback for the bounded supervisor. It checks the running distribution list, exact isolated client profile, fixed commands and observed generation. Live read-only dispatch is conditional on explicit wake-race acceptance; the boolean is not an authorization system. WSL state checks cannot guarantee no wake between checks. Per-sample endpoint-process attestation, continuous binding and operational authority remain unresolved.
+
+The [endpoint observer](../../scripts/prepare_b06_direct_endpoint.py) binds the fixed Windows Docker pipe to the server PID, creation time, backend path and pinned file identity/hash during a native observation. The guest adapter requires the expected epoch before dispatch and compares it around both info queries and the acquisition. This is point-in-time evidence, not authentication of loaded executable bytes or a continuous lease; independent custody and persistent epoch binding remain open.
+
+The cursor schema-2 header binds the expected endpoint digest to accepted metric evidence; schema 1 stays compatible with historical read-only journals. This is a pin consistency check, not independently authenticated or anti-rollback custody.
+
+The preparation-only [persistent HCS worker](../../scripts/prepare_b06_direct_hcs_worker.py) supplies the existing supervisor collector callback, with fixed VM, pinned source bytes, sequence/cursor response validation, bounded framing and terminal transport refusal. It does not implement a production runtime lease or process-tree containment. Close its context on any supervisor refusal.
+
+On Windows the persistent HCS transport now uses [Job Object containment](../../scripts/prepare_b06_direct_job.py). A fixed isolated base-Python bootstrap waits for release after verified membership, then launches the worker. Normal close and timeout terminate the job and check zero active processes. The shared one-shot transport is unchanged; this is not a guarantee covering interpreter startup, external services, privileged actors or a hard cleanup deadline.
+
+The shared one-shot transport now also uses the gated Windows Job Object launcher, preserving explicit cwd/env and binary input. It refuses unexpected surviving job processes and verifies zero active processes before acceptance. External service work and non-Windows descendants remain outside this containment.
+
+The Windows one-shot transport now attaches bounded diagnostic member snapshots and safe executable basenames to transport refusals. The guest adapter attaches fixed acquisition-stage labels. Diagnostic success or failure cannot replace mandatory refusal and job termination.
+
+The preparation-only [HostWorker](../../scripts/prepare_b06_direct_host_worker.py) reuses the contained persistent transport with fixed plan/backing/export paths and a sequence-bound host-only request. The guest adapter optionally accepts an exact bound worker; the default one-shot path is preserved. Both use the same parent-side host reconciliation. Warm it outside the cycle; no fallback on refusal. Close its context after any cycle refusal.
+
+The preparation guest adapter optionally uses the exact [EndpointWorker](../../scripts/prepare_b06_direct_endpoint_worker.py), bound to one expected epoch and six named source pins. Each request invokes the existing native observation and full backend digest, with per-request pipe/process handle closure and exact parent reconciliation. The passive WSL guard and separate wake-race approval remain required. The one-shot default remains unchanged; close the worker context on refusal.
+
+The preparation guest adapter optionally accepts an exact bound [WslWorker](../../scripts/prepare_b06_direct_wsl_worker.py). Its standard-library base-Python process executes only the fixed passive WSL list, under the existing job. All eleven guards retain fresh listing and pre/post WSL binary hashes. Exactly two active job members are required after each successful request. The caller owns context cleanup; no cache, fallback or atomic running-state lease.
+
+The one-shot Windows refusal diagnostic now uses a bounded native-image fallback when the primary process image lookup fails. It reports numeric lookup/wait errors, the bootstrap PID and verified empty job accounting after mandatory termination. These are point-in-time diagnostics, not executable attestation or proof of the cause of a survivor.
+
+The preparation-only fixed guest query opts into the direct suspended Windows one-shot launcher. The executable is created with explicit stdio inheritance, assigned to the private kill-on-close job, verified as its sole active member, and resumed only within the existing deadline. Other one-shot and persistent callers keep the gated bootstrap. The direct launcher is not atomic job assignment at creation and does not protect against privileged actors or external services.
+
+The fixed direct guest query opts into natural job drain after a successful root exit and complete pipe transfers. The original transport deadline remains the only acceptance budget. Zero active members must be observed before return, with a second cleanup check and final deadline check. Other callers retain immediate survivor refusal. ProcessResult includes diagnostic-only drain count and elapsed time; no operational Sample or capability promotion.
+
+The shared persistent _Transport.close now attempts bounded child reaping and thread/pipe cleanup even if Job.terminate or job accounting verification raises. The transport becomes closed before cleanup, never retries automatically, and only marks job_empty_verified after successful job termination/verification and handle closure. If thread ownership is unresolved, pipes are not closed concurrently.
+
+The fixed guest measure function has opt-in timing diagnostics via an empty caller-owned list. Records are fixed stage labels, monotonic elapsed nanoseconds, and normal-return flags, separate from Metrics and acquisition acceptance. The 26-record success path covers 21 existing acquisition calls and five local verification/decoding stages; repeated WSL labels are distinguished by sequence. The supervisor still enforces the original common deadline and journal checks.
+
+Preparation-only supervisor ProfileSession binds one fresh ObservationCycle, wraps the existing run_cycle and passes a fresh timing list to the metric callback. It separates supervisor return from diagnostic validation, limits attempts to 30 and stops on refusal or inconsistency without rewriting the authoritative cursor journal. The audit module validates ordered stages and aggregates only the audited successful prefix. Records are in memory; no automatic persistence, live adapter, or operational authority.
+
+The preparation-only DurableProfileSession wraps ProfileSession in an exclusive sibling b06-profile directory. Its header pins the cursor header; at most 30 intent/completion pairs bind the exact cursor record count and digest. Writes use exclusive creation, flush/fsync and bounded readback. Cursor acceptance remains authoritative; diagnostic inspection reports pending and cursor state separately and never permits resume. The wrapper is serialized and not a live dispatcher.
+
+The cursor reader now optionally returns validated canonical rows from the same full traversal. The diagnostic binder compares two independently validated snapshots (state, count and every row); it no longer reopens all records in a third traversal. Legacy _read callers retain their two-value interface and no row retention. No cached snapshot is reused across writes.
+
+## B-06 offline platform-preparation boundary
+
+The ALT-02 to ALT-05 candidate is isolated from MirrorMind's runtime/API and from the preserved Windows operational candidate. It turns caller-supplied records into bounded structural evidence, then provides Linux fixture adapters for semantic comparison. No fixture invokes a host collector, changes a limit, launches a process or promotes a capability.
+
+```mermaid
+flowchart LR
+  F[Caller-supplied fixture records] --> C[ALT-02 typed contracts]
+  C --> S[OfflineSession reconciliation]
+  S --> J[Schema-2 Journal]
+  J --> A[Optional caller-retained anchor comparison]
+  LF[Linux identity/event fixtures] --> C
+  CF[cgroup v2 snapshot fixture] --> R[Pure cgroup decoder]
+  AF[Normalized POSIX ACL fixture] --> P[ACL semantic assessor]
+  B[Live enforcer/supervisor/custody] --> X[Fixed fail-closed adapters]
+```
+
+The detail map is [B06_PLATFORM_EQUIVALENCE](B06_PLATFORM_EQUIVALENCE.md). Its matrix distinguishes fixture/parser behavior from live observation and operational parity. None of these ALT-02/ALT-03 fixture modules is imported by the API or worker entrypoints.
+
+## B-06 ALT-06 read-only Linux preparation
+
+[`prepare_b06_alt06_linux.py`](../../scripts/prepare_b06_alt06_linux.py) adds
+standalone read-only system collectors. `LinuxProcfsIdentityProvider` reads
+boot ID, PID start ticks, namespace references and storage mount identity, then
+reuses the ALT-03 fixture digest mapping to preserve ALT-02 `Identity` shape.
+`LinuxCgroupV2Observer` brackets cgroup v2 files with process start-time,
+membership, namespace and mount checks, and records the available controller
+set and relative hierarchy depth. `observe_filesystem` reads global
+`statvfs` counters; `observe_regular_file` records one file's metadata/size
+without reading content. `inspect_posix_custody` walks every directory
+component by file descriptor with no-follow opens and hashes
+owner/mode/access/default ACL facts. Raw identifiers and ACL data are not
+returned or logged.
+
+```mermaid
+flowchart LR
+  PROC[/proc/PID] --> ID[LinuxProcfsIdentityProvider]
+  CG[/sys/fs/cgroup v2] --> OBS[LinuxCgroupV2Observer]
+  FS[filesystem descriptor] --> STAT[observe_filesystem]
+  FILE[regular journal descriptor] --> SIZE[observe_regular_file]
+  ACL[ancestor directory descriptors] --> CUST[inspect_posix_custody]
+  ID --> D[bounded identity digests]
+  OBS --> M[CPU/memory/PID/OOM snapshot]
+  STAT --> S[filesystem-wide bytes]
+  SIZE --> BYTES[exact file size]
+  CUST --> A[local ACL evidence digest]
+  EV[authoritative events] --> BLOCK[blocked pending source and loss proof]
+  LIMIT[resource writes] --> BLOCK2[blocked pending target and limits]
+  PROCCTL[process control] --> BLOCK3[blocked pending contained supervisor]
+  ANCHOR[external anchor] --> BLOCK4[blocked pending independent custodian]
+```
+
+[`run_b06_alt06_linux_smoke.py`](../../scripts/run_b06_alt06_linux_smoke.py)
+is the standalone read-only CI entry point. `main()` rejects non-Linux and
+root execution before launching a helper. On Linux it creates a one-shot
+`_LinuxSmokeSession`, which invokes the existing
+[`_bounded_process`](../../scripts/prepare_b06_direct_executor.py) transport
+with a fixed isolated Python bootstrap, a bounded JSON request and one absolute
+monotonic deadline. The worker runs the existing read-only observers and emits
+one bounded JSON response containing a random session token, its PID, the
+deadline and the sanitized report. The parent accepts only one complete
+newline-terminated frame before that same deadline, checks the session token
+and direct-child PID, validates the report's fixed key/value vocabulary, and
+requires executor-confirmed process and pipe cleanup. On Windows the smoke
+entrypoint refuses before execution; the executor's Job Object remains the
+owner boundary for its existing non-Linux callers.
+
+The acceptance deadline and supervisor wait share one timestamp. A separate
+one-second child wait and three bounded 0.1-second pipe joins are allowed after
+refusal to attempt termination and prove cleanup. These bounds do not make
+process creation, signal delivery, or an uninterruptible Linux syscall hard
+real-time. If the child or pipe cleanup is uncertain, the parent emits
+`BLOCKED`, marks host reads as unknown (`null`), requires recovery, and
+invalidates the session; it does not retry. No PID, token, boot/namespace ID,
+UID/GID, path, ACL bytes or exception text is returned. Helper failure reports
+use `host_reads_performed: null` because the child may have read host state
+before failing. Only exit 0 means the read-only preflight passed; exit 1 is a
+completed but failed observation; exit 2 is blocked or lacks trustworthy
+evidence. None of these outcomes verifies operational enforcement.
+
+```mermaid
+sequenceDiagram
+  participant CLI as Smoke parent
+  participant B as Existing bounded executor
+  participant H as Fixed helper child
+  participant O as Read-only Linux observers
+  CLI->>B: bounded JSON request + absolute monotonic deadline
+  B->>H: launch fixed isolated Python command
+  H->>O: identity, cgroup, filesystem and custody reads
+  O-->>H: sanitized bounded report
+  H-->>B: one JSON frame with token, PID and deadline
+  B-->>CLI: process result + cleanup confirmation
+  Note over CLI,O: Late, incomplete or invalid data is refused. Cleanup uncertainty yields BLOCKED and no retry.
+```
+
+Controlled-process regressions cover late/silent child, unexpected exit,
+partial/invalid/oversized response, semantically incomplete PASS claims,
+post-validation deadline expiry, session mismatch and uncertain cleanup.
+They do not reproduce a kernel task stuck in uninterruptible sleep or establish
+the hosted runner's runtime behavior.
+
+The first official Linux execution on PR #136 head `f4211ab` reported identity
+and procfs checks, then failed inside `LinuxCgroupV2Observer.observe` with
+`read_only_observer_unavailable` and exit 2. The original report omitted stage
+and errno. Later run `26e8c76` safely narrowed the refusal to
+`cgroup_cpu_stats_invalid`; a reproduced parser defect for a valid bounded
+namespaced key was corrected. Run `554d5cf` then passed the hosted read-only
+smoke. The exact `cpu.stat` row remains undisclosed, so the local regression
+supports but does not prove byte-level identity with the hosted condition.
+
+These readers are not wired to a qualification executor and do not modify
+resources or establish enforcement. The
+filesystem snapshot is global; the cgroup snapshot is not ALT-02 `Resources`;
+the ACL digest is not independent custody. Event collection, cgroup writes,
+process lifecycle, and external anchoring remain separate blocked contracts.
+See [ALT-06 readiness](changes/B06_ALT06_OPERATIONAL_READINESS.md) and
+[ALT-07 measurement protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md).
+
 ## G-02 process interruption
 
-The [G-02 process interruption regression](changes/G02_PROCESS_CRASH_RECOVERY.md) exercises the existing registry transaction across an abrupt child exit before COMMIT and verifies replay of the predecessor before a signed retry. No new transport or authority.
+The [G-02 process interruption regression](changes/G02_PROCESS_CRASH_RECOVERY.md) exercises the existing registry transaction across an abrupt child exit before COMMIT and verifies replay of the predecessor before a signed retry. The path is test-only: no new transport, production worker, authorization or external authority is introduced.

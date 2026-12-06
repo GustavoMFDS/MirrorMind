@@ -1,8 +1,92 @@
 # Local quality gate and historical Actions fallback
 
+## Current reconciliation gate — PR #135
+
+PR #136 is integrated at 978cd0fe7d60e7db435d9f1de257f04d841df97a. Its prior exact-head receipt remains bound to candidate f67d5083d84febd47b9159133da38d41f9b927aa; no result transfers to the PR #135 reconciliation.
+
+For the local PR #135 reconciliation, use the unchanged schema-2 gate on the final committed candidate and preserve the ignored receipt as results/local-quality-gate-<final-head>-pr135-reconciliation.json. Verify the receipt's head, tree, checks, counts, integrity and SHA-256. A local pass is not official CI, independent review, publication or operational acceptance. Do not edit tracked files after the gate and then attribute its receipt to the new SHA.
+
+## Historical PR #136 audit-correction gate checkpoint
+
+The historical `554d5cf` receipt below does not cover the later review corrections. Use the unchanged gate against the final committed candidate and preserve its SHA-bound receipt. The audit walkthrough explains the new regressions and their limits. A passing local gate is local engineering evidence only and does not satisfy B-06 operational acceptance or replace official CI.
+
+## PR #136 corrected cgroup parser candidate — exact head `554d5cf` (2026-12-05)
+
+The exact-head local schema-2 Quality Gate passed **2,789 tests, zero skips,
+and all 10 checks** on Python 3.13.5, with two existing warnings. Installation
+provenance is not verified. Receipt
+`results/local-quality-gate-554d5cfbeabf1d0cfceca54bda049afc534c9723-b06-alt06-cgroup-cpustat.json`
+has SHA-256
+`0DE836997458C0D6BBA4EA41C7102E2967024A74D304EDD42BD2749C3C944B99`; it records
+local evidence only.
+
+Official [Python API CI run #47581298318](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47581298318)
+passed on hosted Ubuntu 26.04.1 / Python 3.11.18. The read-only smoke emitted
+`PASS_READ_ONLY_PREFLIGHT`. Identity/procfs, stable cgroup-v2 membership,
+required controllers (`cpu`, `memory`, `pids`), filesystem observation and
+path-permission metadata all completed. The output did not include raw identity
+or paths. The operational-control fields remained not implemented, not
+configured, not verified or not run.
+
+Python 3.11, 3.12 and 3.13 each passed **2,759 tests, 30 skips and one warning**;
+the 30 skips are existing Windows Job Object tests and do not represent tests
+disabled to obtain Linux success. Twelve applicable workflow/check runs
+succeeded; the `deploy` and `release-rehearsal` jobs were skipped by conditions.
+Repository quality, docs catalog, research maintenance, public-site build and
+CodeQL checks also succeeded. None of these results qualifies B-06 operations.
+Any documentation-only descendant must receive its own exact-head local gate
+and hosted checks; this 554 receipt must not be attributed to it. See PR #136
+for the final branch head and separate receipt.
+
+The preceding diagnostic run on `26e8c76` exposed `cgroup_cpu_stats_invalid`.
+The runner's raw `cpu.stat` row was not reported; local red/green regression
+showed the parser rejected a valid bounded dotted statistic name. The fix and
+test are documented in [the ALT-06 walkthrough](changes/B06_ALT06_OPERATIONAL_READINESS.md).
+
+## PR #136 first hosted Linux smoke — exact head `f4211ab` (2026-12-05)
+
+The exact-head local schema-2 gate passed **2,785 tests, zero skips and all
+10 checks**, with two existing warnings. Receipt
+`results/local-quality-gate-f4211ab6170c1a7206fce3eca6d5e9e1e65666ff-b06-alt06-linux-smoke.json`,
+SHA-256 `46465F81936EC507E1F7145A17AE67C79B23F29984409A1C863EE1985B70B855`.
+It records local evidence only.
+
+[Python API CI run #47571947395](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47571947395)
+executed the read-only smoke on Ubuntu 26.04.1 / Python 3.11.18. The required
+`test` job failed at the smoke with exit 2 / `BLOCKED`, after dependency setup
+and `pip check` passed. The report showed identity and procfs checks but only
+the generic `read_only_observer_unavailable`; code order localizes the refusal
+to cgroup observation, while exact errno remains unknown. Ruff, coverage and
+artifact steps were skipped downstream; Python 3.12/3.13 compatibility and
+the other observed workflows succeeded. The smoke failure is not evidence of
+billing exhaustion.
+
+The candidate descendant adds safe failure-stage/error codes and synthetic
+redaction regressions. The focused diagnostic suite previously reported 43
+passed with one existing pytest cache warning; scoped Ruff passed. Those are
+not the full gate for the descendant. Preserve the original receipt unchanged;
+the descendant requires its own exact-SHA local receipt and a new hosted run.
+
 ## Receipt schema 2 - current procedure
 
 The ten-check gate below supersedes the six-check procedure. All receipts and checkpoint descriptions remain tied to their exact revisions. The local gate is not official CI.
+
+## Historical B-06 ALT-06 starting candidate — exact head `11cfdf8` (2026-12-05)
+
+The requested starting head `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`, tree
+`45e768eb03e977b127de4137048151fc334df026`, passed the unchanged schema-2
+local gate: **2,776 tests, zero skips and all ten checks** in 363.37 seconds
+on Python 3.13.5. Receipt
+`results/local-quality-gate-11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1-b06-alt06-prep.json`,
+SHA-256 `E05CF24825F1D72EFF209569F4F51E7809904BDC0BCD301E31E4C881F3D3CCFF`.
+The receipt records preserved integrity and
+`official_github_actions_status=not_checked_by_this_script`.
+
+The previous baseline receipt for `a10a4d15d8a1cc6fbc2e529734b707ebdeeab499`
+remains unchanged: 2,744 tests, zero skips, ten checks, SHA-256
+`63905D15988C64E684B5401B2DEC2BFC9ECF7965188A31C48221E1D427B1894E`. Do not
+transfer either result to a later smoke-preparation descendant; that candidate
+requires its own exact-head receipt.
 
 ## Current consolidated local M3 candidate
 

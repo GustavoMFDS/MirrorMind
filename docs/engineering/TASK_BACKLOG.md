@@ -1,12 +1,135 @@
 # Task backlog - prioritized execution register
 
-## Integrated M3/M4 baseline and local G-02 continuation - 2026-12-02
+## Current integration queue — 2026-12-06
 
-Main `39a48d9b31bc14b8616f4e152cdf781ba1bc9443` is the normal merge of PR #132 exact head `8be0efe1cda2a06f362351d4ba9d95251692ea26`, with prior main `996c44b223cc4b2b5143cfbca7839388f5c2ca38` as first parent and exact validated tree `a8de6304ca0bbb702033d7c689e6d8bc080a3e04`. All 12 active PR checks and nine post-merge checks passed; hosted Python 3.11/3.12/3.13 each reported 2013 passes, three optional engine skips and one existing warning. Post-merge combined coverage returned to 86.4880059970015%, with the exact three lines and two branches missing from the PR run recovered; the cause of variability is not established. Post-merge receipt SHA-256 `effb114698ed40eb5b08730469681bacf375f509a914eab562629eb40242a0cc`. The local PR gate passed 2016 tests and all ten checks; earlier receipts remain SHA-bound. The scoped owner review exception is not independent review. No open PRs were observed at this checkpoint. M3 engineering and preliminary M4-03 compatibility are integrated, not operational acceptance or release.
+PR #136 is integrated normally at 978cd0fe7d60e7db435d9f1de257f04d841df97a; exact candidate tree 3a9f6d9f4a177d38f4aa2c8ce560d899d821de56 is preserved. Its 2,819-test, zero-skip, 10-check local receipt and official pre/post-merge results are SHA-bound and documented in the current project status and local gate record.
 
-Continue locally with [G-02 process interruption regression](changes/G02_PROCESS_CRASH_RECOVERY.md): test-only synthetic signed SQLite registry recovery before COMMIT, with exact predecessor preservation and successful retry. Focused pre-commit suite: 54 passed, no skips. Fresh exact-head local gate and separate publication decision remain pending. No runtime, dependency, workflow or capability changes. Keep M3-05/B-06, G-04/B-03, B-01/B-02, B-04/B-05/B-08 and all existing source, spend and release restrictions. Earlier checkpoints are historical.
+PR #135 remains open/draft at its published decf37bfcd74306f2d5d819c422b5476b7c14119 head. A separate local reconciliation branch preserves the original head and integrates current main. Its change remains test/documentation-only. Read the final candidate exact-head receipt; do not infer a result from the old PR receipt. Publication, hosted checks, independent review and merge are separate decisions.
 
-## Historical PR #134 local correction checkpoint - 2026-12-02
+Preserve G-04, B-06 operational acceptance, M4-03 final acceptance and every external data, privacy, spend and release boundary. Do not create disconnected feature work while this review candidate is unresolved.
+
+## Historical PR #136 REV-136-002 follow-up checkpoint — pre-review
+
+The seven prior findings remain implemented on baseline `1e9ac600c7326f6f91018e479beb5b5f3b8cc735`. The active increment reuses the B-06 bounded process executor for one-shot Linux observation, with a shared monotonic acceptance/wait deadline, strict bounded IPC, direct-child identity binding, no retry, and a terminal failure state when cleanup is uncertain. New adversarial tests and documentation are being consolidated; the final acceptance evidence must come from a Quality Gate bound to the consolidated candidate exact SHA. Do not attribute the earlier 2,801-test receipt to this increment. Operational B-06 blockers and PR #135 remain unchanged.
+
+## Historical B-06 ALT-06 Linux validation checkpoint — exact code head `554d5cf`
+
+PR #136 remains a draft on `agent/b06-alt02-platform-contracts`, based on
+`main` `39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. The code-changing
+candidate evaluated by the local gate and hosted Linux CI is
+`554d5cfbeabf1d0cfceca54bda049afc534c9723`, tree
+`b7a75df4833c1713250c2c65af7bca1421c468d9`. The documentation-only checkpoint
+on this branch is a descendant; read the final PR head from GitHub and do not
+attribute the 554 receipt to that later SHA. Frozen Windows candidate
+`f017d48ad37ee8b8b6473998d8dc4078dd44f648` remains an ancestor. At 554, GitHub
+reported 60 commits, 102 changed paths, mergeable against main, zero reviews
+and draft state. PR #135 remains open and unchanged; its ten overlapping
+engineering-document paths and seven branch-to-branch content conflicts are
+tracked separately.
+
+The exact-head local schema-2 Quality Gate passed **2,789 tests, zero skips,
+and 10/10 checks** on Python 3.13.5. It reported two existing warnings and
+installation provenance is not verified. Receipt
+`results/local-quality-gate-554d5cfbeabf1d0cfceca54bda049afc534c9723-b06-alt06-cgroup-cpustat.json`
+has SHA-256
+`0DE836997458C0D6BBA4EA41C7102E2967024A74D304EDD42BD2749C3C944B99`.
+This is local evidence and applies only to that exact SHA/tree.
+
+The official PR run [#47581298318](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47581298318)
+passed on hosted Ubuntu 26.04.1 / Python 3.11.18. Its read-only smoke returned
+`PASS_READ_ONLY_PREFLIGHT`: identity and procfs were observed; cgroup-v2
+membership stayed stable; `cpu`, `memory` and `pids` were available; filesystem
+and path-permission metadata readers completed. Python 3.11, 3.12 and 3.13 CI
+jobs each passed 2,759 tests with 30 platform-specific Windows Job Object skips
+and one warning. The other applicable checks succeeded; deploy and
+release-rehearsal jobs were conditionally skipped. No skip was added to obtain
+this result.
+
+The previous diagnostic run on `26e8c76` reported only
+`cgroup_cpu_stats_invalid` at `cgroup_v2_observation`. The exact hosted `cpu.stat`
+row was not exposed. Locally, the parser rejection was reproduced with the
+bounded kernel statistic name `core_sched.force_idle_usec`; the parser now
+accepts one bounded dotted namespace segment while still rejecting malformed
+names and preserving duplicate/counter bounds. The new hosted smoke passed on
+that correction. This supports compatibility for this runner; it does not prove
+that the exact raw row matched the local fixture or that all Linux kernels are
+covered. See the [ALT-06 walkthrough](changes/B06_ALT06_OPERATIONAL_READINESS.md)
+and [debugging note](DEBUGGING.md).
+
+This PR does not establish resource enforcement, event continuity, process
+containment, independent custody, operational equivalence or B-06 acceptance.
+The documentation-only descendant requires its own exact-head local gate
+and official workflows; its SHA-bound receipt belongs to the final PR
+description. No merge, operational cycle, paid service, persistent runner,
+host change or release has occurred.
+
+## Historical initial B-06 Linux smoke checkpoint — 2026-12-05
+
+PR #136 is open as a draft at `f4211ab6170c1a7206fce3eca6d5e9e1e65666ff`,
+tree `949f87bdd0c6cae85808017a3a4192165edbb88f`, based on main
+`39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. Its exact-head local gate passed
+2,785 tests, zero skips and 10/10 checks (receipt SHA-256
+`46465F81936EC507E1F7145A17AE67C79B23F29984409A1C863EE1985B70B855`).
+
+The initial run #47571947395 failed closed without a safe stage. Diagnostic
+run #47580290235 later reported `cgroup_cpu_stats_invalid`. A local regression
+reproduced rejection of a valid bounded dotted `cpu.stat` key; the parser fix
+was followed by `PASS_READ_ONLY_PREFLIGHT` on run #47581298318. The exact raw
+runner row remains unknown. Preserve fail-closed behavior and do not infer
+operational equivalence from read-only compatibility.
+
+| Task | State | Next action / acceptance boundary |
+| --- | --- | --- |
+| ALT-06 read-only identity/resource/custody inspection | Implemented preparation code; first hosted execution reached identity/procfs then blocked in cgroup observer | Validate a new diagnostic candidate on GitHub-hosted Linux. A PASS proves only read-only compatibility/observation. |
+| ALT-06 failure diagnosis | Bounded parser defect reproduced locally and corrected; hosted follow-up smoke passed | Exact raw `cpu.stat` row remains unavailable. Keep parser bounds and fail-closed behavior; future incompatible keys remain diagnosable without raw values. |
+| ALT-06 event source | Blocked; no source selected | Owner/reviewer must select a kernel-backed source and approve scope, loss/gap monitoring, actor identity, privilege and retention. |
+| ALT-06 resource enforcement | Blocked; no admitted writable delegated cgroup | Owner/operator must select numeric ceilings and target; independently verify controller availability and effective inherited limits. |
+| ALT-06 process supervisor | Not implemented | Design/review atomic contained start, stable process handles, bounded termination, descendant cleanup and restart fencing after target selection. |
+| ALT-06 external anchor | Protocol designed; service/custodian not selected | Owner must identify independent storage/custodian, permissions, CAS/signature/retention and uncertain-write reconciliation; no remote service configured. |
+| ALT-06 qualification | Operational acceptance remains blocked before any cycle | Requires exact environment inventory, independent review and separate explicit one-cycle admission; 30-cycle run requires a later separate admission. |
+| ALT-07 performance | Method prepared; no measurements or SLO | Use only after ALT-06 admission; one-second sample target and max 30 sequential cycles, no invented thresholds. |
+| Infrastructure | Free GitHub-hosted Linux runner is available for this public repository; first cgroup smoke failed closed | Use hosted runner only for unprivileged compatibility/preflight and tests. A dedicated Linux machine or isolated VM remains necessary for operational semantics; no install, paid service, runner registration, or host modification. |
+
+PR #135 remains open and shares ten engineering-document paths with PR #136;
+a branch-to-branch merge-tree preview found seven content conflicts. PR #136
+has no conflict against current main. Keep both branches intact and reconcile
+shared documentation before deciding integration order.
+
+This queue does not close B-06/B-08, replace the Windows candidate, alter
+ALT-02, or imply operational acceptance. See [ALT-06](changes/B06_ALT06_OPERATIONAL_READINESS.md)
+and [ALT-07](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md).
+
+## Historical B-06 ALT-06/07 readiness preparation before first hosted run — 2026-12-05
+
+The requested starting checkpoint was `agent/b06-alt02-platform-contracts` at
+`11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`, tree
+`45e768eb03e977b127de4137048151fc334df026`, based on frozen Windows candidate
+`f017d48ad37ee8b8b6473998d8dc4078dd44f648`. Its exact-head local gate passed
+2,776 tests, zero skips and 10/10 checks; receipt SHA-256 is recorded in
+[LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). The previous `a10a4d15` receipt
+remains bound to its 2,744-test tree and is preserved separately. At that checkpoint, the follow-on smoke preparation had a 59-test focused
+ALT-03/ALT-06 result and had not yet run on Linux. See the current PR #136 section above. At the starting checkpoint,
+current GitHub `main` `39a48d9` was an ancestor (0 behind, 56 ahead) and a
+read-only merge-tree preview found no conflict. Recheck `main` before any later
+publication.
+
+| Task | State | Next action / acceptance boundary |
+| --- | --- | --- |
+| ALT-06 read-only identity/resource/custody inspection | Preparation readers passed the hosted read-only smoke on code head `554d5cf`; only read-only compatibility/observation is demonstrated | Preserve exact-head evidence; do not infer enforcement, authoritative events, containment, independent custody or operational parity. |
+| ALT-06 event source | Blocked; no source selected | Owner/reviewer must select a kernel-backed source and approve scope, loss/gap monitoring, actor identity, privilege and retention |
+| ALT-06 resource enforcement | Blocked; no admitted writable delegated cgroup | Owner/operator must select numeric ceilings and target; independently verify controller availability and effective inherited limits |
+| ALT-06 process supervisor | Not implemented | Design/review an atomic contained start, pidfd or equivalent, bounded termination, descendant cleanup and restart fencing after target selection |
+| ALT-06 external anchor | Protocol designed; service/custodian not selected | Owner must identify independent storage/custodian, permissions, CAS/signature/retention and uncertain-write reconciliation; no remote service configured |
+| ALT-06 qualification | Operational acceptance remains blocked; hosted smoke is not qualification | Requires a dedicated admitted target, effective limits, event continuity, process containment, external anchor, recovery evidence, independent review and separate explicit one-cycle admission; 30-cycle run requires a later separate admission. |
+| ALT-07 performance | Method prepared; no measurements or SLO | Use only after ALT-06 admission; one-second sample target and max 30 sequential cycles, no invented thresholds |
+| Infrastructure | Public GitHub-hosted Linux runner is available at zero runner cost for public repositories; actual cgroup controllers remain unverified | Use hosted runner only for unprivileged compatibility/preflight and tests. Human must identify an existing dedicated Linux machine or isolated Linux VM for operational semantics; no installation, paid service, runner registration, or host modification |
+
+This queue consolidates current B-06 preparation; it does not close B-06/B-08,
+replace the Windows candidate, alter ALT-02, or authorize publication. See
+[ALT-06](changes/B06_ALT06_OPERATIONAL_READINESS.md) and
+[ALT-07](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md).
+
+## Current PR #134 local correction checkpoint - 2026-12-02
 
 Integrated `main` remains `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. PR #134 is a draft at published head `90d68352f7e8904134c6520d91407c4f05f9ff73`; its official Repository Quality run failed at Linux whole-package mypy on Windows-only API attributes. The local descendant adds narrow runtime-guarded protocols for `ctypes` and `msvcrt`; the platform-targeted Python 3.11 checks pass on both `linux` and `win32`. The runtime adapter regression and jobs/authorization/API suite pass locally (138 tests, one pre-existing deprecation warning). No hosted rerun or publication occurred; read the exact-SHA local gate receipt for the final candidate. Preserve PR #132 and all external blockers.
 
@@ -589,7 +712,7 @@ coordination.
 | --- | --- | --- | --- | --- |
 | DOC-01 | P0 | ready | None | Reconcile stale introductory status, semantic map and current source/ledger; preserve dated evidence, resolve conflicting instructions, verify linked atlas. |
 | G-01 | P0 | integrated (experimental) | PR #50 | PR #61, consolidated by PR #66, implements the bounded read-only in-process signed current-head responder and typed store contract with clock/store failure regressions. No route, persistence, authentication, nonce ledger, deployed authority or live deployment is included; see the exact merged-state gate in the current checkpoint above. |
-| G-02 | P0 | integrated signed local CAS and denied-COMMIT regression; process-exit regression local candidate | G-01 | [G-02 process interruption](changes/G02_PROCESS_CRASH_RECOVERY.md) adds a test-only pre-COMMIT abrupt child exit, predecessor preservation and exact signed retry. Focused tests passed; fresh exact-head gate and publication pending. No power-loss durability, authenticated service mutation or independent authority. |
+| G-02 | P0 | locally reconciled; receipt is SHA-bound | G-01 | PR #135 preserves the test-only pre-COMMIT process-exit regression and documentation. Read the exact candidate receipt before any publication. No power-loss durability, authenticated service mutation or independent authority is established. |
 | G-03 | P0 | integrated normally at `86c1d88` | G-01, G-02 | Test-only HTTPS integration in [G-03](changes/G03_LOOPBACK_HTTPS_INTEGRATION.md) sends the existing urllib client through real loopback TLS to the in-process responder, using generated trust and a hostname-scoped resolver. Positive/adverse selectors cover exact-head equality/no grants, signed mismatch, expiry, HTTP 503/store failure, stopped-server refusal, fresh nonces and unchanged local state. Exact PR head `ba264e5` passed 1,812 tests/zero skips/ten local checks; five PR workflows and nine post-merge check runs succeeded. Owner-authorized exact-head exception; no independent review claim. No production listener, remote persistence or independent authority. |
 | G-04 | P1 | blocked | G-03, B-03 | Operational trust review: separately administered storage, key custody, identities, monitoring, authenticated access and restore evidence. Do not deploy or claim independence without approval. |
 | ENG-01 | P1 | ready | None | Keep canonical checkout clean; record exact gates, check remote CI and improve reproducibility without lowering protections. Review dependency and warning changes separately. |
@@ -664,7 +787,7 @@ with each executable slice; M3 consolidates operational enforcement.
 | --- | --- | --- | --- | --- |
 | M4-01 | P2 | integrated normally at main `eede530` from PR #127 head `5eb59e9`; documentation-only; independent review not recorded | M1F-02 | Source-based contract comparison and owner-selected domain proposal are recorded in [M4-01](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md). Exact-head local and hosted evidence are recorded in the merged PR. No runtime behavior or M4 capability is delivered. |
 | M4-02 | P2 | integrated at main `2b2e73f` from exact PR #130 head `36bce88`; offline synthetic experiment only | M4-01, M2-05 | [Maintenance workflow and evidence](M4_SYNTHETIC_MAINTENANCE.md). Exact-head local gate: 1,891 passed/zero skips/ten checks; official pre-merge: 1,888 passed/three optional skips/12 checks; nine post-merge checks succeeded. Preserve frozen protocol, original results, post-result correction and pre-run attestation limitation. M4-03, G-04 and operational release remain separate gates; no empirical or operational claim. |
-| M4-03 | P2 | preliminary compatibility integrated via PR #132; final acceptance blocked on M3-05 | M4-02, M3-05 | [Compatibility acceptance](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md): exact-head local gate, wheel/source preparation, 12 active PR checks and nine post-merge checks passed. Owner scoped review exception, no independent review claim. Final release and operational acceptance remain blocked. |
+| M4-03 | P2 | preliminary local reconciliation; final acceptance blocked on M3-05 | M4-02, M3-05 | [Compatibility acceptance](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md): reconcile existing test-only scope with integrated M3, rerun exact-head local and package/reproduction checks; publication, official CI, independent review and final release decision remain separate. |
 
 ## Task claim and update format
 
@@ -743,3 +866,17 @@ Publish only after disposition of full P3-F replay; no default promotion.
 
 ### P4 experimental integration
 P4-D is implemented and published as [PR #120](https://github.com/GustavoMFDS/MirrorMind/pull/120), stacked on [PR #119](https://github.com/GustavoMFDS/MirrorMind/pull/119). It freezes observed P3 pool weights and partition/intensity posteriors, preserves redrawn, expert-persistent and full-persistent semantics, and exposes an opt-in offline synthetic lab mode. The complete P4-B native replay passed on core `4aa0e18`; guard code `6cd8ea8` adds malformed-history validation, and documentation status-refresh head `36aedb6` passed 1,633 tests, zero skips and all six local checks. The replay was not repeated on the guard-only descendant. PR #120 remains draft pending independent review and the #119 integration decision. Do not promote a winner or repeat the bounded experiment without a new frozen protocol.
+
+## B-06 ALT-02 to ALT-07 status matrix — 2026-12-05
+
+| Slice | State | Evidence and remaining boundary |
+| --- | --- | --- |
+| ALT-02 contracts and durable journal | Implemented in the local candidate; ALT-R03/R04/R05 regressions cover external-anchor mismatch, uncertain persistence, and evidence/time/cursor binding | [Source walkthrough](changes/B06_ALT02_PLATFORM_CONTRACTS.md). External anchor custody, physical durability and operational recovery remain unimplemented. |
+| ALT-03 / ALT-06 Linux adapters | ALT-03 identity/event/cgroup/ACL fixtures remain; ALT-06 read-only procfs identity, cgroup counters/controllers, filesystem, regular-file and POSIX ACL readers passed the hosted smoke on code head `554d5cf`. | [Platform matrix](B06_PLATFORM_EQUIVALENCE.md), [ALT-06 readiness](changes/B06_ALT06_OPERATIONAL_READINESS.md) and [smoke script](../../scripts/run_b06_alt06_linux_smoke.py). The exact runner result is limited to one ephemeral Ubuntu job; live enforcement, process supervision, authoritative events, transport, egress denial and independent custody remain blocked. |
+| ALT-04 security equivalence | Partial matrix; semantic differences and state are recorded per protection | No operational-equivalence row is approved from Windows tests or fixtures. Host-specific evidence and independent review remain required. |
+| ALT-05 synthetic validation | Adversarial, multi-cycle, thread/process concurrency and abrupt-exit regressions are present | Focused ALT-02/ALT-03 tests passed 125; scoped Ruff and documentation guards passed. A separate restricted composite run hit AppContainer `os.link` error 5 in an existing B-06 backup regression after 140 tests passed. Preserve both results. Any full-gate outcome is scoped to the final SHA-bound receipt; no hosted CI is claimed. |
+| ALT-06 operational readiness | Read-only hosted smoke passed on code head `554d5cf`; operational acceptance remains blocked | Existing Ubuntu `ci.yml` job is the integration point. Event source, effective enforcement, process containment, custody, independent anchor, target admission and recovery evidence remain outstanding. |
+| ALT-07 performance protocol | Measurement method prepared; no performance result or SLO claimed | [ALT-07 protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md) defines phase timings, CPU/memory/storage samples, reconciliation overhead and recovery measurements. One-second sampling remains a target. Requires admitted target and separate cycle authorization. |
+| B-06 operational acceptance | Blocked | Keep the [operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md), target environment, owner/operator decisions, measured recovery and independent review as separate requirements. |
+
+This preparation was unpublished at this checkpoint and was later published for review as PR #136. It remains separate from the preserved Windows branch. M3 and M4 work is outside this B-06 task.

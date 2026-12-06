@@ -54,3 +54,7 @@ Reconciliation pre-commit validation: 26 focused tests passed, zero skips, in 34
 ## 8. Integrated preliminary compatibility (2026-12-02)
 
 PR #132 exact head `8be0efe1cda2a06f362351d4ba9d95251692ea26` passed 2016 local tests, zero skips and all ten checks; exact-head source preparation and wheel smoke passed. Twelve active PR checks succeeded; deploy and release-rehearsal were conditional skips. Main `39a48d9b31bc14b8616f4e152cdf781ba1bc9443` matches the validated candidate tree and passed nine post-merge checks. Each hosted Python version passed 2013 tests with three optional WorldKernel skips and one warning; combined coverage 86.4880059970015%. Receipt SHA-256 `effb114698ed40eb5b08730469681bacf375f509a914eab562629eb40242a0cc`. Owner authorized only an exact-head review exception and preliminary integration. Final M4-03 acceptance and operational release remain blocked on M3-05/B-06; preserve G-04.
+
+## PR #136 integration and separate acceptance gates — 2026-12-06
+
+PR #136 merged normally at 978cd0fe7d60e7db435d9f1de257f04d841df97a, with integrated tree 3a9f6d9f4a177d38f4aa2c8ce560d899d821de56 matching its reviewed candidate. The merge does not alter M4-03 acceptance criteria. M4-03 final compatibility acceptance, G-04 and B-06 operational acceptance remain independent gates. The G-02 process-exit test added alongside this note is test-only evidence and grants no operational authority.

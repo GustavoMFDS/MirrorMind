@@ -1,5 +1,107 @@
 # Debugging and recovery playbook
 
+## PR #136 Linux smoke deadline and cleanup
+
+The smoke has two evidence outcomes after its fixed worker starts:
+
+- `helper_wait_deadline_expired` with `cleanup_confirmation: verified`: the
+  parent refused late/missing evidence and confirmed direct-child/pipe cleanup.
+  The session is terminal. Do not retry within that session; start a new smoke
+  only after checking that no previous helper remains.
+- `helper_cleanup_unverified` with `recovery_required: true`: child termination,
+  reaping, or pipe ownership could not be proven. Treat the environment as
+  BLOCKED; inspect the process/runner state and recover it before another
+  attempt. The report keeps no raw PID and sets `host_reads_performed: null`
+  because the child may have completed some host reads before failure.
+
+`helper_response_incomplete`, `helper_response_invalid`,
+`helper_response_oversized`, and `helper_identity_mismatch` reject the
+entire helper report. They never preserve partial output as evidence and do not
+trigger an automatic retry. A passing read-only preflight says nothing about
+enforcement or operational acceptance. Process wait and pipe joins are bounded
+attempts; they cannot prove a hard syscall deadline if Linux holds a task in
+uninterruptible sleep. See the detailed [ALT-06 helper contract](changes/B06_ALT06_OPERATIONAL_READINESS.md#bounded-execution-of-the-read-only-smoke).
+
+## B-06 ALT-06 cgroup `cpu.stat` parser diagnosis — 2026-12-05
+
+Run [#47580290235](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47580290235)
+on code head `26e8c76` safely reported `cgroup_cpu_stats_invalid` at
+`cgroup_v2_observation`. It did not expose the runner's raw `cpu.stat` row, so
+the exact host input remains unknown. A local regression reproduced the parser
+rejecting `core_sched.force_idle_usec`, a bounded dotted key emitted by Linux
+cgroup-v2 code when core scheduling stats are enabled
+([upstream kernel source](https://code.googlesource.com/linux/torvalds/linux/%2B/f24ba334afafc70c3149e9db9c0cf8ecc6d52a09/kernel/cgroup/rstat.c)).
+
+`_CGROUP_STAT_KEY_PATTERN` now permits one bounded `namespace.key` pair. The
+regression `test_cgroup_stats_accept_namespaced_kernel_keys_and_reject_bad_names`
+checks this input and rejects leading, trailing, repeated or excessive dots.
+Duplicate-key and numeric-counter bounds remain enforced. This is a reproduced
+parser defect and a compatible documented kernel spelling; it does not prove
+the runner contained that exact row.
+
+Follow-up [run #47581298318](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47581298318)
+completed the read-only smoke as `PASS_READ_ONLY_PREFLIGHT`; all GitHub Actions
+workflows and applicable checks for code head `554d5cf` succeeded. The result
+establishes read-only observation compatibility on that ephemeral hosted runner
+only. It says nothing about enforcement, parent limits, event completeness,
+process containment, independent custody or operations. Do not publish raw
+runner identifiers or measurements from its report.
+
+## Historical initial B-06 ALT-06 Linux observation refusal
+
+The first hosted execution of the smoke on PR #136 (run
+[47571947395](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47571947395))
+reached the cgroup observer after identity/procfs checks, then emitted only
+`read_only_observer_unavailable`; the log contained no OS errno. The diagnostic
+follow-up reports a fixed `failure_stage` and allow-listed `failure_code`.
+`cgroup_attribute_<known-file>_<errno>` identifies a single pseudo-file open or
+read refusal; `cgroup_io_<errno>` identifies another cgroup I/O failure;
+`cgroup_observation_rejected` identifies a bounded invariant/parser refusal.
+These codes contain no host path or original exception text. The first run
+proves a hosted cgroup-observer refusal, not the underlying kernel cause, a
+billing problem, or a successful Linux smoke. Keep exit 2 and the required CI
+check intact until the cause is understood.
+
+The preparation-only readers in `scripts/prepare_b06_alt06_linux.py` are
+Linux-specific and read-only. A `live B-06 adapter requires Linux` refusal on
+Windows is expected; do not disable the platform guard. On Linux, a sanitized
+`... observation failed closed` error means an input, identity, mount,
+membership, ACL, or bounded read could not be trusted. Inspect the target
+locally without printing raw PIDs, ACLs, usernames, or environment values.
+
+The read-only smoke returns `BLOCKED` on non-Linux, root invocation, or when
+required observers are unavailable. Non-Linux returns before any host probe;
+root returns after reading only the caller's effective UID, before any Linux
+adapter read. A `PASS_READ_ONLY_PREFLIGHT` means only that the selected
+readers worked and `cpu`, `memory`, and `pids` appeared in the target's
+`cgroup.controllers`; it does not prove parent ceilings or enforcement.
+Exit codes are 0 for `PASS_READ_ONLY_PREFLIGHT`, 1 for observer rejection or
+deadline expiry, and 2 for a blocked precondition. Inspect `reason_code` and
+`failure_class`; the JSON intentionally excludes raw environment identifiers.
+
+For cgroup refusals, verify the target process start-time is stable, its mount
+namespace matches the observer, `/proc/PID/cgroup` has one unified `0::`
+entry, the cgroup2 mount root contains that membership, and all required
+files are readable. `cpu.max`/`memory.max`/`pids.max` are configuration
+observations only; inspect every parent controller and limit separately.
+Never change `cgroup.subtree_control` as a debugging step.
+
+For custody refusals, check that every absolute path component is a directory
+opened without following symlinks, the mount table remains stable, and the
+filesystem exposes readable access/default ACL metadata. Missing or
+unsupported ACL metadata is not proof of safe permissions. The digest does not
+replace an external anchor or owner-approved policy. See the
+[ALT-06 stop and recovery procedure](changes/B06_ALT06_OPERATIONAL_READINESS.md).
+
+## B-06 ALT-07 measurement anomalies
+
+Do not smooth a missed one-second sample or convert failed resource reads to
+zero. Record actual monotonic intervals, missing ticks, counter resets,
+identity changes, and `unknown_persistence` separately. A negative cgroup CPU
+delta or a changed cgroup path invalidates that interval; a high-water memory
+counter belongs to the cgroup lifetime and is not reset by the observer. See
+the [ALT-07 measurement method](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md).
+
 ## M4-02 candidate debugging
 
 Follow [maintenance guide](M4_SYNTHETIC_MAINTENANCE.md): validate both clocks, immediate predecessor and exposure counts before risk; check planned/corrective service and pending repairs before costs. Compare protocol and report digests on a mismatch; never adjust frozen parameters to improve observed metrics. No operational writes to recover.
@@ -1053,6 +1155,134 @@ Report sample count and platform with every percentile. v2 measures up to four c
 
 Run `python -m pytest -q -rs tests/integration/test_maintenance_cli.py tests/unit/test_worldkernel_runner.py` to investigate cross-domain or worker launch regressions. Inspect unexpected import errors and distinguish absent engine skips from actual pinned-engine execution. A maintenance mapping must reject before worker launch; do not relax the allowlist. See [M4-03 acceptance](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md).
 
+## B-06 local preparation (unpublished)
+
+Run `python -m pytest -q -rs tests/unit/test_b06_qualification_preparation.py` for preparation regressions. The preparation CLI prints status only; do not interpret missing aggregate memory or fault-recovery evidence as a pass. See [B-06 proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md).
+
+The cgroup snapshot decoder is deliberately pure; missing or invalid counters must not become zero. The interrupted-claim test uses a six-second test-only lease and real elapsed time, not the production lease or an active-worker failure.
+
+## B-06 offline image preparation
+
+Run `python scripts/check_b06_build_inputs.py` and `python -m pytest -q -rs tests/unit/test_b06_build_inputs.py` for static preparation only. No command invokes Docker. A missing image or wheel is a blocker, not permission to download.
+
+## B-06 context validation (preparation only)
+
+Use `python -m pytest -q -rs tests/unit/test_b06_build_context.py` to exercise the static context validator. A matching wheel hash/RECORD or source manifest is not an ABI, provenance or build authorization.
+
+The exact setuptools wheel contains `setuptools/script (dev).tmpl`. Only archive members accept literal parentheses; staged paths retain the original stricter alphabet. See the offline image protocol for the preserved acquisition and reinspection limitations.
+
+## B-06 builder isolation preparation
+
+Read [B-06 reversible isolation procedure](changes/B06_BUILDER_ISOLATION_PREPARATION.md) before any future firewall work. The pure planner refuses remote-only operation, unrelated WSL work, name collisions and ambiguous rollback. A local recovery operator and separately reviewed watchdog are mandatory.
+
+The [journal tests](../../tests/unit/test_b06_isolation_journal.py) exercise real process exit around fictional SQLite transitions. They do not establish Windows firewall recovery.
+
+[B-06 adapter regressions](../../tests/unit/test_b06_isolation_adapter.py) cover lost create/remove responses before and after fictional writes, with no automatic retry.
+
+[Cross-process recovery regressions](../../tests/unit/test_b06_isolation_process_recovery.py) preserve uncertain create/remove outcomes and foreign fixture rules; no automatic retry or live firewall evidence.
+
+[Supervisor tests](../../tests/unit/test_b06_isolation_supervisor.py) exercise a real short fixture timeout without any live firewall interaction. Do not infer operational deadline enforcement.
+
+[PowerShell preparation tests](../../tests/static/Test-B06WindowsIsolationPreparation.ps1) validate source guards and fictional comparisons. Do not remove live guards to diagnose real firewall behavior.
+
+An HMAC-valid old journal can be replayed without an independently trusted current head. B-06 requires that external binding; the fictional tests are not proof of deployed key/checkpoint custody.
+
+A valid HMAC on an older journal or checkpoint does not establish freshness. B-06 requires an independently trusted current head and rejects authenticated history/clock rewrites; no host-level recovery is proved.
+
+[Direct-image protocol tests](../../tests/unit/test_b06_direct_image.py) reject altered plans, path escape and incomplete fictional evidence. No container behavior is demonstrated.
+
+[Direct transfer tests](../../tests/unit/test_b06_direct_transfer.py) reject malformed archives and terminal sequence failures. Actual Docker readback compatibility and process termination remain untested.
+
+A timed-out local Docker CLI is not evidence that the daemon stopped its operation. See [locked transport tests](../../tests/unit/test_b06_direct_executor.py) for the narrower immediate-child fixture evidence.
+
+Docker CLI --storage-opt help is not proof of quota support for the observed containerd snapshotter. See [B-06 storage decision](changes/B06_OFFLINE_IMAGE_PREPARATION.md).
+
+The monitored preparation budget is not a hard quota. A reported SizeRw is not physical backing-store allocation. See [monitor tests](../../tests/unit/test_b06_direct_monitor.py) for fictional boundary cases.
+
+The unified controller refuses incomplete or stale fictional evidence and latches failure without retry. See [integration tests](../../tests/unit/test_b06_direct_controller.py); actual daemon cancellation and durable intent remain unverified.
+
+For B-06 direct preparation, a pending [intent journal](../../scripts/prepare_b06_direct_intent.py) record, uncertain commit, invalid chain or SQLite sidecar is a refusal, not permission to retry. Preserve the files; reconcile exact daemon/object IDs under independent operator authority. Do not delete a rollback journal to force inspection. The journal is not authenticated custody or proof of live operation.
+
+A matching client binary and context digest is not sufficient to activate B-06. The observed context includes GODEBUG and OTEL metadata; the [client verifier](../../scripts/prepare_b06_direct_client.py) reports their presence without exposing the endpoint and refuses binding. Do not edit the real Docker context or interpret metadata as proof of network activity.
+
+An unexpected file, directory, link or changed byte in a [B-06 exclusive profile](../../scripts/prepare_b06_direct_profile.py) causes refusal. Preserve the profile and any partial preparation; do not overwrite it, copy personal Docker configuration or treat a sanitized proposed environment as an enforced sandbox.
+
+The read-only B-06 descriptor survey found inherited Authenticated Users mutation grants on the D: profile and ancestor paths. Preserve the profile and do not modify inherited ACLs of the repository or volume. A fresh restricted custody root and a reviewed token/ancestor policy are needed before activation; the classifier is not Windows AccessCheck.
+
+The dedicated custody root was created with a protected DACL and tested using current administrator and derived restricted tokens. Preserve the nonsecret probe and receipts. A matching archive or successful access probe is not independent custody approval; refuse any drift or unexpected destination and do not copy or dispatch without the scoped review.
+
+If the B-06 stage copy primitive fails, preserve the session destination and reconcile it; never retry into an existing directory. No operational copy or Docker execution is authorized by fixture success.
+
+Get-VHD could not query the expected Hyper-V WMI class on the observed Windows host. Do not attach disks, enable Hyper-V or start WSL to bypass this read-only observation. Host volume capacity is not VHDX filesystem capacity or active daemon identity.
+
+The information-only Virtual Disk API succeeded where Get-VHD WMI failed. Do not interpret a 1 TiB virtual disk size as usable free space; physical file length and caller-available host capacity remain separate. No disk attachment is needed for this metadata query.
+
+A Docker API identity can remain stable after WSL guest storage disappears. Check the HCS attachment event, controller/slot, guest process epoch and current event cursor; never infer continuity from a responding API. The observed detach at HCS record 11135 stopped the idle trial; Resource Saver remains an unverified explanation. Do not auto-rebind after refusal.
+
+For B-06 HCS inspection, use the read-only collector with an existing cursor and exact VM GUID. Compare the anchor hash with a previously retained observation. A gap, unavailable/disabled log, changed tail, target VM event or exceeded deadline is a refusal, not permission to rebind. Historical replay of actual event 11135 used a synthetic clock; it is not live monitoring evidence.
+
+For a B-06 cursor journal, inspect the exact header pin and ordered canonical records read-only. A pending intent or partial record is uncertain; never reopen for writing, auto-recover, or infer success. A terminal refusal retains the last accepted cursor. The hash chain detects inconsistencies, not a privileged rewrite or rollback of a coherent history.
+
+The fixed Windows PowerShell executable can legitimately have multiple hard links due to system servicing. The supervisor permits those links only for the fixed regular system binary after checking ancestors and absence of reparse points; evidence and collector scripts retain the single-link restriction. A failed historical fixture is retained, never resumed.
+
+When docker-desktop WSL is stopped, the adapter returns before Docker info or guest shell dispatch. A passive list query is not an instruction to wake WSL. Retain the historical detach and obtain a fresh reviewed attachment epoch before a live measurement exercise. Do not substitute historical capacity or silently change suspension settings.
+
+Do not select a Docker backend process by name alone: two backend PIDs may be present. Only a named-pipe observation identifies its server. A changed PID, creation time, executable identity or missing endpoint refuses the acquisition; a stopped WSL must be refused before opening the pipe. A detached generation is retired, even if the daemon ID later matches.
+
+The Docker backend executable may exceed the client limit. The backend-only digest uses a distinct fixed 192 MiB limit; do not broaden the default client or evidence bounds. If passive timing consumes the three-second window, refuse; do not assume an active query is faster.
+
+A persistent HCS worker is disposable: close it after a refusal, timeout, malformed response or changed source. Never restart it automatically to continue a rejected observation. Its transport reaps the immediate child; descendant pipe ownership may remain uncertain.
+
+If the Windows job assignment fails, do not release the bootstrap or retry the observation. If job termination, zero-active query or pipe cleanup fails, report uncertain cleanup; do not infer success. The earlier immediate-child-only limitation still applies to the shared one-shot transport and non-Windows fixture path.
+
+The shared one-shot transport refuses job assignment failure, timeout, surviving descendants and uncertain cleanup. The Windows bootstrap gate is binary so input bytes are not translated. A nominal child exit code of zero does not override a surviving job member.
+
+For an unexpected surviving job process, inspect the fixed acquisition-stage label, executable basename, active count and best-effort member snapshots. PID membership and wait-state observations are point-in-time diagnostics, not stable identity or proof of a kernel accounting race. A diagnostic failure does not bypass termination. Preserve the terminal session and never retry it.
+
+A host-stage deadline refusal can be investigated using the persistent host worker. Cold startup is not free; do not include a cached observation or weaken the original deadline. Reconcile each fresh response, preserve path and source pins, and close the worker on refusal. Source pin checks cover three named modules, not every transitive import or loaded executable identity.
+
+For repeated endpoint latency, warm the fixed worker outside the cycle without native dispatch before authorization. A hash-only proxy measures process overhead and full-file hashing, not live pipe behavior. Never replace fresh observations with cached identity; refuse on mismatch, expired deadline or transport failure. Source pins are not complete loaded-image or transitive dependency attestation.
+
+A passive WSL worker refusal closes the job, including contained descendants. The outer request deadline bounds acceptance, not necessarily cleanup duration. Job member count is a point-in-time check, not comprehensive identity attestation. The base interpreter lacks packaging, so worker-side listing code intentionally needs only the standard library. Do not install dependencies to make the passive worker run. Combined passive proxy omits daemon, guest, journal and native endpoint costs.
+
+For WSL guest-binding survivor refusals, inspect qerr, nativeerr, openerr and waiterr (Win32 numeric errors), bootstrap PID and cleanup=empty. The fallback uses K32GetProcessImageFileNameW and redacts the path to an allowlisted basename. Unknown image remains unknown when neither API resolves it. Existing process-creation/termination auditing was disabled during the thirty-cycle refusal; do not infer an image from a reused PID or enable auditing without separate approval.
+
+Direct guest transport refusals use direct_pid rather than bootstrap PID; preserve the original survivor and cleanup diagnostics. No retry or fallback. The direct implementation uses CPython private _winapi and temporarily inheritable stdio handles; callers must avoid concurrent broad-inheritance creation. A controller crash before assignment could leave a suspended, undispatched process. A successful passive list does not reproduce the live guest lifecycle.
+
+The direct guest trial observed wslhost.exe and conhost.exe still running at root/pipe completion. A natural drain is not a process-name exception: any member still active at expiry causes refusal and mandatory termination. Initial member diagnostics are retained on refusal; a successful result records job_drain_initial_active and job_drain_ns. Terminating a job never converts a refusal into success. Initial generation binding must explicitly use direct_launch=True and await_job_exit=True; no fallback. Historical cause is not proven until actual guest evidence supports it.
+
+For persistent worker cleanup failures, job_empty_verified remains false when termination, accounting, or job handle closure fails. A bounded wait and safe thread/pipe cleanup are still attempted after the job close attempt. Treat the propagated exception as refusal; secondary cleanup exceptions may retain the first error in exception context. Do not retry closed transports or infer successful cleanup from closed=True alone.
+
+For a separately authorized profiling trial, pass a new empty timings list to guest.measure per cycle. Capture ordered rows outside the transport; returned=True is not acceptance, since subsequent validation or deadline checks may refuse. Refusal may yield a partial trace. Rows contain no command output, identifiers, exception payloads or paths. Do not treat sums as exact end-to-end elapsed time: setup, inter-stage checks and diagnostic overhead remain outside the recorded intervals.
+
+Use ProfileSession only in fixture tests or a separately reviewed and authorized diagnostic harness. Check stopped and records after every invocation, including exceptions; audit=REFUSED with reported_accepted=True means the supervisor returned acceptance but diagnostics are inconsistent. Do not rerun or change the accepted journal. A missing metric phase or first finish gap remains null. Caller must separately persist the trace and reconcile the journal; a valid trace alone is not acceptance evidence.
+
+For a diagnostic persistence interruption, retain both sibling directories and the independently retained diagnostic header digest. Read-only profile_journal.inspect reconciles the cursor chain with the diagnostic prefix; a missing completion may coexist with a cursor acceptance. Never reopen for writing, reconstruct missing timing rows or infer rejection from missing diagnostics. A malformed/torn record refuses inspection; preserve its bytes and inspect the original cursor independently. Persistence costs occur outside the measured ProfileSession cycle and affect subsequent finish gaps.
+
+Diagnostic cursor snapshot mismatch still refuses reconciliation. Both snapshots perform the complete existing inventory, canonical byte and transition validation; any observed discrepancy is terminal for the diagnostic session. The optimization does not make the snapshots atomic or establish independent anti-rollback protection.
+
+## B-06 ALT-02 offline journal diagnostics
+
+Run the fixture regressions with `PYTHONPATH=src`:
+
+```powershell
+python -m pytest -q -p no:cacheprovider tests/unit/test_b06_alt02_contracts.py tests/unit/test_b06_alt02_journal.py
+```
+
+- `rollback_detection=unavailable_no_external_anchor` means inspection scanned a structurally valid prefix but the caller supplied no previously retained anchor. A valid tail rewrite or truncation can still pass that scan.
+- `rollback_detection=unavailable_structural_inspection_failed` means inspection could not decode the current journal, so its last-acknowledged in-process anchor could not be compared. Preserve the files; do not classify this as “no anchor” or repair the bytes.
+- `rollback_detection=mismatch_supplied_anchor` means the complete scan differs from the supplied directory/header/count/tail anchor. Stop and preserve both values.
+- `persistence_outcome=uncertain` means some write/flush/fsync or post-write check failed. The writer is poisoned; never retry, reopen or treat structural readback as acknowledgement.
+- `physical_persistence_confirmed=false` is permanent in this design. A successful file `fsync` and readback do not prove parent-directory durability or power-loss survival.
+
+If the local AppContainer returns Windows error 5 while a synthetic backup test calls `os.link`, preserve that as a runner boundary. Do not change the backup implementation or skip the test; use the repository's unchanged local gate in an approved execution context and retain both receipts.
+
+ALT-03 methods ending in `_fixture` consume supplied values only. `LinuxAdapterBlocked` is an intentional fail-closed result, not a test failure to work around. See the [cross-platform matrix](B06_PLATFORM_EQUIVALENCE.md) before interpreting fixture output as OS evidence.
+
+## PR #136 audit regressions
+
+Use [the audit walkthrough](changes/PR136_AUDIT_CORRECTIONS.md) to investigate the seven findings against baseline `86546e4`. For a late Linux read, run `test_linux_reader_rejects_bytes_returned_after_deadline`, then compare `O_NONBLOCK` and regular-file checks in `prepare_b06_alt06_linux.py`; the test rejects late-returned bytes but cannot reproduce a syscall that never returns. For cycle-one mismatch, run `test_first_cycle_journal_clock_matches_integrated_session` and trace `validate_session_time` through `Journal._append`, `_scan`, and `DurableSession.reconcile`. For state mutation, run `test_acknowledged_state_nested_values_are_detached_from_writer` and inspect the deep-copy boundary under the journal lock. For controller races, run `test_concurrent_begin_calls_serialize_and_fail_closed`; `RLock` is per object and process. Image/wheel static checks do not build or install artifacts.
+
 ## G-02 process interruption
 
-For the [G-02 process interruption regression](changes/G02_PROCESS_CRASH_RECOVERY.md), run `python -m pytest -q -rs tests/unit/test_atomic_governed_publisher.py -k process_exit_before_commit`. Exit 73 and the flushed marker must occur only after the actual uncommitted successor is visible in the child connection. If not, retain the failure; do not reinterpret an early exception as crash recovery.
+For the [G-02 process interruption regression](changes/G02_PROCESS_CRASH_RECOVERY.md), run python -m pytest -q -rs tests/unit/test_atomic_governed_publisher.py -k process_exit_before_commit. Exit 73 and the flushed marker must occur only after the actual uncommitted successor is visible in the child connection. If not, retain the failure; do not reinterpret an early exception as crash recovery.
