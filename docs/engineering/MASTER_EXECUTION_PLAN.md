@@ -38,6 +38,30 @@ Docker utility distribution and the Docker Linux engine is not running); B-08
 blocks hosted Actions under the zero-spend rule. B-06 keeps environment,
 budget, measured-goal and release acceptance with the owner/operator.
 
+The unpublished B-06 ALT-02 to ALT-05 preparation candidate is tracked
+separately on `agent/b06-alt02-platform-contracts`, based on
+`f017d48ad37ee8b8b6473998d8dc4078dd44f648`. See the [platform preparation
+map](B06_PLATFORM_EQUIVALENCE.md) for fixture-only Linux adapters, the partial
+security-equivalence matrix, adversarial tests and the remaining operational
+acceptance boundary. This offline work neither resolves B-06 nor changes the
+main milestone sequence.
+
+## B-06 ALT-06/07 validation baseline — 2026-12-05
+
+The requested starting candidate at `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`
+(tree `45e768eb03e977b127de4137048151fc334df026`) passed the complete local
+gate: 2,776 tests, zero skips, all ten checks. Its receipt and SHA-256 are
+recorded in [LOCAL_QUALITY_GATE](LOCAL_QUALITY_GATE.md). The earlier 2,744-test
+receipt remains bound to `a10a4d15`; no count is transferred between heads.
+
+The follow-on preparation adds a sanitized read-only adapter smoke to the
+existing Ubuntu API CI job, adds `cgroup.controllers` availability and relative
+hierarchy depth to the read-only snapshot, and preserves all operational
+blocks. The smoke is not an ALT-06 operational cycle. Linux execution and
+hosted workflow results remain unverified; current descendants require their
+own exact-head receipt. Keep the frozen Windows candidate and the main
+milestone sequence unchanged.
+
 ## 1. Product goal and scope
 
 MirrorMind is a domain-neutral, evidence-driven decision intelligence

@@ -2588,5 +2588,180 @@
   "test": "tests/unit/test_durable_jobs.py",
   "function": "test_windows_native_api_adapters_are_platform_guarded",
   "limitation": "The test checks Windows API and CRT-lock exports on Windows and fail-closed adapter access elsewhere; separate mypy targets verify static platform names. It does not validate Linux subprocess cleanup or hosted checks for the corrected descendant."
-}
+  },
+  {
+    "id": "MM-BALT-001",
+    "guide": "docs/engineering/B06_PLATFORM_EQUIVALENCE.md",
+    "test": "tests/unit/test_b06_alt02_journal.py",
+    "function": "test_truncated_history_is_detected_by_count_and_tail",
+    "limitation": "A caller-retained anchor detects a valid shorter prefix in this local journal fixture; the test does not implement durable external anchor custody or prove rollback detection after losing that reference."
+  },
+  {
+    "id": "MM-BALT-002",
+    "guide": "docs/engineering/B06_PLATFORM_EQUIVALENCE.md",
+    "test": "tests/unit/test_b06_alt02_journal.py",
+    "function": "test_integrated_flush_failure_is_uncertain_and_poisoned",
+    "limitation": "An injected local flush exception leaves the integrated journal uncertain and non-resumable; it does not model process power loss, filesystem crash consistency or device-cache behavior."
+  },
+  {
+    "id": "MM-BALT-003",
+    "guide": "docs/engineering/B06_PLATFORM_EQUIVALENCE.md",
+    "test": "tests/unit/test_b06_alt02_journal.py",
+    "function": "test_integrated_acceptance_trace_binds_evidence_and_time_context",
+    "limitation": "Canonical synthetic evidence and caller-supplied time parameters are bound to the decision trace; a digest does not attest source authenticity, truth or trusted clock provenance."
+  },
+  {
+    "id": "MM-BALT-004",
+    "guide": "docs/engineering/B06_PLATFORM_EQUIVALENCE.md",
+    "test": "tests/unit/test_b06_alt03_linux.py",
+    "function": "test_linux_fixture_identity_binds_boot_process_namespaces_and_storage",
+    "limitation": "The adapter hashes caller-supplied Linux identity fixture fields; no kernel values, host identity, process namespace or storage mount were observed."
+  },
+  {
+    "id": "MM-BALT-005",
+    "guide": "docs/engineering/B06_PLATFORM_EQUIVALENCE.md",
+    "test": "tests/unit/test_b06_alt03_linux.py",
+    "function": "test_live_linux_controls_remain_blocked_and_fail_closed",
+    "limitation": "Local tests prove the unimplemented live control entry points refuse execution; they do not demonstrate Linux enforcement, supervision, custody or operational equivalence."
+},
+{
+  "id": "MM-BALT-006",
+  "guide": "docs/engineering/changes/B06_ALT06_OPERATIONAL_READINESS.md",
+  "test": "tests/unit/test_b06_alt06_linux.py",
+  "function": "test_cgroup_read_error_uses_redacted_attribute_and_errno_code",
+  "limitation": "A mocked EACCES verifies that the cgroup pseudo-file and symbolic errno are allow-listed and the original path/message is omitted; it does not identify or reproduce the GitHub runner's original failure."
+},
+{
+  "id": "MM-BALT-007",
+  "guide": "docs/engineering/changes/B06_ALT06_OPERATIONAL_READINESS.md",
+  "test": "tests/unit/test_b06_alt06_linux.py",
+  "function": "test_linux_smoke_reports_safe_cgroup_failure_stage",
+  "limitation": "A synthetic cgroup exception verifies safe stage/code propagation and output redaction; it does not execute Linux adapters or prove the hosted runner's cgroup behavior."
+},
+{
+  "id": "MM-BALT-008",
+  "guide": "docs/engineering/changes/B06_ALT06_OPERATIONAL_READINESS.md",
+  "test": "tests/unit/test_b06_alt06_linux.py",
+  "function": "test_cgroup_stats_accept_namespaced_kernel_keys_and_reject_bad_names",
+  "limitation": "A synthetic cpu.stat row proves the bounded parser accepts one namespaced key and rejects malformed dot forms; it does not disclose the hosted runner raw row, cover every kernel statistic, or validate live enforcement."
+},
+  {
+    "id": "MM-BALT-009",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_build_inputs.py",
+    "function": "test_docker_recipe_cannot_accept_mutable_or_unreviewed_base_reference",
+    "limitation": "The test statically rejects mutable or arbitrary FROM references; it does not build an image, select a digest, or attest registry provenance."
+  },
+  {
+    "id": "MM-BALT-010",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_build_inputs.py",
+    "function": "test_base_reference_has_no_mutable_tag_or_arbitrary_registry",
+    "limitation": "The test validates a digest reference and fixed local image ID in an inert plan; it does not execute Docker or verify a local image exists."
+  },
+  {
+    "id": "MM-BALT-011",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_reader_rejects_bytes_returned_after_deadline",
+    "limitation": "A fake clock proves late-returned bytes are refused before parsing; it cannot interrupt or reproduce a syscall that never returns."
+  },
+  {
+    "id": "MM-BALT-012",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_virtual_file_reads_use_nonblocking_descriptors",
+    "limitation": "Fake descriptors prove O_NONBLOCK is requested for virtual-file reads; the test does not observe a live kernel or establish a hard syscall deadline."
+  },
+  {
+    "id": "MM-BALT-013",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_text_reader_rejects_nonregular_path_before_read",
+    "limitation": "Synthetic FIFO/device modes are refused before content reads; no host device or procfs behavior is exercised."
+  },
+  {
+    "id": "MM-BALT-014",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_direct_controller.py",
+    "function": "test_full_sequence_checks_artifact_bytes_and_never_authorizes",
+    "limitation": "A fictional in-process sequence preserves false authority fields and disabled execution; source review is a snapshot and cannot prove future consumers remain absent."
+  },
+  {
+    "id": "MM-BALT-015",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_direct_controller.py",
+    "function": "test_concurrent_begin_calls_serialize_and_fail_closed",
+    "limitation": "Barrier-controlled threads serialize one controller instance; no cross-process lock, isolation or operational controller is tested."
+  },
+  {
+    "id": "MM-BALT-016",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_build_inputs.py",
+    "function": "test_wheel_inventory_hash_match_is_not_provenance_or_abi_acceptance",
+    "limitation": "Matching synthetic hashes leave ABI, provenance and build authorization false; publisher, license and executable safety are not assessed."
+  },
+  {
+    "id": "MM-BALT-017",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_build_context.py",
+    "function": "test_wheel_record_checks_bytes_without_executing_startup_file",
+    "limitation": "Synthetic ZIP and RECORD bytes are inspected without extraction or execution; the test does not prove arbitrary wheel code is safe to install."
+  },
+  {
+    "id": "MM-BALT-018",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt02_journal.py",
+    "function": "test_first_cycle_journal_clock_matches_integrated_session",
+    "limitation": "Caller-supplied first-cycle timestamps are refused consistently before persistence; trusted clock provenance and physical durability are not established."
+  },
+  {
+    "id": "MM-BALT-019",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt02_journal.py",
+    "function": "test_acknowledged_state_nested_values_are_detached_from_writer",
+    "limitation": "Mutating a nested returned snapshot does not alter the in-process journal; the test does not provide authorization or cross-process isolation."
+  },
+  {
+    "id": "MM-BALT-020",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_file_observer_uses_nonblocking_open_before_type_check",
+    "limitation": "A synthetic FIFO replacement verifies O_NONBLOCK is requested before the file-type check; it does not exercise a live filesystem race or prove syscall cancellation."
+  },
+  {
+    "id": "MM-BALT-021",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_smoke_supervisor_rejects_late_or_missing_result_and_reaps_child",
+    "limitation": "Controlled Python children prove the parent rejects late and absent responses and confirms local child cleanup; they do not reproduce uninterruptible Linux kernel sleep or establish a hard syscall deadline."
+  },
+  {
+    "id": "MM-BALT-022",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_smoke_supervisor_rejects_untrusted_helper_responses",
+    "limitation": "Controlled helpers prove partial, invalid, semantically inconsistent, mistyped and oversized responses are rejected while prior test evidence remains intact; they do not exercise Linux host observers."
+  },
+  {
+    "id": "MM-BALT-023",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_smoke_supervisor_blocks_uncertain_cleanup_without_retry",
+    "limitation": "Injected cleanup uncertainty proves terminal BLOCKED and recovery-required handling; it does not produce an actual process kill failure."
+  },
+  {
+    "id": "MM-BALT-024",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_smoke_worker_rejects_malformed_or_oversized_request_before_observation",
+    "limitation": "Duplicate-key, boolean-version and oversized-whitespace fixtures prove invalid request framing is rejected before observation; they do not establish process isolation against compromised code."
+  },
+  {
+    "id": "MM-BALT-025",
+    "guide": "docs/engineering/changes/PR136_AUDIT_CORRECTIONS.md",
+    "test": "tests/unit/test_b06_alt06_linux.py",
+    "function": "test_linux_smoke_supervisor_rejects_response_validated_at_deadline",
+    "limitation": "A deterministic clock crosses the deadline during schema validation and proves the parent refuses the response; it does not establish hard real-time scheduling or kernel-call interruption."
+  }
 ]

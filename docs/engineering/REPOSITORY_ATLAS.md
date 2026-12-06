@@ -1576,3 +1576,93 @@ forecast claims or cross-repository changes.
 ## M4-03 compatibility work
 
 - [Compatibility acceptance and dependency record](changes/M4_03_COMPATIBILITY_ACCEPTANCE.md): baseline, proposed tests and release boundary.
+
+## B-06 decision preparation (proposal only)
+
+- [B-06 operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md): proposed owner decisions, synthetic qualification, operational acceptance and evidence gates.
+
+## B-06 local preparation (unpublished)
+
+- [B-06 preparation instrumentation](../../scripts/prepare_b06_qualification.py) and [preparation tests](../../tests/unit/test_b06_qualification_preparation.py): proposal policy, aggregate ledger evidence and pure threshold comparison; no campaign executor.
+
+## B-06 offline image preparation
+
+- [B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md), [dedicated recipe](../../docker/b06/Dockerfile), [input inventory](../../scripts/check_b06_build_inputs.py) and [static tests](../../tests/unit/test_b06_build_inputs.py): preparation-only recipe and lock inventory; no build or campaign executor.
+
+## B-06 context validation (preparation only)
+
+- [B-06 staged-context validator](../../scripts/validate_b06_build_context.py) and [static context regressions](../../tests/unit/test_b06_build_context.py): exact Git-byte and bounded wheel/RECORD inspection, no artifact admission.
+
+## B-06 builder isolation preparation
+
+- [B-06 reversible isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md), [inert planner](../../scripts/prepare_b06_builder_isolation.py), [synthetic tests](../../tests/unit/test_b06_builder_isolation.py): no firewall mutation, actual watchdog or isolation attestation.
+
+- [B-06 fictional journal](../../scripts/prepare_b06_isolation_journal.py) and [journal tests](../../tests/unit/test_b06_isolation_journal.py): SQLite transition and recovery decisions, no rule adapter.
+
+- [B-06 fake operation coordinator](../../scripts/prepare_b06_isolation_adapter.py), [adapter tests](../../tests/unit/test_b06_isolation_adapter.py): in-memory fault injection only.
+
+- [B-06 cross-process recovery tests](../../tests/unit/test_b06_isolation_process_recovery.py): fictional separate SQLite state and controller exit; no firewall operations.
+
+- [B-06 fictional supervisor](../../scripts/prepare_b06_isolation_supervisor.py), [supervisor tests](../../tests/unit/test_b06_isolation_supervisor.py): bounded child process and fictional recovery only.
+
+- [Locked Windows firewall adapter](../../scripts/B06WindowsFirewallAdapter.psm1), [locked watchdog source](../../scripts/B06WindowsIsolationWatchdog.ps1), [PowerShell static tests](../../tests/static/Test-B06WindowsIsolationPreparation.ps1): partial operational source only; no live invocation.
+
+- [B-06 direct image protocol](../../scripts/prepare_b06_direct_image.py), [static and fictional tests](../../tests/unit/test_b06_direct_image.py): no BuildKit or actual Docker dispatch.
+
+- [B-06 bounded direct transfer](../../scripts/prepare_b06_direct_transfer.py), [transfer tests](../../tests/unit/test_b06_direct_transfer.py): exact in-memory TAR and nonextracting validation; no Docker execution.
+
+- [B-06 locked direct transport and inspection](../../scripts/prepare_b06_direct_executor.py), [executor tests](../../tests/unit/test_b06_direct_executor.py): fixed child fixtures and strict fictional inspection only.
+
+- [B-06 preparation budget/recovery decisions](../../scripts/prepare_b06_direct_monitor.py), [monitor tests](../../tests/unit/test_b06_direct_monitor.py): fictional measurements, exact-ID nonauthorizing recovery proposals.
+
+- [B-06 unified locked controller](../../scripts/prepare_b06_direct_controller.py), [integration tests](../../tests/unit/test_b06_direct_controller.py): fictional sequencing, budget and byte verification.
+
+- [B-06 durable direct intent journal](../../scripts/prepare_b06_direct_intent.py) and [persistence and interruption tests](../../tests/unit/test_b06_direct_intent.py): local fixture intent before completion, read-only reconciliation; no live execution.
+
+- [B-06 local client binding](../../scripts/prepare_b06_direct_client.py), [client verification tests](../../tests/unit/test_b06_direct_client.py): bounded exact-byte observation, local endpoint and controller refusal; no daemon attestation.
+
+- [B-06 exclusive client profile](../../scripts/prepare_b06_direct_profile.py) and [profile regressions](../../tests/unit/test_b06_direct_profile.py): session-bound minimum files and inert argv/environment; no CLI execution.
+
+- [B-06 Windows descriptor collector](../../scripts/observe_b06_direct_custody.ps1), [conservative classifier](../../scripts/prepare_b06_direct_custody.py), [descriptor regressions](../../tests/unit/test_b06_direct_custody.py): read-only ACL survey, not effective access or protected custody.
+
+- [B-06 read-only admission preflight](../../scripts/prepare_b06_direct_admission.py) and [comparison regressions](../../tests/unit/test_b06_direct_admission.py): frozen receipt, exact stage and separate destination verification, no artifact admission.
+
+- [B-06 native host storage observation](../../scripts/prepare_b06_direct_host_storage.py) and [host observation regressions](../../tests/unit/test_b06_direct_host_storage.py): path/mount/volume identity and conservative caller-available capacity, no daemon attestation.
+
+- [B-06 VHDX information-only observation](../../scripts/prepare_b06_direct_vhdx.py) and [geometry regressions](../../tests/unit/test_b06_direct_vhdx.py): native metadata without attachment or guest-space claims.
+
+- [B-06 storage generation fence](../../scripts/prepare_b06_direct_generation.py) and [generation regressions](../../tests/unit/test_b06_direct_generation.py): normalized observation windows, contiguous event cursor, sticky refusal without live authority.
+
+- [B-06 HCS event reader](../../scripts/observe_b06_hcs_events.ps1), [normalized window validator](../../scripts/prepare_b06_direct_hcs.py) and [collector regressions](../../tests/unit/test_b06_direct_hcs.py): bounded read-only Windows Event Log queries and fail-closed generation fencing.
+
+- [B-06 persistent HCS cursor and observation cycle](../../scripts/prepare_b06_direct_cursor.py), with [cursor regressions](../../tests/unit/test_b06_direct_cursor.py): exclusive bounded journal, persisted intent/decision, no automatic resume.
+
+- [B-06 bounded acquisition supervisor](../../scripts/prepare_b06_direct_supervisor.py) and [supervisor regressions](../../tests/unit/test_b06_direct_supervisor.py): fixed read-only HCS/host probes, event bracketing and acquisition deadline.
+
+- [B-06 daemon and guest acquisition adapter](../../scripts/prepare_b06_direct_guest.py) and [adapter regressions](../../tests/unit/test_b06_direct_guest.py): fixed read-only command sequence, passive WSL state guard, normalized metric reconciliation.
+
+- [B-06 endpoint process epoch observer](../../scripts/prepare_b06_direct_endpoint.py) and [endpoint regressions](../../tests/unit/test_b06_direct_endpoint.py): fixed named-pipe server metadata, bounded child and exact epoch comparison.
+
+- [B-06 persistent HCS worker](../../scripts/observe_b06_hcs_worker.ps1), [bounded transport](../../scripts/prepare_b06_direct_hcs_worker.py) and [worker regressions](../../tests/unit/test_b06_direct_hcs_worker.py): fixed passive collector, request/response framing, timeout and single-child cleanup.
+
+- [B-06 Windows job containment](../../scripts/prepare_b06_direct_job.py) and [descendant regressions](../../tests/unit/test_b06_direct_job.py): private job, gated bootstrap, verified empty job on cleanup.
+
+- [B-06 persistent host capacity worker](../../scripts/prepare_b06_direct_host_worker.py) and [host worker regressions](../../tests/unit/test_b06_direct_host_worker.py): fixed plan/path binding, source pins, bounded transport, reconciliation and native passive timing.
+
+- [B-06 persistent endpoint worker](../../scripts/prepare_b06_direct_endpoint_worker.py) and [endpoint worker protocol regressions](../../tests/unit/test_b06_direct_endpoint_worker.py): expected epoch, fixed requests and fresh backend digest.
+
+- [B-06 persistent passive WSL worker](../../scripts/prepare_b06_direct_wsl_worker.py) and [protocol regressions](../../tests/unit/test_b06_direct_wsl_worker.py): fixed list command, bounded output and job-member refusal.
+
+- [B-06 diagnostic timing audit](../../scripts/prepare_b06_direct_profile_audit.py) — bounded preparation-only trace validation and aggregation; [synthetic supervisor integration and audit tests](../../tests/unit/test_b06_direct_profile_audit.py).
+
+- [B-06 durable profile journal](../../scripts/prepare_b06_direct_profile_journal.py) — exclusive diagnostic intent/completion writer and read-only cursor reconciliation; [persistence and interruption fixtures](../../tests/unit/test_b06_direct_profile_journal.py).
+
+- [B-06 ALT-02 preparation contracts](../../scripts/prepare_b06_alt02_contracts.py), [contract tests](../../tests/unit/test_b06_alt02_contracts.py) and [change request](changes/B06_ALT02_PLATFORM_CONTRACTS.md): immutable offline evidence types and structural reconciliation; no live collector or authority.
+- [B-06 ALT-02 journal](../../scripts/prepare_b06_alt02_journal.py) and [adversarial journal tests](../../tests/unit/test_b06_alt02_journal.py): bounded schema-2 intent/decision chain, external-anchor comparison and explicit persistence uncertainty; no physical-durability or resume claim.
+- [B-06 ALT-03 Linux cgroup fixture decoder](../../scripts/b06_linux_cgroup.py), [fixture adapters](../../scripts/prepare_b06_alt03_linux.py) and [Linux fixture tests](../../tests/unit/test_b06_alt03_linux.py): pure supplied-fixture parsing and fail-closed live controls; no Linux host I/O.
+- [B-06 ALT-06 read-only Linux observations](../../scripts/prepare_b06_alt06_linux.py) and [parser/guard regressions](../../tests/unit/test_b06_alt06_linux.py): run #47581298318 passed these readers on one hosted Ubuntu runner; they read procfs, cgroup v2, filesystem counters, individual file size, and POSIX ACL metadata only. No limits, processes, sockets, or authority are changed; enforcement and operational parity remain unverified.
+- [B-06 ALT-06 sanitized Linux smoke](../../scripts/run_b06_alt06_linux_smoke.py): invokes read-only observers without emitting raw process, boot, namespace, owner, or path identifiers; run #47581298318 returned `PASS_READ_ONLY_PREFLIGHT` in the existing Ubuntu CI job. This does not authorize an operational cycle.
+- [B-06 ALT-06 operational readiness protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md): six-adapter audit, zero-spend target comparison, external anchor design, preflight/smoke/conditional campaign/recovery, evidence and result rules.
+- [B-06 ALT-07 performance protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md): phase timings, one-second target samples, resource/contention/concurrency/recovery method; no SLO or measured result.
+- [B-06 cross-platform preparation and ALT-04 equivalence matrix](B06_PLATFORM_EQUIVALENCE.md): component walkthrough, semantic differences, ALT-05 regression map, reproducible commands and non-operational limits.
+- [PR #136 audit correction walkthrough](changes/PR136_AUDIT_CORRECTIONS.md): seven finding-by-finding reproductions, code paths, regressions, security limits, and learning exercises; local preparation evidence only.

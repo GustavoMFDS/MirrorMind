@@ -1,5 +1,102 @@
 # Living Engineering Knowledge
 
+## PR #136 REV-136-002 follow-up — local candidate in progress
+
+The prior audit fixes are recorded in the [audit walkthrough](changes/PR136_AUDIT_CORRECTIONS.md); baseline is `1e9ac600c7326f6f91018e479beb5b5f3b8cc735`. The Linux smoke now runs read-only observers in a fixed one-shot helper using the existing bounded process transport. The parent enforces one monotonic acceptance/wait deadline, validates a bounded session-bound response, and refuses reuse after any result. Cleanup has a separate one-second child wait and up to three 0.1-second pipe joins. These are best-effort process bounds, not hard real-time or syscall-cancellation guarantees. The final review must use a receipt bound to the corrected candidate exact SHA; prior receipts remain bound to their own SHAs. B-06 enforcement, event continuity, containment, independent custody and operational acceptance remain blocked. PR #135 and the frozen Windows candidate are preserved; no publication or merge is implied.
+
+## Historical B-06 ALT-06 Linux validation checkpoint — exact code head `554d5cf`
+
+PR #136 remains a draft on `agent/b06-alt02-platform-contracts`, based on
+`main` `39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. The code-changing
+candidate evaluated by the local gate and hosted Linux CI is
+`554d5cfbeabf1d0cfceca54bda049afc534c9723`, tree
+`b7a75df4833c1713250c2c65af7bca1421c468d9`. The documentation-only checkpoint
+on this branch is a descendant; read the final PR head from GitHub and do not
+attribute the 554 receipt to that later SHA. Frozen Windows candidate
+`f017d48ad37ee8b8b6473998d8dc4078dd44f648` remains an ancestor. At 554, GitHub
+reported 60 commits, 102 changed paths, mergeable against main, zero reviews
+and draft state. PR #135 remains open and unchanged; its ten overlapping
+engineering-document paths and seven branch-to-branch content conflicts are
+tracked separately.
+
+The exact-head local schema-2 Quality Gate passed **2,789 tests, zero skips,
+and 10/10 checks** on Python 3.13.5. It reported two existing warnings and
+installation provenance is not verified. Receipt
+`results/local-quality-gate-554d5cfbeabf1d0cfceca54bda049afc534c9723-b06-alt06-cgroup-cpustat.json`
+has SHA-256
+`0DE836997458C0D6BBA4EA41C7102E2967024A74D304EDD42BD2749C3C944B99`.
+This is local evidence and applies only to that exact SHA/tree.
+
+The official PR run [#47581298318](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47581298318)
+passed on hosted Ubuntu 26.04.1 / Python 3.11.18. Its read-only smoke returned
+`PASS_READ_ONLY_PREFLIGHT`: identity and procfs were observed; cgroup-v2
+membership stayed stable; `cpu`, `memory` and `pids` were available; filesystem
+and path-permission metadata readers completed. Python 3.11, 3.12 and 3.13 CI
+jobs each passed 2,759 tests with 30 platform-specific Windows Job Object skips
+and one warning. The other applicable checks succeeded; deploy and
+release-rehearsal jobs were conditionally skipped. No skip was added to obtain
+this result.
+
+The previous diagnostic run on `26e8c76` reported only
+`cgroup_cpu_stats_invalid` at `cgroup_v2_observation`. The exact hosted `cpu.stat`
+row was not exposed. Locally, the parser rejection was reproduced with the
+bounded kernel statistic name `core_sched.force_idle_usec`; the parser now
+accepts one bounded dotted namespace segment while still rejecting malformed
+names and preserving duplicate/counter bounds. The new hosted smoke passed on
+that correction. This supports compatibility for this runner; it does not prove
+that the exact raw row matched the local fixture or that all Linux kernels are
+covered. See the [ALT-06 walkthrough](changes/B06_ALT06_OPERATIONAL_READINESS.md)
+and [debugging note](DEBUGGING.md).
+
+This PR does not establish resource enforcement, event continuity, process
+containment, independent custody, operational equivalence or B-06 acceptance.
+The documentation-only descendant requires its own exact-head local gate
+and official workflows; its SHA-bound receipt belongs to the final PR
+description. No merge, operational cycle, paid service, persistent runner,
+host change or release has occurred.
+
+## Historical initial PR #136 candidate and first Linux run — 2026-12-05
+
+PR #136 is open as a draft from `agent/b06-alt02-platform-contracts`, based on
+`main` `39a48d9b31bc14b8616f4e152cdf781ba1bc9443`. Published head
+`f4211ab6170c1a7206fce3eca6d5e9e1e65666ff` has tree
+`949f87bdd0c6cae85808017a3a4192165edbb88f`; it preserves frozen Windows
+candidate `f017d48ad37ee8b8b6473998d8dc4078dd44f648` as an ancestor. Its exact
+local schema-2 gate passed 2,785 tests, zero skips and 10/10 checks with two
+existing warnings. Receipt
+`results/local-quality-gate-f4211ab6170c1a7206fce3eca6d5e9e1e65666ff-b06-alt06-linux-smoke.json`
+has SHA-256
+`46465F81936EC507E1F7145A17AE67C79B23F29984409A1C863EE1985B70B855`.
+That receipt validates only the stated SHA.
+
+The first hosted Linux execution was [Python API CI run
+47571947395](https://github.com/GustavoMFDS/MirrorMind/actions/runs/47571947395),
+test job `145836559582`, on GitHub-hosted Ubuntu 26.04.1 / Python 3.11.18.
+Locked dependency installation and `pip check` passed; the read-only smoke
+returned exit 2 / `BLOCKED` inside `LinuxCgroupV2Observer.observe` after
+identity and procfs checks. Its output exposed only
+`read_only_observer_unavailable`, with no errno or safe failure stage. This is
+a reproduced hosted cgroup-observer refusal, but the exact OS-level cause is
+not yet established. The run is not a billing failure: the runner started,
+setup and installation completed, and the failing step was the smoke. Ruff
+and coverage steps were skipped downstream of that required-step failure;
+the Python 3.12/3.13 compatibility jobs and the other observed workflows
+succeeded.
+
+A local diagnostic follow-up adds an allow-listed `failure_stage` and
+`failure_code`, plus redaction regressions. The original `f4211ab` receipt and
+run remain historical. The diagnostic descendant still requires its own full
+local gate and hosted exact-head run; do not infer a Linux PASS or merge
+readiness from the original local gate. PR #135 remains open and overlaps
+ten documentation paths; branch-to-branch merge-tree preview reports seven
+content conflicts, while PR #136 is currently mergeable against its `main`
+base. Preserve both PRs and reconcile shared docs before any integration
+decision.
+
+B-06 operational acceptance remains blocked. No cgroup writes, process
+control, event collection, independent anchor, qualification cycle, host
+change, paid service, merge, or release occurred.
+
 ## Current integrated M3 baseline and preliminary M4-03 reconciliation - 2026-12-02
 
 Main `996c44b223cc4b2b5143cfbca7839388f5c2ca38` is the normal merge of PR #134 exact head `26872c8ce16239c12fa11e59faa887b1d08a8977`; tree `1cf03de5fcbf821665bfe278cefec1ccb2864985` matches the validated PR tree. All 9 post-merge checks and 4 workflows passed. Hosted Python 3.11/3.12/3.13 each passed 2011 tests, with 3 optional WorldKernel skips and one existing warning. Global coverage 86.4880059970015% and per-file summaries exactly match the PR. Post-merge receipt SHA-256 `f646bf79f137447e5ec2ca63029862b94f2f088700343e3860da8bafc5823bbc`. The scoped owner review exception is not independent review. M3 local synthetic engineering is integrated; M3-05 operational acceptance and B-06 remain open. Prior checkpoints are historical, not current remote state.
@@ -31,6 +128,7 @@ This is the entry point for **understanding, changing, testing and maintaining**
   acceptance, tests, truthful capability status and owner review.
 - [Blocker register](BLOCKERS.md) — explicit external approval gates,
   safe independent work and evidence required to resolve blockers.
+- [B-06 cross-platform preparation and equivalence map](B06_PLATFORM_EQUIVALENCE.md) — ALT-02 contracts/journal, ALT-03 Linux fixtures, ALT-04 parity matrix, ALT-05 adversarial tests and ALT-06 read-only adapter status; not operational acceptance.
 
 ## Start here
 - [System map](SYSTEM_MAP.md) — what runs, key modules, entrypoints, boundaries and cross-project relationships.
@@ -177,3 +275,21 @@ These conventions are shared across WorldKernel, MirrorMind and NeuroShift, but 
 - [Experimental P6 temporal pooling](CENSUS_TEMPORAL_POOL.md) - bounded chronological complete-law combination, local only.
 
 - [M4-01 synthetic maintenance domain selection](changes/M4_01_SYNTHETIC_MAINTENANCE_SELECTION.md) — owner-selected second-domain proposal and explicit M4-02 synthetic-only scope; no maintenance runtime capability is implemented.
+
+## B-06 decision preparation (proposal only)
+
+[B-06 operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md) separates a proposed bounded synthetic qualification from actual production acceptance. All values remain unapproved; no deployment or release.
+
+## B-06 offline image preparation
+
+[B-06 offline image specification](changes/B06_OFFLINE_IMAGE_PREPARATION.md) defines the unapproved dedicated Linux preparation image and exact-input offline construction protocol. No image is built or authorized.
+
+## B-06 ALT-06/07 operational readiness preparation
+
+[ALT-06 Linux readiness and admission protocol](changes/B06_ALT06_OPERATIONAL_READINESS.md) compares infrastructure choices, maps all six adapters, defines independent anchor custody, and specifies preflight, smoke, recovery, evidence, and PASS/FAIL/BLOCKED rules. A sanitized read-only smoke runs in the existing `ci.yml` Ubuntu test job. Run #47581298318 passed the read-only identity, procfs, cgroup-v2, filesystem and permission observers on hosted Ubuntu; enforcement, events, containment, external custody and operational acceptance remain unverified. No qualification target is admitted.
+
+[ALT-07 performance protocol](changes/B06_ALT07_PERFORMANCE_PROTOCOL.md) defines phase timings, one-second target sampling, resource metrics, contention, concurrency and recovery measurements. The interval is a target, not a result; no SLO is set.
+
+## B-06 builder isolation preparation
+
+[B-06 builder isolation preparation](changes/B06_BUILDER_ISOLATION_PREPARATION.md) documents the inert plan, recovery requirements and unresolved daemon-level isolation.

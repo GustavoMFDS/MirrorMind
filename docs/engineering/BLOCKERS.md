@@ -1,5 +1,48 @@
 # Blocker and decision register
 
+## PR #136 REV-136-002 follow-up — local candidate in progress
+
+The fixed Linux smoke now isolates potentially blocking read-only observations in a supervised helper. The parent applies a shared monotonic evidence/wait deadline, rejects late or malformed responses, and attempts to terminate only the child it launched. Cleanup confirmation is separate: a child that cannot be reaped, an unclosed pipe reader, or another uncertain state produces BLOCKED, recovery-required status, and no retry. The OS may leave a SIGKILLed task in uninterruptible kernel sleep; this design does not claim a hard syscall deadline. B-06 still lacks effective enforcement, authoritative event continuity, approved process containment, independent anchor custody, an admitted target, recovery campaign, and operational review. Image digest syntax does not prove provenance; wheel hashes do not prove publisher or executable safety. PR #135 remains untouched.
+
+## Historical B-06 Linux smoke and integration evidence — exact code head `554d5cf`
+
+PR #136 code head `554d5cfbeabf1d0cfceca54bda049afc534c9723` passed its
+exact-head local gate and all applicable official workflow checks. The hosted
+Ubuntu 26.04.1 / Python 3.11.18 read-only smoke returned
+`PASS_READ_ONLY_PREFLIGHT`; the Python 3.11/3.12/3.13 suites each passed 2,759
+tests with 30 Windows Job Object skips. These checks validate only bounded
+read-only Linux observation. The local gate receipt and hosted runs are bound
+to their own SHAs; any documentation-only descendant needs its own local gate
+and exact-head CI; read that descendant receipt from the live PR before integration.
+
+B-06 operational acceptance remains blocked: no admitted dedicated target,
+effective resource enforcement, authoritative event continuity, contained
+process lifecycle, independent external anchor, recovery campaign or
+operational review exists. PR #136 is still draft with no review submissions.
+The live PR is mergeable against current main, but PR #135 remains separately
+open and overlaps ten engineering-document paths with seven branch-to-branch
+content conflicts. Preserve both branches; do not infer operational acceptance
+from the read-only smoke.
+
+## Historical initial B-06 Linux smoke and integration state — 2026-12-05
+
+PR #136's first hosted run (#47571947395) started on a standard GitHub-hosted
+Ubuntu 26.04.1 runner, installed locked dependencies and passed `pip check`,
+then failed at the read-only smoke. The report was `BLOCKED` with
+`read_only_observer_unavailable` and exit 2. The code order places failure
+inside cgroup observation after identity/procfs checks; the original logs do
+not identify the exact errno. This evidence does not support a billing
+attribution. A local follow-up adds sanitized stage/code reporting and
+regression tests; its full gate and exact-head CI remain pending.
+
+B-06 operational acceptance stays blocked: no admitted dedicated target,
+event continuity source, effective enforcement, process containment,
+independent anchor, recovery campaign, or operational review exists. A passing
+hosted smoke would prove only read-only Linux compatibility. PR #135 remains
+open with overlapping engineering docs; seven branch-to-branch content
+conflicts require reconciliation before integration. Preserve all existing
+external gates and the frozen Windows candidate.
+
 ## Current local M3 consolidation checkpoint - 2026-12-01
 
 Integrated `main` remains `334dbcbe25a3a48057230f3b29cff0b2228a0bd3`. The local continuation starts from preserved `c6a4542`; the current consolidation is unpublished, and PR #132 remains untouched. The first focused M3 job/measurement run passed 81 tests and the final focused rerun passed 82 after adding the SQLite uniqueness regression. The exact-SHA local Quality Gate receipt records full validation; this note does not close, replace or weaken any blocker below.
@@ -866,3 +909,37 @@ actual PR/SHA and observed check state.
 
 Keep approved architectural decisions in [DECISIONS](../DECISIONS.md);
 do not duplicate or prematurely approve them here.
+
+## B-06 decision preparation (proposal only)
+
+[B-06 operational acceptance proposal](changes/B06_OPERATIONAL_ACCEPTANCE_PROPOSAL.md) records candidate targets and required owner/operator/reviewer decisions. It does not change blocker status, authorize a campaign or establish a production SLO.
+
+### ALT-06/07 readiness dependencies — 2026-12-05
+
+Read-only Linux identity, cgroup-v2, filesystem, and POSIX ACL inspectors,
+manual ALT-06/ALT-07 protocols, and a sanitized smoke are prepared in the local
+B-06 worktree. The requested starting HEAD `11cfdf86341535bf6a3b3f9ddfdcf32d0fd81dd1`
+passed 2,776 tests and 10/10 local checks; the prior 2,744-test receipt for
+`a10a4d15` remains bound to its original SHA. The follow-on focused suite passed
+59 tests, including Windows and root refusal guards. Neither result establishes
+Linux runtime behavior. Public repository metadata and the active existing
+`ci.yml` Ubuntu job make GitHub-hosted Linux a viable zero-runner-cost path for
+read-only compatibility checks under GitHub's current public-runner policy;
+no workflow was triggered and account-level eligibility was not tested. No
+dedicated Linux host or VM was identified, selected, or inspected. B-06 remains
+blocked and B-08 remains under the existing zero-spend restriction.
+
+Human/external prerequisites: identify an already-provisioned dedicated Linux
+machine or isolated Linux VM; approve target owner/operator and exact kernel,
+image, cgroup delegation and filesystem policy; review and accept or reject the
+proposed Linux Audit event source and its privileged ruleset/loss handling (or
+select another source with measurable loss/gap semantics); approve numeric resource ceilings;
+implement/review atomic process containment and cleanup; designate an
+independent anchor custodian/storage with append/CAS/retention/uncertain-write
+rules; independently review target evidence; and admit the one-cycle smoke
+test in writing. The optional campaign of at most 30 cycles requires separate
+admission after smoke review. No runner registration, purchase, installation,
+host change, external service configuration, publication, or operational run
+is authorized by this preparation.
+
+The separate local candidate on `agent/b06-alt02-platform-contracts` advances ALT-02 through ALT-05 as offline engineering preparation. ALT-02's schema-2 journal and regressions distinguish an externally supplied anchor from structural validity and keep uncertain writes non-resumable. ALT-03 uses caller-supplied Linux fixtures only; ALT-04 remains partial; ALT-05 has adversarial local tests. The focused ALT-02/ALT-03 suite passed 125 tests and scoped Ruff and documentation guards passed. One restricted pytest attempt reproduced AppContainer `os.link` denial (`winerror 5`) in the existing synthetic backup test after 140 tests passed. This does not resolve B-06 or establish host behavior. Keep any exact-head gate receipt, negative environment observation and frozen Windows candidate separate; no Linux host, filesystem controls, service, campaign, spend, publication or operational release was authorized.
